@@ -16,6 +16,9 @@ import {
   PracticeSubTab,
 } from './components/AsanasShatkarmasMudrasView';
 import { MantrasMediaView } from './components/MantrasMediaView';
+import { LifeStageView } from './components/LifeStageView';
+import { NewsView } from './components/NewsView';
+import { LifeStageGender } from './data/lifeStageData';
 import { YogaTypeCategory } from './data/excelYogaTypesData';
 import { applyRouteSeo, resolveRouteSeo } from './utils/seo';
 
@@ -33,6 +36,8 @@ const VALID_TYPE_CATEGORIES: YogaTypeCategory[] = [
   'goals',
   'traditional',
 ];
+
+const VALID_LIFE_STAGE_GENDERS: LifeStageGender[] = ['male', 'female'];
 
 interface ParsedRoute extends NavigationTarget {
   practiceItemId?: string;
@@ -75,6 +80,18 @@ function parseInitialPath(): ParsedRoute {
   if (parts[0] === 'mantras') {
     return { tab: 'mantras', mantraId: parts[1] };
   }
+  if (parts[0] === 'life-stage') {
+    const g = parts[1] as LifeStageGender | undefined;
+    const validGender = g && VALID_LIFE_STAGE_GENDERS.includes(g) ? g : undefined;
+    return {
+      tab: 'life-stage',
+      lifeStageGender: validGender,
+      lifeStageId: validGender ? parts[2] : undefined,
+    };
+  }
+  if (parts[0] === 'news') {
+    return { tab: 'news', newsArticleId: parts[1] };
+  }
 
   return { tab: 'home' };
 }
@@ -106,6 +123,13 @@ function buildRoutePath(target: ParsedRoute): string {
     }
     case 'mantras':
       return target.mantraId ? `/mantras/${target.mantraId}` : '/mantras';
+    case 'life-stage':
+      if (target.lifeStageGender && target.lifeStageId) {
+        return `/life-stage/${target.lifeStageGender}/${target.lifeStageId}`;
+      }
+      return '/life-stage';
+    case 'news':
+      return target.newsArticleId ? `/news/${target.newsArticleId}` : '/news';
     default:
       return '/';
   }
@@ -134,6 +158,13 @@ export default function App() {
   );
   const [mudraId, setMudraId] = useState<string | undefined>(initial.mudraId);
   const [mantraId, setMantraId] = useState<string | undefined>(initial.mantraId);
+  const [lifeStageGender, setLifeStageGender] = useState<LifeStageGender | undefined>(
+    initial.lifeStageGender
+  );
+  const [lifeStageId, setLifeStageId] = useState<string | undefined>(initial.lifeStageId);
+  const [newsArticleId, setNewsArticleId] = useState<string | undefined>(
+    initial.newsArticleId
+  );
 
   useEffect(() => {
     const onPopState = () => {
@@ -148,6 +179,9 @@ export default function App() {
       setPracticeItemId(next.practiceItemId);
       setMudraId(next.mudraId);
       setMantraId(next.mantraId);
+      setLifeStageGender(next.lifeStageGender);
+      setLifeStageId(next.lifeStageId);
+      setNewsArticleId(next.newsArticleId);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -165,6 +199,9 @@ export default function App() {
         practiceSubTab,
         practiceItemId: practiceItemId || (practiceSubTab === 'mudras' ? mudraId : undefined),
         mantraId,
+        lifeStageGender,
+        lifeStageId,
+        newsArticleId,
       },
       language
     );
@@ -180,6 +217,9 @@ export default function App() {
     practiceItemId,
     mudraId,
     mantraId,
+    lifeStageGender,
+    lifeStageId,
+    newsArticleId,
     language,
   ]);
 
@@ -207,6 +247,13 @@ export default function App() {
     }
     if (target.mantraId !== undefined || target.tab === 'mantras') {
       setMantraId(target.mantraId);
+    }
+    if (target.tab === 'life-stage') {
+      setLifeStageGender(target.lifeStageGender);
+      setLifeStageId(target.lifeStageId);
+    }
+    if (target.tab === 'news') {
+      setNewsArticleId(target.newsArticleId);
     }
 
     const nextPath = buildRoutePath({
@@ -253,6 +300,31 @@ export default function App() {
   const handleSelectMantra = (nextMantraId: string) => {
     setMantraId(nextMantraId);
     const nextPath = buildRoutePath({ tab: 'mantras', mantraId: nextMantraId });
+    if (window.location.pathname !== nextPath) {
+      window.history.replaceState({}, '', nextPath);
+    }
+  };
+
+  const handleSelectLifeStage = (
+    nextGender?: LifeStageGender,
+    nextStageId?: string
+  ) => {
+    setLifeStageGender(nextGender);
+    setLifeStageId(nextStageId);
+    const nextPath = buildRoutePath({
+      tab: 'life-stage',
+      lifeStageGender: nextGender,
+      lifeStageId: nextStageId,
+    });
+    if (window.location.pathname !== nextPath) {
+      window.history.replaceState({}, '', nextPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectNewsArticle = (nextArticleId: string) => {
+    setNewsArticleId(nextArticleId);
+    const nextPath = buildRoutePath({ tab: 'news', newsArticleId: nextArticleId });
     if (window.location.pathname !== nextPath) {
       window.history.replaceState({}, '', nextPath);
     }
@@ -310,6 +382,23 @@ export default function App() {
             language={language}
             initialMantraId={mantraId}
             onSelectMantra={handleSelectMantra}
+          />
+        )}
+
+        {activeTab === 'life-stage' && (
+          <LifeStageView
+            language={language}
+            gender={lifeStageGender}
+            stageId={lifeStageId}
+            onSelectStage={handleSelectLifeStage}
+          />
+        )}
+
+        {activeTab === 'news' && (
+          <NewsView
+            language={language}
+            initialArticleId={newsArticleId}
+            onSelectArticle={handleSelectNewsArticle}
           />
         )}
       </main>

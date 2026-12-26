@@ -10,6 +10,8 @@ import {
   SACRED_MANTRAS_10,
   SHATKARMAS_6,
 } from '../src/data/mudrasMantrasData';
+import { LIFE_STAGE_ENTRIES } from '../src/data/lifeStageData';
+import { NEWS_ARTICLES } from '../src/data/newsData';
 
 const SITE_ORIGIN = 'https://yoga.wantiva.in';
 const TODAY = new Date().toISOString().split('T')[0];
@@ -53,6 +55,8 @@ function buildSitemapEntries(): SitemapEntry[] {
   add('/practices/pranayamas', 'monthly', '0.8');
   add('/practices/mudras', 'monthly', '0.8');
   add('/mantras', 'weekly', '0.85');
+  add('/life-stage', 'weekly', '0.8');
+  add('/news', 'weekly', '0.85');
 
   // All Syllabus Courses -> Units -> Chapters (auto-expands as new units/chapters are added)
   for (const course of SYLLABUS_COURSES) {
@@ -95,6 +99,16 @@ function buildSitemapEntries(): SitemapEntry[] {
   // Individual Sacred Mantras
   for (const mantra of SACRED_MANTRAS_10) {
     add(`/mantras/${mantra.id}`, 'monthly', '0.7');
+  }
+
+  // Yoga by Life Stage (Male & Female categories)
+  for (const stage of LIFE_STAGE_ENTRIES) {
+    add(`/life-stage/${stage.gender}/${stage.id}`, 'monthly', '0.75');
+  }
+
+  // Latest News & Updates articles
+  for (const article of NEWS_ARTICLES) {
+    add(`/news/${article.id}`, 'weekly', '0.7');
   }
 
   return entries;

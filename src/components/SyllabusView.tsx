@@ -16,6 +16,20 @@ import {
   SyllabusUnit,
 } from '../data/syllabusData';
 import { LanguageCode, UI_STRINGS } from '../data/i18n';
+import {
+  COURSE_TRANSLATIONS,
+  FUTURE_COURSE_TRANSLATIONS,
+  SECTION_TRANSLATIONS,
+  UNIT_TRANSLATIONS,
+  pickBi,
+} from '../data/translations/contentTranslations';
+import {
+  localizeChapterCode,
+  localizeChapterTitle,
+  localizeDuration,
+  localizePlaceholderTheory,
+  localizeTopicTitle,
+} from '../data/translations/syllabusTopicLocalizer';
 
 interface SyllabusViewProps {
   language: LanguageCode;
@@ -104,7 +118,6 @@ export function SyllabusView({
     const resolvedChapter = targetChapter || resolvedUnit.chapters[0];
     const resolvedTopic = targetTopic || resolvedChapter.topics[0] || findFirstTopic(course);
 
-    // Keep first unit / active unit open cleanly without expanding all 30 chapters at once
     unitMap[resolvedUnit.id] = true;
     chapMap[resolvedChapter.id] = true;
 
@@ -114,25 +127,43 @@ export function SyllabusView({
     setSelectedTopicId(resolvedTopic.id);
   }, [selectedCourseId, initialUnitId, initialChapterSlug, initialTopicId]);
 
+  let activeSectionId = activeCourse.sections[0].id;
   let activeUnit: SyllabusUnit = activeCourse.sections[0].units[0];
   let activeChapter: SyllabusChapter = activeUnit.chapters[0];
   let activeTopic: SyllabusTopic = findFirstTopic(activeCourse);
-  let activeBreadcrumb = '';
 
   for (const sec of activeCourse.sections) {
     for (const unit of sec.units) {
       for (const chap of unit.chapters) {
         for (const topic of chap.topics) {
           if (topic.id === selectedTopicId) {
+            activeSectionId = sec.id;
             activeUnit = unit;
             activeChapter = chap;
             activeTopic = topic;
-            activeBreadcrumb = `${sec.sectionCode} · ${unit.unitCode}: ${unit.title} · ${chap.chapterCode}: ${chap.title}`;
           }
         }
       }
     }
   }
+
+  const courseT = COURSE_TRANSLATIONS[activeCourse.id];
+  const secT = SECTION_TRANSLATIONS[activeSectionId];
+  const unitT = UNIT_TRANSLATIONS[activeUnit.id];
+
+  const dispUnitCode = pickBi(unitT?.unitCode, activeUnit.unitCode, language);
+  const dispUnitTitle = pickBi(unitT?.title, activeUnit.title, language);
+  const dispUnitOverview = activeUnit.overview
+    ? pickBi(unitT?.overview, activeUnit.overview, language)
+    : undefined;
+  const dispChapCode = localizeChapterCode(activeChapter.chapterCode, language);
+  const dispChapTitle = localizeChapterTitle(activeChapter.title, language);
+  const dispTopicTitle = localizeTopicTitle(activeTopic.title, language);
+  const dispTopicTheory = activeTopic.isPlaceholder
+    ? localizePlaceholderTheory(dispTopicTitle, dispChapTitle, dispUnitTitle, language)
+    : activeTopic.meaningTheory;
+
+  const activeBreadcrumb = `${pickBi(secT?.sectionCode, activeCourse.sections[0].sectionCode, language)} · ${dispUnitCode}: ${dispUnitTitle} · ${dispChapCode}: ${dispChapTitle}`;
 
   const toggleSection = (secId: string) => {
     setExpandedSections((prev) => ({ ...prev, [secId]: !prev[secId] }));
@@ -178,13 +209,13 @@ export function SyllabusView({
       {/* Page Title & Course Switcher */}
       <div className="border-b border-[#D4AF37]/45 pb-6">
         <p className="text-xs text-[#3B1E14]/65 mb-1">
-          Units → Chapters → Topics Hierarchy (English Curriculum Structure)
+          {strings.syllabusEyebrow}
         </p>
         <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
           {strings.navSyllabus}
         </h2>
         <p className="text-sm text-[#2A2018]/80 mt-2 max-w-2xl">
-          Structured classical yoga education archive spanning Level 1 (YPI) and Level 2 (YWI &amp; IAYT). Expand any unit and chapter below to explore its complete topic list and lesson outline.
+          {strings.syllabusIntro}
         </p>
 
         {/* Course Selector Tabs */}
@@ -207,7 +238,7 @@ export function SyllabusView({
                     : 'bg-white text-[#14452F] border-[#D4AF37]/50 hover:bg-[#F3EFE4]'
                 }`}
               >
-                {course.shortTitle}
+                {pickBi(COURSE_TRANSLATIONS[course.id]?.shortTitle, course.shortTitle, language)}
               </button>
             );
           })}
@@ -218,12 +249,14 @@ export function SyllabusView({
       <div className="bg-[#F3EFE4] border border-[#D4AF37]/40 rounded-md px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h3 className="font-display text-2xl font-semibold text-[#14452F]">
-            {activeCourse.title}
+            {pickBi(courseT?.title, activeCourse.title, language)}
           </h3>
-          <p className="text-xs text-[#3B1E14]/75 mt-0.5">{activeCourse.summary}</p>
+          <p className="text-xs text-[#3B1E14]/75 mt-0.5">
+            {pickBi(courseT?.summary, activeCourse.summary, language)}
+          </p>
         </div>
         <div className="text-xs font-mono text-[#14452F] tabular-nums whitespace-nowrap shrink-0">
-          {activeCourse.totalHours}
+          {pickBi(courseT?.totalHours, activeCourse.totalHours, language)}
         </div>
       </div>
 
@@ -233,6 +266,7 @@ export function SyllabusView({
         <aside className="lg:col-span-5 xl:col-span-4 space-y-3 lg:max-h-[820px] lg:overflow-y-auto lg:pr-1">
           {activeCourse.sections.map((section) => {
             const isSecExpanded = !!expandedSections[section.id];
+            const sT = SECTION_TRANSLATIONS[section.id];
             return (
               <div
                 key={section.id}
@@ -245,10 +279,10 @@ export function SyllabusView({
                 >
                   <div>
                     <div className="text-[11px] font-medium text-[#3B1E14]/70">
-                      {section.sectionCode}
+                      {pickBi(sT?.sectionCode, section.sectionCode, language)}
                     </div>
                     <div className="font-display text-lg font-semibold text-[#14452F] leading-snug">
-                      {section.title}
+                      {pickBi(sT?.title, section.title, language)}
                     </div>
                   </div>
                   {isSecExpanded ? (
@@ -266,6 +300,7 @@ export function SyllabusView({
                         (sum, ch) => sum + ch.topics.length,
                         0
                       );
+                      const uT = UNIT_TRANSLATIONS[unit.id];
                       return (
                         <div key={unit.id}>
                           <button
@@ -279,10 +314,12 @@ export function SyllabusView({
                           >
                             <div className="min-w-0">
                               <div className="text-xs font-semibold text-[#14452F] leading-snug">
-                                {unit.unitCode}: {unit.title}
+                                {pickBi(uT?.unitCode, unit.unitCode, language)}:{' '}
+                                {pickBi(uT?.title, unit.title, language)}
                               </div>
                               <div className="text-[11px] text-[#3B1E14]/60 mt-0.5 tabular-nums">
-                                {unit.chapters.length} Chapters · {topicCount} Topics
+                                {unit.chapters.length} {strings.chaptersWord} · {topicCount}{' '}
+                                {strings.topicsWord}
                               </div>
                             </div>
                             {isUnitOpen ? (
@@ -312,7 +349,8 @@ export function SyllabusView({
                                       }`}
                                     >
                                       <span className="leading-snug">
-                                        {chapter.chapterCode} — {chapter.title}
+                                        {localizeChapterCode(chapter.chapterCode, language)} —{' '}
+                                        {localizeChapterTitle(chapter.title, language)}
                                       </span>
                                       {isChapOpen ? (
                                         <ChevronDown className="w-3.5 h-3.5 text-[#D4AF37] shrink-0 mt-0.5" />
@@ -336,7 +374,7 @@ export function SyllabusView({
                                                     : 'text-[#14452F] hover:bg-[#F3EFE4]'
                                                 }`}
                                               >
-                                                {topic.title}
+                                                {localizeTopicTitle(topic.title, language)}
                                               </button>
                                             </li>
                                           );
@@ -360,19 +398,17 @@ export function SyllabusView({
 
         {/* Right Detailed Topic Reader */}
         <article className="lg:col-span-7 xl:col-span-8 bg-white border border-[#D4AF37]/40 rounded-md p-6 sm:p-8 lg:p-10 space-y-7">
-          {/* Unit Overview Banner */}
-          {activeUnit.overview && (
+          {dispUnitOverview && (
             <div className="bg-[#FAF8F2] border border-[#D4AF37]/35 rounded-md p-4">
               <div className="text-[11px] font-semibold text-[#3B1E14]/70 mb-1">
-                {activeUnit.unitCode}: {activeUnit.title} — Unit Overview
+                {dispUnitCode}: {dispUnitTitle} — {strings.unitOverviewLabel}
               </div>
               <p className="text-xs sm:text-sm text-[#2A2018]/85 leading-relaxed">
-                {activeUnit.overview}
+                {dispUnitOverview}
               </p>
             </div>
           )}
 
-          {/* Active Topic Header */}
           <div className="border-b border-[#D4AF37]/35 pb-5">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#3B1E14]/70 mb-2">
               <span>{activeCourse.code}</span>
@@ -381,11 +417,11 @@ export function SyllabusView({
               <span aria-hidden="true">·</span>
               <span className="inline-flex items-center gap-1">
                 <Clock className="w-3 h-3" />
-                {activeTopic.duration}
+                {localizeDuration(activeTopic.duration, language)}
               </span>
             </div>
             <h3 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F] leading-tight text-balance">
-              {activeTopic.title}
+              {dispTopicTitle}
             </h3>
             {activeTopic.sanskritTerm && (
               <p className="text-sm text-[#3B1E14] mt-2 font-medium">
@@ -394,26 +430,24 @@ export function SyllabusView({
             )}
           </div>
 
-          {/* Meaning & Theory */}
           <section>
             <h4 className="font-display text-2xl font-semibold text-[#14452F] mb-2.5 flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-[#D4AF37]" strokeWidth={1.6} />
               <span>{strings.sectionMeaning}</span>
             </h4>
             <p className="text-[15px] text-[#2A2018]/90 leading-[1.75] max-w-[70ch]">
-              {activeTopic.meaningTheory}
+              {dispTopicTheory}
             </p>
             {activeTopic.isPlaceholder && (
               <div className="mt-4 bg-[#F3EFE4] border border-dashed border-[#D4AF37] rounded-md px-4 py-3 text-xs text-[#3B1E14]">
-                Stage 2 Placeholder: Detailed lesson prose, classical citations, and study exercises for this topic will be populated in the next content release.
+                {strings.stage2PlaceholderNotice}
               </div>
             )}
           </section>
 
-          {/* Complete Topics in Current Chapter (helps scan entire chapter cleanly) */}
           <section className="pt-5 border-t border-[#D4AF37]/25">
             <h4 className="font-display text-xl font-semibold text-[#14452F] mb-3">
-              All Topics in {activeChapter.chapterCode} — {activeChapter.title}
+              {strings.allTopicsInLabel} {dispChapCode} — {dispChapTitle}
             </h4>
             <ol className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
               {activeChapter.topics.map((topic) => {
@@ -429,7 +463,7 @@ export function SyllabusView({
                           : 'bg-[#FAF8F2]/60 text-[#14452F] border-[#D4AF37]/25 hover:bg-[#F3EFE4]'
                       }`}
                     >
-                      {topic.title}
+                      {localizeTopicTitle(topic.title, language)}
                     </button>
                   </li>
                 );
@@ -437,7 +471,6 @@ export function SyllabusView({
             </ol>
           </section>
 
-          {/* Step-by-Step Practice */}
           {!activeTopic.isPlaceholder && (
             <>
               <section className="pt-6 border-t border-[#D4AF37]/25">
@@ -488,7 +521,7 @@ export function SyllabusView({
           )}
 
           <div className="pt-4 border-t border-[#D4AF37]/25 text-xs text-[#3B1E14]/70">
-            <span className="font-semibold text-[#3B1E14]">Reference: </span>
+            <span className="font-semibold text-[#3B1E14]">{strings.referenceLabel}: </span>
             {activeTopic.references}
           </div>
         </article>
@@ -496,36 +529,42 @@ export function SyllabusView({
 
       {/* Future Courses Placeholder Card */}
       <section className="mt-12">
-        {FUTURE_COURSES.map((future) => (
-          <div
-            key={future.id}
-            className="border border-dashed border-[#D4AF37] bg-[#F3EFE4]/60 rounded-md p-6 sm:p-8"
-          >
-            <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
-              <div className="max-w-2xl">
-                <div className="text-xs text-[#3B1E14]/70 mb-1">
-                  Future Curriculum Expansion · {future.subtitle}
+        {FUTURE_COURSES.map((future) => {
+          const fcT = FUTURE_COURSE_TRANSLATIONS[future.id];
+          const planned =
+            language === 'en' ? future.plannedUnits : fcT?.plannedUnits[language] || future.plannedUnits;
+          return (
+            <div
+              key={future.id}
+              className="border border-dashed border-[#D4AF37] bg-[#F3EFE4]/60 rounded-md p-6 sm:p-8"
+            >
+              <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
+                <div className="max-w-2xl">
+                  <div className="text-xs text-[#3B1E14]/70 mb-1">
+                    {strings.futureExpansionEyebrow} ·{' '}
+                    {pickBi(fcT?.subtitle, future.subtitle, language)}
+                  </div>
+                  <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#14452F]">
+                    {pickBi(fcT?.title, future.title, language)}
+                  </h3>
+                  <p className="text-sm text-[#2A2018]/80 leading-relaxed mt-2">
+                    {pickBi(fcT?.description, future.description, language)}
+                  </p>
                 </div>
-                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#14452F]">
-                  {future.title}
-                </h3>
-                <p className="text-sm text-[#2A2018]/80 leading-relaxed mt-2">
-                  {future.description}
-                </p>
-              </div>
-              <div className="md:w-80 shrink-0">
-                <div className="text-xs font-semibold text-[#3B1E14] mb-2">
-                  Planned Study Modules
+                <div className="md:w-80 shrink-0">
+                  <div className="text-xs font-semibold text-[#3B1E14] mb-2">
+                    {strings.plannedModulesLabel}
+                  </div>
+                  <ul className="space-y-1.5 text-xs text-[#14452F] list-disc pl-4">
+                    {planned.map((unit) => (
+                      <li key={unit}>{unit}</li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="space-y-1.5 text-xs text-[#14452F] list-disc pl-4">
-                  {future.plannedUnits.map((unit) => (
-                    <li key={unit}>{unit}</li>
-                  ))}
-                </ul>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </section>
     </div>
   );

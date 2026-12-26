@@ -6,6 +6,11 @@ import {
   YogaTypeCategory,
 } from '../data/excelYogaTypesData';
 import { LanguageCode, UI_STRINGS } from '../data/i18n';
+import {
+  YOGA_TYPE_NAME_TRANSLATIONS,
+  YOGA_TYPE_TAB_TRANSLATIONS,
+  pickBi,
+} from '../data/translations/contentTranslations';
 
 interface YogaTypesViewProps {
   language: LanguageCode;
@@ -47,13 +52,13 @@ export function YogaTypesView({
     <div className="space-y-8">
       <div className="border-b border-[#D4AF37]/45 pb-6">
         <p className="text-xs text-[#3B1E14]/65 mb-1">
-          Master Reference Matrix · 20 Classical &amp; Modern Classifications
+          {strings.typesEyebrow}
         </p>
         <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
           {strings.navTypes}
         </h2>
         <p className="text-sm text-[#2A2018]/80 mt-2 max-w-2xl">
-          Structured 15-point encyclopedia across the four classical Paths, eight Practice-Based Styles, four Goal-Based orientations, and four Traditional Classifications.
+          {strings.typesIntro}
         </p>
 
         {/* 4 Category Tabs */}
@@ -71,7 +76,7 @@ export function YogaTypesView({
                     : 'bg-white text-[#14452F] border-[#D4AF37]/45 hover:bg-[#F3EFE4]'
                 }`}
               >
-                {tab.label} ({tab.count})
+                {pickBi(YOGA_TYPE_TAB_TRANSLATIONS[tab.id]?.label, tab.label, language)} ({tab.count})
               </button>
             );
           })}
@@ -79,8 +84,10 @@ export function YogaTypesView({
       </div>
 
       <p className="text-sm text-[#3B1E14]/80 bg-[#F3EFE4] border border-[#D4AF37]/35 rounded-md px-5 py-3">
-        <strong className="text-[#14452F]">{activeTabInfo.label}:</strong>{' '}
-        {activeTabInfo.description}
+        <strong className="text-[#14452F]">
+          {pickBi(YOGA_TYPE_TAB_TRANSLATIONS[activeTabInfo.id]?.label, activeTabInfo.label, language)}:
+        </strong>{' '}
+        {pickBi(YOGA_TYPE_TAB_TRANSLATIONS[activeTabInfo.id]?.description, activeTabInfo.description, language)}
       </p>
 
       {/* Expandable 15-Point Master Breakdowns */}
@@ -105,7 +112,7 @@ export function YogaTypesView({
                     <span>{entry.sanskritName}</span>
                   </div>
                   <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#14452F] leading-tight">
-                    {entry.name}
+                    {pickBi(YOGA_TYPE_NAME_TRANSLATIONS[entry.id], entry.name, language)}
                   </h3>
                   <p className="text-sm text-[#2A2018]/75 mt-0.5">{entry.tagline}</p>
                 </div>

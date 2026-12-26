@@ -15,13 +15,19 @@ import {
   DiseaseCategory,
 } from '../data/diseasesData';
 import { LanguageCode, UI_STRINGS } from '../data/i18n';
+import {
+  DISEASE_CATEGORY_TRANSLATIONS,
+  DISEASE_TRANSLATIONS,
+  pickBi,
+} from '../data/translations/contentTranslations';
 
 interface DiseasesViewProps {
   language: LanguageCode;
   initialDiseaseId?: string;
 }
 
-function BmiCalculatorCard() {
+function BmiCalculatorCard({ language }: { language: LanguageCode }) {
+  const strings = UI_STRINGS[language];
   const [weightKg, setWeightKg] = useState<string>('74');
   const [heightCm, setHeightCm] = useState<string>('170');
 
@@ -58,17 +64,17 @@ function BmiCalculatorCard() {
       <div className="flex items-center gap-2 mb-3">
         <Calculator className="w-5 h-5 text-[#14452F]" strokeWidth={1.75} />
         <h4 className="font-display text-2xl font-semibold text-[#14452F]">
-          Interactive BMI Calculator
+          {strings.bmiTitle}
         </h4>
       </div>
       <p className="text-xs text-[#3B1E14]/75 mb-4">
-        Calculate Body Mass Index (kg/m²) as an educational screening metric alongside waist circumference and medical advice.
+        {strings.bmiNote}
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
         <div>
           <label htmlFor="bmi-weight" className="block text-xs font-medium text-[#3B1E14] mb-1">
-            Weight (kg)
+            {strings.bmiWeightLabel}
           </label>
           <input
             id="bmi-weight"
@@ -82,7 +88,7 @@ function BmiCalculatorCard() {
         </div>
         <div>
           <label htmlFor="bmi-height" className="block text-xs font-medium text-[#3B1E14] mb-1">
-            Height (cm)
+            {strings.bmiHeightLabel}
           </label>
           <input
             id="bmi-height"
@@ -155,19 +161,23 @@ export function DiseasesView({ language, initialDiseaseId }: DiseasesViewProps) 
     <div className="space-y-8">
       <div className="border-b border-[#D4AF37]/45 pb-6">
         <p className="text-xs text-[#3B1E14]/65 mb-1">
-          Integrated Approach of Yoga Therapy (IAYT)
+          {strings.diseasesEyebrow}
         </p>
         <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
           {strings.navDiseases}
         </h2>
         <p className="text-sm text-[#2A2018]/80 mt-2 max-w-2xl">
-          Sixteen categorized health conditions with step-by-step recommended asanas, pranayama &amp; kriyas, five-sheath Panchakosha protocols, Pathya/Apathya dietary guidance, contraindications, and clinical outcome summaries.
+          {strings.diseasesIntro}
         </p>
 
         {/* Category Filter Buttons */}
         <div className="flex flex-wrap items-center gap-2 mt-6">
           {DISEASE_CATEGORIES.map((cat) => {
             const isActive = cat.id === selectedCategory;
+            const label =
+              cat.id === 'all'
+                ? strings.categories.all
+                : pickBi(DISEASE_CATEGORY_TRANSLATIONS[cat.id], cat.label, language);
             return (
               <button
                 key={cat.id}
@@ -179,7 +189,7 @@ export function DiseasesView({ language, initialDiseaseId }: DiseasesViewProps) 
                     : 'bg-white text-[#14452F] border-[#D4AF37]/45 hover:bg-[#F3EFE4]'
                 }`}
               >
-                {cat.label}
+                {label}
               </button>
             );
           })}
@@ -211,14 +221,14 @@ export function DiseasesView({ language, initialDiseaseId }: DiseasesViewProps) 
                 </span>
                 <div className="min-w-0">
                   <div className="text-sm font-medium leading-snug">
-                    {language === 'te' ? d.teluguName : d.name}
+                    {pickBi(DISEASE_TRANSLATIONS[d.id]?.name, d.name, language)}
                   </div>
                   <div
                     className={`text-[11px] mt-0.5 ${
                       isSelected ? 'text-[#FAF8F2]/75' : 'text-[#3B1E14]/60'
                     }`}
                   >
-                    {d.categoryLabel}
+                    {pickBi(DISEASE_CATEGORY_TRANSLATIONS[d.category], d.categoryLabel, language)}
                   </div>
                 </div>
               </button>
@@ -230,25 +240,26 @@ export function DiseasesView({ language, initialDiseaseId }: DiseasesViewProps) 
           {/* Header */}
           <div className="border-b border-[#D4AF37]/35 pb-5">
             <div className="text-xs text-[#3B1E14]/70 mb-1">
-              Condition {String(activeDisease.index).padStart(2, '0')} of 16 · {activeDisease.categoryLabel}
+              {strings.protocolWord} {String(activeDisease.index).padStart(2, '0')} {strings.ofWord} 16 ·{' '}
+              {pickBi(DISEASE_CATEGORY_TRANSLATIONS[activeDisease.category], activeDisease.categoryLabel, language)}
             </div>
             <h3 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F] leading-tight">
-              {activeDisease.name}
+              {pickBi(DISEASE_TRANSLATIONS[activeDisease.id]?.name, activeDisease.name, language)}
             </h3>
-            <p className="text-sm text-[#3B1E14] mt-1">{activeDisease.teluguName}</p>
+            <p className="text-sm text-[#3B1E14] mt-1">{activeDisease.name}</p>
           </div>
 
           {/* Interactive BMI Calculator inside Obesity */}
-          {activeDisease.hasBmiCalculator && <BmiCalculatorCard />}
+          {activeDisease.hasBmiCalculator && <BmiCalculatorCard language={language} />}
 
           {/* Overview & Causes */}
           <section className="grid grid-cols-1 md:grid-cols-12 gap-6">
             <div className="md:col-span-7">
               <h4 className="font-display text-2xl font-semibold text-[#14452F] mb-2">
-                Overview
+                {strings.overviewHeading}
               </h4>
               <p className="text-[15px] text-[#2A2018]/90 leading-[1.75]">
-                {activeDisease.overview}
+                {pickBi(DISEASE_TRANSLATIONS[activeDisease.id]?.overview, activeDisease.overview, language)}
               </p>
             </div>
             <div className="md:col-span-5 bg-[#FAF8F2] border border-[#D4AF37]/30 rounded-md p-5">
@@ -266,7 +277,7 @@ export function DiseasesView({ language, initialDiseaseId }: DiseasesViewProps) 
           {/* Recommended Asanas Accordion */}
           <section className="pt-6 border-t border-[#D4AF37]/25">
             <h4 className="font-display text-2xl font-semibold text-[#14452F] mb-4">
-              Recommended Asanas &amp; Step-by-Step Instructions
+              {strings.asanaSequenceHeading}
             </h4>
             <div className="divide-y divide-[#D4AF37]/30 border border-[#D4AF37]/35 rounded-md overflow-hidden">
               {activeDisease.recommendedAsanas.map((asana, idx) => {
@@ -313,7 +324,7 @@ export function DiseasesView({ language, initialDiseaseId }: DiseasesViewProps) 
           {/* Pranayama & Kriyas */}
           <section className="pt-6 border-t border-[#D4AF37]/25">
             <h4 className="font-display text-2xl font-semibold text-[#14452F] mb-3.5">
-              Pranayama &amp; Cleansing Kriyas
+              {strings.pranayamaMeditationHeading}
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {activeDisease.pranayamaAndKriyas.map((p) => (
@@ -336,7 +347,7 @@ export function DiseasesView({ language, initialDiseaseId }: DiseasesViewProps) 
           {/* 5-Layer Panchakosha IAYT Management Table */}
           <section className="pt-6 border-t border-[#D4AF37]/25">
             <h4 className="font-display text-2xl font-semibold text-[#14452F] mb-3.5">
-              Panchakosha IAYT Management
+              {strings.panchakoshaHeading}
             </h4>
             <div className="border border-[#D4AF37]/35 rounded-md divide-y divide-[#D4AF37]/25 overflow-hidden">
               {[
@@ -362,13 +373,13 @@ export function DiseasesView({ language, initialDiseaseId }: DiseasesViewProps) 
           <section className="pt-6 border-t border-[#D4AF37]/25">
             <h4 className="font-display text-2xl font-semibold text-[#14452F] mb-3.5 flex items-center gap-2">
               <UtensilsCrossed className="w-5 h-5 text-[#D4AF37]" strokeWidth={1.6} />
-              <span>Yogic Diet — Pathya (Wholesome) &amp; Apathya (Avoid)</span>
+              <span>{strings.lifestyleHeading}</span>
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-[#FAF8F2] border border-[#2E7D32]/30 rounded-md p-5">
                 <h5 className="text-sm font-semibold text-[#2E7D32] mb-2.5 flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>Pathya — Recommended Foods</span>
+                  <span>{strings.pathyaHeading}</span>
                 </h5>
                 <ul className="space-y-1.5 text-sm text-[#2A2018]/85 list-disc pl-4 leading-relaxed">
                   {activeDisease.yogicDiet.pathya.map((item) => (
@@ -379,7 +390,7 @@ export function DiseasesView({ language, initialDiseaseId }: DiseasesViewProps) 
               <div className="bg-[#FAF8F2] border border-[#3B1E14]/25 rounded-md p-5">
                 <h5 className="text-sm font-semibold text-[#3B1E14] mb-2.5 flex items-center gap-1.5">
                   <XCircle className="w-4 h-4" />
-                  <span>Apathya — Foods to Limit or Avoid</span>
+                  <span>{strings.apathyaHeading}</span>
                 </h5>
                 <ul className="space-y-1.5 text-sm text-[#2A2018]/85 list-disc pl-4 leading-relaxed">
                   {activeDisease.yogicDiet.apathya.map((item) => (
@@ -395,7 +406,7 @@ export function DiseasesView({ language, initialDiseaseId }: DiseasesViewProps) 
             <section className="bg-[#3B1E14]/[0.04] border border-[#3B1E14]/25 rounded-md p-5">
               <h4 className="font-display text-xl font-semibold text-[#3B1E14] mb-2.5 flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4" />
-                <span>Contraindications (Who Should Avoid)</span>
+                <span>{strings.avoidLabel}</span>
               </h4>
               <ul className="space-y-1.5 text-sm text-[#2A2018]/90 list-disc pl-4 leading-relaxed">
                 {activeDisease.contraindications.map((c) => (
@@ -407,7 +418,7 @@ export function DiseasesView({ language, initialDiseaseId }: DiseasesViewProps) 
             <section className="bg-[#14452F]/[0.04] border border-[#14452F]/25 rounded-md p-5">
               <h4 className="font-display text-xl font-semibold text-[#14452F] mb-2.5 flex items-center gap-2">
                 <HeartPulse className="w-4 h-4 text-[#2E7D32]" />
-                <span>Clinical Case Study Outcomes</span>
+                <span>{strings.clinicalEvidenceHeading}</span>
               </h4>
               <p className="text-sm text-[#2A2018]/90 leading-relaxed">
                 {activeDisease.clinicalOutcome}

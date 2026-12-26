@@ -7,6 +7,7 @@ import {
   YOUTUBE_CHANNELS,
 } from '../data/mudrasMantrasData';
 import { LanguageCode, UI_STRINGS } from '../data/i18n';
+import { MANTRA_TRANSLATIONS, pickBi } from '../data/translations/contentTranslations';
 
 interface MantrasMediaViewProps {
   language: LanguageCode;
@@ -66,13 +67,13 @@ export function MantrasMediaView({
       <div className="border-b border-[#D4AF37]/45 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <p className="text-xs text-[#3B1E14]/65 mb-1">
-            Sacred Sound Traditions &amp; {channel.name} ({channel.handle})
+            {strings.mantrasEyebrowPrefix} {channel.name} ({channel.handle})
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
             {strings.navMantras}
           </h2>
           <p className="text-sm text-[#2A2018]/80 mt-2 max-w-2xl">
-            Complete guide to 10 classical sacred mantras with an interactive 108-count Japa tracker, official YouTube healing soundscapes, and guided video lessons automatically matched to your selected language.
+            {strings.mantrasIntro}
           </p>
         </div>
 
@@ -83,7 +84,7 @@ export function MantrasMediaView({
           className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#14452F] text-[#FAF8F2] text-xs sm:text-sm font-semibold rounded-md hover:bg-[#2E7D32] transition-colors whitespace-nowrap shrink-0 self-start"
         >
           <Youtube className="w-4 h-4 text-[#D4AF37]" />
-          <span>{channel.subscribeLabel}</span>
+          <span>{strings.subscribeYouTube}</span>
           <ExternalLink className="w-3.5 h-3.5 opacity-80" />
         </a>
       </div>
@@ -116,13 +117,15 @@ export function MantrasMediaView({
                   {String(m.index).padStart(2, '0')}
                 </span>
                 <div className="min-w-0">
-                  <div className="text-sm font-medium">{m.name}</div>
+                  <div className="text-sm font-medium">
+                    {pickBi(MANTRA_TRANSLATIONS[m.id]?.name, m.name, language)}
+                  </div>
                   <div
                     className={`text-[11px] truncate ${
                       isSelected ? 'text-[#FAF8F2]/75' : 'text-[#3B1E14]/60'
                     }`}
                   >
-                    {m.recommendedCount}
+                    {pickBi(MANTRA_TRANSLATIONS[m.id]?.recommendedCount, m.recommendedCount, language)}
                   </div>
                 </div>
               </button>
@@ -133,10 +136,11 @@ export function MantrasMediaView({
         <article className="lg:col-span-7 xl:col-span-8 bg-white border border-[#D4AF37]/40 rounded-md p-6 sm:p-8 space-y-6">
           <div className="border-b border-[#D4AF37]/30 pb-4">
             <div className="text-xs text-[#3B1E14]/70 mb-1">
-              Mantra {String(activeMantra.index).padStart(2, '0')} of 10 · {activeMantra.bestTime}
+              {strings.mantraWord} {String(activeMantra.index).padStart(2, '0')} {strings.ofWord} 10 ·{' '}
+              {pickBi(MANTRA_TRANSLATIONS[activeMantra.id]?.bestTime, activeMantra.bestTime, language)}
             </div>
             <h3 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
-              {activeMantra.name}
+              {pickBi(MANTRA_TRANSLATIONS[activeMantra.id]?.name, activeMantra.name, language)}
             </h3>
           </div>
 
@@ -151,18 +155,31 @@ export function MantrasMediaView({
 
           <dl className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
             <div className="bg-[#FAF8F2]/70 border border-[#D4AF37]/25 rounded-md p-4">
-              <dt className="text-xs font-semibold text-[#3B1E14] mb-1">Meaning</dt>
-              <dd className="text-[#2A2018]/85 leading-relaxed">{activeMantra.meaning}</dd>
+              <dt className="text-xs font-semibold text-[#3B1E14] mb-1">{strings.meaningLabel}</dt>
+              <dd className="text-[#2A2018]/85 leading-relaxed">
+                {pickBi(MANTRA_TRANSLATIONS[activeMantra.id]?.meaning, activeMantra.meaning, language)}
+              </dd>
             </div>
             <div className="bg-[#FAF8F2]/70 border border-[#D4AF37]/25 rounded-md p-4">
-              <dt className="text-xs font-semibold text-[#14452F] mb-1">Purpose &amp; Benefits</dt>
-              <dd className="text-[#2A2018]/85 leading-relaxed">{activeMantra.purpose}</dd>
+              <dt className="text-xs font-semibold text-[#14452F] mb-1">
+                {strings.purposeBenefitsLabel}
+              </dt>
+              <dd className="text-[#2A2018]/85 leading-relaxed">
+                {pickBi(MANTRA_TRANSLATIONS[activeMantra.id]?.purpose, activeMantra.purpose, language)}
+              </dd>
             </div>
             <div className="bg-[#FAF8F2]/70 border border-[#D4AF37]/25 rounded-md p-4 md:col-span-2">
               <dt className="text-xs font-semibold text-[#14452F] mb-1">
-                How to Chant · Count: {activeMantra.recommendedCount}
+                {strings.howToChantLabel} ·{' '}
+                {pickBi(
+                  MANTRA_TRANSLATIONS[activeMantra.id]?.recommendedCount,
+                  activeMantra.recommendedCount,
+                  language
+                )}
               </dt>
-              <dd className="text-[#2A2018]/85 leading-relaxed">{activeMantra.howToChant}</dd>
+              <dd className="text-[#2A2018]/85 leading-relaxed">
+                {pickBi(MANTRA_TRANSLATIONS[activeMantra.id]?.howToChant, activeMantra.howToChant, language)}
+              </dd>
             </div>
           </dl>
 
@@ -170,7 +187,7 @@ export function MantrasMediaView({
           <div className="bg-[#14452F] text-[#FAF8F2] rounded-md p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="text-xs text-[#D4AF37] font-medium">
-                108-Bead Digital Japa Counter
+                {strings.japaTitle}
               </div>
               <div className="font-mono text-3xl font-bold tabular-nums mt-0.5">
                 {japaCount}{' '}
@@ -189,12 +206,12 @@ export function MantrasMediaView({
                 onClick={() => setJapaCount((c) => (c >= 108 ? 108 : c + 1))}
                 className="px-5 py-2.5 bg-[#D4AF37] text-[#14452F] font-semibold text-sm rounded-md hover:bg-[#e1be4d] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                {japaCount >= 108 ? 'Mala Complete' : 'Count +1 Bead'}
+                {japaCount >= 108 ? strings.japaComplete : strings.japaCountBtn}
               </button>
               <button
                 type="button"
                 onClick={() => setJapaCount(0)}
-                aria-label="Reset Japa counter"
+                aria-label={strings.japaResetBtn}
                 className="p-2.5 border border-[#FAF8F2]/30 rounded-md hover:bg-[#FAF8F2]/10 transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
@@ -209,14 +226,14 @@ export function MantrasMediaView({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#D4AF37]/40 pb-3">
           <div>
             <p className="text-xs text-[#3B1E14]/65">
-              {language === 'te' ? 'Telugu Channel' : 'English Channel'} · {channel.handle}
+              {strings.soundscapesSubtitle} {channel.handle}
             </p>
             <h3 className="font-display text-3xl font-semibold text-[#14452F]">
-              Healing Soundscapes
+              {strings.soundscapesHeading}
             </h3>
           </div>
           <span className="text-xs text-[#3B1E14]/70 tabular-nums">
-            {soundscapes.length} Soundscapes available
+            {soundscapes.length} {strings.playlistLabel}
           </span>
         </div>
 
@@ -240,7 +257,7 @@ export function MantrasMediaView({
           <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[#FAF8F2]">
             <div className="min-w-0">
               <div className="text-xs text-[#D4AF37]">
-                Now Selected · {activeSoundscape.category}
+                {strings.nowPlayingLabel} · {activeSoundscape.category}
               </div>
               <h4 className="font-display text-2xl font-semibold leading-snug mt-0.5">
                 {activeSoundscape.title}
@@ -255,7 +272,7 @@ export function MantrasMediaView({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#D4AF37]/70 text-[#D4AF37] text-xs font-semibold rounded-md hover:bg-[#D4AF37] hover:text-[#14452F] transition-colors whitespace-nowrap shrink-0 self-start"
             >
-              <span>Watch on YouTube</span>
+              <span>{strings.watchOnYouTube}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -318,7 +335,7 @@ export function MantrasMediaView({
                       }`}
                     >
                       <Play className="w-3.5 h-3.5" />
-                      <span>{isPlaying ? 'Playing' : 'Play Soundscape'}</span>
+                      <span>{isPlaying ? strings.playingLabel : strings.playSoundscapeLabel}</span>
                     </button>
                     <a
                       href={track.watchUrl}
@@ -329,7 +346,7 @@ export function MantrasMediaView({
                         isPlaying ? 'text-[#D4AF37]' : 'text-[#14452F]'
                       }`}
                     >
-                      <span>Watch on YouTube</span>
+                      <span>{strings.watchOnYouTube}</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
@@ -340,16 +357,16 @@ export function MantrasMediaView({
         </div>
       </section>
 
-      {/* 3. Guided Video Lessons (Official Channel Playlist Switcher + Player) */}
+      {/* 3. Guided Video Lessons */}
       <section className="space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#D4AF37]/40 pb-3">
           <div>
             <p className="text-xs text-[#3B1E14]/65">
-              Official Video Lessons · {channel.name}
+              {strings.videoLessonsSubtitle} {channel.name}
             </p>
             <h3 className="font-display text-3xl font-semibold text-[#14452F] flex items-center gap-2">
               <Youtube className="w-6 h-6 text-[#D4AF37]" />
-              <span>Guided Video Lessons</span>
+              <span>{strings.videoLessonsHeading}</span>
             </h3>
           </div>
 
@@ -360,9 +377,7 @@ export function MantrasMediaView({
             className="inline-flex items-center gap-2 px-4 py-2 bg-[#FAF8F2] border border-[#D4AF37]/60 text-[#14452F] text-xs font-semibold rounded-md hover:bg-[#14452F] hover:text-[#FAF8F2] transition-colors whitespace-nowrap shrink-0 self-start"
           >
             <Youtube className="w-4 h-4 text-[#D4AF37]" />
-            <span>
-              Subscribe to {channel.handle}
-            </span>
+            <span>{strings.subscribeYouTube} ({channel.handle})</span>
           </a>
         </div>
 
@@ -392,7 +407,7 @@ export function MantrasMediaView({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#D4AF37]/70 text-[#D4AF37] text-xs font-semibold rounded-md hover:bg-[#D4AF37] hover:text-[#14452F] transition-colors whitespace-nowrap shrink-0 self-start"
               >
-                <span>Watch on YouTube</span>
+                <span>{strings.watchOnYouTube}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -417,7 +432,7 @@ export function MantrasMediaView({
                       isSelected ? 'text-[#D4AF37]' : 'text-[#3B1E14]/60'
                     }`}
                   >
-                    Lesson {String(idx + 1).padStart(2, '0')} · {vid.category}
+                    {String(idx + 1).padStart(2, '0')} · {vid.category}
                   </div>
                   <div className="font-semibold text-sm mt-1 leading-snug">{vid.title}</div>
                 </button>

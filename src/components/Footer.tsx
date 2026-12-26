@@ -22,7 +22,7 @@ export function Footer({ language, onNavigate }: FooterProps) {
                 <SafeImage
                   src={LOGO_SRC}
                   fallbackSrc={LOGO_FALLBACK_SRC}
-                  alt="YOGA SAMHITHA Logo"
+                  alt={strings.brandTitle}
                   className="w-full h-full object-cover"
                   fallbackTitle="YS"
                 />
@@ -32,7 +32,7 @@ export function Footer({ language, onNavigate }: FooterProps) {
                   {strings.brandTitle}
                 </h2>
                 <p className="text-xs text-[#FAF8F2]/75">
-                  Relaxing Nature Mantra
+                  {strings.brandTaglineShort}
                 </p>
               </div>
             </div>
@@ -44,37 +44,42 @@ export function Footer({ language, onNavigate }: FooterProps) {
           {/* Index Links */}
           <div className="md:col-span-3">
             <h3 className="font-display text-lg font-semibold text-[#D4AF37] mb-3">
-              Archive Sections
+              {strings.footerArchiveHeading}
             </h3>
             <ul className="space-y-2 text-sm text-[#FAF8F2]/85">
               <li>
                 <button type="button" onClick={() => onNavigate({ tab: 'syllabus', courseId: 'level-1-ypi' })} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
-                  Level 1 Syllabus (YPI)
+                  {strings.level1DropdownTitle}
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => onNavigate({ tab: 'syllabus', courseId: 'level-2-ywi' })} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
-                  Level 2 Syllabus (YWI / IAYT)
+                  {strings.level2DropdownTitle}
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => onNavigate({ tab: 'diseases' })} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
-                  16 IAYT Disease Protocols
+                  {strings.navDiseases}
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => onNavigate({ tab: 'types' })} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
-                  Types &amp; Paths of Yoga
+                  {strings.navTypes}
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigate({ tab: 'practices', practiceSubTab: 'mudras' })} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
-                  21 Hasta Mudras &amp; Shatkarmas
+                <button type="button" onClick={() => onNavigate({ tab: 'life-stage' })} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
+                  {strings.navLifeStage}
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => onNavigate({ tab: 'mantras' })} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
-                  10 Sacred Mantras &amp; Soundscapes
+                  {strings.navMantras}
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate({ tab: 'news' })} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
+                  {strings.navNews}
                 </button>
               </li>
             </ul>
@@ -83,7 +88,7 @@ export function Footer({ language, onNavigate }: FooterProps) {
           {/* Compiler Credit */}
           <div className="md:col-span-4">
             <h3 className="font-display text-lg font-semibold text-[#D4AF37] mb-3">
-              Editorial Curation
+              {strings.footerEditorialHeading}
             </h3>
             <p className="text-sm font-medium text-[#FAF8F2]">
               {strings.footerCredit}
@@ -93,17 +98,17 @@ export function Footer({ language, onNavigate }: FooterProps) {
               className="inline-flex items-center gap-2 text-sm text-[#D4AF37] hover:underline underline-offset-4 mt-2"
             >
               <Mail className="w-4 h-4" />
-              <span>Contact: {strings.footerContact}</span>
+              <span>{strings.footerContactPrefix}: {strings.footerContact}</span>
             </a>
             <p className="text-xs text-[#FAF8F2]/65 mt-4 leading-relaxed">
-              References synthesized from Patanjali Yoga Sutras, Bhagavad Gita, Taittiriya Upanishad, Hatha Yoga Pradipika, Gheranda Samhita, and contemporary IAYT literature.
+              {strings.footerReferences}
             </p>
           </div>
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#FAF8F2]/65">
-          <span>YOGA SAMHITHA · Yoga • Meditation • Pranayama • Mantra • Nature</span>
-          <span>© {new Date().getFullYear()} YOGA SAMHITHA · Purely Educational Encyclopedia</span>
+          <span>{strings.brandTitle} · {strings.brandSubtitle}</span>
+          <span>© {new Date().getFullYear()} YOGA SAMHITHA · {strings.footerCopyrightSuffix}</span>
         </div>
       </div>
     </footer>

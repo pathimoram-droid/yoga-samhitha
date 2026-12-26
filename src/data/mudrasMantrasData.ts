@@ -456,7 +456,7 @@ export const SACRED_MANTRAS_10: SacredMantra[] = [
   },
 ];
 
-export const YOUTUBE_CHANNELS: Record<'en' | 'te', ChannelMeta> = {
+export const YOUTUBE_CHANNELS: Record<'en' | 'te' | 'hi', ChannelMeta> = {
   en: {
     name: 'YOGA SAMHITHA AI STUDIO',
     handle: '@YogaSamhithaAIStudio',
@@ -467,11 +467,17 @@ export const YOUTUBE_CHANNELS: Record<'en' | 'te', ChannelMeta> = {
     name: 'YOGA SAMHITHA',
     handle: '@yogasamhita',
     url: 'https://www.youtube.com/@yogasamhita',
-    subscribeLabel: 'Subscribe on YouTube',
+    subscribeLabel: 'యూట్యూబ్‌లో సబ్‌స్క్రైబ్ చేయండి',
+  },
+  hi: {
+    name: 'YOGA SAMHITHA AI STUDIO',
+    handle: '@YogaSamhithaAIStudio',
+    url: 'https://www.youtube.com/@YogaSamhithaAIStudio',
+    subscribeLabel: 'यूट्यूब पर सब्सक्राइब करें',
   },
 };
 
-export const HEALING_SOUNDSCAPES_BY_LANG: Record<'en' | 'te', SoundscapeTrack[]> = {
+export const HEALING_SOUNDSCAPES_BY_LANG: Record<'en' | 'te' | 'hi', SoundscapeTrack[]> = {
   en: [
     {
       id: 'en-snd-1',
@@ -514,59 +520,101 @@ export const HEALING_SOUNDSCAPES_BY_LANG: Record<'en' | 'te', SoundscapeTrack[]>
       description: 'Soothing bamboo water flow and temple stillness ideal for Yoga Nidra and restorative rest.',
     },
   ],
+  hi: [
+    {
+      id: 'hi-snd-1',
+      youtubeId: 'dzdYdRwmFdY',
+      watchUrl: 'https://youtu.be/dzdYdRwmFdY',
+      title: 'गहरी नींद ध्यान | शांत कॉस्मिक स्लीप (15 मिनट)',
+      category: 'गहरी नींद',
+      description: 'रात्रि के गहरे विश्राम और सुकून भरी नींद के लिए तैयार 15 मिनट का शांत साउंडस्केप।',
+    },
+    {
+      id: 'hi-snd-2',
+      youtubeId: 'taTV8tGotTU',
+      watchUrl: 'https://youtu.be/taTV8tGotTU',
+      title: 'बारिश की शांत ध्वनि, विंड चाइम्स एवं बुद्ध ध्यान',
+      category: 'प्रकृति ध्वनि',
+      description: 'प्राणायाम और तनाव मुक्ति में सहायक कोमल वर्षा एवं विंड चाइम्स की ध्वनि।',
+    },
+    {
+      id: 'hi-snd-3',
+      youtubeId: '9ROVhlcg0o8',
+      watchUrl: 'https://youtu.be/9ROVhlcg0o8',
+      title: 'आंतरिक शांति हेतु 15-मिनट ॐ ध्यान | प्रातः ध्यान',
+      category: 'ॐ ध्यान',
+      description: 'स्थिर श्वास लय और मानसिक स्पष्टता के लिए गुंजायमान प्रातःकालीन ॐ जप।',
+    },
+    {
+      id: 'hi-snd-4',
+      youtubeId: 'azAbt1UT9Bg',
+      watchUrl: 'https://youtu.be/azAbt1UT9Bg',
+      title: 'प्रकृति के साथ ॐ मंत्र उच्चारण | गहरा ध्यान',
+      category: 'ॐ उच्चारण',
+      description: 'सकारात्मक ऊर्जा हेतु शांत प्रकृति के साथ पवित्र ॐ मंत्र कंपन।',
+    },
+    {
+      id: 'hi-snd-5',
+      youtubeId: 'wyo90PDEn44',
+      watchUrl: 'https://youtu.be/wyo90PDEn44',
+      title: 'शांत निद्रा | मंदिर परिसर, बांस जल प्रवाह एवं प्रभात धुंध',
+      category: 'मंदिर एवं जल',
+      description: 'योग निद्रा और गहरे विश्राम के लिए अत्यंत अनुकूल मंदिर एवं जल प्रवाह की ध्वनि।',
+    },
+  ],
   te: [
     {
       id: 'te-snd-1',
       youtubeId: 'n4rjz9E2CJ0',
       watchUrl: 'https://youtu.be/n4rjz9E2CJ0',
       title: 'How Om Chanting Instantly Calms Your Nervous System | Vagus Nerve & Stress Relief',
-      category: 'OM & Nervous System',
-      description: 'Calm OM chanting soundscape exploring gentle vagus nerve soothing and deep stress relief.',
+      category: 'ఓం & నాడీ వ్యవస్థ',
+      description: 'వేగస్ నాడిని శాంతింపజేసి ఒత్తిడిని తగ్గించే ప్రశాంత ఓంకార నాద తరంగాలు.',
     },
     {
       id: 'te-snd-2',
       youtubeId: 'oEGGZaQcB88',
       watchUrl: 'https://youtu.be/oEGGZaQcB88',
       title: '15-Minute OM Meditation for Inner Peace | Relaxing Nature Meditation',
-      category: 'OM Meditation',
-      description: 'Peaceful 15-minute nature-backed OM meditation for quiet inner balance and clarity.',
+      category: 'ఓం ధ్యానం',
+      description: 'అంతర్గత సమతుల్యత మరియు మనశ్శాంతి కోసం 15 నిమిషాల ప్రకృతి ఓంకార ధ్యానం.',
     },
     {
       id: 'te-snd-3',
       youtubeId: 'rwXuQgZHp68',
       watchUrl: 'https://youtu.be/rwXuQgZHp68',
       title: 'AUM OM Chanting | Universal Mantra for Peace & Positive Energy',
-      category: 'AUM Mantra',
-      description: 'Universal AUM resonant chanting supporting daily meditation and calm positive focus.',
+      category: 'ఓం మంత్రం',
+      description: 'నిత్య ధ్యానం మరియు సానుకూల శక్తి కోసం విశ్వవ్యాప్త ఓం మంత్ర జపం.',
     },
     {
       id: 'te-snd-4',
       youtubeId: 'XHpleqJQ91U',
       watchUrl: 'https://youtu.be/XHpleqJQ91U',
       title: 'Relaxing Nature Mantra | Water Fountain Sounds for Sleep & Stress Relief',
-      category: 'Nature Water',
-      description: 'Tranquil flowing water fountain ambience ideal for sleep preparation and reading.',
+      category: 'ప్రకృతి జల నాదం',
+      description: 'మంచి నిద్ర మరియు ప్రశాంత అధ్యయనం కోసం జలపాత/ఫౌంటైన్ ప్రకృతి ధ్వనులు.',
     },
     {
       id: 'te-snd-5',
       youtubeId: '0_ECRVisIKs',
       watchUrl: 'https://youtu.be/0_ECRVisIKs',
       title: 'Vamshi Venu Nadam | Calm Krishna Flute Music',
-      category: 'Devotional Flute',
-      description: 'Serene devotional flute melody fostering stillness, gratitude, and quiet heart meditation.',
+      category: 'భక్తి వేణు నాదం',
+      description: 'మనస్సును ప్రశాంతపరిచి కృతజ్ఞతా భావాన్ని పెంచే మధుర కృష్ణ వేణు గానం.',
     },
     {
       id: 'te-snd-6',
       youtubeId: '1KMnZmej6s0',
       watchUrl: 'https://youtu.be/1KMnZmej6s0',
       title: 'AUM Chanting | Divine OM Mantra & Benefits of OM Meditation',
-      category: 'OM Mantra',
-      description: 'Sacred divine AUM chanting paired with insights into the benefits of regular OM meditation.',
+      category: 'ఓం ధ్యానం',
+      description: 'ఓంకార జప ప్రయోజనాలతో కూడిన దివ్య ప్రణవ నాద ధ్యానం.',
     },
   ],
 };
 
-export const VIDEO_LESSONS_BY_LANG: Record<'en' | 'te', VideoLesson[]> = {
+export const VIDEO_LESSONS_BY_LANG: Record<'en' | 'te' | 'hi', VideoLesson[]> = {
   en: [
     {
       id: 'en-vid-1',
@@ -601,13 +649,47 @@ export const VIDEO_LESSONS_BY_LANG: Record<'en' | 'te', VideoLesson[]> = {
       description: 'Practical perspective on emotional steadiness, mindful breathing, and mental health through Yoga.',
     },
   ],
+  hi: [
+    {
+      id: 'hi-vid-1',
+      youtubeId: 'D0JXDOlcqjc',
+      watchUrl: 'https://youtu.be/D0JXDOlcqjc',
+      title: 'आरामदायक बेड योगा | पूरे शरीर के विश्राम हेतु कोमल अभ्यास',
+      category: 'विश्राम अभ्यास',
+      description: 'शरीर की थकान और तनाव दूर करने के लिए सरल एवं कोमल मार्गदर्शित स्ट्रेच।',
+    },
+    {
+      id: 'hi-vid-2',
+      youtubeId: 'NkEJ2FcT89k',
+      watchUrl: 'https://youtu.be/NkEJ2FcT89k',
+      title: 'गहरे विश्राम एवं आंतरिक शांति हेतु 20-मिनट मार्गदर्शित ध्यान',
+      category: 'मार्गदर्शित ध्यान',
+      description: 'गहरी स्थिरता और मानसिक शांति विकसित करने वाला 20 मिनट का शांत ध्यान सत्र।',
+    },
+    {
+      id: 'hi-vid-3',
+      youtubeId: 'RHaR2zK_6Eo',
+      watchUrl: 'https://youtu.be/RHaR2zK_6Eo',
+      title: 'तनाव और मन: योग मन को शांत कर तनाव कैसे कम करता है',
+      category: 'योग मनोविज्ञान',
+      description: 'शास्त्रीय योग अभ्यास मानसिक तनाव और चंचलता को कैसे शांत करते हैं, इसका सरल शैक्षिक विश्लेषण।',
+    },
+    {
+      id: 'hi-vid-4',
+      youtubeId: '_RAaJZBCqGI',
+      watchUrl: 'https://youtu.be/_RAaJZBCqGI',
+      title: 'मानसिक स्वास्थ्य एवं योग | योग से मन की शांति',
+      category: 'मानसिक कल्याण',
+      description: 'योग एवं सचेत श्वास द्वारा भावनात्मक स्थिरता और मानसिक स्वास्थ्य का व्यावहारिक दृष्टिकोण।',
+    },
+  ],
   te: [
     {
       id: 'te-vid-1',
       youtubeId: 'Bde9gyYxKRQ',
       watchUrl: 'https://youtu.be/Bde9gyYxKRQ',
       title: 'శరీరానికి బలం ఇస్తుందా? | Does Yoga Build Strength?',
-      category: 'Strength & Stability',
+      category: 'బలం & స్థిరత్వం',
       description: 'యోగా ద్వారా శారీరక బలం, స్థిరత్వం మరియు ఆరోగ్యకరమైన జీవనశైలి ఎలా పెరుగుతాయో తెలుసుకోండి.',
     },
     {
@@ -615,7 +697,7 @@ export const VIDEO_LESSONS_BY_LANG: Record<'en' | 'te', VideoLesson[]> = {
       youtubeId: 'NmVlZZdP1V4',
       watchUrl: 'https://youtu.be/NmVlZZdP1V4',
       title: 'శ్వాస ఆరోగ్యం మరియు యోగా | ప్రాణాయామం అంటే ఏమిటి?',
-      category: 'Respiratory Health',
+      category: 'శ్వాసకోశ ఆరోగ్యం',
       description: 'ప్రాణాయామం ప్రాముఖ్యత మరియు శ్వాసకోశ ఆరోగ్యాన్ని మెరుగుపరిచే యోగ సాధనపై అవగాహన.',
     },
     {
@@ -623,7 +705,7 @@ export const VIDEO_LESSONS_BY_LANG: Record<'en' | 'te', VideoLesson[]> = {
       youtubeId: '7-o9wcIj09c',
       watchUrl: 'https://youtu.be/7-o9wcIj09c',
       title: 'యోగ అంటే ఇదేనా? | సంపూర్ణ ఆరోగ్య సాధన',
-      category: 'Holistic Wellness',
+      category: 'సంపూర్ణ ఆరోగ్యం',
       description: 'యోగా, ధ్యానం, ప్రకృతి మరియు సంపూర్ణ ఆరోగ్యకరమైన జీవనశైలిపై సమగ్ర విశ్లేషణ.',
     },
     {
@@ -631,7 +713,7 @@ export const VIDEO_LESSONS_BY_LANG: Record<'en' | 'te', VideoLesson[]> = {
       youtubeId: 'lc0wYfPdnrE',
       watchUrl: 'https://youtu.be/lc0wYfPdnrE',
       title: 'యోగం అంటే ఏమిటి? “యోగ” పదానికి అసలు అర్థం ఏమిటి?',
-      category: 'Yoga Philosophy',
+      category: 'యోగ తత్వశాస్త్రం',
       description: '“యోగ” శబ్దం యొక్క అసలు అర్థం మరియు దాని అంతరంగ ప్రయోజనాన్ని సులభమైన తెలుగులో తెలుసుకోండి.',
     },
     {
@@ -639,7 +721,7 @@ export const VIDEO_LESSONS_BY_LANG: Record<'en' | 'te', VideoLesson[]> = {
       youtubeId: 'EnsXGaDDUsk',
       watchUrl: 'https://youtu.be/EnsXGaDDUsk',
       title: 'మానసిక ఆరోగ్యం మరియు యోగా | Mental Health & Yoga',
-      category: 'Mental Wellness',
+      category: 'మానసిక ఆరోగ్యం',
       description: 'ఒత్తిడిని తగ్గించి మానసిక ప్రశాంతతను పెంచే యోగ మరియు ధ్యాన మార్గదర్శకం.',
     },
   ],

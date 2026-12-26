@@ -82,23 +82,23 @@ export function AsanasShatkarmasMudrasView({
     <div className="space-y-8">
       <div className="border-b border-[#D4AF37]/45 pb-6">
         <p className="text-xs text-[#3B1E14]/65 mb-1">
-          Practical Sadhana Reference
+          {strings.practicesEyebrow}
         </p>
         <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
           {strings.navPractices}
         </h2>
         <p className="text-sm text-[#2A2018]/80 mt-2 max-w-2xl">
-          Complete practical guide to the 21 Hasta Mudras, core classical Asanas, 12-Step Surya Namaskara with Beejaksharas, and the 6 Hatha Shatkarmas.
+          {strings.practicesIntro}
         </p>
 
         {/* Sub-Tabs */}
         <div className="flex flex-wrap items-center gap-2 mt-6">
           {[
-            { id: 'asanas' as const, label: 'Standing, Sitting & Lying Asanas' },
-            { id: 'surya' as const, label: '12-Step Surya Namaskara' },
-            { id: 'shatkarmas' as const, label: '6 Shatkarmas' },
-            { id: 'pranayamas' as const, label: '16 Pranayamas' },
-            { id: 'mudras' as const, label: '21 Mudras' },
+            { id: 'asanas' as const, label: strings.subTabAsanas },
+            { id: 'surya' as const, label: strings.subTabSurya },
+            { id: 'shatkarmas' as const, label: strings.subTabShatkarmas },
+            { id: 'pranayamas' as const, label: strings.subTabPranayamas },
+            { id: 'mudras' as const, label: strings.subTabMudras },
           ].map((t) => {
             const active = subTab === t.id;
             return (
@@ -160,7 +160,7 @@ export function AsanasShatkarmasMudrasView({
                 }`}
               >
                 <List className="w-3.5 h-3.5" />
-                Table
+                {strings.tableLabel}
               </button>
             </div>
           </div>
@@ -234,33 +234,33 @@ export function AsanasShatkarmasMudrasView({
 
                   <dl className="space-y-2 text-xs text-[#2A2018]/85 leading-relaxed flex-1">
                     <div>
-                      <dt className="font-semibold text-[#3B1E14] inline">Technique: </dt>
+                      <dt className="font-semibold text-[#3B1E14] inline">{strings.techniqueLabel}: </dt>
                       <dd className="inline">{m.technique}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-[#14452F] inline">Purpose: </dt>
+                      <dt className="font-semibold text-[#14452F] inline">{strings.purposeLabel}: </dt>
                       <dd className="inline">{m.purpose}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-[#14452F] inline">Benefits: </dt>
+                      <dt className="font-semibold text-[#14452F] inline">{strings.benefitsLabel}: </dt>
                       <dd className="inline">{m.benefits}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-[#3B1E14] inline">Target Area: </dt>
+                      <dt className="font-semibold text-[#3B1E14] inline">{strings.targetAreaLabel}: </dt>
                       <dd className="inline">{m.targetArea}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-[#2E7D32] inline">Suitable For: </dt>
+                      <dt className="font-semibold text-[#2E7D32] inline">{strings.suitableForLabel}: </dt>
                       <dd className="inline">{m.suitableFor}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-[#3B1E14] inline">Caution: </dt>
+                      <dt className="font-semibold text-[#3B1E14] inline">{strings.cautionLabel}: </dt>
                       <dd className="inline">{m.notSuitableFor}</dd>
                     </div>
                   </dl>
 
                   <div className="pt-2.5 border-t border-[#D4AF37]/20 text-[11px] text-[#14452F]">
-                    <span className="font-semibold">Pair With: </span>
+                    <span className="font-semibold">{strings.pairWithLabel}: </span>
                     {m.pranayama} · {m.meditation}
                   </div>
                 </article>
@@ -333,7 +333,7 @@ export function AsanasShatkarmasMudrasView({
       {subTab === 'surya' && (
         <div className="space-y-4">
           <div className="bg-[#F3EFE4] border border-[#D4AF37]/35 rounded-md px-5 py-3.5 text-sm text-[#2A2018]/85">
-            Complete classical sequence of twelve dynamic solar postures linking breath synchronization, Dwadasha Nama salutations, Beejaksharas, and chakra awareness.
+            {strings.suryaIntro}
           </div>
           <div className="overflow-x-auto bg-white border border-[#D4AF37]/40 rounded-md">
             <table className="w-full text-left border-collapse min-w-[780px]">

@@ -23,13 +23,42 @@ import {
   SACRED_MANTRAS_10,
   SHATKARMAS_6,
 } from '../data/mudrasMantrasData';
+import {
+  LifeStageGender,
+  getLifeStagesByGender,
+  pickText,
+} from '../data/lifeStageData';
+import {
+  DISEASE_CATEGORY_TRANSLATIONS,
+  DISEASE_TRANSLATIONS,
+  FUTURE_COURSE_TRANSLATIONS,
+  MANTRA_TRANSLATIONS,
+  SECTION_TRANSLATIONS,
+  UNIT_TRANSLATIONS,
+  YOGA_TYPE_NAME_TRANSLATIONS,
+  YOGA_TYPE_TAB_TRANSLATIONS,
+  pickBi,
+} from '../data/translations/contentTranslations';
+import {
+  localizeChapterCode,
+  localizeChapterTitle,
+  localizeTopicTitle,
+} from '../data/translations/syllabusTopicLocalizer';
 import { SafeImage } from './SafeImage';
 import { PracticeSubTab } from './AsanasShatkarmasMudrasView';
 
 export const LOGO_SRC = '/assets/aistudio/Serene_Yoga_Nature_Emblem_d273e804.png';
 export const LOGO_FALLBACK_SRC = '/logo.png';
 
-export type MainTab = 'home' | 'syllabus' | 'diseases' | 'types' | 'practices' | 'mantras';
+export type MainTab =
+  | 'home'
+  | 'syllabus'
+  | 'diseases'
+  | 'types'
+  | 'practices'
+  | 'mantras'
+  | 'life-stage'
+  | 'news';
 
 export interface NavigationTarget {
   tab: MainTab;
@@ -43,6 +72,9 @@ export interface NavigationTarget {
   practiceSubTab?: PracticeSubTab;
   mudraId?: string;
   mantraId?: string;
+  lifeStageGender?: LifeStageGender;
+  lifeStageId?: string;
+  newsArticleId?: string;
 }
 
 interface SearchHit {
@@ -60,18 +92,18 @@ interface HeaderProps {
   onNavigate: (target: NavigationTarget) => void;
 }
 
-const DISEASE_GROUPS: { id: DiseaseCategory; title: string }[] = [
-  { id: 'metabolic', title: 'Metabolic & Hormonal' },
-  { id: 'cardiorespiratory', title: 'Cardiovascular & Respiratory' },
-  { id: 'musculoskeletal', title: 'Musculoskeletal & Neurological' },
-  { id: 'digestiveMental', title: 'Digestive & Mental Wellness' },
+const DISEASE_GROUP_IDS: DiseaseCategory[] = [
+  'metabolic',
+  'cardiorespiratory',
+  'musculoskeletal',
+  'digestiveMental',
 ];
 
 export function Header({ activeTab, language, onLanguageChange, onNavigate }: HeaderProps) {
   const strings = UI_STRINGS[language];
   const [query, setQuery] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [langNotice, setLangNotice] = useState<string | null>(null);
+  const [isLangOpen, setIsLangOpen] = useState(false);
 
   // Desktop hover flyout state
   const [openMenu, setOpenMenu] = useState<MainTab | null>(null);
@@ -86,7 +118,15 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
 
   const searchBoxRef = useRef<HTMLDivElement>(null);
+  const langBoxRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const activeLangOption =
+    LANGUAGE_OPTIONS.find((opt) => opt.code === language) || LANGUAGE_OPTIONS[0];
+  const otherLangOptions = LANGUAGE_OPTIONS.filter((opt) => opt.code !== language);
+
+  const maleStages = getLifeStagesByGender('male');
+  const femaleStages = getLifeStagesByGender('female');
 
   const scheduleClose = () => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
@@ -112,6 +152,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
     setOpenMenu(null);
     setMobileOpen(false);
     setIsSearchOpen(false);
+    setIsLangOpen(false);
     onNavigate(target);
   };
 
@@ -121,9 +162,9 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
     DISEASES_DATA.forEach((d) => {
       items.push({
         id: `disease-${d.id}`,
-        title: d.name,
-        domain: 'Diseases & Solution',
-        excerpt: `${d.categoryLabel} · ${d.overview}`,
+        title: pickBi(DISEASE_TRANSLATIONS[d.id]?.name, d.name, language),
+        domain: strings.navDiseases,
+        excerpt: `${pickBi(DISEASE_CATEGORY_TRANSLATIONS[d.category], d.categoryLabel, language)} · ${pickBi(DISEASE_TRANSLATIONS[d.id]?.overview, d.overview, language)}`,
         target: { tab: 'diseases', diseaseId: d.id },
       });
     });
@@ -135,10 +176,10 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
             chap.topics.forEach((topic) => {
               items.push({
                 id: `topic-${topic.id}`,
-                title: topic.title,
-                domain: `${course.level} Syllabus`,
-                excerpt: `${sec.title} · ${topic.meaningTheory}`,
-                target: { tab: 'syllabus', courseId: course.id, topicId: topic.id },
+                title: localizeTopicTitle(topic.title, language),
+                domain: `${course.level} · ${strings.navSyllabus}`,
+                excerpt: `${pickBi(SECTION_TRANSLATIONS[sec.id]?.title, sec.title, language)} · ${localizeChapterTitle(chap.title, language)}`,
+                target: { tab: 'syllabus', courseId: course.id, unitId: unit.id, chapterSlug: chap.slug || chap.id, topicId: topic.id },
               });
             });
           });
@@ -149,8 +190,8 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
     YOGA_TYPES_DATA.forEach((t) => {
       items.push({
         id: `type-${t.id}`,
-        title: t.name,
-        domain: 'Types & Paths of Yoga',
+        title: pickBi(YOGA_TYPE_NAME_TRANSLATIONS[t.id], t.name, language),
+        domain: strings.navTypes,
         excerpt: t.tagline,
         target: { tab: 'types', typeCategory: t.category, typeId: t.id },
       });
@@ -160,7 +201,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
       items.push({
         id: `mudra-${m.id}`,
         title: `${m.name} (${m.sanskritName})`,
-        domain: 'Hasta Mudra',
+        domain: strings.subTabMudras,
         excerpt: m.purpose,
         target: { tab: 'practices', practiceSubTab: 'mudras', mudraId: m.id },
       });
@@ -170,7 +211,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
       items.push({
         id: `pranayama-${p.id}`,
         title: `${p.name} (${p.sanskrit})`,
-        domain: 'Pranayama',
+        domain: strings.subTabPranayamas,
         excerpt: p.benefits,
         target: { tab: 'practices', practiceSubTab: 'pranayamas' },
       });
@@ -190,7 +231,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
       items.push({
         id: `shatkarma-${s.id}`,
         title: `${s.name} (${s.sanskrit})`,
-        domain: 'Shatkarma',
+        domain: strings.subTabShatkarmas,
         excerpt: s.purpose,
         target: { tab: 'practices', practiceSubTab: 'shatkarmas' },
       });
@@ -199,15 +240,15 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
     SACRED_MANTRAS_10.forEach((mn) => {
       items.push({
         id: `mantra-${mn.id}`,
-        title: mn.name,
-        domain: 'Sacred Mantra',
-        excerpt: mn.purpose,
+        title: pickBi(MANTRA_TRANSLATIONS[mn.id]?.name, mn.name, language),
+        domain: strings.mantraWord,
+        excerpt: pickBi(MANTRA_TRANSLATIONS[mn.id]?.purpose, mn.purpose, language),
         target: { tab: 'mantras', mantraId: mn.id },
       });
     });
 
     return items;
-  }, []);
+  }, [language, strings]);
 
   const searchResults = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
@@ -227,11 +268,15 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
       if (searchBoxRef.current && !searchBoxRef.current.contains(event.target as Node)) {
         setIsSearchOpen(false);
       }
+      if (langBoxRef.current && !langBoxRef.current.contains(event.target as Node)) {
+        setIsLangOpen(false);
+      }
     };
     const handleEsc = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setOpenMenu(null);
         setIsSearchOpen(false);
+        setIsLangOpen(false);
         setMobileOpen(false);
       }
     };
@@ -244,25 +289,16 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
     };
   }, []);
 
-  const handleLanguageSelect = (value: string) => {
-    if (value === 'en' || value === 'te') {
-      onLanguageChange(value);
-      setLangNotice(null);
-    } else {
-      setLangNotice(
-        'Additional Indian & global languages (Hindi, Sanskrit, Tamil, Kannada) will be added in future editions.'
-      );
-      setTimeout(() => setLangNotice(null), 4000);
-    }
-  };
-
-  // Current hovered course & unit for Syllabus 3-column cascade
   const hoveredCourse =
     SYLLABUS_COURSES.find((c) => c.id === hoveredCourseId) || SYLLABUS_COURSES[0];
 
   const hoveredCourseUnits = useMemo(() => {
     return hoveredCourse.sections.flatMap((sec) =>
-      sec.units.map((unit) => ({ ...unit, sectionTitle: sec.title, sectionCode: sec.sectionCode }))
+      sec.units.map((unit) => ({
+        ...unit,
+        sectionId: sec.id,
+        sectionCode: sec.sectionCode,
+      }))
     );
   }, [hoveredCourse]);
 
@@ -275,7 +311,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
   );
 
   const navTriggerClass = (tab: MainTab) =>
-    `relative px-3.5 py-3 text-[13px] xl:text-sm font-medium whitespace-nowrap shrink-0 transition-colors inline-flex items-center gap-1 cursor-pointer ${
+    `relative px-2.5 xl:px-3 py-3 text-[12px] xl:text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors inline-flex items-center gap-1 cursor-pointer ${
       activeTab === tab || openMenu === tab
         ? 'text-[#D4AF37]'
         : 'text-[#FAF8F2]/92 hover:text-[#D4AF37]'
@@ -283,10 +319,9 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
 
   return (
     <header className="w-full relative z-40">
-      {/* Row 1: Top Brand Bar (Warm Ivory with Gold Bottom Border) */}
+      {/* Row 1: Top Brand Bar */}
       <div className="bg-[#FAF8F2] border-b-2 border-[#D4AF37]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
-          {/* Exact Circular Logo + Title */}
           <button
             type="button"
             onClick={() => go({ tab: 'home' })}
@@ -296,7 +331,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
               <SafeImage
                 src={LOGO_SRC}
                 fallbackSrc={LOGO_FALLBACK_SRC}
-                alt="YOGA SAMHITHA Logo"
+                alt={strings.brandTitle}
                 className="w-full h-full object-cover"
                 fallbackTitle="YS"
               />
@@ -311,9 +346,9 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
             </div>
           </button>
 
-          {/* Global Search & Language Selector */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto lg:min-w-[490px]">
-            <div ref={searchBoxRef} className="relative flex-1">
+          {/* Search + Compact Single-Button Language Dropdown */}
+          <div className="flex items-center gap-2.5 w-full lg:w-auto lg:min-w-[440px]">
+            <div ref={searchBoxRef} className="relative flex-1 min-w-0">
               <Search
                 className="w-4 h-4 text-[#14452F]/65 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 strokeWidth={1.75}
@@ -334,7 +369,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                 <button
                   type="button"
                   onClick={() => setQuery('')}
-                  aria-label="Clear search"
+                  aria-label={strings.clearSearchLabel}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#3B1E14]/50 hover:text-[#14452F] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
@@ -377,460 +412,599 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
               )}
             </div>
 
-            <div className="relative shrink-0">
-              <Globe
-                className="w-3.5 h-3.5 text-[#14452F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                strokeWidth={1.75}
-              />
-              <select
-                value={language}
-                onChange={(e) => handleLanguageSelect(e.target.value)}
-                aria-label="Select Language"
-                className="w-full sm:w-auto appearance-none bg-white border border-[#D4AF37]/55 rounded-md pl-8 pr-7 py-2 text-xs sm:text-sm font-medium text-[#14452F] focus:outline-none focus:border-[#14452F] cursor-pointer"
+            {/* Compact Single-Button Language Dropdown (Shows active language + other 2 on click) */}
+            <div ref={langBoxRef} className="relative shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsLangOpen((prev) => !prev)}
+                aria-label={strings.selectLanguageLabel}
+                aria-expanded={isLangOpen}
+                aria-haspopup="listbox"
+                className="inline-flex items-center gap-1.5 bg-white border border-[#D4AF37]/60 hover:border-[#14452F] rounded-md px-3 py-2 text-xs sm:text-sm font-medium text-[#14452F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                {LANGUAGE_OPTIONS.map((opt) => (
-                  <option key={opt.code} value={opt.code}>
-                    {opt.nativeLabel}
-                  </option>
-                ))}
-              </select>
+                <Globe className="w-3.5 h-3.5 text-[#14452F]" strokeWidth={1.75} />
+                <span>{activeLangOption.nativeLabel}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-[#3B1E14]/70 transition-transform ${
+                    isLangOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {isLangOpen && (
+                <div
+                  role="listbox"
+                  aria-label={strings.selectLanguageLabel}
+                  className="absolute right-0 top-[calc(100%+6px)] min-w-[132px] bg-white border border-[#D4AF37]/70 rounded-md shadow-xl py-1 z-50"
+                >
+                  {otherLangOptions.map((opt) => (
+                    <button
+                      key={opt.code}
+                      type="button"
+                      role="option"
+                      aria-selected={false}
+                      onClick={() => {
+                        onLanguageChange(opt.code);
+                        setIsLangOpen(false);
+                      }}
+                      className="w-full text-left px-3.5 py-2 text-xs sm:text-sm font-medium text-[#14452F] hover:bg-[#FAF8F2] hover:text-[#2E7D32] transition-colors cursor-pointer"
+                    >
+                      {opt.nativeLabel}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
-        {langNotice && (
-          <div className="bg-[#14452F]/5 border-t border-[#D4AF37]/30 px-4 py-1.5 text-center text-xs text-[#14452F]">
-            {langNotice}
-          </div>
-        )}
       </div>
 
-      {/* Row 2: Single Clean Dark Forest Green Navigation Bar with Cascading Hover Flyouts */}
+      {/* Row 2: Single Clean Dark Forest Green Navigation Bar */}
       <nav
         aria-label="Primary Navigation"
         onMouseLeave={scheduleClose}
         className="bg-[#14452F] text-[#FAF8F2] sticky top-0 z-30 border-b-2 border-[#D4AF37]/60"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-1">
-            {/* Home */}
-            <button
-              type="button"
-              onMouseEnter={() => {
-                cancelClose();
-                setOpenMenu(null);
-              }}
-              onClick={() => go({ tab: 'home' })}
-              className={navTriggerClass('home')}
-            >
-              {strings.navHome}
-              {activeTab === 'home' && (
-                <span className="absolute left-3.5 right-3.5 bottom-0 h-[2px] bg-[#D4AF37]" />
-              )}
-            </button>
-
-            {/* Yoga Syllabus Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleOpenMenu('syllabus')}
-              onMouseLeave={scheduleClose}
-            >
+          {/* Desktop Navigation (8 Items cleanly aligned) */}
+          <div className="hidden lg:flex items-center justify-between w-full gap-0.5">
+            <div className="flex items-center gap-0.5">
+              {/* 1. Home */}
               <button
                 type="button"
-                onClick={() => go({ tab: 'syllabus', courseId: 'level-1-ypi' })}
-                className={navTriggerClass('syllabus')}
-                aria-expanded={openMenu === 'syllabus'}
+                onMouseEnter={() => {
+                  cancelClose();
+                  setOpenMenu(null);
+                }}
+                onClick={() => go({ tab: 'home' })}
+                className={navTriggerClass('home')}
               >
-                <span>{strings.navSyllabus}</span>
-                <ChevronDown className="w-3.5 h-3.5 opacity-80" />
-                {activeTab === 'syllabus' && (
-                  <span className="absolute left-3.5 right-3.5 bottom-0 h-[2px] bg-[#D4AF37]" />
+                {strings.navHome}
+                {activeTab === 'home' && (
+                  <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
                 )}
               </button>
 
-              {openMenu === 'syllabus' && (
-                <div
-                  onMouseEnter={cancelClose}
-                  className="absolute left-0 top-full w-[860px] max-w-[92vw] bg-white text-[#2A2018] border border-[#D4AF37]/70 rounded-b-md shadow-2xl grid grid-cols-12 overflow-hidden z-50"
+              {/* 2. Yoga Syllabus */}
+              <div
+                className="relative"
+                onMouseEnter={() => handleOpenMenu('syllabus')}
+                onMouseLeave={scheduleClose}
+              >
+                <button
+                  type="button"
+                  onClick={() => go({ tab: 'syllabus', courseId: 'level-1-ypi' })}
+                  className={navTriggerClass('syllabus')}
+                  aria-expanded={openMenu === 'syllabus'}
                 >
-                  {/* Column 1: Courses */}
-                  <div className="col-span-4 bg-[#FAF8F2] border-r border-[#D4AF37]/30 py-2">
-                    <div className="px-4 py-1.5 text-[11px] font-semibold text-[#3B1E14]/65 tracking-wide">
-                      Courses &amp; Levels
+                  <span>{strings.navSyllabus}</span>
+                  <ChevronDown className="w-3 h-3 opacity-80" />
+                  {activeTab === 'syllabus' && (
+                    <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
+                  )}
+                </button>
+
+                {openMenu === 'syllabus' && (
+                  <div
+                    onMouseEnter={cancelClose}
+                    className="absolute left-0 top-full w-[860px] max-w-[92vw] bg-white text-[#2A2018] border border-[#D4AF37]/70 rounded-b-md shadow-2xl grid grid-cols-12 overflow-hidden z-50"
+                  >
+                    <div className="col-span-4 bg-[#FAF8F2] border-r border-[#D4AF37]/30 py-2">
+                      <div className="px-4 py-1.5 text-[11px] font-semibold text-[#3B1E14]/65 tracking-wide">
+                        {strings.coursesAndLevels}
+                      </div>
+                      {SYLLABUS_COURSES.map((course) => {
+                        const active = hoveredCourse.id === course.id;
+                        const unitCount = course.sections.reduce((acc, s) => acc + s.units.length, 0);
+                        return (
+                          <button
+                            key={course.id}
+                            type="button"
+                            onMouseEnter={() => {
+                              setHoveredCourseId(course.id);
+                              setHoveredUnitId(course.sections[0].units[0].id);
+                            }}
+                            onClick={() => go({ tab: 'syllabus', courseId: course.id })}
+                            className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                              active
+                                ? 'bg-[#14452F] text-[#FAF8F2]'
+                                : 'hover:bg-[#F3EFE4] text-[#14452F]'
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <div className="text-sm font-semibold leading-snug">
+                                {course.id === 'level-1-ypi'
+                                  ? strings.level1DropdownTitle
+                                  : strings.level2DropdownTitle}
+                              </div>
+                              <div
+                                className={`text-[11px] mt-0.5 ${
+                                  active ? 'text-[#D4AF37]' : 'text-[#3B1E14]/65'
+                                }`}
+                              >
+                                {course.sections.length} {strings.sectionsLabel} · {unitCount}{' '}
+                                {strings.coreUnitsLabel}
+                              </div>
+                            </div>
+                            <ChevronRight className="w-4 h-4 shrink-0 opacity-75" />
+                          </button>
+                        );
+                      })}
+                      {FUTURE_COURSES.map((fc) => {
+                        const fcT = FUTURE_COURSE_TRANSLATIONS[fc.id];
+                        return (
+                          <button
+                            key={fc.id}
+                            type="button"
+                            onClick={() => go({ tab: 'syllabus', courseId: 'level-2-ywi' })}
+                            className="w-full text-left px-4 py-2.5 mt-1 border-t border-[#D4AF37]/25 hover:bg-[#F3EFE4] text-[#3B1E14] transition-colors cursor-pointer"
+                          >
+                            <div className="text-xs font-semibold">{strings.futureCoursesLabel}</div>
+                            <div className="text-[11px] text-[#3B1E14]/65 mt-0.5">
+                              {pickBi(fcT?.title, fc.title, language)} (
+                              {pickBi(fcT?.subtitle, fc.subtitle, language)})
+                            </div>
+                          </button>
+                        );
+                      })}
                     </div>
-                    {SYLLABUS_COURSES.map((course) => {
-                      const active = hoveredCourse.id === course.id;
-                      const unitCount = course.sections.reduce((acc, s) => acc + s.units.length, 0);
-                      return (
-                        <button
-                          key={course.id}
-                          type="button"
-                          onMouseEnter={() => {
-                            setHoveredCourseId(course.id);
-                            setHoveredUnitId(course.sections[0].units[0].id);
-                          }}
-                          onClick={() => go({ tab: 'syllabus', courseId: course.id })}
-                          className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                            active
-                              ? 'bg-[#14452F] text-[#FAF8F2]'
-                              : 'hover:bg-[#F3EFE4] text-[#14452F]'
-                          }`}
-                        >
-                          <div className="min-w-0">
-                            <div className="text-sm font-semibold leading-snug">
-                              {course.id === 'level-1-ypi'
-                                ? 'Level 1: Yoga Protocol (YPI)'
-                                : 'Level 2: Yoga Wellness & Therapy (IAYT)'}
+
+                    <div className="col-span-4 bg-white border-r border-[#D4AF37]/30 py-2 max-h-[360px] overflow-y-auto">
+                      <div className="px-4 py-1.5 text-[11px] font-semibold text-[#3B1E14]/65 tracking-wide">
+                        {strings.unitsLabel} ({hoveredCourse.code})
+                      </div>
+                      {hoveredCourseUnits.map((unit) => {
+                        const active = activeUnit?.id === unit.id;
+                        const uT = UNIT_TRANSLATIONS[unit.id];
+                        const sT = SECTION_TRANSLATIONS[unit.sectionId];
+                        return (
+                          <button
+                            key={unit.id}
+                            type="button"
+                            onMouseEnter={() => setHoveredUnitId(unit.id)}
+                            onClick={() =>
+                              go({
+                                tab: 'syllabus',
+                                courseId: hoveredCourse.id,
+                                unitId: unit.id,
+                                chapterSlug: unit.chapters[0].slug || unit.chapters[0].id,
+                                topicId: unit.chapters[0].topics[0].id,
+                              })
+                            }
+                            className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                              active
+                                ? 'bg-[#F3EFE4] text-[#14452F] font-semibold'
+                                : 'text-[#2A2018] hover:bg-[#FAF8F2]'
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <div className="text-[11px] text-[#3B1E14]/60">
+                                {pickBi(sT?.sectionCode, unit.sectionCode, language)} ·{' '}
+                                {pickBi(uT?.unitCode, unit.unitCode, language)}
+                              </div>
+                              <div className="text-xs leading-snug mt-0.5">
+                                {pickBi(uT?.title, unit.title, language)}
+                              </div>
                             </div>
-                            <div
-                              className={`text-[11px] mt-0.5 ${
-                                active ? 'text-[#D4AF37]' : 'text-[#3B1E14]/65'
-                              }`}
-                            >
-                              {course.sections.length} Sections · {unitCount} Core Units
-                            </div>
-                          </div>
-                          <ChevronRight className="w-4 h-4 shrink-0 opacity-75" />
-                        </button>
-                      );
-                    })}
-                    {FUTURE_COURSES.map((fc) => (
-                      <button
-                        key={fc.id}
-                        type="button"
-                        onClick={() => go({ tab: 'syllabus', courseId: 'level-2-ywi' })}
-                        className="w-full text-left px-4 py-2.5 mt-1 border-t border-[#D4AF37]/25 hover:bg-[#F3EFE4] text-[#3B1E14] transition-colors cursor-pointer"
-                      >
-                        <div className="text-xs font-semibold">+ Future Courses</div>
-                        <div className="text-[11px] text-[#3B1E14]/65 mt-0.5">
-                          {fc.title} ({fc.subtitle})
+                            <ChevronRight className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="col-span-4 bg-[#FAF8F2]/50 py-2 px-4 max-h-[360px] overflow-y-auto space-y-3">
+                      <div className="py-1 text-[11px] font-semibold text-[#3B1E14]/65 tracking-wide">
+                        {strings.chaptersAndTopics}
+                      </div>
+                      {activeUnit?.chapters.map((chap) => (
+                        <div key={chap.id}>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              go({
+                                tab: 'syllabus',
+                                courseId: hoveredCourse.id,
+                                unitId: activeUnit.id,
+                                chapterSlug: chap.slug || chap.id,
+                                topicId: chap.topics[0].id,
+                              })
+                            }
+                            className="text-left text-[11px] font-semibold text-[#3B1E14] hover:text-[#14452F] mb-1 cursor-pointer"
+                          >
+                            {localizeChapterCode(chap.chapterCode, language)}:{' '}
+                            {localizeChapterTitle(chap.title, language)}
+                          </button>
+                          <ul className="space-y-1">
+                            {chap.topics.slice(0, 6).map((topic) => (
+                              <li key={topic.id}>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    go({
+                                      tab: 'syllabus',
+                                      courseId: hoveredCourse.id,
+                                      unitId: activeUnit.id,
+                                      chapterSlug: chap.slug || chap.id,
+                                      topicId: topic.id,
+                                    })
+                                  }
+                                  className="w-full text-left text-xs text-[#14452F] hover:text-[#2E7D32] hover:underline underline-offset-2 py-0.5 leading-snug cursor-pointer"
+                                >
+                                  {localizeTopicTitle(topic.title, language)}
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* 3. Diseases & Solution */}
+              <div
+                className="static"
+                onMouseEnter={() => handleOpenMenu('diseases')}
+                onMouseLeave={scheduleClose}
+              >
+                <button
+                  type="button"
+                  onClick={() => go({ tab: 'diseases' })}
+                  className={navTriggerClass('diseases')}
+                  aria-expanded={openMenu === 'diseases'}
+                >
+                  <span>{strings.navDiseases}</span>
+                  <ChevronDown className="w-3 h-3 opacity-80" />
+                  {activeTab === 'diseases' && (
+                    <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
+                  )}
+                </button>
+
+                {openMenu === 'diseases' && (
+                  <div
+                    onMouseEnter={cancelClose}
+                    className="absolute left-0 right-0 top-full bg-white text-[#2A2018] border-b-2 border-[#D4AF37] shadow-2xl z-50"
+                  >
+                    <div className="max-w-[1280px] mx-auto px-6 lg:px-8 py-6">
+                      <div className="flex items-center justify-between border-b border-[#D4AF37]/30 pb-3 mb-5">
+                        <div>
+                          <span className="font-display text-xl font-semibold text-[#14452F]">
+                            {strings.diseasesMegaHeading}
+                          </span>
+                          <span className="text-xs text-[#3B1E14]/65 ml-3">
+                            {DISEASES_DATA.length} {strings.activeProtocolsSuffix}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => go({ tab: 'diseases' })}
+                          className="text-xs font-semibold text-[#14452F] hover:text-[#2E7D32] cursor-pointer"
+                        >
+                          {strings.browseAllConditions}
+                        </button>
+                      </div>
+                      <div className="grid grid-cols-4 gap-6 max-h-[360px] overflow-y-auto pr-1">
+                        {DISEASE_GROUP_IDS.map((grpId) => {
+                          const grpItems = DISEASES_DATA.filter((d) => d.category === grpId);
+                          return (
+                            <div key={grpId}>
+                              <div className="text-xs font-bold text-[#3B1E14] pb-2 mb-2 border-b border-[#D4AF37]/30">
+                                {pickBi(DISEASE_CATEGORY_TRANSLATIONS[grpId], grpId, language)} (
+                                {grpItems.length})
+                              </div>
+                              <ul className="space-y-1.5">
+                                {grpItems.map((d) => (
+                                  <li key={d.id}>
+                                    <button
+                                      type="button"
+                                      onClick={() => go({ tab: 'diseases', diseaseId: d.id })}
+                                      className="w-full text-left text-[13px] text-[#14452F] hover:text-[#2E7D32] hover:bg-[#FAF8F2] px-2 py-1 rounded transition-colors cursor-pointer"
+                                    >
+                                      {pickBi(DISEASE_TRANSLATIONS[d.id]?.name, d.name, language)}
+                                    </button>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* 4. Types & Paths */}
+              <div
+                className="relative"
+                onMouseEnter={() => handleOpenMenu('types')}
+                onMouseLeave={scheduleClose}
+              >
+                <button
+                  type="button"
+                  onClick={() => go({ tab: 'types' })}
+                  className={navTriggerClass('types')}
+                  aria-expanded={openMenu === 'types'}
+                >
+                  <span>{strings.navTypes}</span>
+                  <ChevronDown className="w-3 h-3 opacity-80" />
+                  {activeTab === 'types' && (
+                    <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
+                  )}
+                </button>
+
+                {openMenu === 'types' && (
+                  <div
+                    onMouseEnter={cancelClose}
+                    className="absolute left-0 top-full w-[560px] max-w-[90vw] bg-white text-[#2A2018] border border-[#D4AF37]/70 rounded-b-md shadow-2xl grid grid-cols-12 overflow-hidden z-50"
+                  >
+                    <div className="col-span-6 bg-[#FAF8F2] border-r border-[#D4AF37]/30 py-2">
+                      {YOGA_TYPE_TABS.map((cat, idx) => {
+                        const active = hoveredTypeCat === cat.id;
+                        return (
+                          <button
+                            key={cat.id}
+                            type="button"
+                            onMouseEnter={() => setHoveredTypeCat(cat.id)}
+                            onClick={() => go({ tab: 'types', typeCategory: cat.id })}
+                            className={`w-full text-left px-4 py-3 flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                              active
+                                ? 'bg-[#14452F] text-[#FAF8F2]'
+                                : 'text-[#14452F] hover:bg-[#F3EFE4]'
+                            }`}
+                          >
+                            <div className="text-sm font-semibold leading-snug">
+                              {idx + 1}. {pickBi(YOGA_TYPE_TAB_TRANSLATIONS[cat.id]?.label, cat.label, language)} ({cat.count})
+                            </div>
+                            <ChevronRight className="w-4 h-4 shrink-0 opacity-75" />
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="col-span-6 py-2 px-3 bg-white max-h-[320px] overflow-y-auto">
+                      <div className="px-2 py-1 text-[11px] font-semibold text-[#3B1E14]/65">
+                        {strings.selectEntryLabel}
+                      </div>
+                      <ul className="space-y-0.5">
+                        {hoveredTypeEntries.map((entry) => (
+                          <li key={entry.id}>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                go({
+                                  tab: 'types',
+                                  typeCategory: entry.category,
+                                  typeId: entry.id,
+                                })
+                              }
+                              className="w-full text-left px-2.5 py-2 rounded text-[13px] text-[#14452F] hover:bg-[#FAF8F2] hover:text-[#2E7D32] transition-colors cursor-pointer"
+                            >
+                              <div className="font-medium">
+                                {pickBi(YOGA_TYPE_NAME_TRANSLATIONS[entry.id], entry.name, language)}
+                              </div>
+                              <div className="text-[11px] text-[#3B1E14]/65 truncate">
+                                {entry.sanskritName}
+                              </div>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* 5. Practices & Mudras */}
+              <div
+                className="relative"
+                onMouseEnter={() => handleOpenMenu('practices')}
+                onMouseLeave={scheduleClose}
+              >
+                <button
+                  type="button"
+                  onClick={() => go({ tab: 'practices', practiceSubTab: 'mudras' })}
+                  className={navTriggerClass('practices')}
+                  aria-expanded={openMenu === 'practices'}
+                >
+                  <span>{strings.navPractices}</span>
+                  <ChevronDown className="w-3 h-3 opacity-80" />
+                  {activeTab === 'practices' && (
+                    <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
+                  )}
+                </button>
+
+                {openMenu === 'practices' && (
+                  <div
+                    onMouseEnter={cancelClose}
+                    className="absolute left-0 top-full w-[300px] bg-white text-[#2A2018] border border-[#D4AF37]/70 rounded-b-md shadow-2xl py-2 z-50"
+                  >
+                    {[
+                      {
+                        label: strings.subTabAsanas,
+                        sub: strings.practiceSubItems.asanasSub,
+                        target: { tab: 'practices' as const, practiceSubTab: 'asanas' as const },
+                      },
+                      {
+                        label: strings.subTabSurya,
+                        sub: strings.practiceSubItems.suryaSub,
+                        target: { tab: 'practices' as const, practiceSubTab: 'surya' as const },
+                      },
+                      {
+                        label: strings.subTabShatkarmas,
+                        sub: strings.practiceSubItems.shatkarmasSub,
+                        target: { tab: 'practices' as const, practiceSubTab: 'shatkarmas' as const },
+                      },
+                      {
+                        label: strings.subTabPranayamas,
+                        sub: strings.practiceSubItems.pranayamasSub,
+                        target: { tab: 'practices' as const, practiceSubTab: 'pranayamas' as const },
+                      },
+                      {
+                        label: strings.subTabMudras,
+                        sub: strings.practiceSubItems.mudrasSub,
+                        target: { tab: 'practices' as const, practiceSubTab: 'mudras' as const },
+                      },
+                      {
+                        label: strings.practiceSubItems.mantrasLabel,
+                        sub: strings.practiceSubItems.mantrasSub,
+                        target: { tab: 'mantras' as const },
+                      },
+                    ].map((item) => (
+                      <button
+                        key={item.label}
+                        type="button"
+                        onClick={() => go(item.target)}
+                        className="w-full text-left px-4 py-2.5 hover:bg-[#FAF8F2] transition-colors cursor-pointer"
+                      >
+                        <div className="text-sm font-semibold text-[#14452F]">{item.label}</div>
+                        <div className="text-[11px] text-[#3B1E14]/65">{item.sub}</div>
                       </button>
                     ))}
                   </div>
+                )}
+              </div>
 
-                  {/* Column 2: Units */}
-                  <div className="col-span-4 bg-white border-r border-[#D4AF37]/30 py-2 max-h-[360px] overflow-y-auto">
-                    <div className="px-4 py-1.5 text-[11px] font-semibold text-[#3B1E14]/65 tracking-wide">
-                      Units ({hoveredCourse.shortTitle})
-                    </div>
-                    {hoveredCourseUnits.map((unit) => {
-                      const active = activeUnit?.id === unit.id;
-                      return (
-                        <button
-                          key={unit.id}
-                          type="button"
-                          onMouseEnter={() => setHoveredUnitId(unit.id)}
-                          onClick={() =>
-                            go({
-                              tab: 'syllabus',
-                              courseId: hoveredCourse.id,
-                              unitId: unit.id,
-                              chapterSlug: unit.chapters[0].slug || unit.chapters[0].id,
-                              topicId: unit.chapters[0].topics[0].id,
-                            })
-                          }
-                          className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                            active
-                              ? 'bg-[#F3EFE4] text-[#14452F] font-semibold'
-                              : 'text-[#2A2018] hover:bg-[#FAF8F2]'
-                          }`}
-                        >
-                          <div className="min-w-0">
-                            <div className="text-[11px] text-[#3B1E14]/60">
-                              {unit.sectionCode} · {unit.unitCode}
-                            </div>
-                            <div className="text-xs leading-snug mt-0.5">{unit.title}</div>
-                          </div>
-                          <ChevronRight className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
-                        </button>
-                      );
-                    })}
-                  </div>
+              {/* 6. Mantras & Soundscapes */}
+              <button
+                type="button"
+                onMouseEnter={() => {
+                  cancelClose();
+                  setOpenMenu(null);
+                }}
+                onClick={() => go({ tab: 'mantras' })}
+                className={navTriggerClass('mantras')}
+              >
+                {strings.navMantras}
+                {activeTab === 'mantras' && (
+                  <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
+                )}
+              </button>
 
-                  {/* Column 3: Chapters & Topics */}
-                  <div className="col-span-4 bg-[#FAF8F2]/50 py-2 px-4 max-h-[360px] overflow-y-auto space-y-3">
-                    <div className="py-1 text-[11px] font-semibold text-[#3B1E14]/65 tracking-wide">
-                      Chapters &amp; Topics
+              {/* 7. Yoga by Life Stage Dropdown (Male & Female) */}
+              <div
+                className="relative"
+                onMouseEnter={() => handleOpenMenu('life-stage')}
+                onMouseLeave={scheduleClose}
+              >
+                <button
+                  type="button"
+                  onClick={() => go({ tab: 'life-stage' })}
+                  className={navTriggerClass('life-stage')}
+                  aria-expanded={openMenu === 'life-stage'}
+                >
+                  <span>{strings.navLifeStage}</span>
+                  <ChevronDown className="w-3 h-3 opacity-80" />
+                  {activeTab === 'life-stage' && (
+                    <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
+                  )}
+                </button>
+
+                {openMenu === 'life-stage' && (
+                  <div
+                    onMouseEnter={cancelClose}
+                    className="absolute right-0 top-full w-[520px] max-w-[92vw] bg-white text-[#2A2018] border border-[#D4AF37]/70 rounded-b-md shadow-2xl p-5 z-50"
+                  >
+                    <div className="flex items-center justify-between border-b border-[#D4AF37]/30 pb-2.5 mb-4">
+                      <span className="text-xs font-semibold text-[#3B1E14]/75">
+                        {strings.lifeStageDropdownHeading}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => go({ tab: 'life-stage' })}
+                        className="text-xs font-semibold text-[#14452F] hover:text-[#2E7D32] cursor-pointer"
+                      >
+                        {strings.viewAllLifeStages}
+                      </button>
                     </div>
-                    {activeUnit?.chapters.map((chap) => (
-                      <div key={chap.id}>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            go({
-                              tab: 'syllabus',
-                              courseId: hoveredCourse.id,
-                              unitId: activeUnit.id,
-                              chapterSlug: chap.slug || chap.id,
-                              topicId: chap.topics[0].id,
-                            })
-                          }
-                          className="text-left text-[11px] font-semibold text-[#3B1E14] hover:text-[#14452F] mb-1 cursor-pointer"
-                        >
-                          {chap.chapterCode}: {chap.title}
-                        </button>
+                    <div className="grid grid-cols-2 gap-6">
+                      <div>
+                        <div className="text-xs font-bold text-[#14452F] pb-1.5 mb-2 border-b border-[#14452F]/25">
+                          {strings.maleLabel}
+                        </div>
                         <ul className="space-y-1">
-                          {chap.topics.map((topic) => (
-                            <li key={topic.id}>
+                          {maleStages.map((st) => (
+                            <li key={`m-${st.id}`}>
                               <button
                                 type="button"
                                 onClick={() =>
                                   go({
-                                    tab: 'syllabus',
-                                    courseId: hoveredCourse.id,
-                                    unitId: activeUnit.id,
-                                    chapterSlug: chap.slug || chap.id,
-                                    topicId: topic.id,
+                                    tab: 'life-stage',
+                                    lifeStageGender: 'male',
+                                    lifeStageId: st.id,
                                   })
                                 }
-                                className="w-full text-left text-xs text-[#14452F] hover:text-[#2E7D32] hover:underline underline-offset-2 py-1 leading-snug cursor-pointer"
+                                className="w-full text-left text-[13px] text-[#14452F] hover:text-[#2E7D32] hover:bg-[#FAF8F2] px-2 py-1.5 rounded transition-colors cursor-pointer"
                               >
-                                {topic.title}
+                                {pickText(st.shortTitle, language)}
                               </button>
                             </li>
                           ))}
                         </ul>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Diseases & Solution Mega Categorized Dropdown (Scalable to 30–40+ conditions) */}
-            <div
-              className="static"
-              onMouseEnter={() => handleOpenMenu('diseases')}
-              onMouseLeave={scheduleClose}
-            >
-              <button
-                type="button"
-                onClick={() => go({ tab: 'diseases' })}
-                className={navTriggerClass('diseases')}
-                aria-expanded={openMenu === 'diseases'}
-              >
-                <span>{strings.navDiseases}</span>
-                <ChevronDown className="w-3.5 h-3.5 opacity-80" />
-                {activeTab === 'diseases' && (
-                  <span className="absolute left-3.5 right-3.5 bottom-0 h-[2px] bg-[#D4AF37]" />
-                )}
-              </button>
-
-              {openMenu === 'diseases' && (
-                <div
-                  onMouseEnter={cancelClose}
-                  className="absolute left-0 right-0 top-full bg-white text-[#2A2018] border-b-2 border-[#D4AF37] shadow-2xl z-50"
-                >
-                  <div className="max-w-[1280px] mx-auto px-6 lg:px-8 py-6">
-                    <div className="flex items-center justify-between border-b border-[#D4AF37]/30 pb-3 mb-5">
                       <div>
-                        <span className="font-display text-xl font-semibold text-[#14452F]">
-                          Categorized Health Conditions &amp; IAYT Yoga Solutions
-                        </span>
-                        <span className="text-xs text-[#3B1E14]/65 ml-3">
-                          {DISEASES_DATA.length} active protocols · Scalable directory
-                        </span>
+                        <div className="text-xs font-bold text-[#3B1E14] pb-1.5 mb-2 border-b border-[#D4AF37]/50">
+                          {strings.femaleLabel}
+                        </div>
+                        <ul className="space-y-1">
+                          {femaleStages.map((st) => (
+                            <li key={`f-${st.id}`}>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  go({
+                                    tab: 'life-stage',
+                                    lifeStageGender: 'female',
+                                    lifeStageId: st.id,
+                                  })
+                                }
+                                className="w-full text-left text-[13px] text-[#14452F] hover:text-[#2E7D32] hover:bg-[#FAF8F2] px-2 py-1.5 rounded transition-colors cursor-pointer"
+                              >
+                                {pickText(st.shortTitle, language)}
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => go({ tab: 'diseases' })}
-                        className="text-xs font-semibold text-[#14452F] hover:text-[#2E7D32] cursor-pointer"
-                      >
-                        Browse All Conditions →
-                      </button>
-                    </div>
-                    <div className="grid grid-cols-4 gap-6 max-h-[360px] overflow-y-auto pr-1">
-                      {DISEASE_GROUPS.map((grp) => {
-                        const grpItems = DISEASES_DATA.filter((d) => d.category === grp.id);
-                        return (
-                          <div key={grp.id}>
-                            <div className="text-xs font-bold text-[#3B1E14] pb-2 mb-2 border-b border-[#D4AF37]/30">
-                              {grp.title} ({grpItems.length})
-                            </div>
-                            <ul className="space-y-1.5">
-                              {grpItems.map((d) => (
-                                <li key={d.id}>
-                                  <button
-                                    type="button"
-                                    onClick={() => go({ tab: 'diseases', diseaseId: d.id })}
-                                    className="w-full text-left text-[13px] text-[#14452F] hover:text-[#2E7D32] hover:bg-[#FAF8F2] px-2 py-1 rounded transition-colors cursor-pointer"
-                                  >
-                                    {language === 'te' ? d.teluguName : d.name}
-                                  </button>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        );
-                      })}
                     </div>
                   </div>
-                </div>
-              )}
-            </div>
-
-            {/* Types & Paths of Yoga Nested Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleOpenMenu('types')}
-              onMouseLeave={scheduleClose}
-            >
-              <button
-                type="button"
-                onClick={() => go({ tab: 'types' })}
-                className={navTriggerClass('types')}
-                aria-expanded={openMenu === 'types'}
-              >
-                <span>{strings.navTypes}</span>
-                <ChevronDown className="w-3.5 h-3.5 opacity-80" />
-                {activeTab === 'types' && (
-                  <span className="absolute left-3.5 right-3.5 bottom-0 h-[2px] bg-[#D4AF37]" />
                 )}
-              </button>
-
-              {openMenu === 'types' && (
-                <div
-                  onMouseEnter={cancelClose}
-                  className="absolute left-0 top-full w-[580px] max-w-[90vw] bg-white text-[#2A2018] border border-[#D4AF37]/70 rounded-b-md shadow-2xl grid grid-cols-12 overflow-hidden z-50"
-                >
-                  <div className="col-span-6 bg-[#FAF8F2] border-r border-[#D4AF37]/30 py-2">
-                    {YOGA_TYPE_TABS.map((cat, idx) => {
-                      const active = hoveredTypeCat === cat.id;
-                      return (
-                        <button
-                          key={cat.id}
-                          type="button"
-                          onMouseEnter={() => setHoveredTypeCat(cat.id)}
-                          onClick={() => go({ tab: 'types', typeCategory: cat.id })}
-                          className={`w-full text-left px-4 py-3 flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                            active
-                              ? 'bg-[#14452F] text-[#FAF8F2]'
-                              : 'text-[#14452F] hover:bg-[#F3EFE4]'
-                          }`}
-                        >
-                          <div className="text-sm font-semibold leading-snug">
-                            {idx + 1}. {cat.label} ({cat.count})
-                          </div>
-                          <ChevronRight className="w-4 h-4 shrink-0 opacity-75" />
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <div className="col-span-6 py-2 px-3 bg-white max-h-[320px] overflow-y-auto">
-                    <div className="px-2 py-1 text-[11px] font-semibold text-[#3B1E14]/65">
-                      Select Entry
-                    </div>
-                    <ul className="space-y-0.5">
-                      {hoveredTypeEntries.map((entry) => (
-                        <li key={entry.id}>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              go({
-                                tab: 'types',
-                                typeCategory: entry.category,
-                                typeId: entry.id,
-                              })
-                            }
-                            className="w-full text-left px-2.5 py-2 rounded text-[13px] text-[#14452F] hover:bg-[#FAF8F2] hover:text-[#2E7D32] transition-colors cursor-pointer"
-                          >
-                            <div className="font-medium">{entry.name}</div>
-                            <div className="text-[11px] text-[#3B1E14]/65 truncate">
-                              {entry.sanskritName}
-                            </div>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              )}
+              </div>
             </div>
 
-            {/* Asanas, Shatkarmas & Mudras Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleOpenMenu('practices')}
-              onMouseLeave={scheduleClose}
-            >
-              <button
-                type="button"
-                onClick={() => go({ tab: 'practices', practiceSubTab: 'mudras' })}
-                className={navTriggerClass('practices')}
-                aria-expanded={openMenu === 'practices'}
-              >
-                <span>{strings.navPractices}</span>
-                <ChevronDown className="w-3.5 h-3.5 opacity-80" />
-                {activeTab === 'practices' && (
-                  <span className="absolute left-3.5 right-3.5 bottom-0 h-[2px] bg-[#D4AF37]" />
-                )}
-              </button>
-
-              {openMenu === 'practices' && (
-                <div
-                  onMouseEnter={cancelClose}
-                  className="absolute left-0 top-full w-[300px] bg-white text-[#2A2018] border border-[#D4AF37]/70 rounded-b-md shadow-2xl py-2 z-50"
-                >
-                  {[
-                    {
-                      label: 'Standing, Sitting & Lying Asanas',
-                      sub: 'Postures & Alignment Directory',
-                      target: { tab: 'practices' as const, practiceSubTab: 'asanas' as const },
-                    },
-                    {
-                      label: '12-Step Surya Namaskara',
-                      sub: 'Solar Mantras & Beejaksharas',
-                      target: { tab: 'practices' as const, practiceSubTab: 'surya' as const },
-                    },
-                    {
-                      label: '6 Shatkarmas',
-                      sub: 'Classical Hatha Purification',
-                      target: { tab: 'practices' as const, practiceSubTab: 'shatkarmas' as const },
-                    },
-                    {
-                      label: '16 Pranayamas',
-                      sub: 'Balancing, Cooling & Warming Breath',
-                      target: { tab: 'practices' as const, practiceSubTab: 'pranayamas' as const },
-                    },
-                    {
-                      label: '21 Mudras',
-                      sub: 'Interactive Table & Cards',
-                      target: { tab: 'practices' as const, practiceSubTab: 'mudras' as const },
-                    },
-                    {
-                      label: '10 Mantras',
-                      sub: 'Guided Sacred Chants & 108 Japa',
-                      target: { tab: 'mantras' as const },
-                    },
-                  ].map((item) => (
-                    <button
-                      key={item.label}
-                      type="button"
-                      onClick={() => go(item.target)}
-                      className="w-full text-left px-4 py-2.5 hover:bg-[#FAF8F2] transition-colors cursor-pointer"
-                    >
-                      <div className="text-sm font-semibold text-[#14452F]">{item.label}</div>
-                      <div className="text-[11px] text-[#3B1E14]/65">{item.sub}</div>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Mantras & Soundscapes */}
+            {/* 8. Latest News (Far Right Item) */}
             <button
               type="button"
               onMouseEnter={() => {
                 cancelClose();
                 setOpenMenu(null);
               }}
-              onClick={() => go({ tab: 'mantras' })}
-              className={navTriggerClass('mantras')}
+              onClick={() => go({ tab: 'news' })}
+              className={navTriggerClass('news')}
             >
-              {strings.navMantras}
-              {activeTab === 'mantras' && (
-                <span className="absolute left-3.5 right-3.5 bottom-0 h-[2px] bg-[#D4AF37]" />
+              {strings.navNews}
+              {activeTab === 'news' && (
+                <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
               )}
             </button>
           </div>
@@ -838,7 +1012,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
           {/* Mobile Bar Trigger */}
           <div className="flex lg:hidden items-center justify-between w-full py-2.5">
             <span className="text-xs font-medium text-[#D4AF37] tracking-wide">
-              Explore YOGA SAMHITHA
+              {strings.mobileExploreLabel}
             </span>
             <button
               type="button"
@@ -847,7 +1021,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
               className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#D4AF37]/60 rounded text-xs font-medium text-[#FAF8F2] cursor-pointer"
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-              <span>{mobileOpen ? 'Close' : 'Menu'}</span>
+              <span>{mobileOpen ? strings.menuCloseLabel : strings.menuOpenLabel}</span>
             </button>
           </div>
         </div>
@@ -886,12 +1060,11 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                       onClick={() => go({ tab: 'syllabus', courseId: c.id })}
                       className="block w-full text-left py-1.5 text-[#D4AF37]"
                     >
-                      {c.title}
+                      {c.id === 'level-1-ypi'
+                        ? strings.level1DropdownTitle
+                        : strings.level2DropdownTitle}
                     </button>
                   ))}
-                  <div className="text-[#FAF8F2]/60 py-1">
-                    + Future Courses: Level 3 (Coming Soon)
-                  </div>
                 </div>
               )}
             </div>
@@ -912,18 +1085,20 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
               </button>
               {mobileExpanded === 'diseases' && (
                 <div className="pl-4 pb-3 space-y-3 text-xs">
-                  {DISEASE_GROUPS.map((grp) => (
-                    <div key={grp.id}>
-                      <div className="font-semibold text-[#D4AF37] mb-1">{grp.title}</div>
+                  {DISEASE_GROUP_IDS.map((grpId) => (
+                    <div key={grpId}>
+                      <div className="font-semibold text-[#D4AF37] mb-1">
+                        {pickBi(DISEASE_CATEGORY_TRANSLATIONS[grpId], grpId, language)}
+                      </div>
                       <div className="space-y-1 pl-2">
-                        {DISEASES_DATA.filter((d) => d.category === grp.id).map((d) => (
+                        {DISEASES_DATA.filter((d) => d.category === grpId).map((d) => (
                           <button
                             key={d.id}
                             type="button"
                             onClick={() => go({ tab: 'diseases', diseaseId: d.id })}
                             className="block w-full text-left py-1 text-[#FAF8F2]/85"
                           >
-                            {language === 'te' ? d.teluguName : d.name}
+                            {pickBi(DISEASE_TRANSLATIONS[d.id]?.name, d.name, language)}
                           </button>
                         ))}
                       </div>
@@ -956,7 +1131,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                       onClick={() => go({ tab: 'types', typeCategory: cat.id })}
                       className="block w-full text-left py-1 text-[#FAF8F2]/85"
                     >
-                      {idx + 1}. {cat.label} ({cat.count})
+                      {idx + 1}. {pickBi(YOGA_TYPE_TAB_TRANSLATIONS[cat.id]?.label, cat.label, language)} ({cat.count})
                     </button>
                   ))}
                 </div>
@@ -982,33 +1157,96 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
               {mobileExpanded === 'practices' && (
                 <div className="pl-4 pb-3 space-y-1.5 text-xs text-[#FAF8F2]/85">
                   <button type="button" onClick={() => go({ tab: 'practices', practiceSubTab: 'asanas' })} className="block w-full text-left py-1">
-                    Standing, Sitting &amp; Lying Asanas
+                    {strings.subTabAsanas}
                   </button>
                   <button type="button" onClick={() => go({ tab: 'practices', practiceSubTab: 'surya' })} className="block w-full text-left py-1">
-                    12-Step Surya Namaskara
+                    {strings.subTabSurya}
                   </button>
                   <button type="button" onClick={() => go({ tab: 'practices', practiceSubTab: 'shatkarmas' })} className="block w-full text-left py-1">
-                    6 Shatkarmas
+                    {strings.subTabShatkarmas}
                   </button>
                   <button type="button" onClick={() => go({ tab: 'practices', practiceSubTab: 'pranayamas' })} className="block w-full text-left py-1">
-                    16 Pranayamas
+                    {strings.subTabPranayamas}
                   </button>
                   <button type="button" onClick={() => go({ tab: 'practices', practiceSubTab: 'mudras' })} className="block w-full text-left py-1">
-                    21 Mudras
-                  </button>
-                  <button type="button" onClick={() => go({ tab: 'mantras' })} className="block w-full text-left py-1">
-                    10 Mantras
+                    {strings.subTabMudras}
                   </button>
                 </div>
               )}
             </div>
 
+            {/* Mobile Mantras */}
             <button
               type="button"
               onClick={() => go({ tab: 'mantras' })}
-              className="w-full text-left py-2.5 px-2 text-[#FAF8F2] font-medium"
+              className="w-full text-left py-2.5 px-2 text-[#FAF8F2] font-medium border-b border-[#FAF8F2]/10"
             >
               {strings.navMantras}
+            </button>
+
+            {/* Mobile Yoga by Life Stage */}
+            <div className="border-b border-[#FAF8F2]/10">
+              <button
+                type="button"
+                onClick={() =>
+                  setMobileExpanded(mobileExpanded === 'life-stage' ? null : 'life-stage')
+                }
+                className="w-full flex items-center justify-between py-2.5 px-2 text-[#FAF8F2] font-medium"
+              >
+                <span>{strings.navLifeStage}</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#D4AF37] transition-transform ${
+                    mobileExpanded === 'life-stage' ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {mobileExpanded === 'life-stage' && (
+                <div className="pl-4 pb-3 space-y-3 text-xs">
+                  <div>
+                    <div className="font-semibold text-[#D4AF37] mb-1">{strings.maleLabel}</div>
+                    <div className="space-y-1 pl-2">
+                      {maleStages.map((st) => (
+                        <button
+                          key={`mm-${st.id}`}
+                          type="button"
+                          onClick={() =>
+                            go({ tab: 'life-stage', lifeStageGender: 'male', lifeStageId: st.id })
+                          }
+                          className="block w-full text-left py-1 text-[#FAF8F2]/85"
+                        >
+                          {pickText(st.shortTitle, language)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="font-semibold text-[#D4AF37] mb-1">{strings.femaleLabel}</div>
+                    <div className="space-y-1 pl-2">
+                      {femaleStages.map((st) => (
+                        <button
+                          key={`mf-${st.id}`}
+                          type="button"
+                          onClick={() =>
+                            go({ tab: 'life-stage', lifeStageGender: 'female', lifeStageId: st.id })
+                          }
+                          className="block w-full text-left py-1 text-[#FAF8F2]/85"
+                        >
+                          {pickText(st.shortTitle, language)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Mobile Latest News */}
+            <button
+              type="button"
+              onClick={() => go({ tab: 'news' })}
+              className="w-full text-left py-2.5 px-2 text-[#FAF8F2] font-medium"
+            >
+              {strings.navNews}
             </button>
           </div>
         )}

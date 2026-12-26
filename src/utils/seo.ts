@@ -10,6 +10,8 @@ import {
   SHATKARMAS_6,
   YOUTUBE_CHANNELS,
 } from '../data/mudrasMantrasData';
+import { LifeStageGender, findLifeStage, pickText } from '../data/lifeStageData';
+import { NEWS_ARTICLES } from '../data/newsData';
 
 export const SITE_ORIGIN = 'https://yoga.wantiva.in';
 export const SITE_NAME = 'YOGA SAMHITHA';
@@ -17,7 +19,15 @@ export const CONTACT_EMAIL = 'pathimoram@gmail.com';
 export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/aistudio/Serene_Yoga_Nature_Emblem_d273e804.png`;
 
 export interface SeoRouteInput {
-  tab: 'home' | 'syllabus' | 'diseases' | 'types' | 'practices' | 'mantras';
+  tab:
+    | 'home'
+    | 'syllabus'
+    | 'diseases'
+    | 'types'
+    | 'practices'
+    | 'mantras'
+    | 'life-stage'
+    | 'news';
   courseId?: string;
   unitId?: string;
   chapterSlug?: string;
@@ -26,6 +36,9 @@ export interface SeoRouteInput {
   practiceSubTab?: 'asanas' | 'surya' | 'shatkarmas' | 'pranayamas' | 'mudras';
   practiceItemId?: string;
   mantraId?: string;
+  lifeStageGender?: LifeStageGender;
+  lifeStageId?: string;
+  newsArticleId?: string;
 }
 
 export interface RouteSeoMeta {
@@ -509,7 +522,7 @@ export function resolveRouteSeo(input: SeoRouteInput, language: LanguageCode): R
     return {
       title: `Sacred Mantras & Healing Soundscapes | ${SITE_NAME}`,
       description:
-        'Chant 10 sacred Sanskrit mantras with an interactive 108-bead Japa counter and listen to official YOGA SAMHITHA YouTube soundscapes in English and Telugu.',
+        'Chant 10 sacred Sanskrit mantras with an interactive 108-bead Japa counter and listen to official YOGA SAMHITHA YouTube soundscapes in English, Telugu, and Hindi.',
       canonicalUrl,
       ogType: 'website',
       lang: language,
@@ -518,6 +531,94 @@ export function resolveRouteSeo(input: SeoRouteInput, language: LanguageCode): R
         '@type': 'CollectionPage',
         name: 'Sacred Mantras & Healing Soundscapes',
         url: canonicalUrl,
+        publisher: baseOrganizationSchema(),
+      },
+    };
+  }
+
+  if (input.tab === 'life-stage') {
+    const stage = findLifeStage(input.lifeStageGender, input.lifeStageId);
+    if (stage) {
+      const canonicalUrl = normalizeCanonical(`/life-stage/${stage.gender}/${stage.id}`);
+      const stageTitle = pickText(stage.title, language);
+      const title = `${stageTitle} | ${SITE_NAME}`;
+      const description = truncateText(pickText(stage.summary, language));
+      return {
+        title,
+        description,
+        canonicalUrl,
+        ogType: 'article',
+        lang: language,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: stageTitle,
+          description,
+          url: canonicalUrl,
+          inLanguage: language,
+          publisher: baseOrganizationSchema(),
+        },
+      };
+    }
+
+    const canonicalUrl = normalizeCanonical('/life-stage');
+    return {
+      title: `Yoga by Life Stage — Male & Female Guides | ${SITE_NAME}`,
+      description:
+        'Explore age-based and life-stage yoga categories for Male (Kids, Youth, Adults, Middle Age, Seniors) and Female (including Pregnancy & Postnatal Yoga and Menopause).',
+      canonicalUrl,
+      ogType: 'website',
+      lang: language,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'Yoga by Life Stage',
+        url: canonicalUrl,
+        inLanguage: ['en', 'te', 'hi'],
+        publisher: baseOrganizationSchema(),
+      },
+    };
+  }
+
+  if (input.tab === 'news') {
+    const article = NEWS_ARTICLES.find((a) => a.id === input.newsArticleId);
+    if (article) {
+      const canonicalUrl = normalizeCanonical(`/news/${article.id}`);
+      const headline = pickText(article.title, language);
+      const description = truncateText(pickText(article.summary, language));
+      return {
+        title: `${headline} | ${SITE_NAME}`,
+        description,
+        canonicalUrl,
+        ogType: 'article',
+        lang: language,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'NewsArticle',
+          headline,
+          description,
+          datePublished: article.date,
+          url: canonicalUrl,
+          inLanguage: language,
+          publisher: baseOrganizationSchema(),
+        },
+      };
+    }
+
+    const canonicalUrl = normalizeCanonical('/news');
+    return {
+      title: `Latest News & Yoga Updates | ${SITE_NAME}`,
+      description:
+        'Read the latest YOGA SAMHITHA announcements, syllabus updates, life-stage additions, multilingual features, and YouTube playlist releases.',
+      canonicalUrl,
+      ogType: 'website',
+      lang: language,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'Latest News & Yoga Updates',
+        url: canonicalUrl,
+        inLanguage: ['en', 'te', 'hi'],
         publisher: baseOrganizationSchema(),
       },
     };
@@ -537,7 +638,7 @@ export function resolveRouteSeo(input: SeoRouteInput, language: LanguageCode): R
           name: SITE_NAME,
           alternateName: 'Relaxing Nature Mantra',
           url: `${SITE_ORIGIN}/`,
-          inLanguage: ['en', 'te'],
+          inLanguage: ['en', 'te', 'hi'],
           description: defaultDescription,
         },
         baseOrganizationSchema(),
@@ -571,7 +672,7 @@ export function applyRouteSeo(meta: RouteSeoMeta): void {
     'meta[property="og:locale"]',
     'property',
     'og:locale',
-    meta.lang === 'te' ? 'te_IN' : 'en_US'
+    meta.lang === 'te' ? 'te_IN' : meta.lang === 'hi' ? 'hi_IN' : 'en_US'
   );
 
   setMetaTag('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');

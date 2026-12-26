@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, BookOpen, HeartPulse, Compass, Music } from 'lucide-react';
 import { LanguageCode, UI_STRINGS } from '../data/i18n';
 import { DISEASES_DATA } from '../data/diseasesData';
+import { DISEASE_TRANSLATIONS, pickBi } from '../data/translations/contentTranslations';
 import { LOGO_FALLBACK_SRC, LOGO_SRC, NavigationTarget } from './Header';
 import { SafeImage } from './SafeImage';
 
@@ -10,114 +11,63 @@ interface HomeViewProps {
   onNavigate: (target: NavigationTarget) => void;
 }
 
-const PANCHAKOSHA_LAYERS = [
-  {
-    id: 'annamaya',
-    name: 'Annamaya Kosha',
-    subtitle: 'Physical Food Sheath',
-    sanskrit: 'अन्नमय कोश',
-    description:
-      'The tangible anatomical body nourished by food, movement, rest, and nature. Harmonized through Sukshma Vyayama, classical asanas, Surya Namaskara, and wholesome sattvic Pathya nutrition.',
-    keyPractices: 'Asanas · Surya Namaskara · Mitahara Diet · Restorative Sleep',
-  },
-  {
-    id: 'pranamaya',
-    name: 'Pranamaya Kosha',
-    subtitle: 'Vital Breath & Energy Sheath',
-    sanskrit: 'प्राणमय कोश',
-    description:
-      'The subtle physiological field governing respiration, circulation, temperature, and autonomic balance. Regulated smoothly via Nadi Shodhana, Bhramari, Ujjayi, and gentle 1:2 exhale ratios.',
-    keyPractices: 'Pranayama · Kriyas · Tri Bandhas · Hasta Mudras',
-  },
-  {
-    id: 'manomaya',
-    name: 'Manomaya Kosha',
-    subtitle: 'Sensory & Emotional Mind Sheath',
-    sanskrit: 'मनोमय कोश',
-    description:
-      'The realm of perception, feeling, habitual reaction, and emotional turbulence. Calmed through Pratyahara, Dharana, Mantra Japa, Bhramari resonance, and guided 5-stage Yoga Nidra.',
-    keyPractices: 'Dhyana · Yoga Nidra · Mantra Chanting · Chitta Prasadanam',
-  },
-  {
-    id: 'vijnanamaya',
-    name: 'Vijnanamaya Kosha',
-    subtitle: 'Discerning Intellect & Wisdom Sheath',
-    sanskrit: 'विज्ञानमय कोश',
-    description:
-      'Higher insight capable of distinguishing transient craving from lasting wellbeing. Cultivated via Svadhyaya (scriptural study), Karma Yoga, ethical reflection, and healthy lifestyle choices.',
-    keyPractices: 'Svadhyaya · Viveka · Self-Observation · Ethical Living',
-  },
-  {
-    id: 'anandamaya',
-    name: 'Anandamaya Kosha',
-    subtitle: 'Bliss & Unruffled Equanimity Sheath',
-    sanskrit: 'आनन्दमय कोश',
-    description:
-      'The innermost quiet reservoir of peace, gratitude, and effortless connection beyond analytical noise. Touched in deep stillness, selfless love, and serene communion with nature.',
-    keyPractices: 'Silent Witnessing · Bhakti · Karma Yoga · Nature Stillness',
-  },
-];
-
 export function HomeView({ language, onNavigate }: HomeViewProps) {
   const strings = UI_STRINGS[language];
-  const [activeKoshaId, setActiveKoshaId] = useState(PANCHAKOSHA_LAYERS[0].id);
-  const activeKosha =
-    PANCHAKOSHA_LAYERS.find((k) => k.id === activeKoshaId) ?? PANCHAKOSHA_LAYERS[0];
+  const layers = strings.panchakosha;
+  const [activeKoshaId, setActiveKoshaId] = useState(layers[0].id);
+  const activeKosha = layers.find((k) => k.id === activeKoshaId) ?? layers[0];
 
   const encyclopediaMetrics = [
     {
-      value: '2 Courses',
-      label: 'Structured Syllabi (YPI & YWI)',
+      value: strings.metric1Value,
+      label: strings.metric1Label,
       target: { tab: 'syllabus' as const },
     },
     {
-      value: '16 Protocols',
-      label: 'IAYT Disease Management Guides',
+      value: strings.metric2Value,
+      label: strings.metric2Label,
       target: { tab: 'diseases' as const },
     },
     {
-      value: '20 Traditions',
-      label: 'Paths, Styles, Goals & Classics',
+      value: strings.metric3Value,
+      label: strings.metric3Label,
       target: { tab: 'types' as const },
     },
     {
-      value: '21 + 10',
-      label: 'Hasta Mudras & Sacred Mantras',
+      value: strings.metric4Value,
+      label: strings.metric4Label,
       target: { tab: 'practices' as const, practiceSubTab: 'mudras' as const },
     },
   ];
 
   const pillars = [
     {
-      title: 'Classical Syllabus Archive',
-      kicker: 'Level 1 (YPI) · Level 2 (YWI / IAYT)',
-      description:
-        'Explore a complete Section → Unit → Chapter → Topic curriculum uniting Patanjali Yoga Sutras, Hatha texts, Shatkarmas, Bandhas, and the 12-Step Model Lesson Plan.',
+      title: strings.pillar1Title,
+      kicker: strings.pillar1Kicker,
+      description: strings.pillar1Desc,
       image: '/src/assets/images/syllabus_manuscript_study_1798257671053.jpg',
-      alt: 'Palm-leaf Sanskrit manuscript with brass diya and rudraksha mala',
-      cta: 'Browse Syllabus',
+      alt: strings.pillar1Title,
+      cta: strings.pillar1Cta,
       target: { tab: 'syllabus' as const, courseId: 'level-1-ypi' },
       icon: BookOpen,
     },
     {
-      title: '16 IAYT Health Protocols',
-      kicker: 'Metabolic · Cardiac · Spine · Mind',
-      description:
-        'Condition-wise yoga therapy guides featuring step-by-step safe asanas, pranayama, 5-layer Panchakosha management, Pathya/Apathya diet tables, and clinical outcomes.',
+      title: strings.pillar2Title,
+      kicker: strings.pillar2Kicker,
+      description: strings.pillar2Desc,
       image: '/src/assets/images/therapy_pranayama_nature_1798257672469.jpg',
-      alt: 'Calm restorative pranayama beside a sunlit lotus pond',
-      cta: 'View All 16 Conditions',
+      alt: strings.pillar2Title,
+      cta: strings.pillar2Cta,
       target: { tab: 'diseases' as const },
       icon: HeartPulse,
     },
     {
-      title: 'Mudras, Mantras & Sound',
-      kicker: '21 Hasta Mudras · 10 Sacred Mantras',
-      description:
-        'Interactive mudra encyclopedia, guided 108-bead mantra Japa counter, and official YOGA SAMHITHA YouTube healing soundscapes and guided lessons in English and Telugu.',
+      title: strings.pillar3Title,
+      kicker: strings.pillar3Kicker,
+      description: strings.pillar3Desc,
       image: '/src/assets/images/mudras_mantra_meditation_1798257673938.jpg',
-      alt: 'Hands resting in Gyan Chin Mudra with singing bowl',
-      cta: 'Open Mudras & Mantras',
+      alt: strings.pillar3Title,
+      cta: strings.pillar3Cta,
       target: { tab: 'mantras' as const },
       icon: Music,
     },
@@ -131,9 +81,9 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
           <div className="lg:col-span-7 relative min-h-[280px] lg:min-h-full">
             <SafeImage
               src="/src/assets/images/hero_sunrise_sadhana_1798257672092.jpg"
-              alt="Serene yoga practitioner meditating at sunrise inside a forest ashram pavilion"
+              alt={strings.heroHeadline}
               className="w-full h-full object-cover"
-              fallbackTitle="YOGA SAMHITHA"
+              fallbackTitle={strings.brandTitle}
             />
             <div
               className="absolute inset-0 bg-gradient-to-r from-[#0E3121]/75 via-[#0E3121]/30 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#14452F]"
@@ -147,7 +97,7 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
                 <SafeImage
                   src={LOGO_SRC}
                   fallbackSrc={LOGO_FALLBACK_SRC}
-                  alt="YOGA SAMHITHA Emblem"
+                  alt={strings.brandTitle}
                   className="w-full h-full object-cover"
                   fallbackTitle="YS"
                 />
@@ -207,10 +157,10 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[#D4AF37]/40 mb-8">
           <div>
             <p className="text-xs text-[#3B1E14]/65 tracking-wide mb-1">
-              Structured Educational Archive
+              {strings.homeArchiveEyebrow}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
-              Core Pillars of Yoga Samhitha
+              {strings.homeCorePillarsTitle}
             </h2>
           </div>
           <button
@@ -219,7 +169,7 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
             className="inline-flex items-center gap-1.5 text-sm font-medium text-[#14452F] hover:text-[#2E7D32] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Compass className="w-4 h-4 text-[#D4AF37]" />
-            <span>Compare 20 Yoga Paths &amp; Styles</span>
+            <span>{strings.homeComparePathsCta}</span>
           </button>
         </div>
 
@@ -263,19 +213,19 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
       <section className="bg-[#F3EFE4] border border-[#D4AF37]/40 rounded-md p-6 sm:p-10">
         <div className="max-w-2xl mb-7">
           <p className="text-xs text-[#3B1E14]/70 mb-1">
-            Taittiriya Upanishad · Foundation of IAYT Therapy
+            {strings.homePanchakoshaEyebrow}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
-            The Panchakosha Five-Sheath Model
+            {strings.homePanchakoshaTitle}
           </h2>
           <p className="text-sm text-[#2A2018]/80 mt-2 leading-relaxed">
-            Every therapy protocol in Yoga Samhitha addresses all five concentric layers of human wellbeing simultaneously rather than isolating physical symptoms.
+            {strings.homePanchakoshaDesc}
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 divide-y divide-[#D4AF37]/35 border-y border-[#D4AF37]/35">
-            {PANCHAKOSHA_LAYERS.map((layer, index) => {
+            {layers.map((layer, index) => {
               const isSelected = layer.id === activeKoshaId;
               return (
                 <button
@@ -324,7 +274,7 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
             </p>
             <div className="mt-6 pt-4 border-t border-[#D4AF37]/30">
               <div className="text-xs font-semibold text-[#3B1E14] mb-1.5">
-                Primary Yogic Modalities
+                {strings.homePrimaryModalities}
               </div>
               <p className="text-sm text-[#14452F] font-medium">
                 {activeKosha.keyPractices}
@@ -338,9 +288,9 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
       <section>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[#D4AF37]/40 mb-6">
           <div>
-            <p className="text-xs text-[#3B1E14]/65 mb-1">Direct Therapeutic Index</p>
+            <p className="text-xs text-[#3B1E14]/65 mb-1">{strings.homeDirectTherapyEyebrow}</p>
             <h2 className="font-display text-3xl font-semibold text-[#14452F]">
-              16 Health Conditions &amp; Yoga Therapy
+              {strings.homeDirectTherapyTitle}
             </h2>
           </div>
           <button
@@ -348,7 +298,7 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
             onClick={() => onNavigate({ tab: 'diseases' })}
             className="text-sm font-medium text-[#14452F] hover:text-[#2E7D32] cursor-pointer"
           >
-            Open Full Therapy Reader →
+            {strings.homeOpenTherapyReader}
           </button>
         </div>
 
@@ -365,7 +315,7 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
                   {String(d.index).padStart(2, '0')}
                 </span>
                 <span className="text-sm font-medium text-[#14452F] group-hover:text-[#2E7D32]">
-                  {language === 'te' ? d.teluguName : d.name}
+                  {pickBi(DISEASE_TRANSLATIONS[d.id]?.name, d.name, language)}
                 </span>
               </div>
               <ArrowRight className="w-3.5 h-3.5 text-[#D4AF37] shrink-0 opacity-60 group-hover:opacity-100" />
