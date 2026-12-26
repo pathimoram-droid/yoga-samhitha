@@ -17,6 +17,7 @@ import {
 } from './components/AsanasShatkarmasMudrasView';
 import { MantrasMediaView } from './components/MantrasMediaView';
 import { YogaTypeCategory } from './data/excelYogaTypesData';
+import { applyRouteSeo, resolveRouteSeo } from './utils/seo';
 
 const VALID_PRACTICE_TABS: PracticeSubTab[] = [
   'asanas',
@@ -33,7 +34,11 @@ const VALID_TYPE_CATEGORIES: YogaTypeCategory[] = [
   'traditional',
 ];
 
-function parseInitialPath(): NavigationTarget {
+interface ParsedRoute extends NavigationTarget {
+  practiceItemId?: string;
+}
+
+function parseInitialPath(): ParsedRoute {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   const parts = path.split('/').filter(Boolean);
 
@@ -59,19 +64,22 @@ function parseInitialPath(): NavigationTarget {
   }
   if (parts[0] === 'practices') {
     const sub = parts[1] as PracticeSubTab | undefined;
+    const validSub = sub && VALID_PRACTICE_TABS.includes(sub) ? sub : undefined;
     return {
       tab: 'practices',
-      practiceSubTab: sub && VALID_PRACTICE_TABS.includes(sub) ? sub : undefined,
+      practiceSubTab: validSub,
+      mudraId: validSub === 'mudras' ? parts[2] : undefined,
+      practiceItemId: validSub ? parts[2] : undefined,
     };
   }
   if (parts[0] === 'mantras') {
-    return { tab: 'mantras' };
+    return { tab: 'mantras', mantraId: parts[1] };
   }
 
   return { tab: 'home' };
 }
 
-function buildRoutePath(target: NavigationTarget): string {
+function buildRoutePath(target: ParsedRoute): string {
   switch (target.tab) {
     case 'syllabus': {
       const segs = ['syllabus'];
@@ -86,10 +94,18 @@ function buildRoutePath(target: NavigationTarget): string {
       return target.diseaseId ? `/diseases/${target.diseaseId}` : '/diseases';
     case 'types':
       return target.typeCategory ? `/types/${target.typeCategory}` : '/types';
-    case 'practices':
-      return target.practiceSubTab ? `/practices/${target.practiceSubTab}` : '/practices';
+    case 'practices': {
+      if (!target.practiceSubTab) return '/practices';
+      if (target.practiceItemId) {
+        return `/practices/${target.practiceSubTab}/${target.practiceItemId}`;
+      }
+      if (target.practiceSubTab === 'mudras' && target.mudraId) {
+        return `/practices/mudras/${target.mudraId}`;
+      }
+      return `/practices/${target.practiceSubTab}`;
+    }
     case 'mantras':
-      return '/mantras';
+      return target.mantraId ? `/mantras/${target.mantraId}` : '/mantras';
     default:
       return '/';
   }
@@ -113,6 +129,9 @@ export default function App() {
   const [practiceSubTab, setPracticeSubTab] = useState<PracticeSubTab | undefined>(
     initial.practiceSubTab
   );
+  const [practiceItemId, setPracticeItemId] = useState<string | undefined>(
+    initial.practiceItemId
+  );
   const [mudraId, setMudraId] = useState<string | undefined>(initial.mudraId);
   const [mantraId, setMantraId] = useState<string | undefined>(initial.mantraId);
 
@@ -126,10 +145,43 @@ export default function App() {
       setDiseaseId(next.diseaseId);
       setTypeCategory(next.typeCategory);
       setPracticeSubTab(next.practiceSubTab);
+      setPracticeItemId(next.practiceItemId);
+      setMudraId(next.mudraId);
+      setMantraId(next.mantraId);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  useEffect(() => {
+    const meta = resolveRouteSeo(
+      {
+        tab: activeTab,
+        courseId,
+        unitId,
+        chapterSlug,
+        diseaseId,
+        typeCategory,
+        practiceSubTab,
+        practiceItemId: practiceItemId || (practiceSubTab === 'mudras' ? mudraId : undefined),
+        mantraId,
+      },
+      language
+    );
+    applyRouteSeo(meta);
+  }, [
+    activeTab,
+    courseId,
+    unitId,
+    chapterSlug,
+    diseaseId,
+    typeCategory,
+    practiceSubTab,
+    practiceItemId,
+    mudraId,
+    mantraId,
+    language,
+  ]);
 
   const handleNavigate = (target: NavigationTarget) => {
     setActiveTab(target.tab);
@@ -148,11 +200,19 @@ export default function App() {
     if (target.typeId !== undefined) setTypeId(target.typeId);
     if (target.practiceSubTab !== undefined || target.tab === 'practices') {
       setPracticeSubTab(target.practiceSubTab);
+      setPracticeItemId(target.mudraId);
     }
-    if (target.mudraId !== undefined) setMudraId(target.mudraId);
-    if (target.mantraId !== undefined) setMantraId(target.mantraId);
+    if (target.mudraId !== undefined || target.tab === 'practices') {
+      setMudraId(target.mudraId);
+    }
+    if (target.mantraId !== undefined || target.tab === 'mantras') {
+      setMantraId(target.mantraId);
+    }
 
-    const nextPath = buildRoutePath(target);
+    const nextPath = buildRoutePath({
+      ...target,
+      practiceItemId: target.mudraId,
+    });
     if (window.location.pathname !== nextPath) {
       window.history.pushState({}, '', nextPath);
     }
@@ -175,6 +235,24 @@ export default function App() {
       unitId: nextUnitId,
       chapterSlug: nextChapterSlug,
     });
+    if (window.location.pathname !== nextPath) {
+      window.history.replaceState({}, '', nextPath);
+    }
+  };
+
+  const handleSelectPracticeSubTab = (nextSubTab: PracticeSubTab) => {
+    setPracticeSubTab(nextSubTab);
+    setPracticeItemId(undefined);
+    if (nextSubTab !== 'mudras') setMudraId(undefined);
+    const nextPath = buildRoutePath({ tab: 'practices', practiceSubTab: nextSubTab });
+    if (window.location.pathname !== nextPath) {
+      window.history.replaceState({}, '', nextPath);
+    }
+  };
+
+  const handleSelectMantra = (nextMantraId: string) => {
+    setMantraId(nextMantraId);
+    const nextPath = buildRoutePath({ tab: 'mantras', mantraId: nextMantraId });
     if (window.location.pathname !== nextPath) {
       window.history.replaceState({}, '', nextPath);
     }
@@ -222,11 +300,17 @@ export default function App() {
             language={language}
             initialSubTab={practiceSubTab}
             initialMudraId={mudraId}
+            initialItemId={practiceItemId}
+            onSelectSubTab={handleSelectPracticeSubTab}
           />
         )}
 
         {activeTab === 'mantras' && (
-          <MantrasMediaView language={language} initialMantraId={mantraId} />
+          <MantrasMediaView
+            language={language}
+            initialMantraId={mantraId}
+            onSelectMantra={handleSelectMantra}
+          />
         )}
       </main>
 

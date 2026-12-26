@@ -15,12 +15,16 @@ interface AsanasShatkarmasMudrasViewProps {
   language: LanguageCode;
   initialSubTab?: PracticeSubTab;
   initialMudraId?: string;
+  initialItemId?: string;
+  onSelectSubTab?: (subTab: PracticeSubTab) => void;
 }
 
 export function AsanasShatkarmasMudrasView({
   language,
   initialSubTab,
   initialMudraId,
+  initialItemId,
+  onSelectSubTab,
 }: AsanasShatkarmasMudrasViewProps) {
   const strings = UI_STRINGS[language];
   const [subTab, setSubTab] = useState<PracticeSubTab>(initialSubTab || 'mudras');
@@ -43,6 +47,18 @@ export function AsanasShatkarmasMudrasView({
       }
     }
   }, [initialMudraId]);
+
+  useEffect(() => {
+    if (!initialItemId) return;
+    if (subTab === 'asanas') setAsanaGroup('All');
+    const timer = window.setTimeout(() => {
+      document.getElementById(`practice-item-${initialItemId}`)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [initialItemId, subTab]);
 
   const filteredMudras = useMemo(() => {
     const q = mudraQuery.trim().toLowerCase();
@@ -89,7 +105,10 @@ export function AsanasShatkarmasMudrasView({
               <button
                 key={t.id}
                 type="button"
-                onClick={() => setSubTab(t.id)}
+                onClick={() => {
+                  setSubTab(t.id);
+                  onSelectSubTab?.(t.id);
+                }}
                 className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'bg-[#14452F] text-[#FAF8F2] border-[#14452F]'
@@ -192,7 +211,10 @@ export function AsanasShatkarmasMudrasView({
               {filteredMudras.map((m) => (
                 <article
                   key={m.id}
-                  className="bg-white border border-[#D4AF37]/40 rounded-md p-5 flex flex-col gap-3"
+                  id={`practice-item-${m.id}`}
+                  className={`bg-white border rounded-md p-5 flex flex-col gap-3 ${
+                    initialItemId === m.id ? 'border-[#14452F] ring-2 ring-[#D4AF37]/60' : 'border-[#D4AF37]/40'
+                  }`}
                 >
                   <div className="border-b border-[#D4AF37]/25 pb-2.5">
                     <div className="text-xs text-[#3B1E14]/65 flex items-center justify-between">
@@ -276,7 +298,13 @@ export function AsanasShatkarmasMudrasView({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {filteredAsanas.map((a) => (
-              <article key={a.id} className="bg-white border border-[#D4AF37]/40 rounded-md p-6 space-y-3">
+              <article
+                key={a.id}
+                id={`practice-item-${a.id}`}
+                className={`bg-white border rounded-md p-6 space-y-3 ${
+                  initialItemId === a.id ? 'border-[#14452F] ring-2 ring-[#D4AF37]/60' : 'border-[#D4AF37]/40'
+                }`}
+              >
                 <div className="flex items-baseline justify-between gap-3 border-b border-[#D4AF37]/25 pb-2.5">
                   <div>
                     <div className="text-xs text-[#3B1E14]/65">{a.group} · {a.sanskritName}</div>
@@ -345,7 +373,13 @@ export function AsanasShatkarmasMudrasView({
       {subTab === 'shatkarmas' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {SHATKARMAS_6.map((s) => (
-            <article key={s.id} className="bg-white border border-[#D4AF37]/40 rounded-md p-6 space-y-3">
+            <article
+              key={s.id}
+              id={`practice-item-${s.id}`}
+              className={`bg-white border rounded-md p-6 space-y-3 ${
+                initialItemId === s.id ? 'border-[#14452F] ring-2 ring-[#D4AF37]/60' : 'border-[#D4AF37]/40'
+              }`}
+            >
               <div className="border-b border-[#D4AF37]/25 pb-2.5">
                 <div className="text-xs text-[#3B1E14]/65">
                   <span className="font-mono tabular-nums mr-1.5">0{s.index}</span>
@@ -369,7 +403,13 @@ export function AsanasShatkarmasMudrasView({
       {subTab === 'pranayamas' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {PRANAYAMAS_16.map((p) => (
-            <article key={p.id} className="bg-white border border-[#D4AF37]/40 rounded-md p-6 space-y-3">
+            <article
+              key={p.id}
+              id={`practice-item-${p.id}`}
+              className={`bg-white border rounded-md p-6 space-y-3 ${
+                initialItemId === p.id ? 'border-[#14452F] ring-2 ring-[#D4AF37]/60' : 'border-[#D4AF37]/40'
+              }`}
+            >
               <div className="border-b border-[#D4AF37]/25 pb-2.5 flex items-baseline justify-between gap-3">
                 <div>
                   <div className="text-xs text-[#3B1E14]/65">

@@ -3,6 +3,13 @@ import path from 'node:path';
 import { SYLLABUS_COURSES } from '../src/data/syllabusData';
 import { DISEASES_DATA } from '../src/data/diseasesData';
 import { YOGA_TYPE_TABS } from '../src/data/excelYogaTypesData';
+import {
+  ASANA_CATALOG,
+  HASTA_MUDRAS_21,
+  PRANAYAMAS_16,
+  SACRED_MANTRAS_10,
+  SHATKARMAS_6,
+} from '../src/data/mudrasMantrasData';
 
 const SITE_ORIGIN = 'https://yoga.wantiva.in';
 const TODAY = new Date().toISOString().split('T')[0];
@@ -27,7 +34,8 @@ function buildSitemapEntries(): SitemapEntry[] {
   const seen = new Set<string>();
 
   const add = (routePath: string, changefreq: 'weekly' | 'monthly', priority: string) => {
-    const loc = `${SITE_ORIGIN}${routePath}`;
+    const normalizedPath = routePath === '/' ? '/' : routePath.replace(/\/+$/, '');
+    const loc = `${SITE_ORIGIN}${normalizedPath}`;
     if (seen.has(loc)) return;
     seen.add(loc);
     entries.push({ loc, changefreq, priority });
@@ -39,14 +47,14 @@ function buildSitemapEntries(): SitemapEntry[] {
   add('/diseases', 'weekly', '0.9');
   add('/types', 'monthly', '0.8');
   add('/practices', 'monthly', '0.8');
-  add('/practices/asanas', 'monthly', '0.7');
-  add('/practices/surya', 'monthly', '0.7');
-  add('/practices/shatkarmas', 'monthly', '0.7');
-  add('/practices/pranayamas', 'monthly', '0.7');
-  add('/practices/mudras', 'monthly', '0.7');
-  add('/mantras', 'monthly', '0.8');
+  add('/practices/asanas', 'monthly', '0.8');
+  add('/practices/surya', 'monthly', '0.75');
+  add('/practices/shatkarmas', 'monthly', '0.75');
+  add('/practices/pranayamas', 'monthly', '0.8');
+  add('/practices/mudras', 'monthly', '0.8');
+  add('/mantras', 'weekly', '0.85');
 
-  // All Syllabus Courses -> Units -> Chapters
+  // All Syllabus Courses -> Units -> Chapters (auto-expands as new units/chapters are added)
   for (const course of SYLLABUS_COURSES) {
     add(`/syllabus/${course.id}`, 'weekly', '0.85');
     for (const section of course.sections) {
@@ -60,7 +68,7 @@ function buildSitemapEntries(): SitemapEntry[] {
     }
   }
 
-  // All Disease & Solution routes
+  // All Disease & Solution routes (auto-expands as new protocols are added)
   for (const disease of DISEASES_DATA) {
     add(`/diseases/${disease.id}`, 'monthly', '0.75');
   }
@@ -68,6 +76,25 @@ function buildSitemapEntries(): SitemapEntry[] {
   // Yoga Types categories
   for (const tab of YOGA_TYPE_TABS) {
     add(`/types/${tab.id}`, 'monthly', '0.7');
+  }
+
+  // Individual Asanas, Shatkarmas, Pranayamas & Mudras
+  for (const asana of ASANA_CATALOG) {
+    add(`/practices/asanas/${asana.id}`, 'monthly', '0.65');
+  }
+  for (const shatkarma of SHATKARMAS_6) {
+    add(`/practices/shatkarmas/${shatkarma.id}`, 'monthly', '0.65');
+  }
+  for (const pranayama of PRANAYAMAS_16) {
+    add(`/practices/pranayamas/${pranayama.id}`, 'monthly', '0.65');
+  }
+  for (const mudra of HASTA_MUDRAS_21) {
+    add(`/practices/mudras/${mudra.id}`, 'monthly', '0.65');
+  }
+
+  // Individual Sacred Mantras
+  for (const mantra of SACRED_MANTRAS_10) {
+    add(`/mantras/${mantra.id}`, 'monthly', '0.7');
   }
 
   return entries;

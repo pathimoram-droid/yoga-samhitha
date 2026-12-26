@@ -103,7 +103,7 @@ export function Footer({ language, onNavigate }: FooterProps) {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#FAF8F2]/65">
           <span>YOGA SAMHITHA · Yoga • Meditation • Pranayama • Mantra • Nature</span>
-          <span>Purely Educational Encyclopedia · © {new Date().getFullYear()}</span>
+          <span>© {new Date().getFullYear()} YOGA SAMHITHA · Purely Educational Encyclopedia</span>
         </div>
       </div>
     </footer>

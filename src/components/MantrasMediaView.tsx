@@ -11,9 +11,14 @@ import { LanguageCode, UI_STRINGS } from '../data/i18n';
 interface MantrasMediaViewProps {
   language: LanguageCode;
   initialMantraId?: string;
+  onSelectMantra?: (mantraId: string) => void;
 }
 
-export function MantrasMediaView({ language, initialMantraId }: MantrasMediaViewProps) {
+export function MantrasMediaView({
+  language,
+  initialMantraId,
+  onSelectMantra,
+}: MantrasMediaViewProps) {
   const strings = UI_STRINGS[language];
   const channel = YOUTUBE_CHANNELS[language];
   const soundscapes = HEALING_SOUNDSCAPES_BY_LANG[language];
@@ -95,6 +100,7 @@ export function MantrasMediaView({ language, initialMantraId }: MantrasMediaView
                 onClick={() => {
                   setSelectedMantraId(m.id);
                   setJapaCount(0);
+                  onSelectMantra?.(m.id);
                 }}
                 className={`w-full text-left px-4 py-3 transition-colors flex items-baseline gap-2.5 cursor-pointer ${
                   isSelected
