@@ -1,8 +1,14 @@
+import { LEVEL_1_UNIT_1, LEVEL_1_UNIT_2 } from './level1Units1And2';
+import { LEVEL_1_UNIT_3 } from './level1Unit3';
+import { LEVEL_1_UNIT_4 } from './level1Unit4';
+import { LEVEL_1_UNIT_5 } from './level1Unit5';
+
 export interface SyllabusTopic {
   id: string;
   title: string;
   sanskritTerm?: string;
   duration: string;
+  isPlaceholder?: boolean;
   meaningTheory: string;
   stepByStepPractice: string[];
   benefits: string[];
@@ -12,6 +18,7 @@ export interface SyllabusTopic {
 
 export interface SyllabusChapter {
   id: string;
+  slug?: string;
   chapterCode: string;
   title: string;
   topics: SyllabusTopic[];
@@ -21,6 +28,7 @@ export interface SyllabusUnit {
   id: string;
   unitCode: string;
   title: string;
+  overview?: string;
   chapters: SyllabusChapter[];
 }
 
@@ -75,135 +83,8 @@ export const SYLLABUS_COURSES: SyllabusCourse[] = [
         id: 'l1-sec-1',
         sectionCode: 'Section 1',
         title: 'Yoga Philosophy & Classical Texts',
-        subtitle: 'Origins, definitions, foundational sutras, and holistic human constitution',
-        units: [
-          {
-            id: 'l1-s1-u1',
-            unitCode: 'Unit 1.1',
-            title: 'Foundations & Classical Definitions',
-            chapters: [
-              {
-                id: 'l1-s1-u1-c1',
-                chapterCode: 'Chapter 1',
-                title: 'Etymology, History & Streams of Yoga',
-                topics: [
-                  {
-                    id: 'l1-topic-etymology',
-                    title: 'Etymology of Yoga ("Yuj") & Key Classical Definitions',
-                    sanskritTerm: 'युज् — Yuj (Union / Samadhi)',
-                    duration: '45 min study',
-                    meaningTheory:
-                      'The word Yoga derives from the Sanskrit verbal root "Yuj", which traditionally carries three classical senses: Yujyate anena (that which unites individual awareness with universal consciousness), Yuj Samadhau (mental absorption and stillness), and Yuj Sanyamane (self-discipline and harmony). In classical scriptures, Maharshi Patanjali defines Yoga as "Yogash Chitta Vritti Nirodhah" (YS 1.2) — cessation of fluctuations in the mind-field. The Bhagavad Gita offers two practical definitions: "Samatvam Yoga Uchyate" (equanimity in success and failure, BG 2.48) and "Yogah Karmasu Kaushalam" (skill and detached excellence in action, BG 2.50).',
-                    stepByStepPractice: [
-                      'Sit upright in Sukhasana or Siddhasana with spine elongated and shoulders relaxed.',
-                      'Recite the Sanskrit definitions slowly aloud three times, pausing to feel their inner meaning.',
-                      'Reflect silently for 5 minutes on areas of daily life requiring greater equanimity (Samatva).',
-                      'Maintain a quiet journal entry linking one personal action to selfless skillfulness (Karmasu Kaushalam).',
-                    ],
-                    benefits: [
-                      'Establishes authentic philosophical grounding beyond purely physical exercise.',
-                      'Cultivates inner balance, clarity of purpose, and ethical awareness.',
-                      'Prepares the student to integrate breath, posture, and conduct harmoniously.',
-                    ],
-                    precautions: [
-                      'Avoid treating classical Sanskrit verses as dry memorization; pair study with steady observation of the mind.',
-                      'Respect diverse philosophical lineages (Samkhya, Vedanta, Hatha) without sectarian bias.',
-                    ],
-                    references: 'Patanjali Yoga Sutras 1.2–1.4; Bhagavad Gita 2.48, 2.50, 6.23; Katha Upanishad 2.3.11',
-                  },
-                  {
-                    id: 'l1-topic-ashtanga',
-                    title: 'Ashtanga Yoga — The Eight Limbs of Patanjali',
-                    sanskritTerm: 'अष्टाङ्ग योग (Yama to Samadhi)',
-                    duration: '60 min study',
-                    meaningTheory:
-                      'Outlined in Sadhana Pada (YS 2.29), Ashtanga Yoga presents a systematic eight-limbed progression for purifying conduct, body, breath, senses, and awareness. The five external limbs (Bahiranga) are Yama (social ethics: Ahimsa, Satya, Asteya, Brahmacharya, Aparigraha), Niyama (personal observances: Shaucha, Santosha, Tapas, Svadhyaya, Ishvara Pranidhana), Asana (steady, comfortable seat), Pranayama (vital energy regulation), and Pratyahara (sensory withdrawal). The three internal limbs (Antaranga / Samyama) are Dharana (focused concentration), Dhyana (unbroken meditative flow), and Samadhi (absorptive union).',
-                    stepByStepPractice: [
-                      'Choose one Yama (e.g., Ahimsa) and one Niyama (e.g., Santosha) to practice consciously each week.',
-                      'Establish a daily 20-minute seated Asana practice prioritizing "Sthira Sukham Asanam" (steadiness with ease).',
-                      'Transition smoothly into 5–10 minutes of rhythmic Nadi Shodhana Pranayama.',
-                      'Allow awareness to withdraw gently inward (Pratyahara) and rest on one steady anchor such as the breath tip (Dharana).',
-                    ],
-                    benefits: [
-                      'Builds complete ethical, physiological, emotional, and contemplative maturity.',
-                      'Transforms posture practice from gymnastics into sustainable mind-body discipline.',
-                      'Gradually reduces habitual anxiety and reactive stress patterns.',
-                    ],
-                    precautions: [
-                      'Do not skip Yama and Niyama foundations while rushing into advanced physical poses or breath holds.',
-                      'Approach Tapas (discipline) without self-punishment or violent strain.',
-                    ],
-                    references: 'Patanjali Yoga Sutras 2.28–2.55 & 3.1–3.8',
-                  },
-                ],
-              },
-              {
-                id: 'l1-s1-u1-c2',
-                chapterCode: 'Chapter 2',
-                title: 'Panchakosha & Upanishadic Model',
-                topics: [
-                  {
-                    id: 'l1-topic-panchakosha',
-                    title: 'Taittiriya Upanishad & the Five Sheaths (Panchakosha)',
-                    sanskritTerm: 'पञ्चकोश (Annamaya to Anandamaya)',
-                    duration: '50 min study',
-                    meaningTheory:
-                      'Derived from the Brahmananda Valli of the Taittiriya Upanishad, the Panchakosha framework describes human existence as five interconnected concentric sheaths surrounding pure awareness (Atman). These are: Annamaya Kosha (physical food sheath), Pranamaya Kosha (vital energy and breath sheath), Manomaya Kosha (sensory-emotional mind sheath), Vijnanamaya Kosha (discerning intellect and intuition sheath), and Anandamaya Kosha (bliss and effortless harmony sheath). This model forms the cornerstone of Integrated Approach of Yoga Therapy (IAYT).',
-                    stepByStepPractice: [
-                      'Annamaya check: Perform gentle stretching and review sattvic meal hydration habits.',
-                      'Pranamaya check: Observe the warmth and smoothness of nasal inhalation and exhalation.',
-                      'Manomaya check: Notice prevailing emotions without judging or suppressing them.',
-                      'Vijnanamaya & Anandamaya check: Rest in silent witness awareness listening to natural ambient sound.',
-                    ],
-                    benefits: [
-                      'Explains why stress-driven disorders require breath, emotion, and lifestyle care rather than posture alone.',
-                      'Offers a practical self-assessment template for every yoga session.',
-                    ],
-                    precautions: [
-                      'Avoid treating the sheaths as isolated compartments; shifts in breath immediately influence emotion and muscle tone.',
-                    ],
-                    references: 'Taittiriya Upanishad, Brahmananda Valli (2.1–2.5)',
-                  },
-                ],
-              },
-            ],
-          },
-          {
-            id: 'l1-s1-u2',
-            unitCode: 'Unit 1.2',
-            title: 'Classical Hatha & Bhakti Texts',
-            chapters: [
-              {
-                id: 'l1-s1-u2-c1',
-                chapterCode: 'Chapter 1',
-                title: 'Bhagavad Gita & Hatha Yoga Pradipika Overview',
-                topics: [
-                  {
-                    id: 'l1-topic-hyp',
-                    title: 'Hatha Yoga Pradipika & Gheranda Samhita Essentials',
-                    sanskritTerm: 'हठयोग प्रदीपिका · घेरण्ड संहिता',
-                    duration: '55 min study',
-                    meaningTheory:
-                      'Swami Svatmarama’s Hatha Yoga Pradipika (15th century CE) structures Hatha practice around four pillars: Asana, Pranayama (including Kumbhakas), Mudra-Bandha, and Nadanusandhana (inner sound absorption). Sage Gheranda’s Gheranda Samhita presents Saptanga Yoga (seven-limbed training): Shatkarma (purification for steadiness), Asana (firmness), Mudra (stability), Pratyahara (calmness), Pranayama (lightness), Dhyana (perception), and Samadhi (isolation/liberation). Both texts emphasize moderation in food (Mitahara) and ethical preparation.',
-                    stepByStepPractice: [
-                      'Begin practice in a clean, well-ventilated space neither excessively hungry nor full (Mitahara).',
-                      'Sequence practice classically: cleansing/loosening first, then asanas, followed by pranayama and quiet meditation.',
-                      'Conclude with 5 minutes of quiet inner listening (preliminary Nadanusandhana).',
-                    ],
-                    benefits: [
-                      'Provides clear structural sequencing for personal sadhana and group classes.',
-                      'Balances Ha (solar/heating energy) and Tha (lunar/cooling energy) through breath.',
-                    ],
-                    precautions: [
-                      'Classical Hatha cleansing kriyas and prolonged Kumbhakas require progressive training and competent supervision.',
-                    ],
-                    references: 'Hatha Yoga Pradipika 1.1–1.17, 1.58; Gheranda Samhita 1.9–1.11',
-                  },
-                ],
-              },
-            ],
-          },
-        ],
+        subtitle: 'Foundations, history, philosophy, Patanjali Yoga Darshana, and Ashtanga Yoga',
+        units: [LEVEL_1_UNIT_1, LEVEL_1_UNIT_2, LEVEL_1_UNIT_3, LEVEL_1_UNIT_4, LEVEL_1_UNIT_5],
       },
       {
         id: 'l1-sec-2',

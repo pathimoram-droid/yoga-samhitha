@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LanguageCode } from './data/i18n';
 import { Header, MainTab, NavigationTarget } from './components/Header';
 import { Footer } from './components/Footer';
@@ -18,30 +18,166 @@ import {
 import { MantrasMediaView } from './components/MantrasMediaView';
 import { YogaTypeCategory } from './data/excelYogaTypesData';
 
-export default function App() {
-  const [language, setLanguage] = useState<LanguageCode>('en');
-  const [activeTab, setActiveTab] = useState<MainTab>('home');
+const VALID_PRACTICE_TABS: PracticeSubTab[] = [
+  'asanas',
+  'surya',
+  'shatkarmas',
+  'pranayamas',
+  'mudras',
+];
 
-  const [courseId, setCourseId] = useState<string | undefined>(undefined);
-  const [topicId, setTopicId] = useState<string | undefined>(undefined);
-  const [diseaseId, setDiseaseId] = useState<string | undefined>(undefined);
-  const [typeCategory, setTypeCategory] = useState<YogaTypeCategory | undefined>(undefined);
-  const [typeId, setTypeId] = useState<string | undefined>(undefined);
-  const [practiceSubTab, setPracticeSubTab] = useState<PracticeSubTab | undefined>(undefined);
-  const [mudraId, setMudraId] = useState<string | undefined>(undefined);
-  const [mantraId, setMantraId] = useState<string | undefined>(undefined);
+const VALID_TYPE_CATEGORIES: YogaTypeCategory[] = [
+  'paths',
+  'styles',
+  'goals',
+  'traditional',
+];
+
+function parseInitialPath(): NavigationTarget {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const parts = path.split('/').filter(Boolean);
+
+  if (parts.length === 0) return { tab: 'home' };
+
+  if (parts[0] === 'syllabus') {
+    return {
+      tab: 'syllabus',
+      courseId: parts[1],
+      unitId: parts[2],
+      chapterSlug: parts[3],
+    };
+  }
+  if (parts[0] === 'diseases') {
+    return { tab: 'diseases', diseaseId: parts[1] };
+  }
+  if (parts[0] === 'types') {
+    const cat = parts[1] as YogaTypeCategory | undefined;
+    return {
+      tab: 'types',
+      typeCategory: cat && VALID_TYPE_CATEGORIES.includes(cat) ? cat : undefined,
+    };
+  }
+  if (parts[0] === 'practices') {
+    const sub = parts[1] as PracticeSubTab | undefined;
+    return {
+      tab: 'practices',
+      practiceSubTab: sub && VALID_PRACTICE_TABS.includes(sub) ? sub : undefined,
+    };
+  }
+  if (parts[0] === 'mantras') {
+    return { tab: 'mantras' };
+  }
+
+  return { tab: 'home' };
+}
+
+function buildRoutePath(target: NavigationTarget): string {
+  switch (target.tab) {
+    case 'syllabus': {
+      const segs = ['syllabus'];
+      if (target.courseId) segs.push(target.courseId);
+      if (target.courseId && target.unitId) segs.push(target.unitId);
+      if (target.courseId && target.unitId && target.chapterSlug) {
+        segs.push(target.chapterSlug);
+      }
+      return `/${segs.join('/')}`;
+    }
+    case 'diseases':
+      return target.diseaseId ? `/diseases/${target.diseaseId}` : '/diseases';
+    case 'types':
+      return target.typeCategory ? `/types/${target.typeCategory}` : '/types';
+    case 'practices':
+      return target.practiceSubTab ? `/practices/${target.practiceSubTab}` : '/practices';
+    case 'mantras':
+      return '/mantras';
+    default:
+      return '/';
+  }
+}
+
+export default function App() {
+  const initial = parseInitialPath();
+
+  const [language, setLanguage] = useState<LanguageCode>('en');
+  const [activeTab, setActiveTab] = useState<MainTab>(initial.tab);
+
+  const [courseId, setCourseId] = useState<string | undefined>(initial.courseId);
+  const [unitId, setUnitId] = useState<string | undefined>(initial.unitId);
+  const [chapterSlug, setChapterSlug] = useState<string | undefined>(initial.chapterSlug);
+  const [topicId, setTopicId] = useState<string | undefined>(initial.topicId);
+  const [diseaseId, setDiseaseId] = useState<string | undefined>(initial.diseaseId);
+  const [typeCategory, setTypeCategory] = useState<YogaTypeCategory | undefined>(
+    initial.typeCategory
+  );
+  const [typeId, setTypeId] = useState<string | undefined>(initial.typeId);
+  const [practiceSubTab, setPracticeSubTab] = useState<PracticeSubTab | undefined>(
+    initial.practiceSubTab
+  );
+  const [mudraId, setMudraId] = useState<string | undefined>(initial.mudraId);
+  const [mantraId, setMantraId] = useState<string | undefined>(initial.mantraId);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const next = parseInitialPath();
+      setActiveTab(next.tab);
+      setCourseId(next.courseId);
+      setUnitId(next.unitId);
+      setChapterSlug(next.chapterSlug);
+      setDiseaseId(next.diseaseId);
+      setTypeCategory(next.typeCategory);
+      setPracticeSubTab(next.practiceSubTab);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const handleNavigate = (target: NavigationTarget) => {
     setActiveTab(target.tab);
-    if (target.courseId) setCourseId(target.courseId);
-    if (target.topicId) setTopicId(target.topicId);
-    if (target.diseaseId) setDiseaseId(target.diseaseId);
-    if (target.typeCategory) setTypeCategory(target.typeCategory);
-    if (target.typeId) setTypeId(target.typeId);
-    if (target.practiceSubTab) setPracticeSubTab(target.practiceSubTab);
-    if (target.mudraId) setMudraId(target.mudraId);
-    if (target.mantraId) setMantraId(target.mantraId);
+    if (target.tab === 'syllabus') {
+      setCourseId(target.courseId);
+      setUnitId(target.unitId);
+      setChapterSlug(target.chapterSlug);
+      setTopicId(target.topicId);
+    }
+    if (target.diseaseId !== undefined || target.tab === 'diseases') {
+      setDiseaseId(target.diseaseId);
+    }
+    if (target.typeCategory !== undefined || target.tab === 'types') {
+      setTypeCategory(target.typeCategory);
+    }
+    if (target.typeId !== undefined) setTypeId(target.typeId);
+    if (target.practiceSubTab !== undefined || target.tab === 'practices') {
+      setPracticeSubTab(target.practiceSubTab);
+    }
+    if (target.mudraId !== undefined) setMudraId(target.mudraId);
+    if (target.mantraId !== undefined) setMantraId(target.mantraId);
+
+    const nextPath = buildRoutePath(target);
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectSyllabusRoute = (
+    nextCourseId: string,
+    nextUnitId?: string,
+    nextChapterSlug?: string,
+    nextTopicId?: string
+  ) => {
+    setCourseId(nextCourseId);
+    setUnitId(nextUnitId);
+    setChapterSlug(nextChapterSlug);
+    setTopicId(nextTopicId);
+    const nextPath = buildRoutePath({
+      tab: 'syllabus',
+      courseId: nextCourseId,
+      unitId: nextUnitId,
+      chapterSlug: nextChapterSlug,
+    });
+    if (window.location.pathname !== nextPath) {
+      window.history.replaceState({}, '', nextPath);
+    }
   };
 
   return (
@@ -62,15 +198,15 @@ export default function App() {
           <SyllabusView
             language={language}
             initialCourseId={courseId}
+            initialUnitId={unitId}
+            initialChapterSlug={chapterSlug}
             initialTopicId={topicId}
+            onSelectSyllabusRoute={handleSelectSyllabusRoute}
           />
         )}
 
         {activeTab === 'diseases' && (
-          <DiseasesView
-            language={language}
-            initialDiseaseId={diseaseId}
-          />
+          <DiseasesView language={language} initialDiseaseId={diseaseId} />
         )}
 
         {activeTab === 'types' && (
@@ -90,10 +226,7 @@ export default function App() {
         )}
 
         {activeTab === 'mantras' && (
-          <MantrasMediaView
-            language={language}
-            initialMantraId={mantraId}
-          />
+          <MantrasMediaView language={language} initialMantraId={mantraId} />
         )}
       </main>
 

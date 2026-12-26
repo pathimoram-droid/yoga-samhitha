@@ -34,6 +34,8 @@ export type MainTab = 'home' | 'syllabus' | 'diseases' | 'types' | 'practices' |
 export interface NavigationTarget {
   tab: MainTab;
   courseId?: string;
+  unitId?: string;
+  chapterSlug?: string;
   topicId?: string;
   diseaseId?: string;
   typeCategory?: YogaTypeCategory;
@@ -523,6 +525,8 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                             go({
                               tab: 'syllabus',
                               courseId: hoveredCourse.id,
+                              unitId: unit.id,
+                              chapterSlug: unit.chapters[0].slug || unit.chapters[0].id,
                               topicId: unit.chapters[0].topics[0].id,
                             })
                           }
@@ -551,9 +555,21 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                     </div>
                     {activeUnit?.chapters.map((chap) => (
                       <div key={chap.id}>
-                        <div className="text-[11px] font-semibold text-[#3B1E14] mb-1">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            go({
+                              tab: 'syllabus',
+                              courseId: hoveredCourse.id,
+                              unitId: activeUnit.id,
+                              chapterSlug: chap.slug || chap.id,
+                              topicId: chap.topics[0].id,
+                            })
+                          }
+                          className="text-left text-[11px] font-semibold text-[#3B1E14] hover:text-[#14452F] mb-1 cursor-pointer"
+                        >
                           {chap.chapterCode}: {chap.title}
-                        </div>
+                        </button>
                         <ul className="space-y-1">
                           {chap.topics.map((topic) => (
                             <li key={topic.id}>
@@ -563,6 +579,8 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                                   go({
                                     tab: 'syllabus',
                                     courseId: hoveredCourse.id,
+                                    unitId: activeUnit.id,
+                                    chapterSlug: chap.slug || chap.id,
                                     topicId: topic.id,
                                   })
                                 }
