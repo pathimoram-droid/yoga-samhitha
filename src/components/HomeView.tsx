@@ -114,7 +114,7 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
       title: 'Mudras, Mantras & Sound',
       kicker: '21 Hasta Mudras · 10 Sacred Mantras',
       description:
-        'Interactive mudra encyclopedia, guided 108-bead mantra Japa counter, YOGA SAMHITHA video lessons, and playable 432 Hz, 369 Hz & 999 Hz healing soundscapes.',
+        'Interactive mudra encyclopedia, guided 108-bead mantra Japa counter, and official YOGA SAMHITHA YouTube healing soundscapes and guided lessons in English and Telugu.',
       image: '/src/assets/images/mudras_mantra_meditation_1798257673938.jpg',
       alt: 'Hands resting in Gyan Chin Mudra with singing bowl',
       cta: 'Open Mudras & Mantras',

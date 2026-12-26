@@ -29,24 +29,29 @@ export interface SacredMantra {
   bestTime: string;
 }
 
+export interface ChannelMeta {
+  name: string;
+  handle: string;
+  url: string;
+  subscribeLabel: string;
+}
+
 export interface SoundscapeTrack {
   id: string;
-  frequencyHz: number;
+  youtubeId: string;
+  watchUrl: string;
   title: string;
-  subtitle: string;
-  harmonicDescription: string;
-  idealFor: string;
-  durationSuggestion: string;
-  waveHue: string;
+  category: string;
+  description: string;
 }
 
 export interface VideoLesson {
   id: string;
+  youtubeId: string;
+  watchUrl: string;
   title: string;
   category: string;
-  duration: string;
   description: string;
-  youtubeId: string;
 }
 
 export interface AsanaCatalogItem {
@@ -451,73 +456,194 @@ export const SACRED_MANTRAS_10: SacredMantra[] = [
   },
 ];
 
-export const SOUNDSCAPE_TRACKS: SoundscapeTrack[] = [
-  {
-    id: 'freq-432',
-    frequencyHz: 432,
-    title: '432 Hz — Natural Earth Resonance',
-    subtitle: 'Soft Warm Tanpura-Inspired Harmonic Drone',
-    harmonicDescription: 'Pure 432 Hz fundamental layered gently with a subtle fifth (648 Hz) and calm warm overtone breath for effortless stillness.',
-    idealFor: 'Evening Pranayama, Yoga Nidra, Deep Reading & Stress Release',
-    durationSuggestion: '10–20 min session',
-    waveHue: '#14452F',
+export const YOUTUBE_CHANNELS: Record<'en' | 'te', ChannelMeta> = {
+  en: {
+    name: 'YOGA SAMHITHA AI STUDIO',
+    handle: '@YogaSamhithaAIStudio',
+    url: 'https://www.youtube.com/@YogaSamhithaAIStudio',
+    subscribeLabel: 'Subscribe on YouTube',
   },
-  {
-    id: 'freq-369',
-    frequencyHz: 369,
-    title: '369 Hz — Rhythmic Focus Tone',
-    subtitle: 'Balanced Harmonic Meditation Bed',
-    harmonicDescription: 'Centered 369 Hz sine drone blended with gentle sub-harmonic grounding encouraging crisp attentive Dharana.',
-    idealFor: 'Morning Meditation, Study Concentration & Japa Counting',
-    durationSuggestion: '15 min session',
-    waveHue: '#3B1E14',
+  te: {
+    name: 'YOGA SAMHITHA',
+    handle: '@yogasamhita',
+    url: 'https://www.youtube.com/@yogasamhita',
+    subscribeLabel: 'Subscribe on YouTube',
   },
-  {
-    id: 'freq-999',
-    frequencyHz: 999,
-    title: '999 Hz — Quiet Crown Overtones',
-    subtitle: 'Subtle Luminous Singing-Bowl Resonance',
-    harmonicDescription: 'Airy low-volume 999 Hz crystalline chime bed supporting spacious silent Nadanusandhana listening.',
-    idealFor: 'Silent Witness Dhyana, Closing Shavasana & Calm Sound Baths',
-    durationSuggestion: '5–10 min session',
-    waveHue: '#B69228',
-  },
-];
+};
 
-export const VIDEO_LESSONS: VideoLesson[] = [
-  {
-    id: 'vid-surya',
-    title: 'Classical 12-Step Surya Namaskara Guide',
-    category: 'Sadhana Practice',
-    duration: '12:40',
-    description: 'Slow breath-synchronized breakdown of all twelve solar postures with Beejaksharas and beginner modifications.',
-    youtubeId: 'AbPufvvYiSw',
-  },
-  {
-    id: 'vid-pranayama',
-    title: 'Nadi Shodhana & Bhramari Pranayama Tutorial',
-    category: 'Breathwork',
-    duration: '09:15',
-    description: 'Step-by-step gentle 1:2 breathing rhythm for calming blood pressure, stress, and restless sleep.',
-    youtubeId: 'lPJAtHWQ08k',
-  },
-  {
-    id: 'vid-mudras',
-    title: 'Essential Daily Hasta Mudras Demonstration',
-    category: 'Mudra Vidya',
-    duration: '08:50',
-    description: 'Practical alignment for Gyan, Prana, Apana, Apan Vayu, Dhyana, and Surya Mudras.',
-    youtubeId: '8TuRYV71Rgo',
-  },
-  {
-    id: 'vid-yoganidra',
-    title: 'Guided 5-Stage Yoga Nidra Relaxation',
-    category: 'Deep Rest',
-    duration: '18:20',
-    description: 'Restorative supine body rotation and Sankalpa guidance ideal for evening nervous system recovery.',
-    youtubeId: 'M0u9GST_j3s',
-  },
-];
+export const HEALING_SOUNDSCAPES_BY_LANG: Record<'en' | 'te', SoundscapeTrack[]> = {
+  en: [
+    {
+      id: 'en-snd-1',
+      youtubeId: 'dzdYdRwmFdY',
+      watchUrl: 'https://youtu.be/dzdYdRwmFdY',
+      title: 'Deep Sleep Meditation | Relaxing Blue Cosmic Sleep (15 Min)',
+      category: 'Deep Sleep',
+      description: 'Peaceful 15-minute ambient cosmic soundscape crafted for deep nighttime relaxation and restful sleep.',
+    },
+    {
+      id: 'en-snd-2',
+      youtubeId: 'taTV8tGotTU',
+      watchUrl: 'https://youtu.be/taTV8tGotTU',
+      title: 'Relaxing Rain Sounds with Wind Chimes & Buddha Meditation',
+      category: 'Nature Sound',
+      description: 'Gentle rain showers paired with soft wind chimes supporting quiet pranayama and stress relief.',
+    },
+    {
+      id: 'en-snd-3',
+      youtubeId: '9ROVhlcg0o8',
+      watchUrl: 'https://youtu.be/9ROVhlcg0o8',
+      title: '15-Minute OM Meditation for Inner Peace | Morning Meditation',
+      category: 'OM Meditation',
+      description: 'Resonant morning OM chanting guiding steady breath rhythm and calm mental clarity.',
+    },
+    {
+      id: 'en-snd-4',
+      youtubeId: 'azAbt1UT9Bg',
+      watchUrl: 'https://youtu.be/azAbt1UT9Bg',
+      title: 'Relaxing Nature OM Chanting | Deep Om Mantra Meditation',
+      category: 'OM Chanting',
+      description: 'Sacred OM mantra vibrations blended with tranquil natural ambience for positive energy.',
+    },
+    {
+      id: 'en-snd-5',
+      youtubeId: 'wyo90PDEn44',
+      watchUrl: 'https://youtu.be/wyo90PDEn44',
+      title: 'Relaxing Sleep | Buddha Temple, Bamboo Water & Morning Mist',
+      category: 'Temple & Water',
+      description: 'Soothing bamboo water flow and temple stillness ideal for Yoga Nidra and restorative rest.',
+    },
+  ],
+  te: [
+    {
+      id: 'te-snd-1',
+      youtubeId: 'n4rjz9E2CJ0',
+      watchUrl: 'https://youtu.be/n4rjz9E2CJ0',
+      title: 'How Om Chanting Instantly Calms Your Nervous System | Vagus Nerve & Stress Relief',
+      category: 'OM & Nervous System',
+      description: 'Calm OM chanting soundscape exploring gentle vagus nerve soothing and deep stress relief.',
+    },
+    {
+      id: 'te-snd-2',
+      youtubeId: 'oEGGZaQcB88',
+      watchUrl: 'https://youtu.be/oEGGZaQcB88',
+      title: '15-Minute OM Meditation for Inner Peace | Relaxing Nature Meditation',
+      category: 'OM Meditation',
+      description: 'Peaceful 15-minute nature-backed OM meditation for quiet inner balance and clarity.',
+    },
+    {
+      id: 'te-snd-3',
+      youtubeId: 'rwXuQgZHp68',
+      watchUrl: 'https://youtu.be/rwXuQgZHp68',
+      title: 'AUM OM Chanting | Universal Mantra for Peace & Positive Energy',
+      category: 'AUM Mantra',
+      description: 'Universal AUM resonant chanting supporting daily meditation and calm positive focus.',
+    },
+    {
+      id: 'te-snd-4',
+      youtubeId: 'XHpleqJQ91U',
+      watchUrl: 'https://youtu.be/XHpleqJQ91U',
+      title: 'Relaxing Nature Mantra | Water Fountain Sounds for Sleep & Stress Relief',
+      category: 'Nature Water',
+      description: 'Tranquil flowing water fountain ambience ideal for sleep preparation and reading.',
+    },
+    {
+      id: 'te-snd-5',
+      youtubeId: '0_ECRVisIKs',
+      watchUrl: 'https://youtu.be/0_ECRVisIKs',
+      title: 'Vamshi Venu Nadam | Calm Krishna Flute Music',
+      category: 'Devotional Flute',
+      description: 'Serene devotional flute melody fostering stillness, gratitude, and quiet heart meditation.',
+    },
+    {
+      id: 'te-snd-6',
+      youtubeId: '1KMnZmej6s0',
+      watchUrl: 'https://youtu.be/1KMnZmej6s0',
+      title: 'AUM Chanting | Divine OM Mantra & Benefits of OM Meditation',
+      category: 'OM Mantra',
+      description: 'Sacred divine AUM chanting paired with insights into the benefits of regular OM meditation.',
+    },
+  ],
+};
+
+export const VIDEO_LESSONS_BY_LANG: Record<'en' | 'te', VideoLesson[]> = {
+  en: [
+    {
+      id: 'en-vid-1',
+      youtubeId: 'D0JXDOlcqjc',
+      watchUrl: 'https://youtu.be/D0JXDOlcqjc',
+      title: 'Relaxing Bed Yoga | Gentle Stretches for Full Body Relaxation',
+      category: 'Restorative Practice',
+      description: 'Gentle guided stretches designed to release tension and unwind comfortably for full body relaxation.',
+    },
+    {
+      id: 'en-vid-2',
+      youtubeId: 'NkEJ2FcT89k',
+      watchUrl: 'https://youtu.be/NkEJ2FcT89k',
+      title: '20-Minute Guided Yoga Meditation for Deep Relaxation & Inner Peace',
+      category: 'Guided Meditation',
+      description: 'Calm 20-minute guided meditation session cultivating deep stillness and restorative peace.',
+    },
+    {
+      id: 'en-vid-3',
+      youtubeId: 'RHaR2zK_6Eo',
+      watchUrl: 'https://youtu.be/RHaR2zK_6Eo',
+      title: 'Stress and the Mind: How Yoga Calms the Mind & Reduces Stress',
+      category: 'Yoga Psychology',
+      description: 'Clear educational breakdown of how classical yoga practices settle mental stress and reactivity.',
+    },
+    {
+      id: 'en-vid-4',
+      youtubeId: '_RAaJZBCqGI',
+      watchUrl: 'https://youtu.be/_RAaJZBCqGI',
+      title: 'Mental Health & Yoga | How Yoga Calms the Mind',
+      category: 'Mental Wellness',
+      description: 'Practical perspective on emotional steadiness, mindful breathing, and mental health through Yoga.',
+    },
+  ],
+  te: [
+    {
+      id: 'te-vid-1',
+      youtubeId: 'Bde9gyYxKRQ',
+      watchUrl: 'https://youtu.be/Bde9gyYxKRQ',
+      title: 'శరీరానికి బలం ఇస్తుందా? | Does Yoga Build Strength?',
+      category: 'Strength & Stability',
+      description: 'యోగా ద్వారా శారీరక బలం, స్థిరత్వం మరియు ఆరోగ్యకరమైన జీవనశైలి ఎలా పెరుగుతాయో తెలుసుకోండి.',
+    },
+    {
+      id: 'te-vid-2',
+      youtubeId: 'NmVlZZdP1V4',
+      watchUrl: 'https://youtu.be/NmVlZZdP1V4',
+      title: 'శ్వాస ఆరోగ్యం మరియు యోగా | ప్రాణాయామం అంటే ఏమిటి?',
+      category: 'Respiratory Health',
+      description: 'ప్రాణాయామం ప్రాముఖ్యత మరియు శ్వాసకోశ ఆరోగ్యాన్ని మెరుగుపరిచే యోగ సాధనపై అవగాహన.',
+    },
+    {
+      id: 'te-vid-3',
+      youtubeId: '7-o9wcIj09c',
+      watchUrl: 'https://youtu.be/7-o9wcIj09c',
+      title: 'యోగ అంటే ఇదేనా? | సంపూర్ణ ఆరోగ్య సాధన',
+      category: 'Holistic Wellness',
+      description: 'యోగా, ధ్యానం, ప్రకృతి మరియు సంపూర్ణ ఆరోగ్యకరమైన జీవనశైలిపై సమగ్ర విశ్లేషణ.',
+    },
+    {
+      id: 'te-vid-4',
+      youtubeId: 'lc0wYfPdnrE',
+      watchUrl: 'https://youtu.be/lc0wYfPdnrE',
+      title: 'యోగం అంటే ఏమిటి? “యోగ” పదానికి అసలు అర్థం ఏమిటి?',
+      category: 'Yoga Philosophy',
+      description: '“యోగ” శబ్దం యొక్క అసలు అర్థం మరియు దాని అంతరంగ ప్రయోజనాన్ని సులభమైన తెలుగులో తెలుసుకోండి.',
+    },
+    {
+      id: 'te-vid-5',
+      youtubeId: 'EnsXGaDDUsk',
+      watchUrl: 'https://youtu.be/EnsXGaDDUsk',
+      title: 'మానసిక ఆరోగ్యం మరియు యోగా | Mental Health & Yoga',
+      category: 'Mental Wellness',
+      description: 'ఒత్తిడిని తగ్గించి మానసిక ప్రశాంతతను పెంచే యోగ మరియు ధ్యాన మార్గదర్శకం.',
+    },
+  ],
+};
 
 export const SURYA_NAMASKARA_STEPS: SuryaStep[] = [
   { step: 1, pose: 'Pranamasana (Prayer Pose)', sanskrit: 'प्रणामासन', breath: 'Exhale', solarMantra: 'Om Mitraya Namah', beejakshara: 'Om Hram', focus: 'Heart center (Anahata)' },

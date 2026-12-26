@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pause, Play, RotateCcw, Volume2, VolumeX, Youtube } from 'lucide-react';
+import { ExternalLink, Play, RotateCcw, Youtube } from 'lucide-react';
 import {
+  HEALING_SOUNDSCAPES_BY_LANG,
   SACRED_MANTRAS_10,
-  SOUNDSCAPE_TRACKS,
-  VIDEO_LESSONS,
+  VIDEO_LESSONS_BY_LANG,
+  YOUTUBE_CHANNELS,
 } from '../data/mudrasMantrasData';
 import { LanguageCode, UI_STRINGS } from '../data/i18n';
 
@@ -14,18 +15,19 @@ interface MantrasMediaViewProps {
 
 export function MantrasMediaView({ language, initialMantraId }: MantrasMediaViewProps) {
   const strings = UI_STRINGS[language];
+  const channel = YOUTUBE_CHANNELS[language];
+  const soundscapes = HEALING_SOUNDSCAPES_BY_LANG[language];
+  const videoLessons = VIDEO_LESSONS_BY_LANG[language];
+
   const [selectedMantraId, setSelectedMantraId] = useState(
     initialMantraId || SACRED_MANTRAS_10[0].id
   );
   const [japaCount, setJapaCount] = useState(0);
-  const [activeVideoId, setActiveVideoId] = useState(VIDEO_LESSONS[0].youtubeId);
 
-  // Real Web Audio API Soundscape Synthesizer (432 Hz / 369 Hz / 999 Hz)
-  const [playingTrackId, setPlayingTrackId] = useState<string | null>(null);
-  const [volume, setVolume] = useState(0.22);
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const gainRef = useRef<GainNode | null>(null);
-  const oscRefs = useRef<OscillatorNode[]>([]);
+  const [activeSoundscapeId, setActiveSoundscapeId] = useState(soundscapes[0].youtubeId);
+  const [autoPlaySoundscape, setAutoPlaySoundscape] = useState(false);
+  const [activeVideoId, setActiveVideoId] = useState(videoLessons[0].youtubeId);
+  const soundscapePlayerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (initialMantraId) {
@@ -34,120 +36,51 @@ export function MantrasMediaView({ language, initialMantraId }: MantrasMediaView
     }
   }, [initialMantraId]);
 
-  const stopSoundscape = () => {
-    if (gainRef.current && audioCtxRef.current) {
-      try {
-        gainRef.current.gain.setTargetAtTime(0, audioCtxRef.current.currentTime, 0.15);
-      } catch {
-        // ignore audio context teardown race
-      }
-    }
-    const oldOscs = oscRefs.current;
-    setTimeout(() => {
-      oldOscs.forEach((osc) => {
-        try {
-          osc.stop();
-          osc.disconnect();
-        } catch {
-          // already stopped
-        }
-      });
-    }, 250);
-    oscRefs.current = [];
-    setPlayingTrackId(null);
-  };
-
+  // Immediately switch both playlists when top navbar Language toggles
   useEffect(() => {
-    return () => {
-      oscRefs.current.forEach((osc) => {
-        try {
-          osc.stop();
-        } catch {
-          // ignore
-        }
-      });
-      if (audioCtxRef.current) {
-        audioCtxRef.current.close().catch(() => {});
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    if (gainRef.current && audioCtxRef.current && playingTrackId) {
-      gainRef.current.gain.setTargetAtTime(volume * 0.18, audioCtxRef.current.currentTime, 0.1);
-    }
-  }, [volume, playingTrackId]);
-
-  const toggleSoundscape = (trackId: string, baseHz: number) => {
-    if (playingTrackId === trackId) {
-      stopSoundscape();
-      return;
-    }
-
-    // Stop any previous tone cleanly
-    oscRefs.current.forEach((osc) => {
-      try {
-        osc.stop();
-        osc.disconnect();
-      } catch {
-        // ignore
-      }
-    });
-    oscRefs.current = [];
-
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!audioCtxRef.current) {
-      audioCtxRef.current = new AudioCtx();
-    }
-    const ctx = audioCtxRef.current;
-    if (ctx.state === 'suspended') {
-      ctx.resume().catch(() => {});
-    }
-
-    const masterGain = ctx.createGain();
-    masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
-    masterGain.connect(ctx.destination);
-    masterGain.gain.setTargetAtTime(volume * 0.18, ctx.currentTime, 0.4);
-    gainRef.current = masterGain;
-
-    // Create warm layered harmonic drone (fundamental + subtle fifth/octave)
-    const freqs =
-      baseHz === 999 ? [baseHz, baseHz * 0.5] : [baseHz, baseHz * 1.5, baseHz * 0.5];
-    const gains = freqs.length === 3 ? [0.6, 0.18, 0.28] : [0.45, 0.3];
-
-    const createdOscs = freqs.map((f, i) => {
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(f, ctx.currentTime);
-      g.gain.setValueAtTime(gains[i], ctx.currentTime);
-      osc.connect(g);
-      g.connect(masterGain);
-      osc.start();
-      return osc;
-    });
-
-    oscRefs.current = createdOscs;
-    setPlayingTrackId(trackId);
-  };
+    setActiveSoundscapeId(HEALING_SOUNDSCAPES_BY_LANG[language][0].youtubeId);
+    setAutoPlaySoundscape(false);
+    setActiveVideoId(VIDEO_LESSONS_BY_LANG[language][0].youtubeId);
+  }, [language]);
 
   const activeMantra =
     SACRED_MANTRAS_10.find((m) => m.id === selectedMantraId) || SACRED_MANTRAS_10[0];
+  const activeSoundscape =
+    soundscapes.find((s) => s.youtubeId === activeSoundscapeId) || soundscapes[0];
   const activeVideo =
-    VIDEO_LESSONS.find((v) => v.youtubeId === activeVideoId) || VIDEO_LESSONS[0];
+    videoLessons.find((v) => v.youtubeId === activeVideoId) || videoLessons[0];
+
+  const handlePlaySoundscape = (youtubeId: string) => {
+    setActiveSoundscapeId(youtubeId);
+    setAutoPlaySoundscape(true);
+    soundscapePlayerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
 
   return (
     <div className="space-y-12">
-      <div className="border-b border-[#D4AF37]/45 pb-6">
-        <p className="text-xs text-[#3B1E14]/65 mb-1">
-          Sacred Sound Traditions &amp; Relaxing Nature Mantra
-        </p>
-        <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
-          {strings.navMantras}
-        </h2>
-        <p className="text-sm text-[#2A2018]/80 mt-2 max-w-2xl">
-          Complete guide to 10 classical sacred mantras with an interactive 108-count Japa tracker, live 432 Hz / 369 Hz / 999 Hz healing frequency soundscapes, and curated YOGA SAMHITHA video lessons.
-        </p>
+      <div className="border-b border-[#D4AF37]/45 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p className="text-xs text-[#3B1E14]/65 mb-1">
+            Sacred Sound Traditions &amp; {channel.name} ({channel.handle})
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
+            {strings.navMantras}
+          </h2>
+          <p className="text-sm text-[#2A2018]/80 mt-2 max-w-2xl">
+            Complete guide to 10 classical sacred mantras with an interactive 108-count Japa tracker, official YouTube healing soundscapes, and guided video lessons automatically matched to your selected language.
+          </p>
+        </div>
+
+        <a
+          href={`${channel.url}?sub_confirmation=1`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#14452F] text-[#FAF8F2] text-xs sm:text-sm font-semibold rounded-md hover:bg-[#2E7D32] transition-colors whitespace-nowrap shrink-0 self-start"
+        >
+          <Youtube className="w-4 h-4 text-[#D4AF37]" />
+          <span>{channel.subscribeLabel}</span>
+          <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+        </a>
       </div>
 
       {/* 1. 10 Sacred Mantras + Interactive 108 Japa Counter */}
@@ -234,7 +167,8 @@ export function MantrasMediaView({ language, initialMantraId }: MantrasMediaView
                 108-Bead Digital Japa Counter
               </div>
               <div className="font-mono text-3xl font-bold tabular-nums mt-0.5">
-                {japaCount} <span className="text-base font-normal text-[#FAF8F2]/65">/ 108</span>
+                {japaCount}{' '}
+                <span className="text-base font-normal text-[#FAF8F2]/65">/ 108</span>
               </div>
               <div className="w-48 h-1.5 bg-[#FAF8F2]/20 rounded-full overflow-hidden mt-2">
                 <div
@@ -264,151 +198,203 @@ export function MantrasMediaView({ language, initialMantraId }: MantrasMediaView
         </article>
       </section>
 
-      {/* 2. Healing Frequency Soundscapes (432 Hz / 369 Hz / 999 Hz) */}
-      <section className="space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#D4AF37]/40 pb-3">
+      {/* 2. Healing Soundscapes (Embedded YouTube Player + Channel Grid) */}
+      <section className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#D4AF37]/40 pb-3">
           <div>
-            <p className="text-xs text-[#3B1E14]/65">Live Ambient Harmonic Player</p>
+            <p className="text-xs text-[#3B1E14]/65">
+              {language === 'te' ? 'Telugu Channel' : 'English Channel'} · {channel.handle}
+            </p>
             <h3 className="font-display text-3xl font-semibold text-[#14452F]">
-              432 Hz · 369 Hz · 999 Hz Healing Soundscapes
+              Healing Soundscapes
             </h3>
           </div>
+          <span className="text-xs text-[#3B1E14]/70 tabular-nums">
+            {soundscapes.length} Soundscapes available
+          </span>
+        </div>
 
-          <div className="flex items-center gap-2 text-xs text-[#3B1E14]">
-            {volume === 0 ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-            <label htmlFor="soundscape-vol">Volume</label>
-            <input
-              id="soundscape-vol"
-              type="range"
-              min="0"
-              max="1"
-              step="0.02"
-              value={volume}
-              onChange={(e) => setVolume(parseFloat(e.target.value))}
-              className="w-24 accent-[#14452F]"
+        {/* Active Soundscape Embedded YouTube Player */}
+        <div
+          ref={soundscapePlayerRef}
+          className="bg-[#14452F] border border-[#D4AF37]/50 rounded-md overflow-hidden"
+        >
+          <div className="aspect-video w-full bg-[#0E3121]">
+            <iframe
+              key={`${language}-${activeSoundscape.youtubeId}-${autoPlaySoundscape ? 'ap' : 'idle'}`}
+              src={`https://www.youtube.com/embed/${activeSoundscape.youtubeId}${
+                autoPlaySoundscape ? '?autoplay=1' : ''
+              }`}
+              title={activeSoundscape.title}
+              className="w-full h-full border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
             />
+          </div>
+          <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[#FAF8F2]">
+            <div className="min-w-0">
+              <div className="text-xs text-[#D4AF37]">
+                Now Selected · {activeSoundscape.category}
+              </div>
+              <h4 className="font-display text-2xl font-semibold leading-snug mt-0.5">
+                {activeSoundscape.title}
+              </h4>
+              <p className="text-sm text-[#FAF8F2]/80 mt-1">
+                {activeSoundscape.description}
+              </p>
+            </div>
+            <a
+              href={activeSoundscape.watchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#D4AF37]/70 text-[#D4AF37] text-xs font-semibold rounded-md hover:bg-[#D4AF37] hover:text-[#14452F] transition-colors whitespace-nowrap shrink-0 self-start"
+            >
+              <span>Watch on YouTube</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {SOUNDSCAPE_TRACKS.map((track) => {
-            const isPlaying = playingTrackId === track.id;
+        {/* Soundscape Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {soundscapes.map((track, idx) => {
+            const isPlaying = activeSoundscape.youtubeId === track.youtubeId;
             return (
-              <div
+              <article
                 key={track.id}
-                className={`border rounded-md p-6 flex flex-col gap-4 transition-colors ${
+                onClick={() => handlePlaySoundscape(track.youtubeId)}
+                className={`border rounded-md overflow-hidden flex flex-col transition-colors cursor-pointer ${
                   isPlaying
                     ? 'bg-[#14452F] text-[#FAF8F2] border-[#D4AF37]'
-                    : 'bg-white text-[#2A2018] border-[#D4AF37]/40'
+                    : 'bg-white text-[#2A2018] border-[#D4AF37]/40 hover:border-[#14452F]'
                 }`}
               >
-                <div className="flex items-baseline justify-between gap-2">
-                  <span
-                    className={`font-mono text-2xl font-bold tabular-nums ${
-                      isPlaying ? 'text-[#D4AF37]' : 'text-[#14452F]'
-                    }`}
-                  >
-                    {track.frequencyHz} Hz
-                  </span>
-                  <span
-                    className={`text-xs ${
-                      isPlaying ? 'text-[#FAF8F2]/75' : 'text-[#3B1E14]/65'
-                    }`}
-                  >
-                    {track.durationSuggestion}
+                <div className="aspect-video relative bg-[#0E3121] overflow-hidden">
+                  <img
+                    src={`https://i.ytimg.com/vi/${track.youtubeId}/hqdefault.jpg`}
+                    alt={track.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <span className="absolute bottom-2.5 left-3 text-xs font-mono tabular-nums text-[#FAF8F2]">
+                    {String(idx + 1).padStart(2, '0')} · {track.category}
                   </span>
                 </div>
 
-                <div>
+                <div className="p-5 flex flex-col flex-1 gap-3">
                   <h4
-                    className={`font-display text-xl font-semibold ${
+                    className={`font-display text-xl font-semibold leading-snug ${
                       isPlaying ? 'text-[#FAF8F2]' : 'text-[#14452F]'
                     }`}
                   >
                     {track.title}
                   </h4>
                   <p
-                    className={`text-xs mt-1 leading-relaxed ${
+                    className={`text-xs leading-relaxed flex-1 ${
                       isPlaying ? 'text-[#FAF8F2]/80' : 'text-[#2A2018]/75'
                     }`}
                   >
-                    {track.harmonicDescription}
+                    {track.description}
                   </p>
-                </div>
 
-                <div
-                  className={`text-[11px] pt-2 border-t flex-1 ${
-                    isPlaying
-                      ? 'border-[#FAF8F2]/20 text-[#FAF8F2]/80'
-                      : 'border-[#D4AF37]/25 text-[#3B1E14]/75'
-                  }`}
-                >
-                  <strong>Best For:</strong> {track.idealFor}
+                  <div className="flex items-center justify-between gap-2 pt-3 border-t border-current/15">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handlePlaySoundscape(track.youtubeId);
+                      }}
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                        isPlaying
+                          ? 'bg-[#D4AF37] text-[#14452F]'
+                          : 'bg-[#14452F] text-[#FAF8F2] hover:bg-[#2E7D32]'
+                      }`}
+                    >
+                      <Play className="w-3.5 h-3.5" />
+                      <span>{isPlaying ? 'Playing' : 'Play Soundscape'}</span>
+                    </button>
+                    <a
+                      href={track.watchUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className={`inline-flex items-center gap-1 text-xs font-medium hover:underline ${
+                        isPlaying ? 'text-[#D4AF37]' : 'text-[#14452F]'
+                      }`}
+                    >
+                      <span>Watch on YouTube</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => toggleSoundscape(track.id, track.frequencyHz)}
-                  className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-md transition-colors cursor-pointer ${
-                    isPlaying
-                      ? 'bg-[#D4AF37] text-[#14452F] hover:bg-[#e1be4d]'
-                      : 'bg-[#14452F] text-[#FAF8F2] hover:bg-[#2E7D32]'
-                  }`}
-                >
-                  {isPlaying ? (
-                    <>
-                      <Pause className="w-4 h-4" />
-                      <span>Stop Tone</span>
-                    </>
-                  ) : (
-                    <>
-                      <Play className="w-4 h-4" />
-                      <span>Play {track.frequencyHz} Hz</span>
-                    </>
-                  )}
-                </button>
-              </div>
+              </article>
             );
           })}
         </div>
       </section>
 
-      {/* 3. YOGA SAMHITHA YouTube Video Lessons */}
+      {/* 3. Guided Video Lessons (Official Channel Playlist Switcher + Player) */}
       <section className="space-y-5">
-        <div className="border-b border-[#D4AF37]/40 pb-3">
-          <p className="text-xs text-[#3B1E14]/65">Audio / Video Guided Practice</p>
-          <h3 className="font-display text-3xl font-semibold text-[#14452F] flex items-center gap-2">
-            <Youtube className="w-6 h-6 text-[#D4AF37]" />
-            <span>Guided Video Lessons</span>
-          </h3>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#D4AF37]/40 pb-3">
+          <div>
+            <p className="text-xs text-[#3B1E14]/65">
+              Official Video Lessons · {channel.name}
+            </p>
+            <h3 className="font-display text-3xl font-semibold text-[#14452F] flex items-center gap-2">
+              <Youtube className="w-6 h-6 text-[#D4AF37]" />
+              <span>Guided Video Lessons</span>
+            </h3>
+          </div>
+
+          <a
+            href={`${channel.url}?sub_confirmation=1`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-[#FAF8F2] border border-[#D4AF37]/60 text-[#14452F] text-xs font-semibold rounded-md hover:bg-[#14452F] hover:text-[#FAF8F2] transition-colors whitespace-nowrap shrink-0 self-start"
+          >
+            <Youtube className="w-4 h-4 text-[#D4AF37]" />
+            <span>
+              Subscribe to {channel.handle}
+            </span>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-8 bg-[#14452F] border border-[#D4AF37]/40 rounded-md overflow-hidden">
             <div className="aspect-video w-full bg-[#0E3121]">
               <iframe
-                key={activeVideo.youtubeId}
-                src={`https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}`}
+                key={`${language}-vid-${activeVideo.youtubeId}`}
+                src={`https://www.youtube.com/embed/${activeVideo.youtubeId}`}
                 title={activeVideo.title}
                 className="w-full h-full border-0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
             </div>
-            <div className="p-5 text-[#FAF8F2]">
-              <div className="text-xs text-[#D4AF37]">
-                {activeVideo.category} · {activeVideo.duration}
+            <div className="p-5 text-[#FAF8F2] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="min-w-0">
+                <div className="text-xs text-[#D4AF37]">{activeVideo.category}</div>
+                <h4 className="font-display text-2xl font-semibold mt-0.5 leading-snug">
+                  {activeVideo.title}
+                </h4>
+                <p className="text-sm text-[#FAF8F2]/80 mt-1">{activeVideo.description}</p>
               </div>
-              <h4 className="font-display text-2xl font-semibold mt-0.5">
-                {activeVideo.title}
-              </h4>
-              <p className="text-sm text-[#FAF8F2]/80 mt-1">{activeVideo.description}</p>
+              <a
+                href={activeVideo.watchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#D4AF37]/70 text-[#D4AF37] text-xs font-semibold rounded-md hover:bg-[#D4AF37] hover:text-[#14452F] transition-colors whitespace-nowrap shrink-0 self-start"
+              >
+                <span>Watch on YouTube</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
 
           <div className="lg:col-span-4 space-y-2.5">
-            {VIDEO_LESSONS.map((vid) => {
-              const isSelected = vid.youtubeId === activeVideoId;
+            {videoLessons.map((vid, idx) => {
+              const isSelected = vid.youtubeId === activeVideo.youtubeId;
               return (
                 <button
                   key={vid.id}
@@ -425,7 +411,7 @@ export function MantrasMediaView({ language, initialMantraId }: MantrasMediaView
                       isSelected ? 'text-[#D4AF37]' : 'text-[#3B1E14]/60'
                     }`}
                   >
-                    {vid.category} · {vid.duration}
+                    Lesson {String(idx + 1).padStart(2, '0')} · {vid.category}
                   </div>
                   <div className="font-semibold text-sm mt-1 leading-snug">{vid.title}</div>
                 </button>
