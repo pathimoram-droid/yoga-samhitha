@@ -1,0 +1,111 @@
+import { Mail } from 'lucide-react';
+import { LanguageCode, UI_STRINGS } from '../data/i18n';
+import { LOGO_FALLBACK_SRC, LOGO_SRC, NavigationTarget } from './Header';
+import { SafeImage } from './SafeImage';
+
+interface FooterProps {
+  language: LanguageCode;
+  onNavigate: (target: NavigationTarget) => void;
+}
+
+export function Footer({ language, onNavigate }: FooterProps) {
+  const strings = UI_STRINGS[language];
+
+  return (
+    <footer className="bg-[#14452F] text-[#FAF8F2] border-t-2 border-[#D4AF37] mt-16">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#FAF8F2]/15">
+          {/* Brand Column */}
+          <div className="md:col-span-5">
+            <div className="flex items-center gap-3.5 mb-4">
+              <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#D4AF37] shrink-0 bg-white">
+                <SafeImage
+                  src={LOGO_SRC}
+                  fallbackSrc={LOGO_FALLBACK_SRC}
+                  alt="YOGA SAMHITHA Logo"
+                  className="w-full h-full object-cover"
+                  fallbackTitle="YS"
+                />
+              </div>
+              <div>
+                <h2 className="font-display text-2xl font-bold tracking-[0.06em] text-[#D4AF37]">
+                  {strings.brandTitle}
+                </h2>
+                <p className="text-xs text-[#FAF8F2]/75">
+                  Relaxing Nature Mantra
+                </p>
+              </div>
+            </div>
+            <p className="text-sm text-[#FAF8F2]/80 leading-relaxed max-w-md">
+              {strings.footerScopeNote}
+            </p>
+          </div>
+
+          {/* Index Links */}
+          <div className="md:col-span-3">
+            <h3 className="font-display text-lg font-semibold text-[#D4AF37] mb-3">
+              Archive Sections
+            </h3>
+            <ul className="space-y-2 text-sm text-[#FAF8F2]/85">
+              <li>
+                <button type="button" onClick={() => onNavigate({ tab: 'syllabus', courseId: 'level-1-ypi' })} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
+                  Level 1 Syllabus (YPI)
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate({ tab: 'syllabus', courseId: 'level-2-ywi' })} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
+                  Level 2 Syllabus (YWI / IAYT)
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate({ tab: 'diseases' })} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
+                  16 IAYT Disease Protocols
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate({ tab: 'types' })} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
+                  Types &amp; Paths of Yoga
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate({ tab: 'practices', practiceSubTab: 'mudras' })} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
+                  21 Hasta Mudras &amp; Shatkarmas
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate({ tab: 'mantras' })} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
+                  10 Sacred Mantras &amp; Soundscapes
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Compiler Credit */}
+          <div className="md:col-span-4">
+            <h3 className="font-display text-lg font-semibold text-[#D4AF37] mb-3">
+              Editorial Curation
+            </h3>
+            <p className="text-sm font-medium text-[#FAF8F2]">
+              {strings.footerCredit}
+            </p>
+            <a
+              href={`mailto:${strings.footerContact}`}
+              className="inline-flex items-center gap-2 text-sm text-[#D4AF37] hover:underline underline-offset-4 mt-2"
+            >
+              <Mail className="w-4 h-4" />
+              <span>Contact: {strings.footerContact}</span>
+            </a>
+            <p className="text-xs text-[#FAF8F2]/65 mt-4 leading-relaxed">
+              References synthesized from Patanjali Yoga Sutras, Bhagavad Gita, Taittiriya Upanishad, Hatha Yoga Pradipika, Gheranda Samhita, and contemporary IAYT literature.
+            </p>
+          </div>
+        </div>
+
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#FAF8F2]/65">
+          <span>YOGA SAMHITHA · Yoga • Meditation • Pranayama • Mantra • Nature</span>
+          <span>Purely Educational Encyclopedia · © {new Date().getFullYear()}</span>
+        </div>
+      </div>
+    </footer>
+  );
+}

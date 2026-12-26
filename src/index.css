@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #14452F;
+  --color-forest-deep: #0E3121;
+  --color-gold: #D4AF37;
+  --color-gold-muted: #B69228;
+  --color-maroon: #3B1E14;
+  --color-ivory: #FAF8F2;
+  --color-ivory-soft: #F3EFE4;
+  --color-leaf: #2E7D32;
+  --font-display: "Cormorant Garamond", Georgia, "Noto Sans Telugu", serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF8F2;
+    color: #2A2018;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Custom subtle scrollbars for horizontal nav rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

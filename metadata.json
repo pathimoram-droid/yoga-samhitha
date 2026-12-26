@@ -1,0 +1,6 @@
+{
+  "name": "YOGA SAMHITHA",
+  "description": "Yoga • Meditation • Pranayama • Mantra • Nature | Comprehensive educational Yoga Knowledge & Therapy encyclopedia featuring structured YPI & YWI syllabi, 16 IAYT disease protocols, paths of yoga, 21 mudras, and 10 sacred mantras.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
