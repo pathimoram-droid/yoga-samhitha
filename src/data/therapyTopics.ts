@@ -4372,6 +4372,1853 @@ const HYPERACTIVITY_CONTENT: FiveStepContent = {
 };
 
 // =========================================================================
+// COMPLETE 5-STEP CONTENT: TAB 2 — BATCH 1 (FIRST 8 WELLNESS GOALS)
+// =========================================================================
+
+const PRANAYAMA_TECHNIQUES_CONTENT: FiveStepContent = {
+  step1Overview: {
+    en: 'Pranayama is the conscious regulation of vital life force (Prana) through rhythmic inhalation (Puraka), retention (Kumbhaka), and exhalation (Rechaka). Proper breathwork balances the autonomic nervous system, increases lung vital capacity, and anchors mental focus.',
+    te: 'ప్రాణాయామం అనేది లయబద్ధమైన ఉచ్ఛ్వాసం (పూరకం), కుంభకం మరియు నిశ్వాసం (రేచకం) ద్వారా ప్రాణ శక్తిని స్పృహతో నియంత్రించే శాస్త్రం. సరైన శ్వాస సాధన నాడీ వ్యవస్థను సమతుల్యం చేసి, ఊపిరితిత్తుల సామర్థ్యాన్ని పెంచి, ఏకాగ్రతను స్థిరపరుస్తుంది.',
+    hi: 'प्राणायाम लयबद्ध अंतःश्वास (पूरक), ठहराव (कुंभक) और उच्छ्वास (रेचक) द्वारा प्राण शक्ति का सचेत नियमन है। सही श्वसन स्वायत्त तंत्रिका तंत्र को संतुलित करता है, फेफड़ों की क्षमता बढ़ाता है और मानसिक एकाग्रता को स्थिर करता है।',
+  },
+  step2Pranayamas: [
+    {
+      name: {
+        en: '1) Nadi Shodhana (Alternate Nostril Breathing)',
+        te: '1) నాడీ శోధన ప్రాణాయామం (ప్రత్యామ్నాయ నాసికా శ్వాస)',
+        hi: '1) नाड़ी शोधन प्राणायाम (वैकल्पिक नासिका श्वसन)',
+      },
+      diagram: 'anulom-vilom',
+      what: {
+        en: 'Slow alternate breathing through left and right nostrils.',
+        te: 'ఎడమ మరియు కుడి నాసికా రంధ్రాల ద్వారా నెమ్మదిగా చేసే ప్రత్యామ్నాయ శ్వాస.',
+        hi: 'बाईं व दाईं नासिकाओं से बारी-बारी किया जाने वाला धीमा श्वसन।',
+      },
+      why: {
+        en: 'Purifies subtle energy channels (Ida and Pingala) and calms brain activity.',
+        te: 'సూక్ష్మ నాడులను (ఇడా, పింగళ) శుద్ధి చేసి మెదడు కార్యకలాపాలను శాంతపరుస్తుంది.',
+        hi: 'सूक्ष्म नाड़ियों (इड़ा एवं पिंगला) की शुद्धि कर मस्तिष्क को शांत करता है।',
+      },
+      how: {
+        en: 'Close right nostril with thumb, inhale left (4 counts), close left with ring finger, exhale right (6–8 counts), reverse for 8–10 minutes.',
+        te: 'కుడి బొటనవేలుతో కుడి ముక్కు మూసి, ఎడమతో 4 కౌంట్లు శ్వాస తీసుకుని, ఉంగరపు వేలుతో ఎడమ ముక్కు మూసి కుడితో 6–8 కౌంట్లు వదలండి; ఇదే విధంగా 8–10 నిమిషాలు సాధన చేయండి.',
+        hi: 'अंगूठे से दाईं नासिका बंद कर बाएँ से 4 गिनती श्वास लें, अनामिका से बाईं बंद कर दाएँ से 6–8 गिनती छोड़ें; इसी क्रम को 8–10 मिनट दोहराएँ।',
+      },
+      when: {
+        en: 'Early morning or evening on an empty stomach.',
+        te: 'ఉదయాన్నే లేదా సాయంత్రం ఖాళీ కడుపుతో.',
+        hi: 'प्रातःकाल या संध्या को खाली पेट।',
+      },
+      whoAndPrecautions: {
+        en: 'Safe for everyone; omit breath retention (Kumbhaka) if you have high BP or heart conditions.',
+        te: 'అందరికీ సురక్షితం; అధిక బీపీ లేదా గుండె సమస్యలు ఉన్నవారు కుంభకాన్ని (శ్వాస ఆపడం) నివారించండి.',
+        hi: 'सभी के लिए सुरक्षित; उच्च बीपी अथवा हृदय रोग में श्वास रोकना (कुंभक) न करें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Kapalbhati (Frontal Brain Cleansing Breath)',
+        te: '2) కపాలభాతి (మస్తిష్క శుద్ధి శ్వాస)',
+        hi: '2) कपालभाति (मस्तिष्क शुद्धि श्वसन)',
+      },
+      diagram: 'default-pranayama',
+      what: {
+        en: 'Passive inhalation followed by active, rhythmic abdominal exhalations.',
+        te: 'సహజ ఉచ్ఛ్వాసం తర్వాత చురుకైన, లయబద్ధమైన ఉదర నిశ్వాసాలు.',
+        hi: 'सहज अंतःश्वास के बाद सक्रिय, लयबद्ध उदर उच्छ्वास।',
+      },
+      why: {
+        en: 'Clears nasal passages, energizes the mind, and stimulates abdominal organs.',
+        te: 'నాసికా మార్గాలను శుభ్రపరిచి, మనస్సుకు ఉత్సాహాన్నిచ్చి, ఉదర అవయవాలను ఉత్తేజపరుస్తుంది.',
+        hi: 'नासिका मार्ग साफ़ कर मन में स्फूर्ति लाता है और उदर अंगों को सक्रिय करता है।',
+      },
+      how: {
+        en: '30–50 gentle strokes per round for 2–3 rounds.',
+        te: 'రౌండుకు 30–50 మృదువైన స్ట్రోకులు చొప్పున 2–3 రౌండ్లు.',
+        hi: 'प्रति चक्र 30–50 सौम्य आवृत्तियाँ, 2–3 चक्र।',
+      },
+      when: {
+        en: 'Early morning on an empty stomach.',
+        te: 'ఉదయాన్నే ఖాళీ కడుపుతో.',
+        hi: 'प्रातःकाल खाली पेट।',
+      },
+      whoAndPrecautions: {
+        en: 'Strictly avoid during pregnancy, menstruation, high BP, hernia, or recent abdominal surgery.',
+        te: 'గర్భధారణ, నెలసరి, అధిక బీపీ, హెర్నియా లేదా ఇటీవలి పొట్ట శస్త్రచికిత్స ఉన్నవారు ఖచ్చితంగా నివారించండి.',
+        hi: 'गर्भावस्था, मासिक धर्म, उच्च बीपी, हर्निया अथवा हाल की उदर शल्यक्रिया में पूर्णतः वर्जित रखें।',
+      },
+    },
+    {
+      name: {
+        en: '3) Bhramari Pranayama (Humming Bee Breath)',
+        te: '3) భ్రామరీ ప్రాణాయామం (తుమ్మెద ఝుంకార శ్వాస)',
+        hi: '3) भ्रामरी प्राणायाम (गुंजन श्वसन)',
+      },
+      diagram: 'bhramari',
+      what: {
+        en: 'Steady, soothing humming vibration during exhalation.',
+        te: 'నిశ్వాస సమయంలో స్థిరమైన, ప్రశాంతమైన హమ్మింగ్ ప్రకంపన.',
+        hi: 'उच्छ्वास के दौरान स्थिर एवं शांत गुंजन ध्वनि।',
+      },
+      why: {
+        en: 'Stimulates the vagus nerve and relieves mental restlessness.',
+        te: 'వేగస్ నాడిని ఉత్తేజపరిచి మానసిక అస్థిరతను తగ్గిస్తుంది.',
+        hi: 'वेगस तंत्रिका को शांत कर मानसिक बेचैनी दूर करता है।',
+      },
+      how: {
+        en: '7–9 rounds with ears lightly closed.',
+        te: 'చెవులను తేలికగా మూసి 7–9 రౌండ్లు సాధన చేయండి.',
+        hi: 'कान हल्के बंद कर 7–9 चक्र करें।',
+      },
+      when: {
+        en: 'Morning, evening, or before sleep.',
+        te: 'ఉదయం, సాయంత్రం లేదా నిద్రకు ముందు.',
+        hi: 'प्रातः, संध्या या सोने से पूर्व।',
+      },
+      whoAndPrecautions: {
+        en: 'Avoid pressing hard on ears or closed eyelids.',
+        te: 'చెవులు లేదా కనురెప్పలపై గట్టిగా ఒత్తవద్దు.',
+        hi: 'कानों या आँखों पर अधिक दबाव न डालें।',
+      },
+    },
+  ],
+  step3Mudras: [
+    {
+      name: {
+        en: '1) Chin / Gyan Mudra',
+        te: '1) చిన్ / జ్ఞాన ముద్ర',
+        hi: '1) चिन / ज्ञान मुद्रा',
+      },
+      diagram: 'gyan-mudra',
+      what: {
+        en: 'Index fingertip touches thumb tip lightly while other three fingers stay relaxed and extended.',
+        te: 'చూపుడు వేలు కొన బొటనవేలు కొనను మృదువుగా తాకుతూ మిగిలిన మూడు వేళ్లు నిటారుగా విశ్రాంతిగా ఉంటాయి.',
+        hi: 'तर्जनी अंगूठे के सिरे को हल्के से छूती है और शेष तीन उँगलियाँ सहज सीधी रहती हैं।',
+      },
+      why: {
+        en: 'Prevents downward energy dissipation and deepens meditative breath awareness.',
+        te: 'శక్తి వృథా కాకుండా కాపాడి ధ్యాన శ్వాస అవగాహనను లోతుగా చేస్తుంది.',
+        hi: 'ऊर्जा क्षय को रोककर ध्यानात्मक श्वास सजगता को गहरा करती है।',
+      },
+      how: {
+        en: 'Rest palms gently on knees with upright spine.',
+        te: 'వెన్నెముక నిటారుగా ఉంచి అరచేతులను మోకాళ్లపై మృదువుగా ఉంచండి.',
+        hi: 'सीधी रीढ़ के साथ हथेलियाँ घुटनों पर टिकाएँ।',
+      },
+      duration: {
+        en: 'Throughout pranayama practice (10–20 minutes).',
+        te: 'ప్రాణాయామ సాధనంతా (10–20 నిమిషాలు).',
+        hi: 'संपूर्ण प्राणायाम अभ्यास के दौरान (10–20 मिनट)।',
+      },
+      precautions: {
+        en: 'Keep fingers and shoulders relaxed.',
+        te: 'వేళ్లు మరియు భుజాలను విశ్రాంతిగా ఉంచండి.',
+        hi: 'उँगलियाँ व कंधे शिथिल रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Prana Mudra',
+        te: '2) ప్రాణ ముద్ర',
+        hi: '2) प्राण मुद्रा',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Tips of ring and little fingers touch the thumb tip.',
+        te: 'ఉంగరపు మరియు చిటికెన వేళ్ల కొనలు బొటనవేలు కొనను తాకుతాయి.',
+        hi: 'अनामिका व कनिष्ठा के सिरे अंगूठे के सिरे को छूते हैं।',
+      },
+      why: {
+        en: 'Awakens dormant pranic vitality and reduces fatigue.',
+        te: 'ప్రాణశక్తిని జాగృతం చేసి అలసటను తగ్గిస్తుంది.',
+        hi: 'सुप्त प्राण शक्ति जागृत कर थकान कम करती है।',
+      },
+      how: {
+        en: 'Hold gently with both hands seated upright.',
+        te: 'నిటారుగా కూర్చుని రెండు చేతులతో మృదువుగా పట్టుకోండి.',
+        hi: 'सीधे बैठकर दोनों हाथों से कोमलता से धारण करें।',
+      },
+      duration: {
+        en: '10–15 minutes daily.',
+        te: 'రోజుకు 10–15 నిమిషాలు.',
+        hi: 'प्रतिदिन 10–15 मिनट।',
+      },
+      precautions: {
+        en: 'Avoid right before sleep if it feels overly stimulating.',
+        te: 'అధిక ఉత్తేజంగా అనిపిస్తే నిద్రకు ముందు కాకుండా పగలు చేయండి.',
+        hi: 'यदि अधिक ऊर्जावान महसूस हो तो सोने से तुरंत पहले न करें।',
+      },
+    },
+  ],
+  step4Asanas: [
+    {
+      name: {
+        en: '1) Sukhasana / Siddhasana (Steady Seated Base)',
+        te: '1) సుఖాసనం / సిద్ధాసనం (స్థిర ఆసనం)',
+        hi: '1) सुखासन / सिद्धासन (स्थिर बैठक आधार)',
+      },
+      diagram: 'sukhasana',
+      what: {
+        en: 'Cross-legged seat with hips elevated on a cushion so knees rest below hip level.',
+        te: 'మోకాళ్లు నడుము స్థాయి కంటే కిందకు ఉండేలా దిండుపై నడుము ఉంచి కూర్చునే భంగిమ.',
+        hi: 'कुशन पर बैठकर घुटनों को कूल्हों के स्तर से नीचे रखने वाली स्थिर बैठक मुद्रा।',
+      },
+      why: {
+        en: 'Keeps the lumbar and thoracic spine upright for unrestricted diaphragmatic expansion.',
+        te: 'ఉదర శ్వాస స్వేచ్ఛగా విస్తరించడానికి వెన్నెముకను నిటారుగా ఉంచుతుంది.',
+        hi: 'डायफ्राम के निर्बाध विस्तार हेतु रीढ़ को सीधा एवं सहज रखता है।',
+      },
+      how: {
+        en: 'Sit comfortably for 10–15 minutes.',
+        te: '10–15 నిమిషాలు సౌకర్యంగా కూర్చోండి.',
+        hi: '10–15 मिनट आराम से बैठें।',
+      },
+      precautions: {
+        en: 'Use a chair if sitting on the floor causes knee or back strain.',
+        te: 'నేలపై కూర్చుంటే మోకాళ్లు లేదా వీపు నొప్పిగా ఉంటే కుర్చీ ఉపయోగించండి.',
+        hi: 'फ़र्श पर बैठने से घुटनों या कमर में तनाव हो तो कुर्सी का प्रयोग करें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Bhujangasana (Cobra) & Ustrasana (Gentle Camel Pose)',
+        te: '2) భుజంగాసనం & ఉష్ట్రాసనం (సౌమ్య ఒంటె భంగిమ)',
+        hi: '2) भुजंगासन एवं उष्ट्रासन (सौम्य उष्ट्र मुद्रा)',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Chest-opening backbends practiced prior to pranayama.',
+        te: 'ప్రాణాయామానికి ముందు ఛాతీని తెరిచే మృదువైన వెనుకకు వంగే భంగిమలు.',
+        hi: 'प्राणायाम से पूर्व छाती खोलने वाले सौम्य बैकबेंड।',
+      },
+      why: {
+        en: 'Stretches intercostal muscles and expands anterior lung capacity.',
+        te: 'పక్కటెముకల కండరాలను సాగదీసి ఊపిరితిత్తుల సామర్థ్యాన్ని విస్తరిస్తుంది.',
+        hi: 'पसलियों की मांसपेशियों को फैलाकर फेफड़ों की क्षमता बढ़ाता है।',
+      },
+      how: {
+        en: 'Hold 15–20 seconds each, 2–3 rounds.',
+        te: 'ప్రతి ఒక్కటి 15–20 సెకన్లు, 2–3 రౌండ్లు.',
+        hi: 'प्रत्येक को 15–20 सेकंड, 2–3 चक्र।',
+      },
+      precautions: {
+        en: 'Avoid deep backbends with acute lumbar injury.',
+        te: 'తీవ్ర నడుము గాయం ఉంటే లోతైన వెనుకకు వంగే భంగిమలు నివారించండి.',
+        hi: 'गंभीर कमर चोट में गहरे बैकबेंड न करें।',
+      },
+    },
+  ],
+  step5Relaxation: {
+    en: '8–10 minute Shavasana observing natural, effortless breath at the nostrils.',
+    te: 'నాసికా రంధ్రాల వద్ద సహజ శ్వాసను గమనిస్తూ 8–10 నిమిషాల శవాసనం సాధన చేయండి.',
+    hi: 'नासिका द्वार पर सहज व प्राकृतिक श्वास को देखते हुए 8–10 मिनट शवासन करें।',
+  },
+  step5LifestyleTips: {
+    en: [
+      'Practice pranayama on an empty stomach (at least 3 hours after meals).',
+      'Choose a clean, quiet, and well-ventilated space.',
+      'Build duration gradually and never force or strain the breath.',
+    ],
+    te: [
+      'భోజనానికి కనీసం 3 గంటల తర్వాత ఖాళీ కడుపుతో ప్రాణాయామం సాధన చేయండి.',
+      'శుభ్రమైన, నిశ్శబ్దమైన మరియు గాలి బాగా ఆడే ప్రదేశాన్ని ఎంచుకోండి.',
+      'సమయాన్ని క్రమంగా పెంచండి మరియు శ్వాసను ఎప్పుడూ బలవంతం చేయవద్దు.',
+    ],
+    hi: [
+      'भोजन के कम से कम 3 घंटे बाद खाली पेट प्राणायाम करें।',
+      'स्वच्छ, शांत व हवादार स्थान का चयन करें।',
+      'अभ्यास की अवधि धीरे-धीरे बढ़ाएँ और श्वास पर कभी ज़ोर न डालें।',
+    ],
+  },
+};
+
+const POWER_ADVANCED_YOGA_CONTENT: FiveStepContent = {
+  step1Overview: {
+    en: 'Power and Vinyasa-based advanced yoga builds muscular endurance, core stability, cardiovascular stamina, and mental grit through dynamic breath-synchronized transitions and challenging balances.',
+    te: 'పవర్ మరియు విన్యాస ఆధారిత అడ్వాన్స్‌డ్ యోగ లయబద్ధ శ్వాస కదలికలు మరియు సమతుల్య భంగిమల ద్వారా కండరాల సహనశక్తి, కోర్ స్థిరత్వం, హృదయ సామర్థ్యం మరియు మానసిక దృఢత్వాన్ని నిర్మిస్తుంది.',
+    hi: 'पावर और विन्यास आधारित उन्नत योग श्वास-समन्वित गतिशील क्रमों व चुनौतीपूर्ण संतुलन मुद्राओं के माध्यम से मांसपेशियों की सहनशक्ति, कोर स्थिरता और मानसिक दृढ़ता बढ़ाता है।',
+  },
+  step2Pranayamas: [
+    {
+      name: {
+        en: '1) Ujjayi Pranayama (Victorious Ocean Breath)',
+        te: '1) ఉజ్జాయీ ప్రాణాయామం (సముద్ర ధ్వని శ్వాస)',
+        hi: '1) उज्जायी प्राणायाम (सागर ध्वनि श्वसन)',
+      },
+      diagram: 'default-pranayama',
+      what: {
+        en: 'Rhythmic nasal breathing with a gentle glottal constriction creating a soft ocean sound.',
+        te: 'గొంతు వద్ద మృదువైన సంకోచంతో సముద్రపు అల వంటి శబ్దం చేస్తూ లయబద్ధ నాసికా శ్వాస.',
+        hi: 'कंठ में हल्के संकुचन के साथ कोमल सागर जैसी ध्वनि उत्पन्न करने वाला लयबद्ध नासिका श्वसन।',
+      },
+      why: {
+        en: 'Generates internal heat (Tapas), regulates pacing during intense flows, and sustains focus.',
+        te: 'అంతర్గత వేడిని (తపస్సు) పెంచి, తీవ్రమైన విన్యాసాలలో వేగాన్ని నియంత్రిస్తూ ఏకాగ్రతను నిలుపుతుంది.',
+        hi: 'आंतरिक ऊष्मा (तप) बढ़ाता है, तीव्र क्रम में गति नियंत्रित करता है और एकाग्रता बनाए रखता है।',
+      },
+      how: {
+        en: 'Maintain steadily throughout your vinyasa sequence.',
+        te: 'మీ విన్యాస క్రమం అంతటా స్థిరంగా కొనసాగించండి.',
+        hi: 'अपने संपूर्ण विन्यास क्रम में इसे निरंतर बनाए रखें।',
+      },
+      when: {
+        en: 'Throughout dynamic asana practice.',
+        te: 'డైనమిక్ ఆసన సాధన సమయంలో.',
+        hi: 'गतिशील योगाभ्यास के दौरान।',
+      },
+      whoAndPrecautions: {
+        en: 'Avoid straining the throat or holding breath during strenuous transitions.',
+        te: 'కష్టమైన కదలికల్లో గొంతుపై ఒత్తిడి పెట్టవద్దు మరియు శ్వాసను బంధించవద్దు.',
+        hi: 'कठिन संक्रमणों के दौरान गले पर ज़ोर न डालें और श्वास न रोकें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Bhastrika (Bellows Breath — Pre-Practice Energizer)',
+        te: '2) భస్త్రికా ప్రాణాయామం (సాధనకు ముందు శక్తి ప్రేరణ)',
+        hi: '2) भस्त्रिका प्राणायाम (अभ्यास-पूर्व ऊर्जा श्वसन)',
+      },
+      diagram: 'default-pranayama',
+      what: {
+        en: 'Equal, forceful inhalations and exhalations.',
+        te: 'సమానమైన, శక్తివంతమైన ఉచ్ఛ్వాస నిశ్వాసాలు.',
+        hi: 'समान शक्ति के साथ सक्रिय अंतःश्वास एवं उच्छ्वास।',
+      },
+      why: {
+        en: 'Rapidly oxygenates the body and awakens neuromuscular energy.',
+        te: 'శరీరానికి వేగంగా ఆక్సిజన్‌ను అందించి నాడీ-కండరాల శక్తిని జాగృతం చేస్తుంది.',
+        hi: 'शरीर में तुरंत ऑक्सीजन प्रवाह बढ़ाकर ऊर्जा जागृत करता है।',
+      },
+      how: {
+        en: '15–20 strokes for 2 rounds before practice.',
+        te: 'సాధనకు ముందు 15–20 స్ట్రోకుల చొప్పున 2 రౌండ్లు.',
+        hi: 'अभ्यास से पूर्व 15–20 आवृत्तियों के 2 चक्र।',
+      },
+      when: {
+        en: 'Pre-practice warm-up on an empty stomach.',
+        te: 'ఖాళీ కడుపుతో సాధన ప్రారంభంలో.',
+        hi: 'खाली पेट अभ्यास से पहले।',
+      },
+      whoAndPrecautions: {
+        en: 'Avoid with high BP, heart issues, vertigo, or pregnancy.',
+        te: 'అధిక బీపీ, గుండె సమస్యలు, తల తిరగడం లేదా గర్భధారణ ఉన్నవారు నివారించండి.',
+        hi: 'उच्च बीपी, हृदय रोग, चक्कर अथवा गर्भावस्था में न करें।',
+      },
+    },
+  ],
+  step3Mudras: [
+    {
+      name: {
+        en: '1) Rudra Mudra (Solar Plexus Strength Mudra)',
+        te: '1) రుద్ర ముద్ర (మణిపూర శక్తి ముద్ర)',
+        hi: '1) रुद्र मुद्रा (मणिपुर शक्ति मुद्रा)',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Tips of thumb, index, and ring fingers touch together; middle and little fingers remain extended.',
+        te: 'బొటనవేలు, చూపుడు మరియు ఉంగరపు వేళ్ల కొనలు కలుస్తాయి; మధ్య మరియు చిటికెన వేళ్లు నిటారుగా ఉంటాయి.',
+        hi: 'अंगूठे, तर्जनी व अनामिका के सिरे मिलते हैं; मध्यमा और कनिष्ठा सीधी रहती हैं।',
+      },
+      why: {
+        en: 'Activates Manipura (core willpower) energy and physical endurance.',
+        te: 'మణిపూర శక్తిని (ఇచ్ఛాశక్తి) మరియు శారీరక సహనశక్తిని ఉత్తేజపరుస్తుంది.',
+        hi: 'मणिपुर चक्र की इच्छाशक्ति और शारीरिक सहनशक्ति को सक्रिय करती है।',
+      },
+      how: {
+        en: 'Hold steadily seated before warm-up.',
+        te: 'వార్మ్-అప్ ముందు స్థిరంగా కూర్చుని పట్టుకోండి.',
+        hi: 'वार्म-अप से पूर्व स्थिर बैठकर धारण करें।',
+      },
+      duration: {
+        en: '10 minutes before practice.',
+        te: 'సాధనకు ముందు 10 నిమిషాలు.',
+        hi: 'अभ्यास से पूर्व 10 मिनट।',
+      },
+      precautions: {
+        en: 'Keep touch gentle; avoid if feeling lightheaded.',
+        te: 'తాకిడి మృదువుగా ఉంచండి; తల తిరిగితే విశ్రాంతి తీసుకోండి.',
+        hi: 'हल्का स्पर्श रखें; चक्कर आने पर विश्राम लें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Linga Mudra',
+        te: '2) లింగ ముద్ర',
+        hi: '2) लिंग मुद्रा',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Interlocking all fingers with the left thumb pointing straight upward.',
+        te: 'అన్ని వేళ్లను పెనవేసి ఎడమ బొటనవేలును నిటారుగా పైకి ఉంచడం.',
+        hi: 'सभी उँगलियों को आपस में फँसाकर बाएँ अंगूठे को सीधा ऊपर रखना।',
+      },
+      why: {
+        en: 'Boosts metabolic stamina and resilience.',
+        te: 'జీవక్రియ సామర్థ్యం మరియు శారీరక దృఢత్వాన్ని పెంచుతుంది.',
+        hi: 'चयापचय सहनशक्ति और ऊर्जा को बढ़ाती है।',
+      },
+      how: {
+        en: 'Hold softly at chest level before flow.',
+        te: 'ఫ్లో ముందు ఛాతీ స్థాయిలో మృదువుగా పట్టుకోండి.',
+        hi: 'अभ्यास से पहले छाती के स्तर पर धारण करें।',
+      },
+      duration: {
+        en: '5–10 minutes.',
+        te: '5–10 నిమిషాలు.',
+        hi: '5–10 मिनट।',
+      },
+      precautions: {
+        en: 'Drink plenty of water; avoid if prone to overheating or high BP.',
+        te: 'తగినంత నీరు త్రాగండి; అధిక వేడి లేదా అధిక బీపీ ఉన్నవారు నివారించండి.',
+        hi: 'पर्याप्त जल पिएँ; अत्यधिक गर्मी या उच्च बीपी में न करें।',
+      },
+    },
+  ],
+  step4Asanas: [
+    {
+      name: {
+        en: '1) Chaturanga Dandasana (Four-Limbed Staff Pose)',
+        te: '1) చతురంగ దండాసనం',
+        hi: '1) चतुरंग दंडासन',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Low plank hover with elbows hugging the ribs at 90 degrees.',
+        te: 'మోచేతులను పక్కటెముకలకు దగ్గరగా 90 డిగ్రీల్లో ఉంచి చేసే లో-ప్లాంక్ భంగిమ.',
+        hi: 'कोहनियों को पसलियों के पास 90 डिग्री में रखकर लो-प्लैंक में रुकना।',
+      },
+      why: {
+        en: 'Builds triceps, shoulder girdle, and deep core strength.',
+        te: 'చేతులు, భుజాలు మరియు లోతైన కోర్ బలాన్ని పెంచుతుంది.',
+        hi: 'भुजाओं, कंधों एवं गहरी कोर शक्ति का निर्माण करता है।',
+      },
+      how: {
+        en: 'Hold 3–5 breaths or transition smoothly into Urdhva Mukha Svanasana.',
+        te: '3–5 శ్వాసలు ఉండండి లేదా మృదువుగా ఊర్ధ్వ ముఖ శ్వానాసనంలోకి మారండి.',
+        hi: '3–5 श्वास रुकें अथवा सहजता से ऊर्ध्व मुख श्वानासन में जाएँ।',
+      },
+      precautions: {
+        en: 'Avoid with wrist carpal tunnel or rotator cuff injuries.',
+        te: 'మణికట్టు లేదా భుజం గాయాలు ఉంటే నివారించండి.',
+        hi: 'कलाई या कंधे की चोट होने पर न करें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Bakasana (Crow / Crane Arm Balance)',
+        te: '2) బకాసనం (క్రేన్ ఆర్మ్ బ్యాలెన్స్)',
+        hi: '2) बकासन (आर्म बैलेंस मुद्रा)',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Balancing knees onto the backs of upper arms while lifting feet off the floor.',
+        te: 'మోకాళ్లను పై చేతుల వెనుక భాగంపై ఆనించి పాదాలను నేల నుండి పైకి ఎత్తుతూ సమతుల్యం చేయడం.',
+        hi: 'घुटनों को ऊपरी बाहों पर टिकाकर पैरों को भूमि से ऊपर उठाते हुए संतुलन बनाना।',
+      },
+      why: {
+        en: 'Develops core compression, wrist strength, and fearless concentration.',
+        te: 'కోర్ బలం, మణికట్టు దృఢత్వం మరియు నిర్భయ ఏకాగ్రతను పెంచుతుంది.',
+        hi: 'कोर शक्ति, कलाई की मजबूती और अडिग एकाग्रता विकसित करता है।',
+      },
+      how: {
+        en: 'Hold steadily for 3–5 breaths.',
+        te: '3–5 శ్వాసల పాటు స్థిరంగా ఉండండి.',
+        hi: '3–5 श्वास स्थिर रहें।',
+      },
+      precautions: {
+        en: 'Place a folded cushion in front of your face while learning.',
+        te: 'నేర్చుకునే సమయంలో ముందు భాగంలో మడిచిన దిండును భద్రతగా ఉంచండి.',
+        hi: 'सीखते समय सुरक्षा के लिए सामने मुड़ा कुशन रखें।',
+      },
+    },
+    {
+      name: {
+        en: '3) Virabhadrasana III (Warrior III) & Natarajasana (Dancer Pose)',
+        te: '3) వీరభద్రాసనం III & నటరాజాసనం',
+        hi: '3) वीरभद्रासन III एवं नटराजासन',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Dynamic single-leg balance postures.',
+        te: 'ఒక కాలిపై నిలబడి చేసే డైనమిక్ సమతుల్య భంగిమలు.',
+        hi: 'एक पैर पर संतुलन वाली गतिशील मुद्राएँ।',
+      },
+      why: {
+        en: 'Strengthens stabilizer muscles and proprioception.',
+        te: 'సహాయక కండరాలను మరియు శరీర సమతుల్య గ్రహణశక్తిని బలోపేతం చేస్తుంది.',
+        hi: 'संतुलन मांसपेशियों और शारीरिक समन्वय को मजबूत करता है।',
+      },
+      how: {
+        en: 'Hold 20–30 seconds per side.',
+        te: 'ప్రతి వైపు 20–30 సెకన్లు ఉండండి.',
+        hi: 'प्रत्येक ओर 20–30 सेकंड रुकें।',
+      },
+      precautions: {
+        en: 'Use a wall or blocks lightly for balance while building stability.',
+        te: 'స్థిరత్వం పెరిగే వరకు గోడ లేదా బ్లాక్స్ సహాయం తీసుకోండి.',
+        hi: 'स्थिरता विकसित होने तक दीवार या ब्लॉक का हल्का सहारा लें।',
+      },
+    },
+  ],
+  step5Relaxation: {
+    en: '10–12 minute deep Shavasana to cool down heart rate and allow muscles to recover.',
+    te: 'హృదయ వేగం సాధారణ స్థితికి రావడానికి మరియు కండరాలు పునరుద్ధరించబడటానికి 10–12 నిమిషాల గాఢ శవాసనం సాధన చేయండి.',
+    hi: 'हृदय गति शांत करने व मांसपेशियों की रिकवरी हेतु 10–12 मिनट गहरा शवासन करें।',
+  },
+  step5LifestyleTips: {
+    en: [
+      'Prioritize adequate hydration and natural electrolytes.',
+      'Fuel recovery with protein-rich whole foods.',
+      'Include at least 1 rest or restorative yoga day per week to prevent overtraining.',
+    ],
+    te: [
+      'తగినంత నీరు మరియు సహజ ఎలక్ట్రోలైట్లకు ప్రాధాన్యత ఇవ్వండి.',
+      'ప్రోటీన్ సమృద్ధిగా ఉండే సంపూర్ణ ఆహారంతో శరీర పునరుద్ధరణకు తోడ్పడండి.',
+      'అధిక అలసట నివారించడానికి వారానికి కనీసం 1 రోజు విశ్రాంతి లేదా రిస్టోరేటివ్ యోగ తీసుకోండి.',
+    ],
+    hi: [
+      'पर्याप्त जल एवं प्राकृतिक इलेक्ट्रोलाइट्स को प्राथमिकता दें।',
+      'रिकवरी के लिए प्रोटीन युक्त साबुत आहार लें।',
+      'ओवरट्रेनिंग से बचने हेतु सप्ताह में कम से कम 1 दिन विश्राम या सौम्य योग रखें।',
+    ],
+  },
+};
+
+const CHAIR_YOGA_CONTENT: FiveStepContent = {
+  step1Overview: {
+    en: 'Chair Yoga adapts classical yoga postures using a sturdy armless chair for support, making yoga accessible, safe, and effective for seniors, desk workers, pregnant women, and individuals recovering from injuries or limited mobility.',
+    te: 'చైర్ యోగ స్థిరమైన చేతులు లేని కుర్చీ సహాయంతో శాస్త్రీయ యోగాసనాలను సులభతరం చేస్తుంది. వయోవృద్ధులు, ఆఫీస్ ఉద్యోగులు, గర్భిణులు మరియు కదలిక పరిమితులు ఉన్నవారికి ఇది సురక్షితమైన, ప్రభావవంతమైన సాధన.',
+    hi: 'चेयर योग मज़बूत बिना हत्थे वाली कुर्सी के सहारे शास्त्रीय आसनों को सरल बनाता है। यह वरिष्ठ नागरिकों, कार्यालय कर्मियों, गर्भवती महिलाओं व सीमित गतिशीलता वाले लोगों के लिए सुरक्षित एवं प्रभावी है।',
+  },
+  step2Pranayamas: [
+    {
+      name: {
+        en: '1) Dirga Pranayama (Three-Part Seated Breath)',
+        te: '1) దీర్ఘ ప్రాణాయామం (కూర్చుని చేసే మూడు భాగాల శ్వాస)',
+        hi: '1) दीर्घ प्राणायाम (कुर्सी पर त्रि-स्तरीय श्वसन)',
+      },
+      diagram: 'default-pranayama',
+      what: {
+        en: 'Expanding abdomen, ribs, and chest while seated tall with feet flat on the floor.',
+        te: 'పాదాలు నేలపై సమంగా ఉంచి నిటారుగా కూర్చుని పొట్ట, పక్కటెముకలు మరియు ఛాతీని విస్తరిస్తూ శ్వాసించడం.',
+        hi: 'पैर फ़र्श पर टिकाकर सीधे बैठते हुए पेट, पसलियों और छाती को क्रम से फैलाना।',
+      },
+      why: {
+        en: 'Improves lung capacity without balance fatigue.',
+        te: 'సమతుల్యత అలసట లేకుండా ఊపిరితిత్తుల సామర్థ్యాన్ని పెంచుతుంది.',
+        hi: 'संतुलन की थकान के बिना फेफड़ों की क्षमता बढ़ाता है।',
+      },
+      how: {
+        en: '6–8 minutes daily.',
+        te: 'ప్రతిరోజూ 6–8 నిమిషాలు.',
+        hi: 'प्रतिदिन 6–8 मिनट।',
+      },
+      when: {
+        en: 'Morning, evening, or during work breaks.',
+        te: 'ఉదయం, సాయంత్రం లేదా ఆఫీస్ విరామ సమయంలో.',
+        hi: 'प्रातः, संध्या या कार्य अवकाश में।',
+      },
+      whoAndPrecautions: {
+        en: 'Safe for all ages and mobility levels.',
+        te: 'అన్ని వయసుల వారికి మరియు అందరికీ సురక్షితం.',
+        hi: 'सभी आयु वर्गों के लिए सुरक्षित।',
+      },
+    },
+    {
+      name: {
+        en: '2) Anulom Vilom (Alternate Nostril Breathing)',
+        te: '2) అనులోమ విలోమ ప్రాణాయామం',
+        hi: '2) अनुलोम विलोम प्राणायाम',
+      },
+      diagram: 'anulom-vilom',
+      what: {
+        en: 'Gentle alternate nostril breathing without retention.',
+        te: 'కుంభకం లేకుండా మృదువైన ప్రత్యామ్నాయ నాసికా శ్వాస.',
+        hi: 'बिना श्वास रोके सौम्य वैकल्पिक नासिका श्वसन।',
+      },
+      why: {
+        en: 'Enhances circulation and mental clarity.',
+        te: 'రక్త ప్రసరణను మరియు మానసిక స్పష్టతను పెంచుతుంది.',
+        hi: 'रक्तसंचार व मानसिक स्पष्टता बढ़ाता है।',
+      },
+      how: {
+        en: '8 minutes daily.',
+        te: 'ప్రతిరోజూ 8 నిమిషాలు.',
+        hi: 'प्रतिदिन 8 मिनट।',
+      },
+      when: {
+        en: 'Anytime on a light stomach.',
+        te: 'తేలికపాటి కడుపుతో ఎప్పుడైనా.',
+        hi: 'हल्के पेट किसी भी समय।',
+      },
+      whoAndPrecautions: {
+        en: 'Rest elbow lightly against torso if shoulder tires.',
+        te: 'భుజం అలసిపోతే మోచేతిని శరీరానికి దగ్గరగా ఉంచండి.',
+        hi: 'कंधा थकने पर कोहनी को शरीर के पास टिकाएँ।',
+      },
+    },
+  ],
+  step3Mudras: [
+    {
+      name: {
+        en: '1) Gyan Mudra',
+        te: '1) జ్ఞాన ముద్ర',
+        hi: '1) ज्ञान मुद्रा',
+      },
+      diagram: 'gyan-mudra',
+      what: {
+        en: 'Index fingertip touches thumb tip while palms rest comfortably on thighs.',
+        te: 'అరచేతులను తొడలపై సౌకర్యంగా ఉంచి చూపుడు వేలు కొనను బొటనవేలు కొనకు తాకించడం.',
+        hi: 'हथेलियाँ जांघों पर टिकाकर तर्जनी व अंगूठे के सिरों को मिलाना।',
+      },
+      why: {
+        en: 'Grounds posture and calms the mind.',
+        te: 'భంగిమకు స్థిరత్వాన్ని ఇచ్చి మనస్సును శాంతపరుస్తుంది.',
+        hi: 'मुद्रा को स्थिर रखकर मन को शांत करती है।',
+      },
+      how: {
+        en: 'Hold calmly during seated breathing.',
+        te: 'కూర్చున్న శ్వాస సాధనలో ప్రశాంతంగా పట్టుకోండి.',
+        hi: 'बैठकर श्वसन के दौरान कोमलता से धारण करें।',
+      },
+      duration: {
+        en: '10–15 minutes.',
+        te: '10–15 నిమిషాలు.',
+        hi: '10–15 मिनट।',
+      },
+      precautions: {
+        en: 'Relax fingers and shoulders.',
+        te: 'వేళ్లు మరియు భుజాలను విశ్రాంతిగా ఉంచండి.',
+        hi: 'उँगलियाँ व कंधे शिथिल रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Vayu Mudra',
+        te: '2) వాయు ముద్ర',
+        hi: '2) वायु मुद्रा',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Index finger folded gently under the thumb.',
+        te: 'చూపుడు వేలును బొటనవేలు కింద మృదువుగా మడిచి ఉంచడం.',
+        hi: 'तर्जनी को अंगूठे के नीचे हल्के से मोड़ना।',
+      },
+      why: {
+        en: 'Relieves joint stiffness from prolonged sitting.',
+        te: 'ఎక్కువసేపు కూర్చోవడం వల్ల కలిగే కీళ్ల బిగుతును తగ్గిస్తుంది.',
+        hi: 'देर तक बैठने से हुई जोड़ों की जकड़न कम करती है।',
+      },
+      how: {
+        en: 'Hold gently on thighs during breaks.',
+        te: 'విరామ సమయాల్లో తొడలపై మృదువుగా పట్టుకోండి.',
+        hi: 'विराम में जांघों पर टिकाकर धारण करें।',
+      },
+      duration: {
+        en: '10 minutes.',
+        te: '10 నిమిషాలు.',
+        hi: '10 मिनट।',
+      },
+      precautions: {
+        en: 'Hold softly without finger strain.',
+        te: 'వేళ్లపై ఒత్తిడి లేకుండా పట్టుకోండి.',
+        hi: 'उँगलियों पर तनाव न रखें।',
+      },
+    },
+  ],
+  step4Asanas: [
+    {
+      name: {
+        en: '1) Seated Cat–Cow (Chair Marjaryasana–Bitilasana)',
+        te: '1) చైర్ క్యాట్–కౌ (కూర్చున్న మార్జారీ–బితిలాసనం)',
+        hi: '1) चेयर कैट–काऊ (कुर्सी पर मार्जारी–बितिलासन)',
+      },
+      diagram: 'cat-cow',
+      what: {
+        en: 'Hands on knees, inhaling to arch chest forward, exhaling to round upper back.',
+        te: 'చేతులను మోకాళ్లపై ఉంచి, శ్వాస తీసుకుంటూ ఛాతీని ముందుకు విస్తరించి, వదులుతూ పై వీపును గుండ్రంగా వంచడం.',
+        hi: 'घुटनों पर हाथ रखकर श्वास में छाती आगे खोलना व उच्छ्वास में ऊपरी पीठ गोल करना।',
+      },
+      why: {
+        en: 'Relieves desk-related spinal stiffness safely.',
+        te: 'డెస్క్ పని వల్ల కలిగే వెన్నెముక బిగుతును సురక్షితంగా తగ్గిస్తుంది.',
+        hi: 'डेस्क कार्य से हुई रीढ़ की जकड़न सुरक्षित रूप से दूर करता है।',
+      },
+      how: {
+        en: '8–10 slow rounds.',
+        te: '8–10 నెమ్మదైన రౌండ్లు.',
+        hi: '8–10 धीमे चक्र।',
+      },
+      precautions: {
+        en: 'Move within comfortable spinal range.',
+        te: 'సౌకర్యవంతమైన పరిధిలోనే నెమ్మదిగా కదలండి.',
+        hi: 'सहज सीमा में ही गति करें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Seated Spinal Twist (Chair Bharadvajasana)',
+        te: '2) చైర్ భరద్వాజాసనం (కూర్చున్న వెన్నెముక మెలిక)',
+        hi: '2) चेयर भारद्वाजासन (कुर्सी पर मेरुदंड मोड़)',
+      },
+      diagram: 'sukhasana',
+      what: {
+        en: 'Sitting sideways or front-facing, holding the chair backrest to gently rotate the torso.',
+        te: 'కుర్చీ వెనుక భాగాన్ని పట్టుకుని నడుమును మృదువుగా ఒక వైపుకు తిప్పడం.',
+        hi: 'कुर्सी की पीठ पकड़कर धड़ को कोमलता से घुमाना।',
+      },
+      why: {
+        en: 'Improves spinal mobility and digestion.',
+        te: 'వెన్నెముక చలనాన్ని మరియు జీర్ణక్రియను మెరుగుపరుస్తుంది.',
+        hi: 'रीढ़ की गतिशीलता और पाचन सुधारता है।',
+      },
+      how: {
+        en: 'Hold 20 seconds each side.',
+        te: 'ప్రతి వైపు 20 సెకన్లు ఉండండి.',
+        hi: 'प्रत्येक ओर 20 सेकंड रुकें।',
+      },
+      precautions: {
+        en: 'Keep both sitting bones grounded; twist from the mid-back without jerking the neck.',
+        te: 'రెండు తుంటి ఎముకలు కుర్చీపైనే ఉంచి, మెడను కదల్చకుండా మధ్య వీపు నుండి తిరగండి.',
+        hi: 'दोनों कूल्हे स्थिर रखकर गर्दन को झटका दिए बिना मध्य पीठ से मुड़ें।',
+      },
+    },
+    {
+      name: {
+        en: '3) Seated Eagle Arms & Ankle/Knee Extensions',
+        te: '3) గరుడాసన హస్తాలు & చీలమండ/మోకాలి విస్తరణలు',
+        hi: '3) गरुड़ासन भुजाएँ एवं टखना/घुटना विस्तार',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Wrapping arms in Garudasana and extending one leg straight forward with flexed foot.',
+        te: 'చేతులను గరుడాసనంలో మడిచి, ఒక కాలిని పాదం వంచి ముందుకు నిటారుగా చాచడం.',
+        hi: 'भुजाओं को गरुड़ासन में मोड़कर एक पैर को आगे सीधा फैलाना।',
+      },
+      why: {
+        en: 'Releases shoulder tension and strengthens quadriceps.',
+        te: 'భుజాల ఒత్తిడిని తగ్గించి తొడ కండరాలను బలోపేతం చేస్తుంది.',
+        hi: 'कंधों का तनाव मुक्त कर जांघ की मांसपेशियाँ मजबूत करता है।',
+      },
+      how: {
+        en: 'Hold 5 slow breaths per side.',
+        te: 'ప్రతి వైపు 5 నెమ్మదైన శ్వాసలు ఉండండి.',
+        hi: 'प्रत्येक ओर 5 धीमी श्वास रुकें।',
+      },
+      precautions: {
+        en: 'Avoid locking knees rigidly.',
+        te: 'మోకాళ్లను మరీ గట్టిగా లాక్ చేయవద్దు.',
+        hi: 'घुटनों को कठोरता से लॉक न करें।',
+      },
+    },
+  ],
+  step5Relaxation: {
+    en: '5–8 minute Seated Shavasana resting back comfortably against the chair with eyes closed and hands relaxed in the lap.',
+    te: 'కళ్లు మూసుకుని చేతులను ఒడిలో విశ్రాంతిగా ఉంచి కుర్చీకి ఆనుకుని 5–8 నిమిషాల సీటెడ్ శవాసనం సాధన చేయండి.',
+    hi: 'आँखें बंद कर व हाथ गोद में शिथिल रखकर कुर्सी के सहारे 5–8 मिनट सीटेड शवासन करें।',
+  },
+  step5LifestyleTips: {
+    en: [
+      'Always use a sturdy, non-slip chair without wheels.',
+      'Take a 3-minute chair stretch every hour during desk work.',
+      'Keep feet planted firmly on the floor or a footrest.',
+    ],
+    te: [
+      'ఎల్లప్పుడూ చక్రాలు లేని, జారని స్థిరమైన కుర్చీని మాత్రమే ఉపయోగించండి.',
+      'డెస్క్ పనిలో ప్రతి గంటకు 3 నిమిషాల చైర్ స్ట్రెచ్ చేయండి.',
+      'పాదాలు నేలపై లేదా ఫుట్‌రెస్ట్‌పై స్థిరంగా ఉండేలా కూర్చోండి.',
+    ],
+    hi: [
+      'सदैव बिना पहियों वाली मज़बूत व न फिसलने वाली कुर्सी उपयोग करें।',
+      'डेस्क कार्य के दौरान हर घंटे 3 मिनट का कुर्सी स्ट्रेच करें।',
+      'पैरों को फ़र्श या फ़ुटरेस्ट पर स्थिर टिकाकर बैठें।',
+    ],
+  },
+};
+
+const MEDITATION_YOGA_CONTENT: FiveStepContent = {
+  step1Overview: {
+    en: 'Meditation Yoga integrates gentle preparatory postures (Asana) and breath regulation (Pranayama) to settle physical restlessness so the practitioner can transition effortlessly into Pratyahara (sense withdrawal) and Dhyana (effortless meditation).',
+    te: 'ధ్యాన యోగ శారీరక చంచలత్వాన్ని శాంతపరచడానికి మృదువైన ఆసనాలు మరియు ప్రాణాయామాన్ని సమన్వయం చేస్తుంది; దీనివల్ల సాధకుడు సహజంగా ప్రత్యాహారం (ఇంద్రియ నిగ్రహం) మరియు ధ్యానంలోకి ప్రవేశించగలుగుతాడు.',
+    hi: 'ध्यान योग शारीरिक चंचलता शांत करने हेतु सौम्य आसन और प्राणायाम को जोड़ता है, जिससे साधक सहजता से प्रत्याहार एवं ध्यान की अवस्था में प्रवेश कर सकता है।',
+  },
+  step2Pranayamas: [
+    {
+      name: {
+        en: '1) Nadi Shodhana (Alternate Nostril Breathing)',
+        te: '1) నాడీ శోధన ప్రాణాయామం',
+        hi: '1) नाड़ी शोधन प्राणायाम',
+      },
+      diagram: 'anulom-vilom',
+      what: {
+        en: 'Smooth, silent alternate nostril breathing without retention.',
+        te: 'కుంభకం లేని మృదువైన, నిశ్శబ్ద ప్రత్యామ్నాయ నాసికా శ్వాస.',
+        hi: 'बिना श्वास रोके सहज व मौन वैकल्पिक नासिका श्वसन।',
+      },
+      why: {
+        en: 'Quietens fluctuating thoughts (Chitta Vritti) and prepares the brain for stillness.',
+        te: 'మనస్సులోని ఆలోచనల అలలను (చిత్త వృత్తులు) శాంతపరిచి ధ్యాన స్థిరత్వానికి సిద్ధం చేస్తుంది.',
+        hi: 'चंचल विचारों (चित्त वृत्तियों) को शांत कर मस्तिष्क को स्थिरता के लिए तैयार करता है।',
+      },
+      how: {
+        en: '8–10 minutes right before meditation.',
+        te: 'ధ్యానానికి సరిగ్గా ముందు 8–10 నిమిషాలు.',
+        hi: 'ध्यान से ठीक पहले 8–10 मिनट।',
+      },
+      when: {
+        en: 'Brahma Muhurta (early morning) or dusk.',
+        te: 'బ్రహ్మ ముహూర్తంలో (ఉదయాన్నే) లేదా సాయంసంధ్యలో.',
+        hi: 'ब्रह्म मुहूर्त (प्रातः) या संध्या काल में।',
+      },
+      whoAndPrecautions: {
+        en: 'Safe for everyone; keep breathing silent and unforced.',
+        te: 'అందరికీ సురక్షితం; శ్వాసను నిశ్శబ్దంగా మరియు సహజంగా ఉంచండి.',
+        hi: 'सभी के लिए सुरक्षित; श्वसन को मौन एवं सहज रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Bhramari Pranayama (Humming Bee Breath)',
+        te: '2) భ్రామరీ ప్రాణాయామం',
+        hi: '2) भ्रामरी प्राणायाम',
+      },
+      diagram: 'bhramari',
+      what: {
+        en: 'Soft humming exhalation drawing the senses inward.',
+        te: 'ఇంద్రియాలను అంతర్ముఖం చేసే మృదువైన హమ్మింగ్ నిశ్వాసం.',
+        hi: 'इंद्रियों को अंतर्मुखी करने वाला कोमल गुंजन उच्छ्वास।',
+      },
+      why: {
+        en: 'Draws awareness inward away from external sounds.',
+        te: 'బయటి శబ్దాల నుండి అవగాహనను లోపలికి మళ్లిస్తుంది.',
+        hi: 'बाहरी ध्वनियों से ध्यान हटाकर भीतर स्थिर करता है।',
+      },
+      how: {
+        en: '5–7 calm rounds.',
+        te: '5–7 ప్రశాంతమైన రౌండ్లు.',
+        hi: '5–7 शांत चक्र।',
+      },
+      when: {
+        en: 'Just before silent sitting.',
+        te: 'మౌన ధ్యానానికి ముందు.',
+        hi: 'मौन ध्यान से पूर्व।',
+      },
+      whoAndPrecautions: {
+        en: 'Keep hands light and jaw relaxed.',
+        te: 'చేతులను తేలికగా మరియు దవడను విశ్రాంతిగా ఉంచండి.',
+        hi: 'हाथ हल्के व जबड़ा शिथिल रखें।',
+      },
+    },
+  ],
+  step3Mudras: [
+    {
+      name: {
+        en: '1) Dhyana Mudra (Meditation Gesture)',
+        te: '1) ధ్యాన ముద్ర',
+        hi: '1) ध्यान मुद्रा',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Right hand resting palm-up inside the left palm, with tips of both thumbs touching lightly to form a subtle triangle.',
+        te: 'ఎడమ అరచేతిలో కుడి చేతిని పైకి చూసేలా ఉంచి, రెండు బొటనవేళ్ల కొనలను మృదువుగా కలిపి చిన్న త్రిభుజం ఏర్పరచడం.',
+        hi: 'बाएँ हाथ की हथेली में दाएँ हाथ को ऊपर की ओर रखकर दोनों अंगूठों के सिरों को हल्के से मिलाना।',
+      },
+      why: {
+        en: 'Creates a closed circuit of stillness and deep inner absorption.',
+        te: 'నిశ్చలత్వం మరియు లోతైన అంతర్గత లీనతకు సహజ శక్తి వలయాన్ని ఏర్పరుస్తుంది.',
+        hi: 'स्थिरता और गहन आंतरिक लीनता का शांत ऊर्जा चक्र बनाती है।',
+      },
+      how: {
+        en: 'Rest hands calmly in the lap below the navel.',
+        te: 'చేతులను నాభి క్రింద ఒడిలో ప్రశాంతంగా ఉంచండి.',
+        hi: 'हाथों को नाभि के नीचे गोद में शांत रखें।',
+      },
+      duration: {
+        en: '15–30 minutes during seated meditation.',
+        te: 'కూర్చున్న ధ్యాన సమయంలో 15–30 నిమిషాలు.',
+        hi: 'ध्यान में बैठकर 15–30 मिनट।',
+      },
+      precautions: {
+        en: 'Keep shoulders dropped away from ears.',
+        te: 'భుజాలను చెవుల నుండి కిందకు విశ్రాంతిగా ఉంచండి.',
+        hi: 'कंधों को शिथिल व नीचे रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Chin Mudra',
+        te: '2) చిన్ ముద్ర',
+        hi: '2) चिन मुद्रा',
+      },
+      diagram: 'gyan-mudra',
+      what: {
+        en: 'Index fingertip touches thumb tip, palms facing upward on knees.',
+        te: 'అరచేతులు పైకి చూసేలా మోకాళ్లపై ఉంచి చూపుడు వేలు కొనను బొటనవేలు కొనకు తాకించడం.',
+        hi: 'हथेलियाँ ऊपर रखकर घुटनों पर टिकाएँ व तर्जनी को अंगूठे के सिरे से मिलाएँ।',
+      },
+      why: {
+        en: 'Cultivates receptivity and alertness without drowsiness.',
+        te: 'నిద్రలేకుండా స్పష్టమైన జాగృతి మరియు స్వీకరణ భావాన్ని పెంచుతుంది.',
+        hi: 'उनींदेपन के बिना सजगता एवं ग्रहणशीलता बढ़ाती है।',
+      },
+      how: {
+        en: 'Hold gently during pranayama or silent meditation.',
+        te: 'ప్రాణాయామం లేదా మౌన ధ్యాన సమయంలో మృదువుగా పట్టుకోండి.',
+        hi: 'प्राणायाम या मौन ध्यान में सहजता से धारण करें।',
+      },
+      duration: {
+        en: '15–20 minutes.',
+        te: '15–20 నిమిషాలు.',
+        hi: '15–20 मिनट।',
+      },
+      precautions: {
+        en: 'Maintain gentle fingertip contact only.',
+        te: 'వేళ్ల కొనల తాకిడి మృదువుగా ఉంచండి.',
+        hi: 'उँगलियों का स्पर्श कोमल रखें।',
+      },
+    },
+  ],
+  step4Asanas: [
+    {
+      name: {
+        en: '1) Sukhasana / Ardha Padmasana (Comfortable Meditative Seat)',
+        te: '1) సుఖాసనం / అర్ధ పద్మాసనం (సౌకర్యవంతమైన ధ్యాన ఆసనం)',
+        hi: '1) सुखासन / अर्ध पद्मासन (सुखद ध्यान आसन)',
+      },
+      diagram: 'sukhasana',
+      what: {
+        en: 'Cross-legged posture with pelvis slightly elevated on a meditation cushion (Zafu).',
+        te: 'ధ్యాన దిండుపై నడుము కొద్దిగా ఎత్తుగా ఉంచి కాళ్లు మడిచి కూర్చునే భంగిమ.',
+        hi: 'ध्यान कुशन (ज़ाफ़ू) पर कूल्हों को हल्का ऊँचा रखकर पालथी मारकर बैठना।',
+      },
+      why: {
+        en: 'Allows the spine to stack naturally without muscular strain.',
+        te: 'కండరాల ఒత్తిడి లేకుండా వెన్నెముక సహజంగా నిటారుగా ఉండేలా చేస్తుంది.',
+        hi: 'मांसपेशियों के तनाव बिना रीढ़ को सहज सीध में रखता है।',
+      },
+      how: {
+        en: 'Hold calmly for 15–30 minutes.',
+        te: '15–30 నిమిషాలు ప్రశాంతంగా కూర్చోండి.',
+        hi: '15–30 मिनट शांत बैठें।',
+      },
+      precautions: {
+        en: 'Never force knees into Lotus (Padmasana) if hips or ankles hurt.',
+        te: 'తుంటి లేదా చీలమండలు నొప్పిగా ఉంటే పద్మాసనం కోసం మోకాళ్లను బలవంతం చేయవద్దు.',
+        hi: 'कूल्हों या टखनों में दर्द हो तो पद्मासन के लिए घुटनों पर ज़ोर न डालें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Marjaryasana–Bitilasana & Gentle Seated Side Bends',
+        te: '2) మార్జారీ–బితిలాసనం & సౌమ్య పక్కకు వంగే కదలికలు',
+        hi: '2) मार्जारी–बितिलासन एवं सौम्य पार्श्व झुकाव',
+      },
+      diagram: 'cat-cow',
+      what: {
+        en: '3–5 minutes of slow spinal loosening before sitting still.',
+        te: 'నిశ్చలంగా కూర్చునే ముందు 3–5 నిమిషాల నెమ్మదైన వెన్నెముక సడలింపు.',
+        hi: 'स्थिर बैठने से पूर्व 3–5 मिनट धीमी रीढ़ ढीली करने वाली गतियाँ।',
+      },
+      why: {
+        en: 'Releases physical tension so the body remains motionless during meditation.',
+        te: 'ధ్యాన సమయంలో శరీరం నిశ్చలంగా ఉండేందుకు శారీరక ఒత్తిడిని తగ్గిస్తుంది.',
+        hi: 'शारीरिक तनाव हटाकर ध्यान में स्थिर बैठने में सहायता करता है।',
+      },
+      how: {
+        en: 'Move smoothly with slow inhalations and exhalations.',
+        te: 'నెమ్మదైన శ్వాసతో మృదువుగా కదలండి.',
+        hi: 'धीमे श्वसन के साथ कोमलता से अभ्यास करें।',
+      },
+      precautions: {
+        en: 'Keep movements gentle and unhurried.',
+        te: 'కదలికలను సౌమ్యంగా మరియు నెమ్మదిగా ఉంచండి.',
+        hi: 'गति सौम्य एवं शांत रखें।',
+      },
+    },
+  ],
+  step5Relaxation: {
+    en: 'Transition from seated meditation into 5 minutes of quiet gratitude or Shavasana.',
+    te: 'కూర్చున్న ధ్యానం తర్వాత 5 నిమిషాల మౌన కృతజ్ఞత లేదా శవాసనంలోకి మృదువుగా మారండి.',
+    hi: 'ध्यान से 5 मिनट की मौन कृतज्ञता या शवासन में सहज रूप से विश्राम करें।',
+  },
+  step5LifestyleTips: {
+    en: [
+      'Meditate at the same time every day (Brahma Muhurta or dusk works best).',
+      'Dedicate a clean, quiet corner solely for your daily practice.',
+      'Build consistency steadily—even 10 calm minutes daily transforms focus.',
+    ],
+    te: [
+      'ప్రతిరోజూ ఒకే సమయానికి (బ్రహ్మ ముహూర్తం లేదా సాయంసంధ్య ఉత్తమం) ధ్యానం చేయండి.',
+      'మీ సాధన కోసం శుభ్రమైన, నిశ్శబ్దమైన ఒక చిన్న స్థలాన్ని కేటాయించండి.',
+      'నిరంతరతను పాటించండి—రోజుకు 10 నిమిషాల ప్రశాంత ధ్యానం గొప్ప మార్పు తెస్తుంది.',
+    ],
+    hi: [
+      'प्रतिदिन एक ही समय (ब्रह्म मुहूर्त या संध्या सर्वोत्तम) पर ध्यान करें।',
+      'अपने दैनिक अभ्यास हेतु एक स्वच्छ व शांत कोना निर्धारित रखें।',
+      'नियमितता बनाए रखें—प्रतिदिन 10 मिनट का शांत ध्यान भी मन को स्थिर बनाता है।',
+    ],
+  },
+};
+
+const BEGINNERS_YOGA_CONTENT: FiveStepContent = {
+  step1Overview: {
+    en: 'Designed for complete newcomers, Beginner Yoga introduces foundational alignment, breath–body coordination, and joint mobility at an unhurried pace—building flexibility, strength, and confidence without intimidation.',
+    te: 'కొత్తగా యోగ ప్రారంభించేవారి కోసం రూపొందించిన ఈ మార్గదర్శి ప్రాథమిక భంగిమలు, శ్వాస–శరీర సమన్వయం మరియు కీళ్ల చలనాన్ని తొందరలేకుండా నేర్పుతుంది—భయం లేకుండా సరళత్వం, బలం మరియు ఆత్మవిశ్వాసాన్ని పెంచుతుంది.',
+    hi: 'पूर्णतः नए साधकों के लिए निर्मित यह मार्गदर्शन आधारभूत संरेखण, श्वास-शरीर समन्वय और संधि गतिशीलता को सहज गति से सिखाता है—जिससे लचीलापन, शक्ति एवं आत्मविश्वास बढ़ता है।',
+  },
+  step2Pranayamas: [
+    {
+      name: {
+        en: '1) Natural Breath Awareness & Dirga Pranayama',
+        te: '1) సహజ శ్వాస అవగాహన & దీర్ఘ ప్రాణాయామం',
+        hi: '1) प्राकृतिक श्वास सजगता एवं दीर्घ प्राणायाम',
+      },
+      diagram: 'default-pranayama',
+      what: {
+        en: 'Observing normal nasal breathing, then gradually deepening into belly–rib–chest breaths.',
+        te: 'సహజ నాసికా శ్వాసను గమనిస్తూ, క్రమంగా పొట్ట–పక్కటెముకలు–ఛాతీ లోతైన శ్వాసలోకి వెళ్లడం.',
+        hi: 'सामान्य नासिका श्वास का अवलोकन कर धीरे-धीरे पेट-पसली-छाती के गहरे श्वसन का अभ्यास।',
+      },
+      why: {
+        en: 'Teaches fundamental breath awareness before advancing to deeper techniques.',
+        te: 'లోతైన పద్ధతులకు వెళ్లే ముందు ప్రాథమిక శ్వాస అవగాహనను నేర్పుతుంది.',
+        hi: 'उन्नत अभ्यासों से पूर्व मूलभूत श्वास जागरूकता सिखाता है।',
+      },
+      how: {
+        en: '5 minutes at the start of practice.',
+        te: 'సాధన ప్రారంభంలో 5 నిమిషాలు.',
+        hi: 'अभ्यास के आरंभ में 5 मिनट।',
+      },
+      when: {
+        en: 'Start of every daily session.',
+        te: 'ప్రతిరోజూ సాధన ప్రారంభంలో.',
+        hi: 'प्रत्येक दैनिक सत्र की शुरुआत में।',
+      },
+      whoAndPrecautions: {
+        en: 'Safe for all beginners; breathe without forcing.',
+        te: 'కొత్త వారందరికీ సురక్షితం; శ్వాసను బలవంతం చేయవద్దు.',
+        hi: 'सभी शुरुआती साधकों के लिए सुरक्षित; बिना ज़ोर लगाए श्वास लें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Anulom Vilom (Basic Alternate Nostril)',
+        te: '2) అనులోమ విలోమ (ప్రాథమిక ప్రత్యామ్నాయ నాసికా శ్వాస)',
+        hi: '2) अनुलोम विलोम (सरल वैकल्पिक नासिका श्वसन)',
+      },
+      diagram: 'anulom-vilom',
+      what: {
+        en: 'Simple 4-count inhale, 4-count exhale alternating nostrils without holding.',
+        te: 'శ్వాస ఆపకుండా 4 కౌంట్ల ఉచ్ఛ్వాసం, 4 కౌంట్ల నిశ్వాసంతో సరళ ప్రత్యామ్నాయ నాసికా శ్వాస.',
+        hi: 'बिना श्वास रोके 4 गिनती श्वास लेना और 4 गिनती छोड़ना।',
+      },
+      why: {
+        en: 'Calms beginner nervousness and balances energy.',
+        te: 'మొదట్లో ఉండే సంకోచాన్ని శాంతపరిచి శక్తిని సమతుల్యం చేస్తుంది.',
+        hi: 'शुरुआती घबराहट शांत कर ऊर्जा संतुलित करता है।',
+      },
+      how: {
+        en: '5 minutes calmly.',
+        te: '5 నిమిషాలు ప్రశాంతంగా.',
+        hi: '5 मिनट शांत भाव से।',
+      },
+      when: {
+        en: 'Morning or quiet evening.',
+        te: 'ఉదయం లేదా ప్రశాంతమైన సాయంత్రం.',
+        hi: 'प्रातः या शांत संध्या में।',
+      },
+      whoAndPrecautions: {
+        en: 'No breath retention needed.',
+        te: 'కుంభకం (శ్వాస ఆపడం) అవసరం లేదు.',
+        hi: 'श्वास रोकने की आवश्यकता नहीं है।',
+      },
+    },
+  ],
+  step3Mudras: [
+    {
+      name: {
+        en: '1) Anjali Mudra (Namaste Heart Center Gesture)',
+        te: '1) అంజలి ముద్ర (నమస్కార హృదయ ముద్ర)',
+        hi: '1) अंजलि मुद्रा (हृदय केंद्र नमस्कार)',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Palms pressed gently together at the sternum.',
+        te: 'రెండు అరచేతులను ఛాతీ మధ్యలో మృదువుగా కలిపి ఉంచడం.',
+        hi: 'दोनों हथेलियों को छाती के मध्य कोमलता से मिलाना।',
+      },
+      why: {
+        en: 'Centers intention, balance, and mind–body connection.',
+        te: 'సంకల్పాన్ని, సమతుల్యతను మరియు మనస్సు–శరీర అనుసంధానాన్ని కేంద్రీకరిస్తుంది.',
+        hi: 'संकल्प, संतुलन व मन-शरीर समन्वय को केंद्रित करती है।',
+      },
+      how: {
+        en: 'Close eyes briefly and take 3 slow breaths.',
+        te: 'కళ్లు మూసుకుని 3 నెమ్మదైన శ్వాసలు తీసుకోండి.',
+        hi: 'आँखें बंद कर 3 धीमी श्वास लें।',
+      },
+      duration: {
+        en: 'At the beginning and end of every session.',
+        te: 'ప్రతి సాధన ప్రారంభంలో మరియు ముగింపులో.',
+        hi: 'प्रत्येक सत्र के आरंभ एवं अंत में।',
+      },
+      precautions: {
+        en: 'Relax shoulders downward away from ears.',
+        te: 'భుజాలను చెవుల నుండి కిందకు విశ్రాంతిగా ఉంచండి.',
+        hi: 'कंधे शिथिल रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Gyan Mudra',
+        te: '2) జ్ఞాన ముద్ర',
+        hi: '2) ज्ञान मुद्रा',
+      },
+      diagram: 'gyan-mudra',
+      what: {
+        en: 'Index fingertip touching thumb tip lightly.',
+        te: 'చూపుడు వేలు కొన బొటనవేలు కొనను మృదువుగా తాకుతుంది.',
+        hi: 'तर्जनी का सिरा अंगूठे के सिरे को हल्के से छूता है।',
+      },
+      why: {
+        en: 'Easy, foundational hand gesture for seated breathing.',
+        te: 'కూర్చుని చేసే శ్వాస సాధనకు సులభమైన, ప్రాథమిక ముద్ర.',
+        hi: 'बैठकर श्वसन हेतु सरल एवं आधारभूत मुद्रा।',
+      },
+      how: {
+        en: 'Rest palms facing upward on knees.',
+        te: 'అరచేతులను పైకి ఉంచి మోకాళ్లపై ఉంచండి.',
+        hi: 'हथेलियाँ ऊपर रखकर घुटनों पर टिकाएँ।',
+      },
+      duration: {
+        en: '5–10 minutes during breathing.',
+        te: 'శ్వాస సాధనలో 5–10 నిమిషాలు.',
+        hi: 'श्वसन अभ्यास में 5–10 मिनट।',
+      },
+      precautions: {
+        en: 'Keep hands completely relaxed.',
+        te: 'చేతులను పూర్తిగా విశ్రాంతిగా ఉంచండి.',
+        hi: 'हाथ पूरी तरह शिथिल रखें।',
+      },
+    },
+  ],
+  step4Asanas: [
+    {
+      name: {
+        en: '1) Tadasana (Mountain Pose)',
+        te: '1) తాడాసనం (పర్వత భంగిమ)',
+        hi: '1) ताड़ासन (पर्वत मुद्रा)',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Standing tall with weight balanced evenly across both feet.',
+        te: 'రెండు పాదాలపై బరువును సమానంగా ఉంచి నిటారుగా నిలబడటం.',
+        hi: 'दोनों पैरों पर समान संतुलन रखकर सीधे खड़े होना।',
+      },
+      why: {
+        en: 'Establishes proper posture and body awareness for all standing poses.',
+        te: 'అన్ని నిలబడే భంగిమలకు సరైన శరీర అవగాహన మరియు పునాదిని అందిస్తుంది.',
+        hi: 'सभी खड़े आसनों हेतु सही मुद्रा एवं शरीर सजगता की नींव रखता है।',
+      },
+      how: {
+        en: 'Hold 30 seconds breathing steadily.',
+        te: 'స్థిరంగా శ్వాసిస్తూ 30 సెకన్లు ఉండండి.',
+        hi: 'स्थिर श्वास के साथ 30 सेकंड रुकें।',
+      },
+      precautions: {
+        en: 'Keep knees softly unlocked.',
+        te: 'మోకాళ్లను గట్టిగా బిగించకుండా సహజంగా ఉంచండి.',
+        hi: 'घुटनों को कठोरता से लॉक न करें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Marjaryasana–Bitilasana (Cat–Cow) & Balasana (Child’s Pose)',
+        te: '2) క్యాట్–కౌ & బాలాసనం (శిశు భంగిమ)',
+        hi: '2) कैट–काऊ एवं बालासन (शिशु मुद्रा)',
+      },
+      diagram: 'balasana',
+      what: {
+        en: 'Gentle spinal warm-up paired with a calming resting posture.',
+        te: 'మృదువైన వెన్నెముక సడలింపు మరియు ప్రశాంత విశ్రాంతి భంగిమ.',
+        hi: 'सौम्य रीढ़ वार्म-अप और शांत विश्राम मुद्रा।',
+      },
+      why: {
+        en: 'Builds spinal flexibility and teaches beginners how to rest anytime during practice.',
+        te: 'వెన్నెముక సరళత్వాన్ని పెంచి, సాధనలో ఎప్పుడైనా విశ్రాంతి తీసుకునే విధానాన్ని నేర్పుతుంది.',
+        hi: 'रीढ़ का लचीलापन बढ़ाकर अभ्यास के बीच आराम करने का सही तरीका सिखाता है।',
+      },
+      how: {
+        en: '6 rounds of Cat–Cow followed by 1 minute in Child’s Pose.',
+        te: '6 రౌండ్ల క్యాట్–కౌ, ఆ తర్వాత 1 నిమిషం బాలాసనం.',
+        hi: '6 चक्र कैट–काऊ और फिर 1 मिनट बालासन।',
+      },
+      precautions: {
+        en: 'Pad knees with a blanket if the floor feels firm.',
+        te: 'నేల గట్టిగా అనిపిస్తే మోకాళ్ల కింద దుప్పటి ఉంచండి.',
+        hi: 'फ़र्श कठोर लगे तो घुटनों के नीचे कंबल रखें।',
+      },
+    },
+    {
+      name: {
+        en: '3) Bhujangasana (Baby Cobra) & Setu Bandhasana (Bridge Pose)',
+        te: '3) భుజంగాసనం (సౌమ్యం) & సేతు బంధాసనం',
+        hi: '3) भुजंगासन (सौम्य) एवं सेतु बंधासन',
+      },
+      diagram: 'cat-cow',
+      what: {
+        en: 'Foundational gentle back-strengthening poses.',
+        te: 'వీపును బలోపేతం చేసే ప్రాథమిక సౌమ్య భంగిమలు.',
+        hi: 'पीठ को मजबूत करने वाले आधारभूत सौम्य आसन।',
+      },
+      why: {
+        en: 'Counteracts daily sitting posture safely.',
+        te: 'రోజువారీ కూర్చునే భంగిమ వల్ల కలిగే ఒత్తిడిని సురక్షితంగా సరిచేస్తుంది.',
+        hi: 'दैनिक बैठने की मुद्रा के तनाव को सुरक्षित रूप से संतुलित करता है।',
+      },
+      how: {
+        en: 'Hold 15 seconds each for 2 rounds.',
+        te: 'ప్రతి ఒక్కటి 15 సెకన్లు, 2 రౌండ్లు.',
+        hi: 'प्रत्येक को 15 सेकंड, 2 चक्र।',
+      },
+      precautions: {
+        en: 'Stop immediately if any sharp back or neck pain occurs.',
+        te: 'తీవ్రమైన వీపు లేదా మెడ నొప్పి వస్తే వెంటనే ఆపండి.',
+        hi: 'तेज़ कमर या गर्दन दर्द महसूस होने पर तुरंत रुकें।',
+      },
+    },
+  ],
+  step5Relaxation: {
+    en: '8–10 minute Shavasana at the end of every practice (never skip Shavasana).',
+    te: 'ప్రతి సాధన చివరిలో 8–10 నిమిషాల శవాసనం తప్పనిసరిగా చేయండి (ఎప్పుడూ మానేయవద్దు).',
+    hi: 'प्रत्येक अभ्यास के अंत में 8–10 मिनट शवासन अवश्य करें (इसे कभी न छोड़ें)।',
+  },
+  step5LifestyleTips: {
+    en: [
+      'Practice on a non-slip yoga mat in comfortable, breathable clothing.',
+      'Avoid comparing your flexibility to others—honor your own pace.',
+      'Focus on steady, relaxed breathing rather than how deep a pose looks.',
+    ],
+    te: [
+      'జారని యోగ మ్యాట్‌పై సౌకర్యవంతమైన, గాలి ఆడే దుస్తుల్లో సాధన చేయండి.',
+      'మీ సరళత్వాన్ని ఇతరులతో పోల్చుకోకండి—మీ సహజ వేగాన్ని గౌరవించండి.',
+      'భంగిమ ఎంత లోతుగా కనిపిస్తోందనే దానికంటే స్థిరమైన, ప్రశాంత శ్వాసపై దృష్టి పెట్టండి.',
+    ],
+    hi: [
+      'न फिसलने वाली योग चटाई पर आरामदायक व ढीले कपड़ों में अभ्यास करें।',
+      'अपने लचीलेपन की तुलना दूसरों से न करें—अपनी गति का सम्मान करें।',
+      'आसन कितना गहरा दिखता है इसके बजाय स्थिर व सहज श्वास पर ध्यान दें।',
+    ],
+  },
+};
+
+const MEDITATION_CONTENT: FiveStepContent = {
+  step1Overview: {
+    en: 'Meditation (Dhyana) is the effortless, sustained flow of non-judgmental awareness toward a single anchor—such as the breath, a mantra, or inner stillness—training the mind to respond calmly rather than react impulsively.',
+    te: 'ధ్యానం అనేది శ్వాస, మంత్రం లేదా అంతర్గత ప్రశాంతత వంటి ఒకే ఆధారంతో తీర్పుల్లేని అవగాహనను సహజంగా, నిరంతరంగా కొనసాగించడం—ఆవేశంగా స్పందించకుండా ప్రశాంతంగా వ్యవహరించేలా మనస్సును శిక్షణ ఇస్తుంది.',
+    hi: 'ध्यान श्वास, मंत्र अथवा आंतरिक शांति जैसे एक आधार पर सहज व निष्पक्ष सजगता का निरंतर प्रवाह है—जो मन को आवेगी प्रतिक्रिया के बजाय शांत उत्तर देने हेतु प्रशिक्षित करता है।',
+  },
+  step2Pranayamas: [
+    {
+      name: {
+        en: '1) Sama Vritti (Equal Count Breathing)',
+        te: '1) సమ వృత్తి (సమాన కౌంట్ శ్వాస)',
+        hi: '1) सम वृत्ति (समान गिनती श्वसन)',
+      },
+      diagram: 'default-pranayama',
+      what: {
+        en: 'Inhaling for 4 counts and exhaling for 4 counts smoothly.',
+        te: '4 కౌంట్లు మృదువుగా శ్వాస తీసుకుని 4 కౌంట్లు వదలడం.',
+        hi: '4 गिनती सहज श्वास लेना और 4 गिनती छोड़ना।',
+      },
+      why: {
+        en: 'Slows brainwave patterns from busy Beta toward calm Alpha states.',
+        te: 'మెదడు తరంగాలను చంచల బీటా స్థితి నుండి ప్రశాంత ఆల్ఫా స్థితికి నెమ్మదిగా మారుస్తుంది.',
+        hi: 'मस्तिष्क तरंगों को व्यस्त बीटा से शांत अल्फा अवस्था की ओर ले जाता है।',
+      },
+      how: {
+        en: '3–5 minutes as a bridge into silence.',
+        te: 'మౌన ధ్యానంలోకి ప్రవేశించే వంతెనగా 3–5 నిమిషాలు.',
+        hi: 'मौन की ओर सहज सेतु के रूप में 3–5 मिनट।',
+      },
+      when: {
+        en: 'Right before silent meditation.',
+        te: 'మౌన ధ్యానానికి ముందు.',
+        hi: 'मौन ध्यान से ठीक पहले।',
+      },
+      whoAndPrecautions: {
+        en: 'Safe for all; never force breath length.',
+        te: 'అందరికీ సురక్షితం; శ్వాస పొడవును బలవంతం చేయవద్దు.',
+        hi: 'सभी के लिए सुरक्षित; श्वास की लंबाई पर ज़ोर न डालें।',
+      },
+    },
+    {
+      name: {
+        en: '2) So–Ham Breath Awareness',
+        te: '2) సో–హం శ్వాస అవగాహన',
+        hi: '2) सो–हं श्वास सजगता',
+      },
+      diagram: 'anulom-vilom',
+      what: {
+        en: 'Mentally hearing “So” on natural inhalation and “Ham” on natural exhalation without controlling the breath.',
+        te: 'శ్వాసను నియంత్రించకుండా సహజ ఉచ్ఛ్వాసంలో “సో” అని, నిశ్వాసంలో “హం” అని మనస్సులో వినడం.',
+        hi: 'श्वास को नियंत्रित किए बिना स्वाभाविक अंतःश्वास में “सो” और उच्छ्वास में “हं” का मानसिक श्रवण।',
+      },
+      why: {
+        en: 'Gives the wandering mind a gentle, effortless anchor.',
+        te: 'తిరిగే మనస్సుకు మృదువైన, సహజమైన ఆధారాన్ని అందిస్తుంది.',
+        hi: 'भटकते मन को कोमल व सहज आधार प्रदान करता है।',
+      },
+      how: {
+        en: '10–20 minutes quietly seated.',
+        te: 'ప్రశాంతంగా కూర్చుని 10–20 నిమిషాలు.',
+        hi: 'शांत बैठकर 10–20 मिनट।',
+      },
+      when: {
+        en: 'Morning or evening daily.',
+        te: 'ప్రతిరోజూ ఉదయం లేదా సాయంత్రం.',
+        hi: 'प्रतिदिन प्रातः या संध्या।',
+      },
+      whoAndPrecautions: {
+        en: 'When thoughts arise, gently return to the sound without self-criticism.',
+        te: 'ఆలోచనలు వచ్చినప్పుడు విసుక్కోకుండా మృదువుగా శ్వాస వైపు తిరిగి రండి.',
+        hi: 'विचार आने पर बिना झुँझलाए कोमलता से वापस श्वास पर लौट आएँ।',
+      },
+    },
+  ],
+  step3Mudras: [
+    {
+      name: {
+        en: '1) Dhyana Mudra',
+        te: '1) ధ్యాన ముద్ర',
+        hi: '1) ध्यान मुद्रा',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Right hand resting over left hand in the lap, thumb tips lightly touching.',
+        te: 'ఒడిలో ఎడమ అరచేతిపై కుడి చేతిని ఉంచి బొటనవేళ్ల కొనలను మృదువుగా తాకించడం.',
+        hi: 'गोद में बाएँ हाथ के ऊपर दायाँ हाथ रखकर अंगूठों के सिरों को हल्के से मिलाना।',
+      },
+      why: {
+        en: 'Traditional posture of deep meditative equilibrium.',
+        te: 'లోతైన ధ్యాన సమతుల్యతను అందించే సంప్రదాయ ముద్ర.',
+        hi: 'गहन ध्यान संतुलन की पारंपरिक मुद्रा।',
+      },
+      how: {
+        en: 'Rest softly in the lap below the navel.',
+        te: 'నాభి క్రింద ఒడిలో మృదువుగా ఉంచండి.',
+        hi: 'नाभि के नीचे गोद में कोमलता से रखें।',
+      },
+      duration: {
+        en: '15–30 minutes.',
+        te: '15–30 నిమిషాలు.',
+        hi: '15–30 मिनट।',
+      },
+      precautions: {
+        en: 'Relax upper arms and shoulders.',
+        te: 'భుజాలు మరియు పై చేతులను విశ్రాంతిగా ఉంచండి.',
+        hi: 'बाहों एवं कंधों को शिथिल रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Bhairava / Bhairavi Mudra',
+        te: '2) భైరవ / భైరవీ ముద్ర',
+        hi: '2) भैरव / भैरवी मुद्रा',
+      },
+      diagram: 'gyan-mudra',
+      what: {
+        en: 'Hands resting palm-up one over the other in the lap.',
+        te: 'అరచేతులు పైకి చూసేలా ఒకదానిపై ఒకటి ఒడిలో ఉంచడం.',
+        hi: 'हथेलियाँ ऊपर की ओर रखते हुए एक हाथ को दूसरे पर गोद में टिकाना।',
+      },
+      why: {
+        en: 'Promotes effortless relaxation of shoulders and arms during long sittings.',
+        te: 'ఎక్కువసేపు కూర్చునేటప్పుడు భుజాలు మరియు చేతులకు సహజ విశ్రాంతినిస్తుంది.',
+        hi: 'लंबे ध्यान सत्रों में कंधों व बाहों को सहज विश्राम देती है।',
+      },
+      how: {
+        en: 'Allow forearms to settle comfortably on thighs.',
+        te: 'ముంజేతులను తొడలపై సౌకర్యంగా ఉంచండి.',
+        hi: 'भुजाओं को जांघों पर आराम से टिकाएँ।',
+      },
+      duration: {
+        en: '10–30 minutes.',
+        te: '10–30 నిమిషాలు.',
+        hi: '10–30 मिनट।',
+      },
+      precautions: {
+        en: 'Let elbows drop naturally to the sides.',
+        te: 'మోచేతులు సహజంగా పక్కలకు విశ్రాంతిగా ఉండేలా చూడండి.',
+        hi: 'कोहनियों को सहज रूप से शिथिल रखें।',
+      },
+    },
+  ],
+  step4Asanas: [
+    {
+      name: {
+        en: '1) Vajrasana or Sukhasana (Aligned Upright Posture)',
+        te: '1) వజ్రాసనం లేదా సుఖాసనం (నిటారుగా స్థిర భంగిమ)',
+        hi: '1) वज्रासन अथवा सुखासन (सधी सीधी मुद्रा)',
+      },
+      diagram: 'sukhasana',
+      what: {
+        en: 'Sitting with spine tall, chin parallel to the floor, and shoulders dropped away from ears.',
+        te: 'వెన్నెముక నిటారుగా, గడ్డం నేలకు సమాంతరంగా, భుజాలు విశ్రాంతిగా ఉంచి కూర్చోవడం.',
+        hi: 'रीढ़ सीधी, ठुड्डी भूमि के समांतर और कंधे कानों से दूर शिथिल रखकर बैठना।',
+      },
+      why: {
+        en: 'An alert, upright spine keeps drowsiness away while relaxed muscles prevent restlessness.',
+        te: 'నిటారుగా ఉన్న వెన్నెముక నిద్రను దూరం చేస్తూ, విశ్రాంతిగా ఉన్న కండరాలు చంచలత్వాన్ని నివారిస్తాయి.',
+        hi: 'सीधी रीढ़ आलस्य दूर रखती है जबकि शिथिल मांसपेशियाँ बेचैनी रोकती हैं।',
+      },
+      how: {
+        en: 'Sit steadily for 15–30 minutes.',
+        te: '15–30 నిమిషాలు స్థిరంగా కూర్చోండి.',
+        hi: '15–30 मिनट स्थिर बैठें।',
+      },
+      precautions: {
+        en: 'Back support against a wall or chair is completely acceptable for beginners.',
+        te: 'కొత్తవారు గోడ లేదా కుర్చీ ఆధారం తీసుకోవడం పూర్తిగా సరైనదే.',
+        hi: 'शुरुआती साधकों के लिए दीवार या कुर्सी का सहारा पूर्णतः उचित है।',
+      },
+    },
+  ],
+  step5Relaxation: {
+    en: 'Gently rub palms together and place them over closed eyes before slowly opening them after meditation.',
+    te: 'ధ్యానం పూర్తయిన తర్వాత అరచేతులను మృదువుగా రుద్ది మూసిన కళ్లపై ఉంచి, ఆపై నెమ్మదిగా కళ్లు తెరవండి.',
+    hi: 'ध्यान समाप्त कर हथेलियों को कोमलता से रगड़कर बंद आँखों पर रखें और धीरे-धीरे आँखें खोलें।',
+  },
+  step5LifestyleTips: {
+    en: [
+      'Start with just 10 minutes daily rather than irregular 1-hour sessions.',
+      'Keep a small journal to note reflections and moments of clarity.',
+      'Practice digital minimalism in the hour before bed.',
+    ],
+    te: [
+      'అనియమిత 1 గంట సాధన కంటే ప్రతిరోజూ 10 నిమిషాల క్రమబద్ధ సాధనతో ప్రారంభించండి.',
+      'అనుభవాలను మరియు స్పష్టమైన ఆలోచనలను నమోదు చేసుకోవడానికి చిన్న డైరీని నిర్వహించండి.',
+      'నిద్రకు ముందు గంట సమయంలో డిజిటల్ స్క్రీన్‌లను తగ్గించండి.',
+    ],
+    hi: [
+      'अनियमित 1 घंटे के बजाय प्रतिदिन 10 मिनट के नियमित अभ्यास से शुरुआत करें।',
+      'स्पष्टता व अनुभव लिखने के लिए एक छोटी डायरी रखें।',
+      'सोने से एक घंटे पहले डिजिटल स्क्रीन से दूरी बनाए रखें।',
+    ],
+  },
+};
+
+const YOGA_NIDRA_CONTENT: FiveStepContent = {
+  step1Overview: {
+    en: 'Known as “Yogic Sleep,” Yoga Nidra is a systematic guided relaxation practiced lying in Shavasana that brings the practitioner to the hypnagogic threshold between wakefulness and sleep—releasing deep physical, emotional, and subconscious tension.',
+    te: '“యోగ నిద్ర”గా ప్రసిద్ధి చెందిన ఈ క్రమబద్ధమైన గైడెడ్ విశ్రాంతి సాధనను శవాసనంలో పడుకుని చేస్తారు. ఇది మెలకువ మరియు నిద్ర మధ్య ప్రశాంత స్థితికి తీసుకెళ్లి లోతైన శారీరక, భావోద్వేగ మరియు ఉపచేతన ఒత్తిడిని తొలగిస్తుంది.',
+    hi: '“योगिक निद्रा” के नाम से प्रसिद्ध यह क्रमिक निर्देशित विश्राम अभ्यास शवासन में लेटकर किया जाता है, जो जागृति व नींद के बीच की शांत अवस्था में गहरे शारीरिक, भावनात्मक और अवचेतन तनाव को मुक्त करता है।',
+  },
+  step2Pranayamas: [
+    {
+      name: {
+        en: '1) Abdominal Breath Counting (Reverse Count 27 to 1)',
+        te: '1) ఉదర శ్వాస లెక్కింపు (27 నుండి 1 వరకు వెనుకకు)',
+        hi: '1) उदर श्वास गणना (27 से 1 उल्टी गिनती)',
+      },
+      diagram: 'shavasana',
+      what: {
+        en: 'Observing natural navel rise and fall while counting backward mentally from 27 to 1.',
+        te: 'సహజంగా నాభి పైకి–కిందకు కదలడాన్ని గమనిస్తూ మనస్సులో 27 నుండి 1 వరకు వెనుకకు లెక్కించడం.',
+        hi: 'नाभि के स्वाभाविक उठने-गिरने को देखते हुए मन में 27 से 1 तक उल्टी गिनती करना।',
+      },
+      why: {
+        en: 'Anchors waking consciousness so you stay aware without falling into dull sleep.',
+        te: 'నిద్రలోకి జారిపోకుండా మేల్కొన్న అవగాహనను స్థిరంగా నిలుపుతుంది.',
+        hi: 'सचेत जागरूकता को स्थिर रखता है ताकि साधक सुस्त नींद में न जाए।',
+      },
+      how: {
+        en: '5 calm minutes during the Yoga Nidra sequence.',
+        te: 'యోగ నిద్ర క్రమంలో 5 ప్రశాంత నిమిషాలు.',
+        hi: 'योग निद्रा क्रम के दौरान 5 शांत मिनट।',
+      },
+      when: {
+        en: 'Afternoon reset or evening before bed.',
+        te: 'మధ్యాహ్నం విశ్రాంతి లేదా రాత్రి నిద్రకు ముందు.',
+        hi: 'दोपहर विश्राम अथवा रात सोने से पूर्व।',
+      },
+      whoAndPrecautions: {
+        en: 'If you lose count, simply begin again peacefully at 27.',
+        te: 'లెక్క తప్పితే ఏమాత్రం ఆందోళన లేకుండా మళ్లీ 27 నుండి ప్రారంభించండి.',
+        hi: 'यदि गिनती भूल जाएँ तो शांत भाव से पुनः 27 से शुरू करें।',
+      },
+    },
+  ],
+  step3Mudras: [
+    {
+      name: {
+        en: '1) Shavasana Open-Palm Receptivity (or Chin Mudra)',
+        te: '1) శవాసన విశ్రాంతి హస్తం (లేదా చిన్ ముద్ర)',
+        hi: '1) शवासन खुली हथेली (या चिन मुद्रा)',
+      },
+      diagram: 'gyan-mudra',
+      what: {
+        en: 'Arms resting slightly away from the torso with palms facing upward and fingers naturally curled.',
+        te: 'చేతులను శరీరానికి కొద్దిగా దూరంగా ఉంచి అరచేతులు పైకి చూస్తూ వేళ్లు సహజంగా వాలి ఉండటం.',
+        hi: 'बाहों को शरीर से थोड़ा दूर, हथेलियाँ ऊपर और उँगलियाँ स्वाभाविक रूप से ढीली रखना।',
+      },
+      why: {
+        en: 'Relaxes shoulder tension and encourages deep parasympathetic surrender.',
+        te: 'భుజాల ఒత్తిడిని సడలించి గాఢ విశ్రాంతి ప్రతిస్పందనను ప్రోత్సహిస్తుంది.',
+        hi: 'कंधों का तनाव मुक्त कर गहरे विश्राम में सहायक होती है।',
+      },
+      how: {
+        en: 'Allow the entire arm to feel heavy and warm on the mat.',
+        te: 'చేతులన్నీ బరువుగా, విశ్రాంతిగా మ్యాట్‌పై విడిచిపెట్టండి.',
+        hi: 'संपूर्ण भुजाओं को चटाई पर भारी व शिथिल छोड़ दें।',
+      },
+      duration: {
+        en: '20–30 minutes.',
+        te: '20–30 నిమిషాలు.',
+        hi: '20–30 मिनट।',
+      },
+      precautions: {
+        en: 'Keep room temperature comfortable so hands stay warm.',
+        te: 'చేతులు చల్లబడకుండా గది ఉష్ణోగ్రత సౌకర్యంగా ఉంచుకోండి.',
+        hi: 'हाथ ठंडे न पड़ें इसके लिए आरामदायक कंबल रखें।',
+      },
+    },
+  ],
+  step4Asanas: [
+    {
+      name: {
+        en: '1) Shavasana (Corpse Pose — Propped for Total Comfort)',
+        te: '1) శవాసనం (పూర్తి సౌకర్యంతో ఆధారిత విశ్రాంతి)',
+        hi: '1) शवासन (पूर्ण आराम हेतु समर्थित मुद्रा)',
+      },
+      diagram: 'shavasana',
+      what: {
+        en: 'Lying flat on the back with a thin folded blanket under the head, bolster under knees, and light shawl over the body.',
+        te: 'తల కింద పల్చని దుప్పటి, మోకాళ్ల కింద దిండు మరియు శరీరంపై తేలికపాటి శాలువా కప్పుకుని వెల్లకిలా పడుకోవడం.',
+        hi: 'सिर के नीचे पतला कंबल, घुटनों के नीचे बोल्स्टर व शरीर पर हल्की चादर ओढ़कर पीठ के बल लेटना।',
+      },
+      why: {
+        en: 'Eliminates every micro-distraction so the body can become completely still (body temperature drops slightly during deep relaxation).',
+        te: 'గాఢ విశ్రాంతిలో శరీర ఉష్ణోగ్రత తగ్గుతుంది; ఆధారం వల్ల చిన్న అసౌకర్యం కూడా లేకుండా శరీరం పూర్తిగా నిశ్చలంగా ఉంటుంది.',
+        hi: 'हर छोटे अवरोध को हटाता है जिससे शरीर पूर्णतः स्थिर रह सके (गहरे विश्राम में तापमान थोड़ा घटता है)।',
+      },
+      how: {
+        en: 'Rest undisturbed for 20–35 minutes.',
+        te: '20–35 నిమిషాలు ఎలాంటి అంతరాయం లేకుండా విశ్రాంతి తీసుకోండి.',
+        hi: '20–35 मिनट निर्बाध विश्राम करें।',
+      },
+      precautions: {
+        en: 'Pregnant women (2nd/3rd trimester) should practice in a supported left-side-lying posture (Parsva Shavasana).',
+        te: 'గర్భిణులు (2/3వ త్రైమాసికం) దిండ్ల ఆధారంతో ఎడమ వైపు తిరిగి (పార్శ్వ శవాసనం) సాధన చేయాలి.',
+        hi: 'गर्भवती महिलाएँ (दूसरी/तीसरी तिमाही) तकिये के सहारे बाईं करवट (पार्श्व शवासन) में अभ्यास करें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Pawanmuktasana (Pre-Nidra Gentle Release)',
+        te: '2) పవనముక్తాసనం (నిద్రకు ముందు సౌమ్య సడలింపు)',
+        hi: '2) पवनमुक्तासन (योग निद्रा से पूर्व सौम्य मुक्ति)',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Hugging knees to chest and a gentle supine spinal twist for 2 minutes before lying flat.',
+        te: 'నేలపై సమాంతరంగా పడుకునే ముందు మోకాళ్లను ఛాతీకి లాగి 2 నిమిషాలు మృదువుగా మెలిక వేయడం.',
+        hi: 'सीधे लेटने से पूर्व 2 मिनट घुटनों को छाती से लगाकर सौम्य घुमाव।',
+      },
+      why: {
+        en: 'Releases lower-back tightness so lying still feels effortless.',
+        te: 'నడుము బిగుతును తగ్గించి నిశ్చలంగా పడుకోవడం సులభతరం చేస్తుంది.',
+        hi: 'निचली कमर की जकड़न दूर कर स्थिर लेटना सहज बनाता है।',
+      },
+      how: {
+        en: '2 relaxed minutes before Yoga Nidra.',
+        te: 'యోగ నిద్రకు ముందు 2 విశ్రాంతి నిమిషాలు.',
+        hi: 'योग निद्रा से पूर्व 2 सहज मिनट।',
+      },
+      precautions: {
+        en: 'Keep shoulders flat on the mat during the gentle twist.',
+        te: 'మెలిక సమయంలో భుజాలను మ్యాట్‌పైనే ఉంచండి.',
+        hi: 'घुमाव के समय कंधों को चटाई पर ही रखें।',
+      },
+    },
+  ],
+  step5Relaxation: {
+    en: 'Complete the session with a positive personal resolve (Sankalpa) repeated mentally three times with conviction, followed by slow finger/toe movement before sitting up.',
+    te: 'సాధనను ఒక సానుకూల సంకల్పంతో (3 సార్లు దృఢంగా మనస్సులో తలచుకుంటూ) ముగించి, వేళ్లను నెమ్మదిగా కదిలించి ఆపై కూర్చోండి.',
+    hi: 'सत्र को सकारात्मक संकल्प (मन में विश्वास के साथ 3 बार दोहराकर) पूर्ण करें, फिर धीरे-धीरे उँगलियाँ हिलाकर उठें।',
+  },
+  step5LifestyleTips: {
+    en: [
+      'A single 30-minute Yoga Nidra session offers deep restorative rest.',
+      'Use a quiet, dimly lit room with phones on silent mode.',
+      'Keep the same clear, positive Sankalpa until it manifests naturally.',
+    ],
+    te: [
+      '30 నిమిషాల యోగ నిద్ర అనేక గంటల అస్తవ్యస్త నిద్రకు సమానమైన విశ్రాంతిని అందిస్తుంది.',
+      'ఫోన్‌లను సైలెంట్‌లో ఉంచి మసక వెలుతురు ఉన్న నిశ్శబ్ద గదిని ఉపయోగించండి.',
+      'మీ సానుకూల సంకల్పాన్ని ఫలించే వరకు మార్చకుండా కొనసాగించండి.',
+    ],
+    hi: [
+      '30 मिनट का एक योग निद्रा सत्र गहरी पुनर्प्राप्ति विश्राम प्रदान करता है।',
+      'मोबाइल साइलेंट रखकर शांत एवं मंद प्रकाश वाले कमरे का प्रयोग करें।',
+      'अपने स्पष्ट सकारात्मक संकल्प को निरंतर बनाए रखें।',
+    ],
+  },
+};
+
+const CONCENTRATION_MEMORY_CONTENT: FiveStepContent = {
+  step1Overview: {
+    en: 'Designed for students, professionals, and older adults, this protocol improves prefrontal blood oxygenation, hemispheric brain synchronization, and single-pointed attention (Dharana) through balancing poses, humming breath, and focus mudras.',
+    te: 'విద్యార్థులు, ఉద్యోగులు మరియు వయోవృద్ధుల కోసం రూపొందించిన ఈ క్రమం సమతుల్య భంగిమలు, హమ్మింగ్ శ్వాస మరియు ఏకాగ్రత ముద్రల ద్వారా మెదడుకు ఆక్సిజన్ సరఫరా, రెండు అర్ధగోళాల సమన్వయం మరియు ధారణ ఏకాగ్రతను పెంచుతుంది.',
+    hi: 'विद्यार्थियों, पेशेवरों व वरिष्ठों के लिए यह क्रम संतुलन आसनों, गुंजन श्वसन और ध्यान मुद्राओं के माध्यम से मस्तिष्क में ऑक्सीजन प्रवाह, दोनों गोलार्धों का समन्वय एवं धारणा एकाग्रता बढ़ाता है।',
+  },
+  step2Pranayamas: [
+    {
+      name: {
+        en: '1) Nadi Shodhana (Alternate Nostril Breathing)',
+        te: '1) నాడీ శోధన ప్రాణాయామం',
+        hi: '1) नाड़ी शोधन प्राणायाम',
+      },
+      diagram: 'anulom-vilom',
+      what: {
+        en: 'Rhythmic alternate nostril breathing without strain.',
+        te: 'ఒత్తిడి లేని లయబద్ధ ప్రత్యామ్నాయ నాసికా శ్వాస.',
+        hi: 'सहज व लयबद्ध वैकल्पिक नासिका श्वसन।',
+      },
+      why: {
+        en: 'Synchronizes left-hemisphere analytical logic with right-hemisphere spatial creativity.',
+        te: 'ఎడమ మెదడు తార్కిక శక్తిని మరియు కుడి మెదడు సృజనాత్మకతను సమన్వయం చేస్తుంది.',
+        hi: 'बाएँ मस्तिष्क के तर्क व दाएँ मस्तिष्क की रचनात्मकता का समन्वय करता है।',
+      },
+      how: {
+        en: '10 minutes before study or mentally demanding work.',
+        te: 'చదువు లేదా ఏకాగ్రతతో కూడిన పనికి ముందు 10 నిమిషాలు.',
+        hi: 'पढ़ाई अथवा एकाग्र मानसिक कार्य से पूर्व 10 मिनट।',
+      },
+      when: {
+        en: 'Morning or prior to study blocks.',
+        te: 'ఉదయం లేదా చదువు సమయానికి ముందు.',
+        hi: 'प्रातः या अध्ययन सत्र से पहले।',
+      },
+      whoAndPrecautions: {
+        en: 'Safe for all; omit retention if managing high BP.',
+        te: 'అందరికీ సురక్షితం; అధిక బీపీ ఉన్నవారు కుంభకం నివారించండి.',
+        hi: 'सभी के लिए सुरक्षित; उच्च बीपी में श्वास न रोकें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Bhramari Pranayama (with Shanmukhi Mudra)',
+        te: '2) భ్రామరీ ప్రాణాయామం (షణ్ముఖీ ముద్రతో)',
+        hi: '2) भ्रामरी प्राणायाम (षण्मुखी मुद्रा सहित)',
+      },
+      diagram: 'bhramari',
+      what: {
+        en: 'Humming bee breath while gently closing the outer sensory gates.',
+        te: 'బాహ్య ఇంద్రియ ద్వారాలను మృదువుగా మూస్తూ చేసే హమ్మింగ్ శ్వాస.',
+        hi: 'बाहरी संवेदी द्वारों को कोमलता से बंद करते हुए गुंजन उच्छ्वास।',
+      },
+      why: {
+        en: 'Blocks external distractions and sharpens auditory and mental recall.',
+        te: 'బయటి అంతరాయాలను తగ్గించి జ్ఞాపకశక్తి మరియు శ్రవణ గ్రహణశక్తిని పదును పెడుతుంది.',
+        hi: 'बाहरी भटकाव रोककर स्मरण शक्ति व एकाग्रता तीक्ष्ण करता है।',
+      },
+      how: {
+        en: '7 steady rounds.',
+        te: '7 స్థిరమైన రౌండ్లు.',
+        hi: '7 स्थिर चक्र।',
+      },
+      when: {
+        en: 'Before study, revision, or important meetings.',
+        te: 'చదువు, రివిజన్ లేదా ముఖ్య సమావేశాలకు ముందు.',
+        hi: 'अध्ययन, दोहराव या महत्वपूर्ण बैठकों से पूर्व।',
+      },
+      whoAndPrecautions: {
+        en: 'Touch face gently without pressing eyes.',
+        te: 'కళ్లపై ఒత్తిడి లేకుండా ముఖాన్ని మృదువుగా తాకండి.',
+        hi: 'आँखों पर बिना दबाव डाले हल्का स्पर्श रखें।',
+      },
+    },
+  ],
+  step3Mudras: [
+    {
+      name: {
+        en: '1) Hakini Mudra (Mudra of Brain Power & Memory)',
+        te: '1) హాకినీ ముద్ర (మెదడు శక్తి & జ్ఞాపకశక్తి ముద్ర)',
+        hi: '1) हाकिनी मुद्रा (स्मृति एवं एकाग्रता मुद्रा)',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Touching all five fingertips of the right hand to the corresponding fingertips of the left hand at chest level.',
+        te: 'ఛాతీ స్థాయిలో కుడి చేతి ఐదు వేళ్ల కొనలను ఎడమ చేతి సంబంధిత వేళ్ల కొనలకు మృదువుగా తాకించడం.',
+        hi: 'छाती के स्तर पर दोनों हाथों की पाँचों उँगलियों के सिरों को परस्पर कोमलता से मिलाना।',
+      },
+      why: {
+        en: 'Activates communication across the corpus callosum, improving memory recall and focus.',
+        te: 'మెదడులోని రెండు భాగాల మధ్య సమన్వయాన్ని పెంచి జ్ఞాపకశక్తిని మరియు ఏకాగ్రతను మెరుగుపరుస్తుంది.',
+        hi: 'दोनों मस्तिष्क गोलार्धों के समन्वय को सक्रिय कर स्मरण शक्ति व ध्यान बढ़ाती है।',
+      },
+      how: {
+        en: 'Hold gently while taking slow, deep nasal breaths.',
+        te: 'నెమ్మదైన నాసికా శ్వాస తీసుకుంటూ మృదువుగా పట్టుకోండి.',
+        hi: 'धीमी नासिका श्वास लेते हुए कोमलता से धारण करें।',
+      },
+      duration: {
+        en: '5–10 minutes before exams or meetings.',
+        te: 'పరీక్షలు లేదా సమావేశాలకు ముందు 5–10 నిమిషాలు.',
+        hi: 'परीक्षा अथवा बैठकों से पूर्व 5–10 मिनट।',
+      },
+      precautions: {
+        en: 'Keep elbows and shoulders soft.',
+        te: 'మోచేతులు మరియు భుజాలను విశ్రాంతిగా ఉంచండి.',
+        hi: 'कोहनियाँ व कंधे शिथिल रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Gyan Mudra',
+        te: '2) జ్ఞాన ముద్ర',
+        hi: '2) ज्ञान मुद्रा',
+      },
+      diagram: 'gyan-mudra',
+      what: {
+        en: 'Index fingertip gently touches the thumb tip.',
+        te: 'చూపుడు వేలు కొన బొటనవేలు కొనను మృదువుగా తాకుతుంది.',
+        hi: 'तर्जनी का सिरा अंगूठे के सिरे को हल्के से छूता है।',
+      },
+      why: {
+        en: 'Enhances cognitive clarity and memory retention.',
+        te: 'మేధో స్పష్టత మరియు విషయ గ్రహణశక్తిని పెంచుతుంది.',
+        hi: 'संज्ञानात्मक स्पष्टता और स्मरण क्षमता बढ़ाती है।',
+      },
+      how: {
+        en: 'Rest palms upward on knees while seated upright.',
+        te: 'నిటారుగా కూర్చుని అరచేతులను పైకి ఉంచి మోకాళ్లపై ఉంచండి.',
+        hi: 'सीधे बैठकर हथेलियाँ ऊपर रखकर घुटनों पर टिकाएँ।',
+      },
+      duration: {
+        en: '15 minutes daily.',
+        te: 'రోజుకు 15 నిమిషాలు.',
+        hi: 'प्रतिदिन 15 मिनट।',
+      },
+      precautions: {
+        en: 'Avoid pressing fingers hard together.',
+        te: 'వేళ్లను గట్టిగా నొక్కవద్దు.',
+        hi: 'उँगलियों को कसकर न दबाएँ।',
+      },
+    },
+  ],
+  step4Asanas: [
+    {
+      name: {
+        en: '1) Vrikshasana (Tree) & Garudasana (Eagle Pose)',
+        te: '1) వృక్షాసనం & గరుడాసనం',
+        hi: '1) वृक्षासन एवं गरुड़ासन',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Single-leg standing balance postures with steady visual gaze (Drishti).',
+        te: 'స్థిరమైన దృష్టితో ఒక కాలిపై నిలబడి చేసే సమతుల్య భంగిమలు.',
+        hi: 'स्थिर दृष्टि के साथ एक पैर पर संतुलन वाली मुद्राएँ।',
+      },
+      why: {
+        en: 'Trains the brain to hold unwavering attention—if the mind wanders, balance wobbles immediately.',
+        te: 'మనస్సు స్థిరంగా ఉంటేనే సమతుల్యత నిలుస్తుంది కాబట్టి అస్థిరతను తగ్గించి ఏకాగ్రతను శిక్షణ ఇస్తుంది.',
+        hi: 'मन भटकते ही संतुलन डगमगाता है, जिससे अडिग एकाग्रता का अभ्यास होता है।',
+      },
+      how: {
+        en: 'Hold 30 seconds per side.',
+        te: 'ప్రతి వైపు 30 సెకన్లు ఉండండి.',
+        hi: 'प्रत्येक ओर 30 सेकंड रुकें।',
+      },
+      precautions: {
+        en: 'Stand near a wall lightly for support while learning.',
+        te: 'నేర్చుకునే సమయంలో గోడ ఆధారం తీసుకోండి.',
+        hi: 'शुरुआत में दीवार का हल्का सहारा लें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Padahastasana / Uttanasana (Standing Forward Fold)',
+        te: '2) పాదహస్తాసనం / ఉత్తానాసనం',
+        hi: '2) पादहस्तासन / उत्तानासन',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Folding forward from the hips with knees softly bent.',
+        te: 'మోకాళ్లను మృదువుగా వంచి నడుము నుండి ముందుకు వంగే భంగిమ.',
+        hi: 'घुटनों को हल्का मोड़कर कूल्हों से आगे झुकने की मुद्रा।',
+      },
+      why: {
+        en: 'Increases fresh oxygenated blood flow to the brain.',
+        te: 'మెదడుకు తాజా ఆక్సిజన్ యుక్త రక్త ప్రసరణను పెంచుతుంది.',
+        hi: 'मस्तिष्क में ताज़े ऑक्सीजन युक्त रक्त का प्रवाह बढ़ाता है।',
+      },
+      how: {
+        en: 'Hold 20–30 seconds.',
+        te: '20–30 సెకన్లు ఉండండి.',
+        hi: '20–30 सेकंड रुकें।',
+      },
+      precautions: {
+        en: 'Rise slowly; avoid with uncontrolled high BP or vertigo.',
+        te: 'నెమ్మదిగా పైకి లేవండి; అనియంత్రిత అధిక బీపీ లేదా తల తిరిగే సమస్య ఉంటే నివారించండి.',
+        hi: 'धीरे-धीरे उठें; अनियंत्रित उच्च बीपी या चक्कर आने पर न करें।',
+      },
+    },
+    {
+      name: {
+        en: '3) Trataka (Candle / Dot Gazing — Kriya)',
+        te: '3) త్రాటకం (దీపం / బిందు వీక్షణ క్రియ)',
+        hi: '3) त्राटक (ज्योति / बिंदु दर्शन क्रिया)',
+      },
+      diagram: 'sukhasana',
+      what: {
+        en: 'Gazing steadily at a single point or candle flame at eye level without blinking until eyes water slightly, then closing eyes to visualize the afterimage.',
+        te: 'కంటి స్థాయిలో ఉన్న ఒక బిందువు లేదా దీపాన్ని రెప్పవేయకుండా చూసి, కళ్లలో తేమ వచ్చిన తర్వాత కళ్లు మూసుకుని ఆ ప్రతిబింబాన్ని అంతర్గతంగా గమనించడం.',
+        hi: 'आँखों के स्तर पर स्थित बिंदु या ज्योति को बिना पलक झपकाए देखना और फिर आँखें बंद कर उसके प्रकाश की अनुभूति करना।',
+      },
+      why: {
+        en: 'Classical yogic practice for sharp memory and laser concentration.',
+        te: 'తీక్షణమైన జ్ఞాపకశక్తి మరియు అచంచల ఏకాగ్రతకు శాస్త్రీయ యోగ క్రియ.',
+        hi: 'तीक्ष्ण स्मरण शक्ति और अडिग एकाग्रता के लिए शास्त्रीय योग क्रिया।',
+      },
+      how: {
+        en: '3–5 minutes in a calm, draft-free room.',
+        te: 'గాలి తగలని ప్రశాంత గదిలో 3–5 నిమిషాలు.',
+        hi: 'हवा-रहित शांत कमरे में 3–5 मिनट।',
+      },
+      precautions: {
+        en: 'Avoid if you have glaucoma, severe dry eyes, or epilepsy.',
+        te: 'గ్లాకోమా, తీవ్ర పొడి కళ్లు లేదా మూర్ఛ సమస్య ఉన్నవారు నివారించండి.',
+        hi: 'ग्लूकोमा, गंभीर सूखी आँखें अथवा मिर्गी होने पर न करें।',
+      },
+    },
+  ],
+  step5Relaxation: {
+    en: '10-minute Yoga Nidra or Shavasana to consolidate learning and calm mental fatigue.',
+    te: 'నేర్చుకున్న విషయాలు స్థిరపడటానికి మరియు మానసిక అలసట తగ్గడానికి 10 నిమిషాల యోగ నిద్ర లేదా శవాసనం సాధన చేయండి.',
+    hi: 'सीखे गए ज्ञान के एकीकरण और मानसिक थकान मुक्ति हेतु 10 मिनट योग निद्रा या शवासन करें।',
+  },
+  step5LifestyleTips: {
+    en: [
+      'Study or work in 45-minute focused blocks with 5-minute breathing breaks.',
+      'Include brain-nourishing foods (walnuts, soaked almonds, pumpkin seeds, Brahmi/gotu kola, berries).',
+      'Prioritize deep, uninterrupted sleep for memory consolidation.',
+    ],
+    te: [
+      '45 నిమిషాల ఏకాగ్ర అధ్యయనం తర్వాత 5 నిమిషాల శ్వాస విరామం తీసుకోండి.',
+      'వాల్‌నట్స్, నానబెట్టిన బాదం, గుమ్మడి గింజలు, బ్రాహ్మీ మరియు బెర్రీల వంటి మెదడుకు బలాన్నిచ్చే ఆహారాలు తీసుకోండి.',
+      'జ్ఞాపకశక్తి స్థిరపడటానికి గాఢ, నిరంతర నిద్రకు ప్రాధాన్యత ఇవ్వండి.',
+    ],
+    hi: [
+      '45 मिनट के एकाग्र अध्ययन के बाद 5 मिनट का श्वसन विराम लें।',
+      'अखरोट, भिगोए बादाम, कद्दू के बीज, ब्राह्मी एवं बेरीज़ जैसे मस्तिष्क-पोषक आहार शामिल करें।',
+      'स्मृति सुदृढ़ीकरण हेतु गहरी व पर्याप्त नींद को प्राथमिकता दें।',
+    ],
+  },
+};
+
+// =========================================================================
 // ALL 37 TOPICS (17 Conditions + 15 Goals + 5 Allied Support)
 // =========================================================================
 export const THERAPY_TOPICS: TherapyTopic[] = [
@@ -4546,57 +6393,73 @@ export const THERAPY_TOPICS: TherapyTopic[] = [
     id: 'breathing-pranayama',
     index: 18,
     tab: 'goals',
+    isComplete: true,
     title: { en: 'Breathing Techniques (Pranayama)', te: 'శ్వాస పద్ధతులు (ప్రాణాయామం)', hi: 'श्वसन तकनीकें (प्राणायाम)' },
     shortDesc: { en: 'Classical diaphragmatic, balancing, and cooling breath techniques.', te: 'శాస్త్రీయ సమతుల్య & చల్లబరిచే ప్రాణాయామ పద్ధతులు.', hi: 'शास्त्रीय संतुलनकारी एवं शीतल प्राणायाम अभ्यास।' },
+    content: PRANAYAMA_TECHNIQUES_CONTENT,
   },
   {
     id: 'power-advanced-yoga',
     index: 19,
     tab: 'goals',
+    isComplete: true,
     title: { en: 'Power & Advanced Yoga', te: 'పవర్ & అడ్వాన్స్‌డ్ యోగ', hi: 'पावर एवं उन्नत योग' },
     shortDesc: { en: 'Dynamic strength, balance, and breath-linked vinyasa sequences.', te: 'కండరాల శక్తి & సమతుల్య డైనమిక్ సాధనలు.', hi: 'शक्ति, संतुलन एवं श्वास-समन्वित गतिशील क्रम।' },
+    content: POWER_ADVANCED_YOGA_CONTENT,
   },
   {
     id: 'chair-yoga',
     index: 20,
     tab: 'goals',
+    isComplete: true,
     title: { en: 'Chair Yoga', te: 'చైర్ యోగ', hi: 'चेयर योग' },
     shortDesc: { en: 'Accessible seated stretches for seniors, desks, and gentle recovery.', te: 'వయోవృద్ధులు & ఆఫీస్ ఉద్యోగులకు సులభ కూర్చున్న యోగ.', hi: 'वरिष्ठ नागरिकों व कार्यालय कर्मियों हेतु सरल कुर्सी योग।' },
+    content: CHAIR_YOGA_CONTENT,
   },
   {
     id: 'meditation-yoga',
     index: 21,
     tab: 'goals',
+    isComplete: true,
     title: { en: 'Meditation Yoga', te: 'ధ్యాన యోగ', hi: 'ध्यान योग' },
     shortDesc: { en: 'Integration of posture, breath withdrawal, and meditative absorption.', te: 'ఆసనం, ప్రాణాయామం & ధ్యానం సమన్వయ సాధన.', hi: 'आसन, प्रत्याहार एवं ध्यान का संतुलित समन्वय।' },
+    content: MEDITATION_YOGA_CONTENT,
   },
   {
     id: 'yoga-for-beginners',
     index: 22,
     tab: 'goals',
+    isComplete: true,
     title: { en: 'Yoga for Beginners', te: 'బిగినర్స్ కోసం యోగ', hi: 'शुरुआती लोगों के लिए योग' },
     shortDesc: { en: 'Foundational posture alignment, safe breathing, and steady routines.', te: 'ప్రాథమిక భంగిమలు & సురక్షిత శ్వాస పునాదులు.', hi: 'आधारभूत मुद्राएँ एवं सुरक्षित श्वसन शुरुआत।' },
+    content: BEGINNERS_YOGA_CONTENT,
   },
   {
     id: 'meditation',
     index: 23,
     tab: 'goals',
+    isComplete: true,
     title: { en: 'Meditation', te: 'ధ్యానం', hi: 'ध्यान (मेडिटेशन)' },
     shortDesc: { en: 'Breath observation, mantra japa, and mindful silence.', te: 'శ్వాస పరిశీలన, మంత్ర జపం & మౌన ధ్యానం.', hi: 'श्वास अवलोकन, मंत्र जप एवं शांत सजगता।' },
+    content: MEDITATION_CONTENT,
   },
   {
     id: 'yoga-nidra',
     index: 24,
     tab: 'goals',
+    isComplete: true,
     title: { en: 'Yoga Nidra', te: 'యోగ నిద్ర', hi: 'योग निद्रा' },
     shortDesc: { en: 'Guided conscious rest restoring nervous-system clarity.', te: 'గాఢ విశ్రాంతి & శక్తి పునరుద్ధరణ యోగ నిద్ర.', hi: 'गहरे विश्राम एवं स्पष्टता हेतु निर्देशित योग निद्रा।' },
+    content: YOGA_NIDRA_CONTENT,
   },
   {
     id: 'concentration-memory',
     index: 25,
     tab: 'goals',
+    isComplete: true,
     title: { en: 'Yoga for Concentration & Memory', te: 'ఏకాగ్రత & జ్ఞాపకశక్తి కోసం యోగ', hi: 'एकाग्रता एवं स्मृति के लिए योग' },
     shortDesc: { en: 'Balance, alternate breathing, and Dharana focus practices.', te: 'సమతుల్య ఆసనాలు & ధారణ ఏకాగ్రత సాధనలు.', hi: 'संतुलन, नाड़ी शोधन एवं धारणा ध्यान अभ्यास।' },
+    content: CONCENTRATION_MEMORY_CONTENT,
   },
   {
     id: 'obesity',
