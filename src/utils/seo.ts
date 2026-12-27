@@ -70,10 +70,6 @@ function baseOrganizationSchema() {
     url: SITE_ORIGIN,
     email: CONTACT_EMAIL,
     logo: DEFAULT_OG_IMAGE,
-    founder: {
-      '@type': 'Person',
-      name: 'Moram Umapathi Reddy',
-    },
     sameAs: [YOUTUBE_CHANNELS.en.url, YOUTUBE_CHANNELS.te.url],
   };
 }

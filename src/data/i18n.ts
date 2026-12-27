@@ -88,7 +88,6 @@ export interface UIStrings {
   pillar3Cta: string;
   // Footer
   footerScopeNote: string;
-  footerCredit: string;
   footerContact: string;
   footerContactPrefix: string;
   footerArchiveHeading: string;
@@ -298,7 +297,6 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     pillar3Cta: 'Open Mudras & Mantras',
     footerScopeNote:
       'Strictly Informational & Educational Archive — No commercial admissions, teacher training sales, or fee payments are conducted on this portal. Always consult a qualified physician alongside yoga therapy practices.',
-    footerCredit: 'Compiled & Curated by Moram Umapathi Reddy',
     footerContact: 'pathimoram@gmail.com',
     footerContactPrefix: 'Contact',
     footerArchiveHeading: 'Archive Sections',
@@ -549,7 +547,6 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     pillar3Cta: 'ముద్రలు & మంత్రాలు తెరవండి',
     footerScopeNote:
       'కేవలం విద్యా మరియు అవగాహన ప్రయోజనాల కోసం మాత్రమే — ఈ పోర్టల్‌లో ఎటువంటి వాణిజ్య ప్రవేశాలు లేదా రుసుము చెల్లింపులు లేవు. యోగ చికిత్సతో పాటు అర్హత గల వైద్యుల సలహా తప్పనిసరిగా తీసుకోండి.',
-    footerCredit: 'సంకలనం & నిర్వహణ: మోరం ఉమాపతి రెడ్డి',
     footerContact: 'pathimoram@gmail.com',
     footerContactPrefix: 'సంప్రదించండి',
     footerArchiveHeading: 'విజ్ఞాన విభాగాలు',
@@ -800,7 +797,6 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     pillar3Cta: 'मुद्राएँ एवं मंत्र खोलें',
     footerScopeNote:
       'पूर्णतः सूचनात्मक एवं शैक्षिक संग्रह — इस पोर्टल पर कोई व्यावसायिक प्रवेश, प्रशिक्षण बिक्री या शुल्क भुगतान नहीं किया जाता। योग चिकित्सा के साथ सदैव योग्य चिकित्सक से परामर्श लें।',
-    footerCredit: 'संकलन एवं संपादन: मोरम उमापति रेड्डी',
     footerContact: 'pathimoram@gmail.com',
     footerContactPrefix: 'संपर्क',
     footerArchiveHeading: 'संग्रह अनुभाग',

@@ -85,17 +85,14 @@ export function Footer({ language, onNavigate }: FooterProps) {
             </ul>
           </div>
 
-          {/* Compiler Credit */}
+          {/* Editorial Contact */}
           <div className="md:col-span-4">
             <h3 className="font-display text-lg font-semibold text-[#D4AF37] mb-3">
               {strings.footerEditorialHeading}
             </h3>
-            <p className="text-sm font-medium text-[#FAF8F2]">
-              {strings.footerCredit}
-            </p>
             <a
               href={`mailto:${strings.footerContact}`}
-              className="inline-flex items-center gap-2 text-sm text-[#D4AF37] hover:underline underline-offset-4 mt-2"
+              className="inline-flex items-center gap-2 text-sm text-[#D4AF37] hover:underline underline-offset-4"
             >
               <Mail className="w-4 h-4" />
               <span>{strings.footerContactPrefix}: {strings.footerContact}</span>
