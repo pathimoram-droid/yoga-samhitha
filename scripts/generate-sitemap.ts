@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { SYLLABUS_COURSES } from '../src/data/syllabusData';
 import { DISEASES_DATA } from '../src/data/diseasesData';
+import { THERAPY_TOPICS } from '../src/data/therapyTopics';
 import { YOGA_TYPE_TABS } from '../src/data/excelYogaTypesData';
 import {
   ASANA_CATALOG,
@@ -72,7 +73,10 @@ function buildSitemapEntries(): SitemapEntry[] {
     }
   }
 
-  // All Disease & Solution routes (auto-expands as new protocols are added)
+  // All Disease, Wellness Goal & Allied Support routes (37 topics + legacy routes deduplicated)
+  for (const topic of THERAPY_TOPICS) {
+    add(`/diseases/${topic.id}`, 'monthly', '0.75');
+  }
   for (const disease of DISEASES_DATA) {
     add(`/diseases/${disease.id}`, 'monthly', '0.75');
   }

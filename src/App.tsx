@@ -331,6 +331,14 @@ export default function App() {
     }
   };
 
+  const handleSelectDisease = (nextDiseaseId?: string) => {
+    setDiseaseId(nextDiseaseId);
+    const nextPath = buildRoutePath({ tab: 'diseases', diseaseId: nextDiseaseId });
+    if (window.location.pathname !== nextPath) {
+      window.history.replaceState({}, '', nextPath);
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col text-[#2A2018]">
       <Header
@@ -357,7 +365,11 @@ export default function App() {
         )}
 
         {activeTab === 'diseases' && (
-          <DiseasesView language={language} initialDiseaseId={diseaseId} />
+          <DiseasesView
+            language={language}
+            initialDiseaseId={diseaseId}
+            onSelectDisease={handleSelectDisease}
+          />
         )}
 
         {activeTab === 'types' && (

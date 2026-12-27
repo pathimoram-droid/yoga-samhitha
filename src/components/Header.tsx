@@ -11,6 +11,7 @@ import {
 import { LANGUAGE_OPTIONS, LanguageCode, UI_STRINGS } from '../data/i18n';
 import { FUTURE_COURSES, SYLLABUS_COURSES } from '../data/syllabusData';
 import { DISEASES_DATA, DiseaseCategory } from '../data/diseasesData';
+import { THERAPY_TABS, THERAPY_TOPICS } from '../data/therapyTopics';
 import {
   YOGA_TYPE_TABS,
   YOGA_TYPES_DATA,
@@ -159,13 +160,14 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
   const searchIndex = useMemo<SearchHit[]>(() => {
     const items: SearchHit[] = [];
 
-    DISEASES_DATA.forEach((d) => {
+    THERAPY_TOPICS.forEach((topic) => {
+      const tabMeta = THERAPY_TABS.find((t) => t.id === topic.tab);
       items.push({
-        id: `disease-${d.id}`,
-        title: pickBi(DISEASE_TRANSLATIONS[d.id]?.name, d.name, language),
-        domain: strings.navDiseases,
-        excerpt: `${pickBi(DISEASE_CATEGORY_TRANSLATIONS[d.category], d.categoryLabel, language)} · ${pickBi(DISEASE_TRANSLATIONS[d.id]?.overview, d.overview, language)}`,
-        target: { tab: 'diseases', diseaseId: d.id },
+        id: `disease-${topic.id}`,
+        title: pickText(topic.title, language),
+        domain: tabMeta ? pickText(tabMeta.label, language) : strings.navDiseases,
+        excerpt: pickText(topic.shortDesc, language),
+        target: { tab: 'diseases', diseaseId: topic.id },
       });
     });
 

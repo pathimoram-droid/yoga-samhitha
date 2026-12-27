@@ -1,6 +1,7 @@
 import { LanguageCode } from '../data/i18n';
 import { SYLLABUS_COURSES } from '../data/syllabusData';
 import { DISEASES_DATA } from '../data/diseasesData';
+import { THERAPY_TABS, THERAPY_TOPICS } from '../data/therapyTopics';
 import { YOGA_TYPE_TABS, YogaTypeCategory } from '../data/excelYogaTypesData';
 import {
   ASANA_CATALOG,
@@ -197,6 +198,33 @@ export function resolveRouteSeo(input: SeoRouteInput, language: LanguageCode): R
   }
 
   if (input.tab === 'diseases') {
+    const topic = THERAPY_TOPICS.find((t) => t.id === input.diseaseId);
+    if (topic) {
+      const canonicalUrl = normalizeCanonical(`/diseases/${topic.id}`);
+      const topicTitle = pickText(topic.title, language);
+      const tabMeta = THERAPY_TABS.find((tb) => tb.id === topic.tab);
+      const title = `${topicTitle} — 5-Step Yoga Guide | ${SITE_NAME}`;
+      const description = truncateText(
+        `${tabMeta ? `${pickText(tabMeta.label, language)}: ` : ''}${pickText(topic.shortDesc, language)}`
+      );
+      return {
+        title,
+        description,
+        canonicalUrl,
+        ogType: 'article',
+        lang: language,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': topic.tab === 'conditions' ? 'MedicalWebPage' : 'Article',
+          name: topicTitle,
+          description,
+          url: canonicalUrl,
+          inLanguage: language,
+          publisher: baseOrganizationSchema(),
+        },
+      };
+    }
+
     const disease = DISEASES_DATA.find((d) => d.id === input.diseaseId);
     if (disease) {
       const canonicalUrl = normalizeCanonical(`/diseases/${disease.id}`);
@@ -223,9 +251,9 @@ export function resolveRouteSeo(input: SeoRouteInput, language: LanguageCode): R
     }
 
     const canonicalUrl = normalizeCanonical('/diseases');
-    const title = `Diseases & IAYT Yoga Therapy Protocols | ${SITE_NAME}`;
+    const title = `Diseases, Wellness Goals & Therapy Protocols | ${SITE_NAME}`;
     const description =
-      'Browse 16 evidence-informed Integrated Approach of Yoga Therapy (IAYT) educational protocols covering metabolic, cardiovascular, musculoskeletal, and mental wellness.';
+      'Browse 37 structured yoga therapy conditions, specialized wellness goals, and allied fitness support guides featuring a standardized 5-step format on YOGA SAMHITHA.';
     return {
       title,
       description,
