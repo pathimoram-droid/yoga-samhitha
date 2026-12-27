@@ -18,6 +18,7 @@ import {
 import { MantrasMediaView } from './components/MantrasMediaView';
 import { LifeStageView } from './components/LifeStageView';
 import { NewsView } from './components/NewsView';
+import { GlobalYouTubeSection } from './components/GlobalYouTubeSection';
 import { LifeStageGender } from './data/lifeStageData';
 import { YogaTypeCategory } from './data/excelYogaTypesData';
 import { applyRouteSeo, resolveRouteSeo } from './utils/seo';
@@ -402,6 +403,8 @@ export default function App() {
           />
         )}
       </main>
+
+      <GlobalYouTubeSection language={language} />
 
       <Footer language={language} onNavigate={handleNavigate} />
     </div>
