@@ -53,7 +53,7 @@ export function LifeStageView({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Main Stage Detail */}
           <article className="lg:col-span-8 space-y-6">
-            <section className="bg-white border border-[#D4AF37]/40 rounded-md p-6">
+            <section className="glass-card rounded-md p-6">
               <h3 className="font-display text-2xl font-semibold text-[#14452F] mb-3.5 flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-[#2E7D32]" />
                 <span>{strings.focusAreasHeading}</span>
@@ -65,7 +65,7 @@ export function LifeStageView({
               </ul>
             </section>
 
-            <section className="bg-[#FAF8F2] border border-[#D4AF37]/40 rounded-md p-6">
+            <section className="glass-card rounded-md p-6">
               <h3 className="font-display text-2xl font-semibold text-[#14452F] mb-3.5 flex items-center gap-2">
                 <Layers className="w-5 h-5 text-[#D4AF37]" />
                 <span>{strings.plannedSectionsHeading}</span>
@@ -82,7 +82,7 @@ export function LifeStageView({
               </ol>
             </section>
 
-            <section className="bg-white border border-[#3B1E14]/25 rounded-md p-6">
+            <section className="glass-card rounded-md p-6">
               <h3 className="font-display text-2xl font-semibold text-[#3B1E14] mb-2.5 flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5 text-[#3B1E14]" />
                 <span>{strings.safetyGuidelinesHeading}</span>
@@ -92,7 +92,7 @@ export function LifeStageView({
               </p>
             </section>
 
-            <div className="bg-[#F3EFE4] border border-dashed border-[#D4AF37] rounded-md px-5 py-4 text-xs sm:text-sm text-[#3B1E14] leading-relaxed">
+            <div className="bg-[#F3EFE4]/85 backdrop-blur-[8px] border border-dashed border-[#D4AF37] rounded-md px-5 py-4 text-xs sm:text-sm text-[#3B1E14] leading-relaxed">
               <strong className="block font-semibold mb-1">{strings.contentStatusLabel}</strong>
               {pickText(activeStage.placeholderNote, language)}
             </div>
@@ -100,7 +100,7 @@ export function LifeStageView({
 
           {/* Right Quick Switcher */}
           <aside className="lg:col-span-4 space-y-5">
-            <div className="bg-white border border-[#D4AF37]/40 rounded-md overflow-hidden">
+            <div className="glass-card rounded-md overflow-hidden">
               <div className="bg-[#14452F] text-[#FAF8F2] px-4 py-3 text-sm font-semibold">
                 {activeStage.gender === 'male' ? strings.maleLabel : strings.femaleLabel}
               </div>
@@ -161,7 +161,7 @@ export function LifeStageView({
                 key={`male-${stage.id}`}
                 type="button"
                 onClick={() => onSelectStage('male', stage.id)}
-                className="w-full text-left bg-white border border-[#D4AF37]/40 hover:border-[#14452F] rounded-md p-5 transition-colors group cursor-pointer"
+                className="w-full text-left glass-card hover:border-[#14452F]/50 rounded-md p-5 transition-colors group cursor-pointer"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -198,7 +198,7 @@ export function LifeStageView({
                 key={`female-${stage.id}`}
                 type="button"
                 onClick={() => onSelectStage('female', stage.id)}
-                className="w-full text-left bg-white border border-[#D4AF37]/40 hover:border-[#14452F] rounded-md p-5 transition-colors group cursor-pointer"
+                className="w-full text-left glass-card hover:border-[#14452F]/50 rounded-md p-5 transition-colors group cursor-pointer"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>

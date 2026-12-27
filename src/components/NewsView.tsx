@@ -55,7 +55,7 @@ export function NewsView({ language, initialArticleId, onSelectArticle }: NewsVi
                 className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'bg-[#14452F] text-[#FAF8F2] border-[#14452F]'
-                    : 'bg-white text-[#14452F] border-[#D4AF37]/45 hover:bg-[#F3EFE4]'
+                    : 'glass-card text-[#14452F] hover:bg-white/[0.94]'
                 }`}
               >
                 {pickText(NEWS_CATEGORY_LABELS[cat], language)}
@@ -72,10 +72,8 @@ export function NewsView({ language, initialArticleId, onSelectArticle }: NewsVi
           return (
             <article
               key={article.id}
-              className={`rounded-md border overflow-hidden transition-colors ${
-                article.featured
-                  ? 'bg-[#FAF8F2] border-[#D4AF37]'
-                  : 'bg-white border-[#D4AF37]/40'
+              className={`rounded-md border overflow-hidden transition-colors glass-card ${
+                article.featured ? 'ring-1 ring-[#D4AF37]/70' : ''
               }`}
             >
               <div className="p-6 sm:p-7 space-y-3">

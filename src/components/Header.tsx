@@ -320,7 +320,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
   return (
     <header className="w-full relative z-40">
       {/* Row 1: Top Brand Bar */}
-      <div className="bg-[#FAF8F2] border-b-2 border-[#D4AF37]">
+      <div className="glass-header border-b border-white/60 shadow-[0_2px_16px_rgba(20,69,47,0.06)]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
           <button
             type="button"
@@ -363,7 +363,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                 }}
                 placeholder={strings.searchPlaceholder}
                 aria-label={strings.searchPlaceholder}
-                className="w-full bg-white border border-[#D4AF37]/55 rounded-md pl-9 pr-8 py-2 text-sm text-[#2A2018] placeholder:text-[#3B1E14]/45 focus:outline-none focus:border-[#14452F] transition-colors"
+                className="w-full bg-white/[0.86] backdrop-blur-[10px] border border-white/60 ring-1 ring-[#D4AF37]/35 rounded-md pl-9 pr-8 py-2 text-sm text-[#2A2018] placeholder:text-[#3B1E14]/50 focus:outline-none focus:ring-[#14452F]/50 transition-colors"
               />
               {query && (
                 <button
@@ -377,7 +377,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
               )}
 
               {isSearchOpen && query.trim().length > 0 && (
-                <div className="absolute left-0 right-0 top-[calc(100%+6px)] bg-white border border-[#D4AF37]/60 rounded-md shadow-xl max-h-[380px] overflow-y-auto z-50">
+                <div className="absolute left-0 right-0 top-[calc(100%+6px)] glass-card rounded-md shadow-xl max-h-[380px] overflow-y-auto z-50">
                   {searchResults.length === 0 ? (
                     <div className="px-4 py-6 text-sm text-[#3B1E14]/65 text-center">
                       {strings.noSearchResults}

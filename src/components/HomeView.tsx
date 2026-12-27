@@ -134,7 +134,7 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 4-Column Encyclopedic Index Strip */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 border-y border-[#D4AF37]/45 divide-y lg:divide-y-0 lg:divide-x divide-[#D4AF37]/35">
+      <section className="glass-card rounded-md grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#D4AF37]/30 overflow-hidden">
         {encyclopediaMetrics.map((metric) => (
           <button
             key={metric.label}
@@ -177,7 +177,7 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
           {pillars.map((pillar) => (
             <article
               key={pillar.title}
-              className="flex flex-col border border-[#D4AF37]/35 bg-white rounded-md overflow-hidden"
+              className="flex flex-col glass-card rounded-md overflow-hidden"
             >
               <div className="aspect-[4/3] overflow-hidden bg-[#14452F]/5">
                 <SafeImage
@@ -210,7 +210,7 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
       </section>
 
       {/* Interactive Panchakosha Model Explorer */}
-      <section className="bg-[#F3EFE4] border border-[#D4AF37]/40 rounded-md p-6 sm:p-10">
+      <section className="glass-card rounded-md p-6 sm:p-10">
         <div className="max-w-2xl mb-7">
           <p className="text-xs text-[#3B1E14]/70 mb-1">
             {strings.homePanchakoshaEyebrow}
@@ -262,7 +262,7 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
             })}
           </div>
 
-          <div className="lg:col-span-7 bg-white border border-[#D4AF37]/35 rounded-md p-6 sm:p-8">
+          <div className="lg:col-span-7 bg-white/[0.86] backdrop-blur-[10px] border border-white/60 shadow-[0_4px_16px_rgba(20,69,47,0.05)] rounded-md p-6 sm:p-8">
             <div className="text-xs text-[#3B1E14]/65 mb-1">
               {activeKosha.sanskrit} · {activeKosha.subtitle}
             </div>
@@ -285,7 +285,7 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
       </section>
 
       {/* Quick Directory of 16 Conditions */}
-      <section>
+      <section className="glass-card rounded-md p-6 sm:p-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[#D4AF37]/40 mb-6">
           <div>
             <p className="text-xs text-[#3B1E14]/65 mb-1">{strings.homeDirectTherapyEyebrow}</p>

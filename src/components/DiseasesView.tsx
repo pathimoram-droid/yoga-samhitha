@@ -60,7 +60,7 @@ function BmiCalculatorCard({ language }: { language: LanguageCode }) {
   }, [weightKg, heightCm]);
 
   return (
-    <div className="bg-[#F3EFE4] border border-[#D4AF37]/50 rounded-md p-5 sm:p-6">
+    <div className="glass-soft rounded-md p-5 sm:p-6">
       <div className="flex items-center gap-2 mb-3">
         <Calculator className="w-5 h-5 text-[#14452F]" strokeWidth={1.75} />
         <h4 className="font-display text-2xl font-semibold text-[#14452F]">
@@ -186,7 +186,7 @@ export function DiseasesView({ language, initialDiseaseId }: DiseasesViewProps) 
                 className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
                     ? 'bg-[#14452F] text-[#FAF8F2] border-[#14452F]'
-                    : 'bg-white text-[#14452F] border-[#D4AF37]/45 hover:bg-[#F3EFE4]'
+                    : 'glass-card text-[#14452F] hover:bg-white/[0.94]'
                 }`}
               >
                 {label}
@@ -198,7 +198,7 @@ export function DiseasesView({ language, initialDiseaseId }: DiseasesViewProps) 
 
       {/* Main Split: 16-Condition Directory + Protocol Reader */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <aside className="lg:col-span-4 xl:col-span-3 border border-[#D4AF37]/40 bg-white rounded-md divide-y divide-[#D4AF37]/25 overflow-hidden">
+        <aside className="lg:col-span-4 xl:col-span-3 glass-card rounded-md divide-y divide-[#D4AF37]/25 overflow-hidden">
           {filteredDiseases.map((d) => {
             const isSelected = d.id === activeDisease.id;
             return (
@@ -236,7 +236,7 @@ export function DiseasesView({ language, initialDiseaseId }: DiseasesViewProps) 
           })}
         </aside>
 
-        <article className="lg:col-span-8 xl:col-span-9 bg-white border border-[#D4AF37]/40 rounded-md p-6 sm:p-8 lg:p-10 space-y-8">
+        <article className="lg:col-span-8 xl:col-span-9 glass-card rounded-md p-6 sm:p-8 lg:p-10 space-y-8">
           {/* Header */}
           <div className="border-b border-[#D4AF37]/35 pb-5">
             <div className="text-xs text-[#3B1E14]/70 mb-1">

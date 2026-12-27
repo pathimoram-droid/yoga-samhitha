@@ -17,14 +17,47 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FAF8F2;
+    background-color: #F8FAF7;
     color: #2A2018;
     font-family: var(--font-sans);
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #F8FAF7;
+    background-image:
+      linear-gradient(rgba(248, 250, 247, 0.72), rgba(248, 250, 247, 0.72)),
+      url('./assets/images/serene_misty_hills_bg_1798353154332.jpg');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
   }
+}
+
+.glass-card {
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 6px 24px rgba(20, 69, 47, 0.06);
+}
+
+.glass-header {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-soft {
+  background-color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
 }
 
 .tabular-nums {

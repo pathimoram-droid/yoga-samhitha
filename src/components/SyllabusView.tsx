@@ -235,7 +235,7 @@ export function SyllabusView({
                 className={`px-4 py-2.5 text-sm font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
                     ? 'bg-[#14452F] text-[#FAF8F2] border-[#14452F]'
-                    : 'bg-white text-[#14452F] border-[#D4AF37]/50 hover:bg-[#F3EFE4]'
+                    : 'glass-card text-[#14452F] hover:bg-white/[0.94]'
                 }`}
               >
                 {pickBi(COURSE_TRANSLATIONS[course.id]?.shortTitle, course.shortTitle, language)}
@@ -246,7 +246,7 @@ export function SyllabusView({
       </div>
 
       {/* Active Course Summary Bar */}
-      <div className="bg-[#F3EFE4] border border-[#D4AF37]/40 rounded-md px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div className="glass-card rounded-md px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h3 className="font-display text-2xl font-semibold text-[#14452F]">
             {pickBi(courseT?.title, activeCourse.title, language)}
@@ -270,7 +270,7 @@ export function SyllabusView({
             return (
               <div
                 key={section.id}
-                className="border border-[#D4AF37]/35 bg-white rounded-md overflow-hidden"
+                className="glass-card rounded-md overflow-hidden"
               >
                 <button
                   type="button"
@@ -397,9 +397,9 @@ export function SyllabusView({
         </aside>
 
         {/* Right Detailed Topic Reader */}
-        <article className="lg:col-span-7 xl:col-span-8 bg-white border border-[#D4AF37]/40 rounded-md p-6 sm:p-8 lg:p-10 space-y-7">
+        <article className="lg:col-span-7 xl:col-span-8 glass-card rounded-md p-6 sm:p-8 lg:p-10 space-y-7">
           {dispUnitOverview && (
-            <div className="bg-[#FAF8F2] border border-[#D4AF37]/35 rounded-md p-4">
+            <div className="bg-[#FAF8F2]/80 border border-[#D4AF37]/35 rounded-md p-4">
               <div className="text-[11px] font-semibold text-[#3B1E14]/70 mb-1">
                 {dispUnitCode}: {dispUnitTitle} — {strings.unitOverviewLabel}
               </div>

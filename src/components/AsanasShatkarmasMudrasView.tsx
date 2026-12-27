@@ -112,7 +112,7 @@ export function AsanasShatkarmasMudrasView({
                 className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'bg-[#14452F] text-[#FAF8F2] border-[#14452F]'
-                    : 'bg-white text-[#14452F] border-[#D4AF37]/45 hover:bg-[#F3EFE4]'
+                    : 'glass-card text-[#14452F] hover:bg-white/[0.94]'
                 }`}
               >
                 {t.label}
@@ -133,7 +133,7 @@ export function AsanasShatkarmasMudrasView({
                 value={mudraQuery}
                 onChange={(e) => setMudraQuery(e.target.value)}
                 placeholder="Filter mudras by name, benefit, element..."
-                className="w-full bg-white border border-[#D4AF37]/50 rounded-md pl-9 pr-3 py-2 text-sm text-[#2A2018] focus:outline-none focus:border-[#14452F]"
+                className="w-full glass-card rounded-md pl-9 pr-3 py-2 text-sm text-[#2A2018] focus:outline-none focus:ring-1 focus:ring-[#14452F]/50"
               />
             </div>
 
@@ -166,7 +166,7 @@ export function AsanasShatkarmasMudrasView({
           </div>
 
           {mudraLayout === 'table' ? (
-            <div className="overflow-x-auto bg-white border border-[#D4AF37]/40 rounded-md">
+            <div className="overflow-x-auto glass-card rounded-md">
               <table className="w-full text-left border-collapse min-w-[920px]">
                 <thead>
                   <tr className="bg-[#14452F] text-[#FAF8F2] text-xs">
@@ -212,7 +212,7 @@ export function AsanasShatkarmasMudrasView({
                 <article
                   key={m.id}
                   id={`practice-item-${m.id}`}
-                  className={`bg-white border rounded-md p-5 flex flex-col gap-3 ${
+                  className={`glass-card border rounded-md p-5 flex flex-col gap-3 ${
                     initialItemId === m.id ? 'border-[#14452F] ring-2 ring-[#D4AF37]/60' : 'border-[#D4AF37]/40'
                   }`}
                 >
@@ -288,7 +288,7 @@ export function AsanasShatkarmasMudrasView({
                 className={`px-3.5 py-1.5 text-xs font-medium rounded-md border transition-colors cursor-pointer ${
                   asanaGroup === g
                     ? 'bg-[#14452F] text-[#FAF8F2] border-[#14452F]'
-                    : 'bg-white text-[#14452F] border-[#D4AF37]/40 hover:bg-[#F3EFE4]'
+                    : 'glass-card text-[#14452F] hover:bg-white/[0.94]'
                 }`}
               >
                 {g}
@@ -301,7 +301,7 @@ export function AsanasShatkarmasMudrasView({
               <article
                 key={a.id}
                 id={`practice-item-${a.id}`}
-                className={`bg-white border rounded-md p-6 space-y-3 ${
+                className={`glass-card border rounded-md p-6 space-y-3 ${
                   initialItemId === a.id ? 'border-[#14452F] ring-2 ring-[#D4AF37]/60' : 'border-[#D4AF37]/40'
                 }`}
               >
@@ -332,10 +332,10 @@ export function AsanasShatkarmasMudrasView({
       {/* Sub-Tab 3: 12-Step Surya Namaskara */}
       {subTab === 'surya' && (
         <div className="space-y-4">
-          <div className="bg-[#F3EFE4] border border-[#D4AF37]/35 rounded-md px-5 py-3.5 text-sm text-[#2A2018]/85">
+          <div className="glass-soft rounded-md px-5 py-3.5 text-sm text-[#2A2018]/85">
             {strings.suryaIntro}
           </div>
-          <div className="overflow-x-auto bg-white border border-[#D4AF37]/40 rounded-md">
+          <div className="overflow-x-auto glass-card rounded-md">
             <table className="w-full text-left border-collapse min-w-[780px]">
               <thead>
                 <tr className="bg-[#14452F] text-[#FAF8F2] text-xs">
@@ -376,7 +376,7 @@ export function AsanasShatkarmasMudrasView({
             <article
               key={s.id}
               id={`practice-item-${s.id}`}
-              className={`bg-white border rounded-md p-6 space-y-3 ${
+              className={`glass-card border rounded-md p-6 space-y-3 ${
                 initialItemId === s.id ? 'border-[#14452F] ring-2 ring-[#D4AF37]/60' : 'border-[#D4AF37]/40'
               }`}
             >
@@ -406,7 +406,7 @@ export function AsanasShatkarmasMudrasView({
             <article
               key={p.id}
               id={`practice-item-${p.id}`}
-              className={`bg-white border rounded-md p-6 space-y-3 ${
+              className={`glass-card border rounded-md p-6 space-y-3 ${
                 initialItemId === p.id ? 'border-[#14452F] ring-2 ring-[#D4AF37]/60' : 'border-[#D4AF37]/40'
               }`}
             >

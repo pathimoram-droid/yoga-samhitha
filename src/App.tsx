@@ -332,7 +332,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F2] text-[#2A2018]">
+    <div className="min-h-screen flex flex-col text-[#2A2018]">
       <Header
         activeTab={activeTab}
         language={language}

@@ -73,7 +73,7 @@ export function YogaTypesView({
                 className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
                     ? 'bg-[#14452F] text-[#FAF8F2] border-[#14452F]'
-                    : 'bg-white text-[#14452F] border-[#D4AF37]/45 hover:bg-[#F3EFE4]'
+                    : 'glass-card text-[#14452F] hover:bg-white/[0.94]'
                 }`}
               >
                 {pickBi(YOGA_TYPE_TAB_TRANSLATIONS[tab.id]?.label, tab.label, language)} ({tab.count})
@@ -97,7 +97,7 @@ export function YogaTypesView({
           return (
             <article
               key={entry.id}
-              className="border border-[#D4AF37]/40 bg-white rounded-md overflow-hidden"
+              className="glass-card rounded-md overflow-hidden"
             >
               <button
                 type="button"

@@ -43,7 +43,7 @@ export function GlobalYouTubeSection({ language }: GlobalYouTubeSectionProps) {
   return (
     <aside
       aria-label={strings.soundscapesHeading}
-      className="w-full border-t border-[#D4AF37]/40 bg-[#FAF8F2]"
+      className="w-full border-t border-white/60 bg-white/[0.28] backdrop-blur-[4px]"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-12">
         {/* 1. Healing Soundscapes (Embedded YouTube Player + Channel Grid) */}
@@ -115,7 +115,7 @@ export function GlobalYouTubeSection({ language }: GlobalYouTubeSectionProps) {
                   className={`border rounded-md overflow-hidden flex flex-col transition-colors cursor-pointer ${
                     isPlaying
                       ? 'bg-[#14452F] text-[#FAF8F2] border-[#D4AF37]'
-                      : 'bg-white text-[#2A2018] border-[#D4AF37]/40 hover:border-[#14452F]'
+                      : 'glass-card text-[#2A2018] hover:border-[#14452F]/50'
                   }`}
                 >
                   <div className="aspect-video relative bg-[#0E3121] overflow-hidden">
@@ -254,7 +254,7 @@ export function GlobalYouTubeSection({ language }: GlobalYouTubeSectionProps) {
                     className={`w-full text-left p-4 rounded-md border transition-colors cursor-pointer ${
                       isSelected
                         ? 'bg-[#14452F] text-[#FAF8F2] border-[#D4AF37]'
-                        : 'bg-white text-[#2A2018] border-[#D4AF37]/35 hover:bg-[#F3EFE4]'
+                        : 'glass-card text-[#2A2018] hover:bg-white/[0.94]'
                     }`}
                   >
                     <div

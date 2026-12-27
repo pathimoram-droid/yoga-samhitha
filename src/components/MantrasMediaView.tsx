@@ -65,7 +65,7 @@ export function MantrasMediaView({
 
       {/* 1. 10 Sacred Mantras + Interactive 108 Japa Counter */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-5 xl:col-span-4 border border-[#D4AF37]/40 bg-white rounded-md divide-y divide-[#D4AF37]/25 overflow-hidden">
+        <div className="lg:col-span-5 xl:col-span-4 glass-card rounded-md divide-y divide-[#D4AF37]/25 overflow-hidden">
           {SACRED_MANTRAS_10.map((m) => {
             const isSelected = m.id === activeMantra.id;
             return (
@@ -107,7 +107,7 @@ export function MantrasMediaView({
           })}
         </div>
 
-        <article className="lg:col-span-7 xl:col-span-8 bg-white border border-[#D4AF37]/40 rounded-md p-6 sm:p-8 space-y-6">
+        <article className="lg:col-span-7 xl:col-span-8 glass-card rounded-md p-6 sm:p-8 space-y-6">
           <div className="border-b border-[#D4AF37]/30 pb-4">
             <div className="text-xs text-[#3B1E14]/70 mb-1">
               {strings.mantraWord} {String(activeMantra.index).padStart(2, '0')} {strings.ofWord} 10 ·{' '}
