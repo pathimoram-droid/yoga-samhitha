@@ -2432,6 +2432,1946 @@ const PILES_FISTULA_CONTENT: FiveStepContent = {
 };
 
 // =========================================================================
+// COMPLETE 5-STEP CONTENT: BATCH 2 (REMAINING 8 TAB 1 HEALTH CONDITIONS)
+// =========================================================================
+
+const HEADACHE_MIGRAINE_CONTENT: FiveStepContent = {
+  step1Overview: {
+    en: 'Tension headaches and migraines are frequently linked to cervical muscle tightness, sensory overload, irregular sleep, and autonomic nervous system imbalance. Gentle cooling breathwork, neck release, and restorative poses reduce frequency and intensity between episodes.',
+    te: 'టెన్షన్ తలనొప్పి మరియు మైగ్రేన్ తరచుగా మెడ కండరాల బిగుతు, ఇంద్రియ అలసట, అనియమిత నిద్ర మరియు నాడీ వ్యవస్థ అసమతుల్యతతో ముడిపడి ఉంటాయి. మృదువైన చల్లబరిచే శ్వాస, మెడ విశ్రాంతి మరియు సౌమ్య భంగిమలు నొప్పి తరచుదనాన్ని మరియు తీవ్రతను తగ్గిస్తాయి.',
+    hi: 'तनाव सिरदर्द और माइग्रेन प्रायः गर्दन की मांसपेशियों की जकड़न, संवेदी थकान, अनियमित नींद और तंत्रिका असंतुलन से जुड़े होते हैं। सौम्य शीतल श्वसन, गर्दन विश्राम व पुनर्योजी आसन दौरों की आवृत्ति व तीव्रता कम करते हैं।',
+  },
+  step2Pranayamas: [
+    {
+      name: {
+        en: '1) Nadi Shodhana (Alternate Nostril Breathing)',
+        te: '1) నాడీ శోధన ప్రాణాయామం (ప్రత్యామ్నాయ నాసికా శ్వాస)',
+        hi: '1) नाड़ी शोधन प्राणायाम (वैकल्पिक नासिका श्वसन)',
+      },
+      diagram: 'anulom-vilom',
+      what: {
+        en: 'Slow alternate nostril breathing without breath retention.',
+        te: 'శ్వాసను ఆపకుండా రెండు నాసికా రంధ్రాల ద్వారా నెమ్మదిగా చేసే శ్వాస.',
+        hi: 'बिना श्वास रोके दोनों नासिकाओं से बारी-बारी किया जाने वाला धीमा श्वसन।',
+      },
+      why: {
+        en: 'Balances cranial blood flow and calms overstimulated nerves.',
+        te: 'తలలో రక్త ప్రవాహాన్ని సమతుల్యం చేసి అతి ఉద్దీపిత నాడులను శాంతపరుస్తుంది.',
+        hi: 'सिर में रक्त प्रवाह संतुलित कर अति-सक्रिय तंत्रिकाओं को शांत करता है।',
+      },
+      how: {
+        en: '8–10 minutes with a soft, unforced rhythm.',
+        te: 'ఒత్తిడి లేకుండా మృదువైన లయతో 8–10 నిమిషాలు సాధన చేయండి.',
+        hi: 'बिना ज़ोर लगाए सहज लय में 8–10 मिनट अभ्यास करें।',
+      },
+      when: {
+        en: 'Morning or at the earliest sign of tension.',
+        te: 'ఉదయం లేదా తలనొప్పి/ఒత్తిడి ప్రారంభ సూచన కనిపించిన వెంటనే.',
+        hi: 'प्रातः या तनाव का पहला संकेत मिलते ही।',
+      },
+      whoAndPrecautions: {
+        en: 'Safe for all; do not practice during severe nausea or acute vomiting.',
+        te: 'అందరికీ సురక్షితం; తీవ్ర వికారం లేదా వాంతులు ఉన్నప్పుడు సాధన చేయవద్దు.',
+        hi: 'सभी के लिए सुरक्षित; गंभीर मतली या तेज़ उल्टी के समय न करें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Sheetali Pranayama (Cooling Breath)',
+        te: '2) శీతలీ ప్రాణాయామం (చల్లబరిచే శ్వాస)',
+        hi: '2) शीतली प्राणायाम (शीतल श्वसन)',
+      },
+      diagram: 'default-pranayama',
+      what: {
+        en: 'Inhaling gently through a rolled tongue and exhaling through the nose.',
+        te: 'చుట్టిన నాలుక ద్వారా నెమ్మదిగా శ్వాస తీసుకుని ముక్కు ద్వారా వదలడం.',
+        hi: 'मुड़ी जीभ से धीमी श्वास लेकर नाक से छोड़ना।',
+      },
+      why: {
+        en: 'Cools excess Pitta heat associated with throbbing migraines.',
+        te: 'కొట్టుకునే మైగ్రేన్ నొప్పితో సంబంధం ఉన్న అధిక పిత్త వేడిని చల్లబరుస్తుంది.',
+        hi: 'धड़कते माइग्रेन से जुड़ी अतिरिक्त पित्त ऊष्मा को शांत करता है।',
+      },
+      how: {
+        en: 'Practice 6–8 gentle rounds.',
+        te: '6–8 మృదువైన రౌండ్లు సాధన చేయండి.',
+        hi: '6–8 सौम्य चक्र करें।',
+      },
+      when: {
+        en: 'Morning or midday during warm weather.',
+        te: 'ఉదయం లేదా వేడి సమయంలో.',
+        hi: 'प्रातः या गर्म मौसम में।',
+      },
+      whoAndPrecautions: {
+        en: 'Avoid in cold weather, low BP, or sinus congestion.',
+        te: 'చలి కాలంలో, లో-బీపీ లేదా సైనస్ అడ్డంకి ఉన్నప్పుడు నివారించండి.',
+        hi: 'ठंड के मौसम, कम बीपी अथवा साइनस जमाव में न करें।',
+      },
+    },
+  ],
+  step3Mudras: [
+    {
+      name: {
+        en: '1) Mahasirs Mudra (Headache Relief Mudra)',
+        te: '1) మహాశీర్ష ముద్ర (తలనొప్పి ఉపశమన ముద్ర)',
+        hi: '1) महाशीर्ष मुद्रा (सिरदर्द राहत मुद्रा)',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Tips of thumb, index, and middle fingers touch together; ring finger bends lightly into the palm; little finger stays extended.',
+        te: 'బొటనవేలు, చూపుడు మరియు మధ్య వేళ్ల కొనలు ఒకదానికొకటి తాకుతాయి; ఉంగరపు వేలు మృదువుగా అరచేతిలోకి మడుస్తుంది; చిటికెన వేలు నిటారుగా ఉంటుంది.',
+        hi: 'अंगूठे, तर्जनी और मध्यमा के सिरे मिलते हैं; अनामिका हल्के से हथेली में मुड़ती है; कनिष्ठा सीधी रहती है।',
+      },
+      why: {
+        en: 'Specifically relieves cranial tension, sinus pressure, and migraine pain.',
+        te: 'తల ఒత్తిడి, సైనస్ భారం మరియు మైగ్రేన్ నొప్పి నుండి ప్రత్యేక ఉపశమనం ఇస్తుంది.',
+        hi: 'सिर के तनाव, साइनस दबाव व माइग्रेन दर्द से विशेष राहत देती है।',
+      },
+      how: {
+        en: 'Hold gently with both hands seated upright with closed eyes.',
+        te: 'కళ్లు మూసుకుని నిటారుగా కూర్చుని రెండు చేతులతో మృదువుగా పట్టుకోండి.',
+        hi: 'आँखें बंद कर सीधे बैठें और दोनों हाथों से कोमलता से धारण करें।',
+      },
+      duration: {
+        en: '10–15 minutes twice daily.',
+        te: 'రోజుకు రెండుసార్లు 10–15 నిమిషాలు.',
+        hi: 'प्रतिदिन दो बार 10–15 मिनट।',
+      },
+      precautions: {
+        en: 'Keep fingers, jaw, and forehead completely soft.',
+        te: 'వేళ్లు, దవడ మరియు నుదుటిని పూర్తిగా విశ్రాంతిగా ఉంచండి.',
+        hi: 'उँगलियाँ, जबड़ा व माथा पूरी तरह शिथिल रखें।',
+      },
+    },
+  ],
+  step4Asanas: [
+    {
+      name: {
+        en: '1) Greeva Sanchalana (Gentle Neck Rolls & Tilts)',
+        te: '1) గ్రీవ సంచాలనం (సౌమ్య మెడ కదలికలు)',
+        hi: '1) ग्रीवा संचालन (सौम्य गर्दन गति)',
+      },
+      diagram: 'sukhasana',
+      what: {
+        en: 'Slow, mindful ear-to-shoulder and chin-to-chest movements synchronized with breath.',
+        te: 'శ్వాసతో సమన్వయం చేస్తూ చెవిని భుజం వైపు, గడ్డాన్ని ఛాతీ వైపు నెమ్మదిగా వంచే కదలికలు.',
+        hi: 'श्वास के साथ कान को कंधे की ओर व ठुड्डी को छाती की ओर धीरे ले जाने की गति।',
+      },
+      why: {
+        en: 'Releases suboccipital and trapezius tension that triggers headaches.',
+        te: 'తలనొప్పికి కారణమయ్యే మెడ వెనుక మరియు భుజాల కండరాల బిగుతును తగ్గిస్తుంది.',
+        hi: 'सिरदर्द बढ़ाने वाले गर्दन व ऊपरी कंधों के खिंचाव को मुक्त करता है।',
+      },
+      how: {
+        en: '5 slow repetitions per direction.',
+        te: 'ప్రతి దిశలో 5 నెమ్మదైన పునరావృతులు.',
+        hi: 'प्रत्येक दिशा में 5 धीमी आवृत्तियाँ।',
+      },
+      precautions: {
+        en: 'Never roll the head aggressively backward.',
+        te: 'తలను ఎప్పుడూ వెనుకకు గట్టిగా తిప్పవద్దు.',
+        hi: 'सिर को पीछे की ओर तेज़ी या ज़ोर से कभी न घुमाएँ।',
+      },
+    },
+    {
+      name: {
+        en: '2) Balasana (Supported Child’s Pose)',
+        te: '2) బాలాసనం (ఆధారిత శిశు భంగిమ)',
+        hi: '2) बालासन (समर्थित शिशु मुद्रा)',
+      },
+      diagram: 'balasana',
+      what: {
+        en: 'Kneeling forward fold with forehead resting on a folded blanket or bolster.',
+        te: 'మడిచిన దుప్పటి లేదా దిండుపై నుదురు ఉంచి ముందుకు వంగి విశ్రాంతి తీసుకోవడం.',
+        hi: 'मुड़े कंबल या बोल्स्टर पर माथा टिकाकर आगे झुकने की विश्राम मुद्रा।',
+      },
+      why: {
+        en: 'Relieves eye strain and calms sensory overload.',
+        te: 'కళ్ల అలసటను తగ్గించి ఇంద్రియ అలజడిని శాంతపరుస్తుంది.',
+        hi: 'आँखों का तनाव कम कर संवेदी थकान को शांत करता है।',
+      },
+      how: {
+        en: 'Hold 2 minutes in a dimly lit room.',
+        te: 'మసక వెలుతురు ఉన్న గదిలో 2 నిమిషాలు ఉండండి.',
+        hi: 'मंद प्रकाश वाले शांत कमरे में 2 मिनट रुकें।',
+      },
+      precautions: {
+        en: 'Keep head supported so blood does not rush downward.',
+        te: 'తలపై రక్త ఒత్తిడి పడకుండా తలకు తగిన ఆధారం ఉంచండి.',
+        hi: 'सिर की ओर रक्त दबाव न बढ़े इसके लिए माथे को ऊँचा सहारा दें।',
+      },
+    },
+    {
+      name: {
+        en: '3) Viparita Karani (Gentle Legs-Up-the-Wall)',
+        te: '3) విపరీత కరణి (గోడపై కాళ్లు ఉంచే సౌమ్య భంగిమ)',
+        hi: '3) विपरीत करणी (दीवार के सहारे पैर)',
+      },
+      diagram: 'viparita-karani',
+      what: {
+        en: 'Resting supine with legs elevated comfortably on a wall.',
+        te: 'వెల్లకిలా పడుకుని కాళ్లను గోడపై సౌకర్యంగా ఆనించి విశ్రాంతి తీసుకోవడం.',
+        hi: 'पीठ के बल लेटकर पैरों को दीवार के सहारे आराम से ऊपर रखना।',
+      },
+      why: {
+        en: 'Improves venous circulation and eases nervous fatigue.',
+        te: 'రక్త ప్రసరణను మెరుగుపరిచి నాడీ అలసటను తగ్గిస్తుంది.',
+        hi: 'रक्त वापसी सुधारता है और तंत्रिका थकान दूर करता है।',
+      },
+      how: {
+        en: 'Rest for 5–8 minutes.',
+        te: '5–8 నిమిషాలు విశ్రాంతి తీసుకోండి.',
+        hi: '5–8 मिनट विश्राम करें।',
+      },
+      precautions: {
+        en: 'Avoid during an active throbbing migraine if inversion increases head pressure.',
+        te: 'తీవ్రమైన మైగ్రేన్ నొప్పి సమయంలో తలపై ఒత్తిడి పెరిగితే నివారించండి.',
+        hi: 'सक्रिय धड़कते माइग्रेन में सिर का दबाव बढ़ने पर न करें।',
+      },
+    },
+  ],
+  step5Relaxation: {
+    en: '15-minute Shavasana with a cool, dark eye pillow placed gently over closed eyes.',
+    te: 'మూసిన కళ్లపై చల్లని, చీకటి ఐ-పిల్లో ఉంచి 15 నిమిషాల శవాసనం సాధన చేయండి.',
+    hi: 'बंद आँखों पर ठंडा व हल्का आई-पिलो रखकर 15 मिनट शवासन का अभ्यास करें।',
+  },
+  step5LifestyleTips: {
+    en: [
+      'Stay well hydrated throughout the day.',
+      'Avoid skipping meals and maintain regular sleep hours.',
+      'Minimize bright screen glare and harsh overhead lighting.',
+      'Identify personal food triggers (such as aged cheese, excess caffeine, or MSG).',
+    ],
+    te: [
+      'రోజంతా తగినంత నీరు త్రాగుతూ హైడ్రేటెడ్‌గా ఉండండి.',
+      'భోజనాన్ని ఎప్పుడూ మానేయవద్దు మరియు నిర్దిష్ట నిద్ర సమయాన్ని పాటించండి.',
+      'ప్రకాశవంతమైన స్క్రీన్ కాంతిని తగ్గించండి.',
+      'తలనొప్పిని ప్రేరేపించే ఆహారాలను (పాత చీజ్, అధిక కెఫిన్, MSG మొదలైనవి) గుర్తించి నివారించండి.',
+    ],
+    hi: [
+      'दिन भर पर्याप्त पानी पीते हुए शरीर को हाइड्रेटेड रखें।',
+      'भोजन न छोड़ें और नियमित नींद का समय बनाए रखें।',
+      'तेज़ स्क्रीन की चमक से बचें।',
+      'व्यक्तिगत ट्रिगर खाद्य पदार्थों (जैसे पुराना चीज़, अधिक कैफीन, MSG) को पहचानकर उनसे बचें।',
+    ],
+  },
+};
+
+const SPONDYLITIS_CONTENT: FiveStepContent = {
+  step1Overview: {
+    en: 'Cervical and lumbar spondylitis involve spinal disc wear, stiffness, and nerve-root irritation caused by poor posture and prolonged screen/desk work. Gentle spinal extension, shoulder opening, and isometric neck strengthening decompress vertebrae safely.',
+    te: 'సెర్వికల్ మరియు లంబార్ స్పాండిలైటిస్ సమస్యల్లో తప్పుడు భంగిమ మరియు ఎక్కువసేపు డెస్క్/స్క్రీన్ పని వల్ల డిస్క్ అరుగుదల, బిగుతు మరియు నాడీ ఒత్తిడి కనిపిస్తాయి. మృదువైన వెన్నెముక విస్తరణ, భుజాల తెరుపు మరియు మెడ బలోపేత సాధనలు వెన్నుపూసల ఒత్తిడిని సురక్షితంగా తగ్గిస్తాయి.',
+    hi: 'सर्वाइकल और लंबर स्पॉन्डिलाइटिस में खराब मुद्रा व लंबे डेस्क कार्य के कारण डिस्क घिसाव, जकड़न और नस पर दबाव आता है। सौम्य रीढ़ विस्तार, कंधों का खुलना और गर्दन मजबूती के अभ्यास कशेरुकाओं को सुरक्षित राहत देते हैं।',
+  },
+  step2Pranayamas: [
+    {
+      name: {
+        en: '1) Ujjayi Pranayama (Gentle Victorious Breath — Soft Throat Sound)',
+        te: '1) ఉజ్జాయీ ప్రాణాయామం (మృదువైన కంఠ శ్వాస)',
+        hi: '1) उज्जायी प्राणायाम (सौम्य कंठ ध्वनि श्वसन)',
+      },
+      diagram: 'default-pranayama',
+      what: {
+        en: 'Slow nasal breathing with a mild, whisper-like throat constriction.',
+        te: 'గొంతు వద్ద అత్యంత మృదువైన శబ్దంతో ముక్కు ద్వారా నెమ్మదిగా చేసే శ్వాస.',
+        hi: 'गले में हल्के कोमल संकुचन व धीमी ध्वनि के साथ नाक से श्वसन।',
+      },
+      why: {
+        en: 'Lengthens the spine naturally with each inhalation and eases chronic pain tension.',
+        te: 'ప్రతి ఉచ్ఛ్వాసంతో వెన్నెముకను సహజంగా నిటారుగా చేసి దీర్ఘకాలిక నొప్పి ఒత్తిడిని తగ్గిస్తుంది.',
+        hi: 'प्रत्येक श्वास के साथ रीढ़ को सहजता से लंबा करता है और दीर्घकालिक दर्द तनाव कम करता है।',
+      },
+      how: {
+        en: '6–8 minutes seated tall.',
+        te: 'నిటారుగా కూర్చుని 6–8 నిమిషాలు సాధన చేయండి.',
+        hi: 'सीधे बैठकर 6–8 मिनट अभ्यास करें।',
+      },
+      when: {
+        en: 'Morning or evening on an empty stomach.',
+        te: 'ఉదయం లేదా సాయంత్రం ఖాళీ కడుపుతో.',
+        hi: 'प्रातः या संध्या खाली पेट।',
+      },
+      whoAndPrecautions: {
+        en: 'Keep the throat sound whisper-soft without straining the neck.',
+        te: 'మెడపై ఒత్తిడి లేకుండా శబ్దాన్ని అత్యంత మృదువుగా ఉంచండి.',
+        hi: 'गर्दन पर तनाव डाले बिना ध्वनि को अत्यंत हल्का रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Anulom Vilom (Alternate Nostril Breathing)',
+        te: '2) అనులోమ విలోమ ప్రాణాయామం',
+        hi: '2) अनुलोम विलोम प्राणायाम',
+      },
+      diagram: 'anulom-vilom',
+      what: {
+        en: 'Balanced alternate nostril breathing without retention.',
+        te: 'కుంభకం లేకుండా రెండు నాసికా రంధ్రాల ద్వారా సమతుల్య శ్వాస.',
+        hi: 'बिना श्वास रोके संतुलित वैकल्पिक नासिका श्वसन।',
+      },
+      why: {
+        en: 'Calms nerve irritation and protective muscle guarding.',
+        te: 'నాడీ అసహనాన్ని మరియు కండరాల బిగుతును శాంతపరుస్తుంది.',
+        hi: 'नस की उत्तेजना व मांसपेशियों की जकड़न शांत करता है।',
+      },
+      how: {
+        en: '8–10 minutes daily.',
+        te: 'ప్రతిరోజూ 8–10 నిమిషాలు.',
+        hi: 'प्रतिदिन 8–10 मिनट।',
+      },
+      when: {
+        en: 'Daily morning or evening.',
+        te: 'ప్రతిరోజూ ఉదయం లేదా సాయంత్రం.',
+        hi: 'प्रतिदिन प्रातः या संध्या।',
+      },
+      whoAndPrecautions: {
+        en: 'Sit supported on a chair if needed to keep the head aligned over the spine.',
+        te: 'తల వెన్నెముకకు సమాంతరంగా ఉండేలా అవసరమైతే కుర్చీ ఆధారం తీసుకోండి.',
+        hi: 'सिर को रीढ़ की सीध में रखने हेतु आवश्यकता होने पर कुर्सी पर बैठें।',
+      },
+    },
+  ],
+  step3Mudras: [
+    {
+      name: {
+        en: '1) Merudanda Mudra (Spinal Mudra)',
+        te: '1) మేరుదండ ముద్ర (వెన్నెముక ముద్ర)',
+        hi: '1) मेरुदंड मुद्रा (रीढ़ मुद्रा)',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Fingers curled gently into the palms with both thumbs pointing straight upward.',
+        te: 'వేళ్లను మృదువుగా అరచేతుల్లోకి మడిచి రెండు బొటనవేళ్లను నిటారుగా పైకి ఉంచడం.',
+        hi: 'उँगलियों को कोमलता से हथेली में मोड़कर दोनों अंगूठे सीधे ऊपर रखना।',
+      },
+      why: {
+        en: 'Directs subtle awareness and pranic alignment along the entire vertebral column.',
+        te: 'వెన్నెముక మొత్తం పొడవునా ప్రశాంత అవగాహన మరియు ప్రాణ సమతుల్యతను అందిస్తుంది.',
+        hi: 'संपूर्ण मेरुदंड में सूक्ष्म सजगता एवं प्राणिक संतुलन स्थापित करती है।',
+      },
+      how: {
+        en: 'Hold hands gently on thighs with relaxed shoulders.',
+        te: 'భుజాలు విశ్రాంతిగా ఉంచి చేతులను తొడలపై మృదువుగా ఉంచండి.',
+        hi: 'कंधे शिथिल रखकर हाथों को जांघों पर टिकाएँ।',
+      },
+      duration: {
+        en: '10–15 minutes daily.',
+        te: 'రోజుకు 10–15 నిమిషాలు.',
+        hi: 'प्रतिदिन 10–15 मिनट।',
+      },
+      precautions: {
+        en: 'Do not clench fists tightly.',
+        te: 'పిడికిళ్లను గట్టిగా బిగించవద్దు.',
+        hi: 'मुट्ठियों को कसकर न भींचें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Vayu Mudra',
+        te: '2) వాయు ముద్ర',
+        hi: '2) वायु मुद्रा',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Index finger bent to the thumb base, lightly pressed by the thumb.',
+        te: 'చూపుడు వేలును బొటనవేలు మొదలుకు మడిచి బొటనవేలుతో తేలికగా నొక్కడం.',
+        hi: 'तर्जनी अंगूठे के आधार पर मोड़कर अंगूठे से हल्के से दबाना।',
+      },
+      why: {
+        en: 'Eases nerve stiffness and radiating shoulder/neck aches.',
+        te: 'నాడీ బిగుతు మరియు భుజం/మెడకు వ్యాపించే నొప్పులను తగ్గిస్తుంది.',
+        hi: 'नस की जकड़न व गर्दन-कंधे के दर्द से राहत देती है।',
+      },
+      how: {
+        en: 'Practice comfortably seated upright.',
+        te: 'నిటారుగా కూర్చుని సౌకర్యంగా సాధన చేయండి.',
+        hi: 'सीधे बैठकर आराम से धारण करें।',
+      },
+      duration: {
+        en: '15 minutes twice daily.',
+        te: 'రోజుకు రెండుసార్లు 15 నిమిషాలు.',
+        hi: 'प्रतिदिन दो बार 15 मिनट।',
+      },
+      precautions: {
+        en: 'Keep wrists and neck tension-free.',
+        te: 'మణికట్లు మరియు మెడపై ఒత్తిడి లేకుండా ఉంచండి.',
+        hi: 'कलाइयाँ व गर्दन तनावमुक्त रखें।',
+      },
+    },
+  ],
+  step4Asanas: [
+    {
+      name: {
+        en: '1) Bhujangasana (Gentle Cobra Pose)',
+        te: '1) భుజంగాసనం (సౌమ్య నాగ భంగిమ)',
+        hi: '1) भुजंगासन (सौम्य सर्प मुद्रा)',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Prone chest lift using back muscles rather than pushing hard with arms.',
+        te: 'చేతులతో గట్టిగా నెట్టకుండా వీపు కండరాల బలంతో ఛాతీని మృదువుగా పైకి ఎత్తడం.',
+        hi: 'हाथों पर अधिक ज़ोर दिए बिना पीठ की मांसपेशियों से छाती को हल्का उठाना।',
+      },
+      why: {
+        en: 'Strengthens paraspinal extensors and counteracts forward-slouch posture.',
+        te: 'వెన్నెముక కండరాలను బలోపేతం చేసి ముందుకు వంగి కూర్చునే భంగిమను సరిచేస్తుంది.',
+        hi: 'रीढ़ की सहारा देने वाली मांसपेशियों को मजबूत कर आगे झुकने की आदत सुधारता है।',
+      },
+      how: {
+        en: 'Hold 15–20 seconds, 3 rounds, keeping gaze slightly forward (do not crunch the back of the neck).',
+        te: 'మెడ వెనుక భాగాన్ని నొక్కకుండా చూపును కొద్దిగా ముందుకు ఉంచి 15–20 సెకన్లు, 3 రౌండ్లు చేయండి.',
+        hi: 'गर्दन के पीछे दबाव डाले बिना दृष्टि हल्की आगे रखकर 15–20 सेकंड के 3 चक्र करें।',
+      },
+      precautions: {
+        en: 'Avoid with acute slip disc or pregnancy.',
+        te: 'తీవ్రమైన స్లిప్ డిస్క్ లేదా గర్భధారణ సమయంలో నివారించండి.',
+        hi: 'गंभीर स्लिप डिस्क अथवा गर्भावस्था में न करें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Marjaryasana–Bitilasana (Gentle Cat–Cow)',
+        te: '2) మార్జారీ–బితిలాసనం (సౌమ్య క్యాట్–కౌ)',
+        hi: '2) मार्जारी–बितिलासन (सौम्य कैट–काऊ)',
+      },
+      diagram: 'cat-cow',
+      what: {
+        en: 'Controlled spinal articulation on hands and knees.',
+        te: 'చేతులు మరియు మోకాళ్లపై నియంత్రిత వెన్నెముక కదలిక.',
+        hi: 'हाथों व घुटनों के बल नियंत्रित मेरुदंड गति।',
+      },
+      why: {
+        en: 'Maintains intervertebral mobility without axial load.',
+        te: 'వెన్నెముకపై నిలువు భారం లేకుండా కీళ్ల చలనాన్ని కాపాడుతుంది.',
+        hi: 'रीढ़ पर सीधा भार डाले बिना लचीलापन बनाए रखता है।',
+      },
+      how: {
+        en: '8 slow rounds.',
+        te: '8 నెమ్మదైన రౌండ్లు.',
+        hi: '8 धीमे चक्र।',
+      },
+      precautions: {
+        en: 'Pad knees; avoid extreme neck drop.',
+        te: 'మోకాళ్ల కింద దుప్పటి ఉంచండి; తలను మరీ కిందకు వేలాడదీయవద్దు.',
+        hi: 'घुटनों के नीचे नरम चटाई रखें; गर्दन को अधिक नीचे न गिराएँ।',
+      },
+    },
+    {
+      name: {
+        en: '3) Gomukhasana Arms / Shoulder Blade Squeezes',
+        te: '3) గోముఖాసన హస్తాలు / భుజాల పలకల సడలింపు',
+        hi: '3) गोमुखासन भुजाएँ / कंधे संकुचन अभ्यास',
+      },
+      diagram: 'sukhasana',
+      what: {
+        en: 'Clasping hands behind the back or using a strap while seated upright.',
+        te: 'నిటారుగా కూర్చుని చేతులను వీపు వెనుక కలపడం లేదా టవల్/స్ట్రాప్ ఉపయోగించడం.',
+        hi: 'सीधे बैठकर पीठ के पीछे हाथ पकड़ना या स्ट्रैप का उपयोग करना।',
+      },
+      why: {
+        en: 'Opens rounded shoulders and relieves upper-thoracic stiffness.',
+        te: 'ముందుకు వాలిన భుజాలను తెరిచి పై వీపు బిగుతును తగ్గిస్తుంది.',
+        hi: 'झुके कंधों को खोलकर ऊपरी पीठ की जकड़न दूर करता है।',
+      },
+      how: {
+        en: 'Hold 20–30 seconds per side.',
+        te: 'ప్రతి వైపు 20–30 సెకన్లు ఉండండి.',
+        hi: 'प्रत्येक ओर 20–30 सेकंड रुकें।',
+      },
+      precautions: {
+        en: 'Keep head upright; never pull the neck forward.',
+        te: 'తలను నిటారుగా ఉంచండి; మెడను ముందుకు లాగవద్దు.',
+        hi: 'सिर सीधा रखें; गर्दन आगे न झुकाएँ।',
+      },
+    },
+  ],
+  step4SafetyNote: {
+    en: 'Strict Contraindication Note: Strictly avoid forward bending with a rounded spine, plow pose (Halasana), and shoulder stand (Sarvangasana) in cervical spondylitis.',
+    te: 'కఠిన హెచ్చరిక: సెర్వికల్ స్పాండిలైటిస్ ఉన్నవారు వీపు గుండ్రంగా ముందుకు వంగే భంగిమలు, హలాసనం మరియు సర్వాంగాసనాలను ఖచ్చితంగా నివారించండి.',
+    hi: 'सख्त सावधानी: सर्वाइकल स्पॉन्डिलाइटिस में गोल पीठ से आगे झुकने वाले आसनों, हलासन और सर्वांगासन से पूर्णतः बचें।',
+  },
+  step5Relaxation: {
+    en: '10-minute Shavasana using a thin, supportive neck roll (avoid thick pillows).',
+    te: 'మెడ కింద సన్నటి ఆధార రోల్ ఉంచి (మందపాటి దిండ్లు వద్దు) 10 నిమిషాల శవాసనం సాధన చేయండి.',
+    hi: 'मोटे तकिये से बचकर गर्दन के नीचे पतला रोल रखते हुए 10 मिनट शवासन करें।',
+  },
+  step5LifestyleTips: {
+    en: [
+      'Keep computer screens and phones at eye level.',
+      'Take brief posture and shoulder-roll breaks every 30 minutes.',
+      'Apply gentle warm compresses to stiff neck or upper-back muscles.',
+    ],
+    te: [
+      'కంప్యూటర్ స్క్రీన్ మరియు ఫోన్‌లను కంటి స్థాయిలో ఉంచుకోండి.',
+      'ప్రతి 30 నిమిషాలకు ఒకసారి చిన్న భంగిమ విరామం తీసుకుని భుజాలను సడలించండి.',
+      'బిగుతుగా ఉన్న మెడ/వీపు కండరాలపై వెచ్చని కాపడం పెట్టండి.',
+    ],
+    hi: [
+      'कंप्यूटर स्क्रीन व मोबाइल को आँखों के स्तर पर रखें।',
+      'हर 30 मिनट में संक्षिप्त मुद्रा विश्राम एवं कंधों की हल्की स्ट्रेचिंग लें।',
+      'जकड़ी हुई मांसपेशियों पर हल्की गर्म सिकाई करें।',
+    ],
+  },
+};
+
+const ARTHRITIS_KNEE_CONTENT: FiveStepContent = {
+  step1Overview: {
+    en: 'Osteoarthritis and joint stiffness benefit from low-impact, non-weight-bearing joint mobilization (Pawanmuktasana Series 1) and quadriceps strengthening, which lubricate synovial joints and reduce mechanical load on the knees.',
+    te: 'ఆస్టియో ఆర్థరైటిస్ మరియు కీళ్ల బిగుతుకు బరువు పడని సున్నిత కీళ్ల వ్యాయామాలు (పవనముక్తాసనం సిరీస్ 1) మరియు తొడ కండరాల బలోపేతం ఎంతో మేలు చేస్తాయి; ఇవి కీళ్ల ద్రవాన్ని పెంచి మోకాళ్లపై భారాన్ని తగ్గిస్తాయి.',
+    hi: 'ऑस्टियोआर्थराइटिस और जोड़ों की जकड़न में बिना भार वाले सौम्य संधि संचालन (पवनमुक्तासन भाग 1) व जांघों की मजबूती से सिनोवियल द्रव सक्रिय होता है और घुटनों का दबाव घटता है।',
+  },
+  step2Pranayamas: [
+    {
+      name: {
+        en: '1) Nadi Shodhana (Alternate Nostril Breathing)',
+        te: '1) నాడీ శోధన ప్రాణాయామం',
+        hi: '1) नाड़ी शोधन प्राणायाम',
+      },
+      diagram: 'anulom-vilom',
+      what: {
+        en: 'Slow alternate nostril breathing seated comfortably on a chair.',
+        te: 'కుర్చీలో సౌకర్యంగా కూర్చుని నెమ్మదిగా చేసే ప్రత్యామ్నాయ నాసికా శ్వాస.',
+        hi: 'कुर्सी पर आराम से बैठकर किया जाने वाला धीमा वैकल्पिक नासिका श्वसन।',
+      },
+      why: {
+        en: 'Lowers systemic inflammatory stress and eases pain perception.',
+        te: 'శరీర వాపు ఒత్తిడిని తగ్గించి నొప్పి తీవ్రత భావనను శాంతపరుస్తుంది.',
+        hi: 'सूजन-संबंधी तनाव कम कर दर्द की अनुभूति घटाता है।',
+      },
+      how: {
+        en: '8–10 minutes daily.',
+        te: 'ప్రతిరోజూ 8–10 నిమిషాలు.',
+        hi: 'प्रतिदिन 8–10 मिनट।',
+      },
+      when: {
+        en: 'Morning or evening on an empty stomach.',
+        te: 'ఉదయం లేదా సాయంత్రం ఖాళీ కడుపుతో.',
+        hi: 'प्रातः या संध्या खाली पेट।',
+      },
+      whoAndPrecautions: {
+        en: 'Keep back supported; no breath retention required.',
+        te: 'వీపుకు ఆధారం ఇచ్చి కుంభకం లేకుండా సాధన చేయండి.',
+        hi: 'पीठ को सहारा देकर बिना श्वास रोके अभ्यास करें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Bhramari Pranayama (Humming Bee Breath)',
+        te: '2) భ్రామరీ ప్రాణాయామం',
+        hi: '2) भ्रामरी प्राणायाम',
+      },
+      diagram: 'bhramari',
+      what: {
+        en: 'Gentle humming exhalation.',
+        te: 'శ్వాస వదులుతూ మృదువైన హమ్మింగ్ ధ్వని చేయడం.',
+        hi: 'उच्छ्वास के साथ कोमल गुंजन ध्वनि।',
+      },
+      why: {
+        en: 'Soothes chronic pain fatigue and improves sleep quality.',
+        te: 'దీర్ఘకాలిక నొప్పి అలసటను శాంతపరిచి నిద్ర నాణ్యతను మెరుగుపరుస్తుంది.',
+        hi: 'दीर्घकालिक दर्द की थकान शांत कर नींद सुधारता है।',
+      },
+      how: {
+        en: '6–8 slow rounds before bed.',
+        te: 'నిద్రకు ముందు 6–8 నెమ్మదైన రౌండ్లు.',
+        hi: 'सोने से पूर्व 6–8 धीमे चक्र।',
+      },
+      when: {
+        en: 'Evening or before sleep.',
+        te: 'సాయంత్రం లేదా రాత్రి నిద్రకు ముందు.',
+        hi: 'संध्या में या सोने से पहले।',
+      },
+      whoAndPrecautions: {
+        en: 'Do not press tightly on eyes or ears.',
+        te: 'కళ్లపై లేదా చెవులపై గట్టిగా ఒత్తవద్దు.',
+        hi: 'आँखों या कानों पर दबाव न डालें।',
+      },
+    },
+  ],
+  step3Mudras: [
+    {
+      name: {
+        en: '1) Sandhi Mudra (Joint Mudra)',
+        te: '1) సంధి ముద్ర (కీళ్ల ముద్ర)',
+        hi: '1) संधि मुद्रा (जोड़ मुद्रा)',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Right hand: thumb tip touches ring fingertip; Left hand: thumb tip touches middle fingertip.',
+        te: 'కుడి చేతిలో బొటనవేలు కొన ఉంగరపు వేలు కొనను తాకుతుంది; ఎడమ చేతిలో బొటనవేలు కొన మధ్య వేలు కొనను తాకుతుంది.',
+        hi: 'दाएँ हाथ में अंगूठा व अनामिका मिलें; बाएँ हाथ में अंगूठा व मध्यमा के सिरे मिलें।',
+      },
+      why: {
+        en: 'Classical mudra for joint lubrication and cartilage support; balances Vata and Kapha in the joints.',
+        te: 'కీళ్లలో వాత, కఫ దోషాలను సమతుల్యం చేసి బిగుతును తగ్గించే సంప్రదాయ ముద్ర.',
+        hi: 'जोड़ों में वात-कफ संतुलित कर जकड़न कम करने वाली पारंपरिक मुद्रा।',
+      },
+      how: {
+        en: 'Practice comfortably seated on a chair or mat.',
+        te: 'కుర్చీ లేదా మ్యాట్‌పై సౌకర్యంగా కూర్చుని సాధన చేయండి.',
+        hi: 'कुर्सी या चटाई पर आराम से बैठकर धारण करें।',
+      },
+      duration: {
+        en: '15 minutes twice daily.',
+        te: 'రోజుకు రెండుసార్లు 15 నిమిషాలు.',
+        hi: 'प्रतिदिन दो बार 15 मिनट।',
+      },
+      precautions: {
+        en: 'Keep finger pressure very light.',
+        te: 'వేళ్ల మధ్య ఒత్తిడిని చాలా తేలికగా ఉంచండి.',
+        hi: 'उँगलियों पर हल्का स्पर्श रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Vayu Mudra',
+        te: '2) వాయు ముద్ర',
+        hi: '2) वायु मुद्रा',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Index finger folded under the thumb.',
+        te: 'చూపుడు వేలును బొటనవేలు కింద మడిచి ఉంచడం.',
+        hi: 'तर्जनी को अंगूठे के नीचे मोड़कर दबाना।',
+      },
+      why: {
+        en: 'Relieves joint aches and morning stiffness.',
+        te: 'కీళ్ల నొప్పులు మరియు ఉదయం పూట బిగుతును తగ్గిస్తుంది.',
+        hi: 'जोड़ों के दर्द और सुबह की जकड़न से राहत देती है।',
+      },
+      how: {
+        en: 'Rest palms gently on thighs.',
+        te: 'అరచేతులను మృదువుగా తొడలపై ఉంచండి.',
+        hi: 'हथेलियों को आराम से जांघों पर टिकाएँ।',
+      },
+      duration: {
+        en: '10–15 minutes daily.',
+        te: 'రోజుకు 10–15 నిమిషాలు.',
+        hi: 'प्रतिदिन 10–15 मिनट।',
+      },
+      precautions: {
+        en: 'Hold gently without stiffening the hands.',
+        te: 'చేతులను బిగించకుండా మృదువుగా ఉంచండి.',
+        hi: 'हाथों को तनावमुक्त रखें।',
+      },
+    },
+  ],
+  step4Asanas: [
+    {
+      name: {
+        en: '1) Janu Naman & Ankle Rotations (Seated Joint Mobilization)',
+        te: '1) జాను నమన్ & చీలమండల భ్రమణాలు',
+        hi: '1) जानु नमन एवं टखना घुमाव (बैठा संधि संचालन)',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Sitting with legs extended (or on a chair), gently bending/straightening knees and rotating ankles in sync with breath.',
+        te: 'కాళ్లు చాపి కూర్చుని (లేదా కుర్చీపై) శ్వాసతో మోకాళ్లను మృదువుగా వంచి-సరిచేస్తూ చీలమండలను తిప్పడం.',
+        hi: 'पैर फैलाकर (या कुर्सी पर) बैठकर श्वास के साथ घुटनों को धीरे मोड़ना-सीधा करना व टखने घुमाना।',
+      },
+      why: {
+        en: 'Stimulates synovial fluid circulation without bearing body weight.',
+        te: 'శరీర బరువు పడకుండా కీళ్ల ద్రవ ప్రసరణను ఉత్తేజపరుస్తుంది.',
+        hi: 'बिना शरीर के भार के सिनोवियल द्रव संचार सक्रिय करता है।',
+      },
+      how: {
+        en: '10 slow repetitions per leg.',
+        te: 'ప్రతి కాలితో 10 నెమ్మదైన పునరావృతులు.',
+        hi: 'प्रत्येक पैर से 10 धीमी आवृत्तियाँ।',
+      },
+      precautions: {
+        en: 'Move within a pain-free range; never jerk the joint.',
+        te: 'నొప్పి లేని పరిధిలోనే నెమ్మదిగా కదిలించండి.',
+        hi: 'दर्दरहित सीमा में ही गति करें; झटका न दें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Isometric Quadriceps Press (Towel Under Knee)',
+        te: '2) ఐసోమెట్రిక్ క్వాడ్రిసెప్స్ ప్రెస్ (మోకాలి కింద టవల్)',
+        hi: '2) आइसोमेट्रिक क्वाड्रिसेप्स प्रेस (घुटने के नीचे तौलिया)',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Sitting with legs straight, placing a rolled towel under one knee and pressing the back of the knee gently into the towel for 5 seconds.',
+        te: 'కాళ్లు నిటారుగా ఉంచి మోకాలి కింద చుట్టిన టవల్ పెట్టి మోకాలి వెనుక భాగాన్ని టవల్‌పైకి 5 సెకన్లు మృదువుగా నొక్కడం.',
+        hi: 'पैर सीधे रखकर एक घुटने के नीचे मुड़ा तौलिया रखें और 5 सेकंड तक हल्का दबाएँ।',
+      },
+      why: {
+        en: 'Strengthens the vastus medialis muscle that stabilizes the kneecap.',
+        te: 'మోకాలి చిప్పకు స్థిరత్వం ఇచ్చే లోపలి తొడ కండరాన్ని బలోపేతం చేస్తుంది.',
+        hi: 'घुटने की टोपी को स्थिर रखने वाली जांघ मांसपेशी को मजबूत बनाता है।',
+      },
+      how: {
+        en: '10 repetitions per leg.',
+        te: 'ప్రతి కాలితో 10 సార్లు.',
+        hi: 'प्रत्येक पैर से 10 बार।',
+      },
+      precautions: {
+        en: 'Breathe normally during each 5-second hold; do not hold your breath.',
+        te: '5 సెకన్ల సమయంలో సహజంగా శ్వాసిస్తూ ఉండండి; శ్వాసను ఆపవద్దు.',
+        hi: '5 सेकंड दबाव के दौरान सामान्य श्वास लेते रहें।',
+      },
+    },
+    {
+      name: {
+        en: '3) Setu Bandhasana (Gentle Bridge Pose)',
+        te: '3) సేతు బంధాసనం (సౌమ్య వంతెన భంగిమ)',
+        hi: '3) सेतु बंधासन (सौम्य सेतु मुद्रा)',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Supine pelvic lift with feet hip-width apart.',
+        te: 'పాదాలను నడుము వెడల్పులో ఉంచి వెల్లకిలా తుంటిని మృదువుగా పైకి ఎత్తడం.',
+        hi: 'पैरों को कूल्हों की चौड़ाई में रखकर कमर को कोमलता से ऊपर उठाना।',
+      },
+      why: {
+        en: 'Builds glute and hamstring support to offload knee stress.',
+        te: 'మోకాళ్లపై ఒత్తిడి తగ్గించేందుకు పిరుదులు మరియు తొడ వెనుక కండరాలకు బలాన్ని ఇస్తుంది.',
+        hi: 'घुटनों का भार घटाने हेतु नितंब और हैमस्ट्रिंग को मजबूत बनाता है।',
+      },
+      how: {
+        en: 'Hold 15–20 seconds for 3 rounds.',
+        te: '15–20 సెకన్ల చొప్పున 3 రౌండ్లు.',
+        hi: '15–20 सेकंड के 3 चक्र।',
+      },
+      precautions: {
+        en: 'Keep knees aligned with toes; do not let knees splay outward.',
+        te: 'మోకాళ్లను కాలి వేళ్ల సరళరేఖలో ఉంచండి; బయటకు వాలకుండా చూసుకోండి.',
+        hi: 'घुटनों को पंजों की सीध में रखें; बाहर न फैलने दें।',
+      },
+    },
+  ],
+  step4SafetyNote: {
+    en: 'Strict Contraindication Note: Avoid deep squats, Vajrasana, Padmasana, and high-impact jumps during active knee swelling or pain.',
+    te: 'కఠిన హెచ్చరిక: మోకాళ్ల వాపు లేదా నొప్పి ఉన్న సమయంలో లోతైన స్క్వాట్స్, వజ్రాసనం, పద్మాసనం మరియు జంపింగ్ వ్యాయామాలను ఖచ్చితంగా నివారించండి.',
+    hi: 'सख्त सावधानी: घुटनों में सूजन या दर्द रहने पर गहरे स्क्वाट, वज्रासन, पद्मासन तथा तेज़ उछल-कूद से पूर्णतः बचें।',
+  },
+  step5Relaxation: {
+    en: '10-minute Shavasana with a rolled bolster resting gently under the knees.',
+    te: 'మోకాళ్ల కింద మృదువైన రోల్/దిండు ఉంచి 10 నిమిషాల శవాసనం సాధన చేయండి.',
+    hi: 'घुटनों के नीचे नरम रोल रखकर 10 मिनट शवासन का अभ्यास करें।',
+  },
+  step5LifestyleTips: {
+    en: [
+      'Include anti-inflammatory foods such as turmeric, ginger, sesame/walnuts, and leafy greens.',
+      'Maintain a healthy body weight to reduce mechanical load on knee joints.',
+      'Use supportive, cushioned footwear during daily walking.',
+    ],
+    te: [
+      'పసుపు, అల్లం, నువ్వులు/వాల్‌నట్స్ మరియు ఆకుకూరలు వంటి వాపు నిరోధక ఆహారాలను చేర్చుకోండి.',
+      'మోకాళ్లపై భారం తగ్గడానికి ఆరోగ్యకరమైన శరీర బరువును కాపాడుకోండి.',
+      'నడక సమయంలో కుషన్ ఉన్న సౌకర్యవంతమైన పాదరక్షలు ధరించండి.',
+    ],
+    hi: [
+      'हल्दी, अदरक, तिल/अखरोट व हरी पत्तेदार सब्ज़ियों जैसे सूजन-रोधी आहार लें।',
+      'घुटनों पर भार कम रखने हेतु संतुलित शारीरिक वज़न बनाए रखें।',
+      'टहलते समय आरामदायक व कुशन वाले जूते पहनें।',
+    ],
+  },
+};
+
+const EYESIGHT_CONTENT: FiveStepContent = {
+  step1Overview: {
+    en: 'Digital eye strain, dry eyes, and accommodation fatigue arise from prolonged close-up screen focus. Eye-muscle exercises (Netra Vyayamam), palming warmth, and distant gazing relax the ciliary muscles and refresh ocular circulation.',
+    te: 'ఎక్కువసేపు దగ్గరగా స్క్రీన్‌లను చూడటం వల్ల కళ్ల అలసట, పొడి కళ్లు మరియు దృష్టి ఒత్తిడి కలుగుతాయి. నేత్ర వ్యాయామం, పామింగ్ వెచ్చదనం మరియు దూరపు వీక్షణ కంటి కండరాలను సడలించి రక్త ప్రసరణను తాజాపరుస్తాయి.',
+    hi: 'लंबे समय तक पास से स्क्रीन देखने के कारण आँखों की थकान, सूखापन व तनाव होता है। नेत्र व्यायाम, पामिंग की गर्माहट और दूर दृष्टि अभ्यास नेत्र मांसपेशियों को आराम देकर रक्तसंचार ताज़ा करते हैं।',
+  },
+  step2Pranayamas: [
+    {
+      name: {
+        en: '1) Anulom Vilom (Alternate Nostril Breathing)',
+        te: '1) అనులోమ విలోమ ప్రాణాయామం',
+        hi: '1) अनुलोम विलोम प्राणायाम',
+      },
+      diagram: 'anulom-vilom',
+      what: {
+        en: 'Gentle alternate nostril breathing without retention.',
+        te: 'కుంభకం లేకుండా మృదువైన ప్రత్యామ్నాయ నాసికా శ్వాస.',
+        hi: 'बिना श्वास रोके सौम्य वैकल्पिक नासिका श्वसन।',
+      },
+      why: {
+        en: 'Enhances oxygenation to the optic nerve and relieves mental eye fatigue.',
+        te: 'ఆప్టిక్ నాడికి ఆక్సిజన్ సరఫరాను పెంచి మానసిక కంటి అలసటను తగ్గిస్తుంది.',
+        hi: 'ऑप्टिक नस में ऑक्सीजन प्रवाह बढ़ाकर आँखों की थकान कम करता है।',
+      },
+      how: {
+        en: '8 minutes daily with closed eyes.',
+        te: 'కళ్లు మూసుకుని ప్రతిరోజూ 8 నిమిషాలు.',
+        hi: 'आँखें बंद रखकर प्रतिदिन 8 मिनट।',
+      },
+      when: {
+        en: 'Morning or after screen-heavy work.',
+        te: 'ఉదయం లేదా ఎక్కువ స్క్రీన్ పని తర్వాత.',
+        hi: 'प्रातः या लंबे स्क्रीन कार्य के बाद।',
+      },
+      whoAndPrecautions: {
+        en: 'Safe for all; keep forehead and eyelids completely relaxed.',
+        te: 'అందరికీ సురక్షితం; నుదురు మరియు కనురెప్పలను పూర్తిగా విశ్రాంతిగా ఉంచండి.',
+        hi: 'सभी के लिए सुरक्षित; माथा व पलकें पूरी तरह शिथिल रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Sheetali Pranayama (Cooling Breath)',
+        te: '2) శీతలీ ప్రాణాయామం (చల్లబరిచే శ్వాస)',
+        hi: '2) शीतली प्राणायाम (शीतल श्वसन)',
+      },
+      diagram: 'default-pranayama',
+      what: {
+        en: 'Cooling breath inhaled through a rolled tongue and exhaled through the nose.',
+        te: 'చుట్టిన నాలుక ద్వారా చల్లని శ్వాస తీసుకుని ముక్కు ద్వారా వదలడం.',
+        hi: 'मुड़ी जीभ से शीतल श्वास लेकर नाक से छोड़ना।',
+      },
+      why: {
+        en: 'Soothes burning, tired, or heat-irritated eyes.',
+        te: 'కళ్ల మంట, అలసట మరియు వేడి చికాకును శాంతపరుస్తుంది.',
+        hi: 'आँखों की जलन, थकान और गर्मी से आराम देता है।',
+      },
+      how: {
+        en: '6 gentle rounds.',
+        te: '6 మృదువైన రౌండ్లు.',
+        hi: '6 सौम्य चक्र।',
+      },
+      when: {
+        en: 'Midday or evening in warm weather.',
+        te: 'మధ్యాహ్నం లేదా వేడి సమయంలో.',
+        hi: 'दोपहर या गर्म वातावरण में।',
+      },
+      whoAndPrecautions: {
+        en: 'Avoid in cold weather or sinusitis.',
+        te: 'చలి కాలంలో లేదా సైనసైటిస్ ఉన్నవారు నివారించండి.',
+        hi: 'ठंड के मौसम अथवा साइनसाइटिस में न करें।',
+      },
+    },
+  ],
+  step3Mudras: [
+    {
+      name: {
+        en: '1) Prana Mudra (Mudra of Life & Vision)',
+        te: '1) ప్రాణ ముద్ర (దృష్టి & జీవశక్తి ముద్ర)',
+        hi: '1) प्राण मुद्रा (दृष्टि एवं जीवनशक्ति मुद्रा)',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Tips of ring and little fingers touch the tip of the thumb; index and middle fingers remain extended.',
+        te: 'ఉంగరపు మరియు చిటికెన వేళ్ల కొనలు బొటనవేలు కొనను తాకుతాయి; చూపుడు మరియు మధ్య వేళ్లు నిటారుగా ఉంటాయి.',
+        hi: 'अनामिका और कनिष्ठा के सिरे अंगूठे के सिरे को छूते हैं; तर्जनी व मध्यमा सीधी रहती हैं।',
+      },
+      why: {
+        en: 'Traditionally revered for strengthening optic nerve vitality and reducing visual fatigue.',
+        te: 'ఆప్టిక్ నాడి శక్తిని పెంచి కంటి అలసటను తగ్గించేందుకు సంప్రదాయంగా గౌరవింపబడే ముద్ర.',
+        hi: 'ऑप्टिक नस की ऊर्जा बढ़ाने और दृष्टि थकान घटाने हेतु पारंपरिक रूप से प्रसिद्ध मुद्रा।',
+      },
+      how: {
+        en: 'Hold comfortably with both hands palms upward.',
+        te: 'రెండు అరచేతులను పైకి ఉంచి సౌకర్యంగా పట్టుకోండి.',
+        hi: 'दोनों हथेलियाँ ऊपर रखकर आराम से धारण करें।',
+      },
+      duration: {
+        en: '15 minutes daily.',
+        te: 'రోజుకు 15 నిమిషాలు.',
+        hi: 'प्रतिदिन 15 मिनट।',
+      },
+      precautions: {
+        en: 'Avoid right before sleep if it feels overly energizing.',
+        te: 'అధిక ఉత్తేజంగా అనిపిస్తే నిద్రకు ముందు కాకుండా పగటిపూట సాధన చేయండి.',
+        hi: 'यदि बहुत ऊर्जावान महसूस हो तो सोने से तुरंत पहले न करें।',
+      },
+    },
+  ],
+  step4Asanas: [
+    {
+      name: {
+        en: '1) Netra Vyayamam (Eye Movements + Near–Far Focusing)',
+        te: '1) నేత్ర వ్యాయామం (కంటి కదలికలు & దగ్గర–దూరం ఫోకసింగ్)',
+        hi: '1) नेत्र व्यायाम (दिशा गति एवं निकट–दूर फ़ोकस)',
+      },
+      diagram: 'sukhasana',
+      what: {
+        en: 'Up-down, side-to-side, diagonal, and circular eye movements keeping the head still, followed by shifting focus between thumb tip and a distant horizon object.',
+        te: 'తలను స్థిరంగా ఉంచి కనుగుడ్లను పైకి–కిందకు, పక్కలకు, కర్ణంగా, గుండ్రంగా కదిలించి, ఆపై బొటనవేలు కొన నుండి దూరపు వస్తువుకు ఫోకస్ మార్చడం.',
+        hi: 'सिर स्थिर रखकर आँखों को ऊपर-नीचे, दाएँ-बाएँ, तिरछा व गोलाकार घुमाना, फिर अंगूठे व दूर स्थित वस्तु पर बारी-बारी ध्यान लगाना।',
+      },
+      why: {
+        en: 'Improves flexibility of extraocular and ciliary muscles.',
+        te: 'కంటి బాహ్య మరియు సిలియరీ కండరాల సరళత్వాన్ని మెరుగుపరుస్తుంది.',
+        hi: 'नेत्र मांसपेशियों के लचीलेपन और समायोजन क्षमता को सुधारता है।',
+      },
+      how: {
+        en: '5 rounds per direction, followed immediately by Palming.',
+        te: 'ప్రతి దిశలో 5 రౌండ్లు చేసి, వెంటనే పామింగ్ చేయండి.',
+        hi: 'प्रत्येक दिशा में 5 चक्र करें और तुरंत बाद पामिंग करें।',
+      },
+      precautions: {
+        en: 'Remove spectacles/contact lenses; stop if dizzy or after recent eye surgery.',
+        te: 'కళ్లద్దాలు/కాంటాక్ట్ లెన్స్ తీసివేయండి; తల తిరిగితే లేదా ఇటీవల కంటి శస్త్రచికిత్స జరిగితే నివారించండి.',
+        hi: 'चश्मा/लेंस उतार दें; चक्कर आने या हाल की नेत्र सर्जरी के बाद न करें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Palming (Hasta Sparsha)',
+        te: '2) పామింగ్ (హస్త స్పర్శ విశ్రాంతి)',
+        hi: '2) पामिंग (हस्त स्पर्श नेत्र विश्राम)',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Rubbing palms briskly until warm and cupping them gently over closed eyes without pressing eyeballs.',
+        te: 'అరచేతులను వేడి అయ్యే వరకు రుద్ది, కనుగుడ్లపై ఒత్తిడి లేకుండా మూసిన కళ్లపై కప్పుకోవడం.',
+        hi: 'हथेलियों को गर्म होने तक रगड़कर बिना दबाव डाले बंद आँखों पर हल्के से ढकना।',
+      },
+      why: {
+        en: 'Darkness and warmth immediately relax optic nerve tension.',
+        te: 'చీకటి మరియు వెచ్చదనం తక్షణమే ఆప్టిక్ నాడి ఒత్తిడిని సడలిస్తాయి.',
+        hi: 'अंधकार और गर्माहट तुरंत ऑप्टिक नस का तनाव शांत करते हैं।',
+      },
+      how: {
+        en: '3–4 rounds of 30 seconds each.',
+        te: '30 సెకన్ల చొప్పున 3–4 రౌండ్లు.',
+        hi: '30 सेकंड के 3–4 चक्र।',
+      },
+      precautions: {
+        en: 'Keep palms cupped so eyelids can blink freely; zero pressure on eyes.',
+        te: 'కళ్లపై ఏమాత్రం ఒత్తిడి పడకుండా అరచేతులను గిన్నెలా ఉంచండి.',
+        hi: 'आँखों पर बिल्कुल दबाव न डालें।',
+      },
+    },
+    {
+      name: {
+        en: '3) Tadasana & Trikonasana (Gentle Open-Eye Gaze / Drishti)',
+        te: '3) తాడాసనం & త్రికోణాసనం (స్థిర దృష్టితో)',
+        hi: '3) ताड़ासन एवं त्रिकोणासन (स्थिर दृष्टि सहित)',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Grounded standing postures with a steady, soft focal gaze.',
+        te: 'మృదువైన, స్థిరమైన చూపుతో నిలబడి చేసే భంగిమలు.',
+        hi: 'कोमल एवं स्थिर दृष्टि के साथ किए जाने वाले खड़े आसन।',
+      },
+      why: {
+        en: 'Coordinates visual balance and body posture.',
+        te: 'దృష్టి సమతుల్యతను మరియు శరీర భంగిమను సమన్వయం చేస్తుంది.',
+        hi: 'दृष्टि संतुलन और शारीरिक मुद्रा का समन्वय करता है।',
+      },
+      how: {
+        en: 'Hold 20–30 seconds per side.',
+        te: 'ప్రతి వైపు 20–30 సెకన్లు ఉండండి.',
+        hi: 'प्रत्येक ओर 20–30 सेकंड रुकें।',
+      },
+      precautions: {
+        en: 'Avoid blinking suppression; keep eyes relaxed and soft.',
+        te: 'కనురెప్పలు వేయడం ఆపవద్దు; చూపును మృదువుగా ఉంచండి.',
+        hi: 'आँखों को तनावमुक्त रखें और सामान्य रूप से पलकें झपकाएँ।',
+      },
+    },
+  ],
+  step5Relaxation: {
+    en: '10-minute Shavasana with cool cotton pads or warm palms gently resting over closed eyes.',
+    te: 'మూసిన కళ్లపై చల్లని కాటన్ ప్యాడ్‌లు లేదా అరచేతులు ఉంచి 10 నిమిషాల శవాసనం సాధన చేయండి.',
+    hi: 'बंद आँखों पर ठंडी रुई के पैड या कोमल हथेलियाँ रखकर 10 मिनट शवासन करें।',
+  },
+  step5LifestyleTips: {
+    en: [
+      'Follow the 20-20-20 rule: every 20 minutes of screen work, look 20 feet away for 20 seconds.',
+      'Splash clean room-temperature water gently on open eyes each morning.',
+      'Eat vitamin A and lutein-rich foods such as carrots, spinach, and amla.',
+    ],
+    te: [
+      '20-20-20 నియమాన్ని పాటించండి: ప్రతి 20 నిమిషాలకు 20 అడుగుల దూరంలోని వస్తువును 20 సెకన్లు చూడండి.',
+      'ప్రతిరోజూ ఉదయం శుభ్రమైన సాధారణ ఉష్ణోగ్రత నీటితో కళ్లను సున్నితంగా కడగండి.',
+      'విటమిన్ ఎ మరియు ల్యూటిన్ సమృద్ధిగా ఉండే క్యారెట్, పాలకూర మరియు ఉసిరిని ఆహారంలో చేర్చుకోండి.',
+    ],
+    hi: [
+      '20-20-20 नियम अपनाएँ: हर 20 मिनट में 20 फीट दूर 20 सेकंड देखें।',
+      'सुबह सामान्य तापमान के स्वच्छ जल से आँखों को कोमलता से धोएँ।',
+      'विटामिन A और ल्यूटिन युक्त गाजर, पालक व आँवला आहार में शामिल करें।',
+    ],
+  },
+};
+
+const HEART_HEALTH_CONTENT: FiveStepContent = {
+  step1Overview: {
+    en: 'Holistic cardiac wellness combines gentle aerobic mobility, arterial relaxation, cholesterol-supporting metabolism, and deep emotional calm to strengthen myocardial efficiency safely.',
+    te: 'సమగ్ర హృదయ ఆరోగ్యం మృదువైన కదలికలు, రక్తనాళాల విశ్రాంతి, కొలెస్ట్రాల్ సమతుల్యత మరియు లోతైన భావోద్వేగ ప్రశాంతతను కలిపి గుండె పనితీరును సురక్షితంగా బలోపేతం చేస్తుంది.',
+    hi: 'समग्र हृदय स्वास्थ्य सौम्य गतिशीलता, रक्तवाहिनी विश्राम, चयापचय संतुलन और गहरी भावनात्मक शांति के मेल से हृदय की कार्यक्षमता सुरक्षित रूप से बढ़ाता है।',
+  },
+  step2Pranayamas: [
+    {
+      name: {
+        en: '1) Nadi Shodhana (Alternate Nostril Breathing — No Retention)',
+        te: '1) నాడీ శోధన ప్రాణాయామం (కుంభకం లేకుండా)',
+        hi: '1) नाड़ी शोधन प्राणायाम (कुंभक रहित)',
+      },
+      diagram: 'anulom-vilom',
+      what: {
+        en: 'Smooth, unhurried alternate nostril breathing.',
+        te: 'తొందరలేని, మృదువైన ప్రత్యామ్నాయ నాసికా శ్వాస.',
+        hi: 'धीमा एवं सहज वैकल्पिक नासिका श्वसन।',
+      },
+      why: {
+        en: 'Improves heart rate variability (HRV) and lowers sympathetic stress load on the heart.',
+        te: 'హృదయ స్పందన వైవిధ్యాన్ని (HRV) మెరుగుపరిచి గుండెపై ఒత్తిడిని తగ్గిస్తుంది.',
+        hi: 'हृदय गति परिवर्तनशीलता सुधारकर हृदय पर तनाव भार कम करता है।',
+      },
+      how: {
+        en: '10 minutes twice daily.',
+        te: 'రోజుకు రెండుసార్లు 10 నిమిషాలు.',
+        hi: 'प्रतिदिन दो बार 10 मिनट।',
+      },
+      when: {
+        en: 'Morning and evening before meals.',
+        te: 'ఉదయం మరియు సాయంత్రం భోజనానికి ముందు.',
+        hi: 'प्रातः एवं संध्या भोजन से पहले।',
+      },
+      whoAndPrecautions: {
+        en: 'Never hold the breath (no Kumbhaka).',
+        te: 'శ్వాసను ఎప్పుడూ బంధించవద్దు (కుంభకం చేయకూడదు).',
+        hi: 'श्वास कभी न रोकें (कुंभक पूर्णतः वर्जित)।',
+      },
+    },
+    {
+      name: {
+        en: '2) Bhramari Pranayama (Humming Bee Breath)',
+        te: '2) భ్రామరీ ప్రాణాయామం',
+        hi: '2) भ्रामरी प्राणायाम',
+      },
+      diagram: 'bhramari',
+      what: {
+        en: 'Soft humming exhalation.',
+        te: 'మృదువైన హమ్మింగ్ నిశ్వాసం.',
+        hi: 'कोमल गुंजन ध्वनि के साथ उच्छ्वास।',
+      },
+      why: {
+        en: 'Stimulates parasympathetic vagal tone and lowers resting pulse rate.',
+        te: 'పారాసింపథెటిక్ వేగల్ టోన్‌ను పెంచి విశ్రాంతి నాడి వేగాన్ని శాంతపరుస్తుంది.',
+        hi: 'वेगस तंत्रिका को शांत कर विश्राम नाड़ी गति को संतुलित करता है।',
+      },
+      how: {
+        en: '7 steady rounds daily.',
+        te: 'ప్రతిరోజూ 7 స్థిరమైన రౌండ్లు.',
+        hi: 'प्रतिदिन 7 स्थिर चक्र।',
+      },
+      when: {
+        en: 'Morning, evening, or before sleep.',
+        te: 'ఉదయం, సాయంత్రం లేదా నిద్రకు ముందు.',
+        hi: 'प्रातः, संध्या या सोने से पूर्व।',
+      },
+      whoAndPrecautions: {
+        en: 'Sit upright comfortably; avoid pressing firmly on eyes.',
+        te: 'సౌకర్యంగా నిటారుగా కూర్చుని చేయండి; కళ్లపై గట్టిగా ఒత్తవద్దు.',
+        hi: 'आराम से सीधे बैठें; आँखों पर दबाव न डालें।',
+      },
+    },
+  ],
+  step3Mudras: [
+    {
+      name: {
+        en: '1) Apana Vayu Mudra (Hridaya Mudra)',
+        te: '1) అపాన వాయు ముద్ర (హృదయ ముద్ర)',
+        hi: '1) अपान वायु मुद्रा (हृदय मुद्रा)',
+      },
+      diagram: 'apana-vayu-mudra',
+      what: {
+        en: 'Index finger to thumb base; middle and ring fingertips to thumb tip; little finger straight.',
+        te: 'చూపుడు వేలు బొటనవేలు మొదలులో; మధ్య మరియు ఉంగరపు వేళ్ల కొనలు బొటనవేలు కొనకు; చిటికెన వేలు నిటారుగా.',
+        hi: 'तर्जनी अंगूठे के आधार पर; मध्यमा व अनामिका अंगूठे के सिरे से मिलती हैं; कनिष्ठा सीधी।',
+      },
+      why: {
+        en: 'Classical cardiac support mudra used to calm palpitations and chest tension.',
+        te: 'గుండె దడ మరియు ఛాతీ ఒత్తిడిని శాంతపరిచే శాస్త్రీయ హృదయ సంరక్షణ ముద్ర.',
+        hi: 'धड़कन व छाती के तनाव को शांत करने वाली शास्त्रीय हृदय-सहायक मुद्रा।',
+      },
+      how: {
+        en: 'Hold gently with both hands resting on thighs.',
+        te: 'రెండు చేతులను తొడలపై ఉంచి మృదువుగా పట్టుకోండి.',
+        hi: 'दोनों हाथों को जांघों पर टिकाकर कोमलता से धारण करें।',
+      },
+      duration: {
+        en: '15 minutes twice daily.',
+        te: 'రోజుకు రెండుసార్లు 15 నిమిషాలు.',
+        hi: 'प्रतिदिन दो बार 15 मिनट।',
+      },
+      precautions: {
+        en: 'Not a replacement for emergency cardiac care; seek urgent help for chest pain.',
+        te: 'అత్యవసర ఛాతీ నొప్పికి వెంటనే వైద్య సహాయం పొందండి.',
+        hi: 'सीने में दर्द या आपात स्थिति में तुरंत चिकित्सकीय सहायता लें।',
+      },
+    },
+  ],
+  step4Asanas: [
+    {
+      name: {
+        en: '1) Tadasana & Urdhva Hastasana (Mountain Pose with Arm Lift)',
+        te: '1) తాడాసనం & ఊర్ధ్వ హస్తాసనం (చేతులు ఎత్తే భంగిమ)',
+        hi: '1) ताड़ासन एवं ऊर्ध्व हस्तासन',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Inhaling arms smoothly overhead and exhaling arms down slowly.',
+        te: 'శ్వాస తీసుకుంటూ చేతులను పైకి ఎత్తి, వదులుతూ నెమ్మదిగా కిందకు దించడం.',
+        hi: 'श्वास लेते हुए भुजाएँ ऊपर उठाना व छोड़ते हुए धीरे नीचे लाना।',
+      },
+      why: {
+        en: 'Synchronizes breath with gentle upper-body circulation without spiking heart rate.',
+        te: 'గుండె వేగాన్ని పెంచకుండా శ్వాసతో మృదువైన రక్త ప్రసరణను సమన్వయం చేస్తుంది.',
+        hi: 'हृदय गति बढ़ाए बिना श्वास व ऊपरी रक्तसंचार का समन्वय करता है।',
+      },
+      how: {
+        en: '6–8 slow rounds.',
+        te: '6–8 నెమ్మదైన రౌండ్లు.',
+        hi: '6–8 धीमे चक्र।',
+      },
+      precautions: {
+        en: 'Stop arms at shoulder height if overhead reach feels breathless.',
+        te: 'చేతులు పైకి ఎత్తితే ఆయాసం అనిపిస్తే భుజాల స్థాయి వరకే ఆపండి.',
+        hi: 'साँस फूलने लगे तो भुजाएँ कंधों की ऊँचाई तक ही उठाएँ।',
+      },
+    },
+    {
+      name: {
+        en: '2) Virabhadrasana I (Gentle Warrior I — Short Stance)',
+        te: '2) వీరభద్రాసనం I (సౌమ్య చిన్న అడుగు)',
+        hi: '2) वीरभद्रासन I (सौम्य छोटा कदम)',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Mild lunging stance with chest open and hands on hips or raised softly.',
+        te: 'ఛాతీని తెరిచి, చేతులను నడుముపై ఉంచి చేసే మృదువైన చిన్న అడుగు భంగిమ.',
+        hi: 'छाती खोलकर व हाथ कमर पर रखकर सौम्य खड़े रहने की मुद्रा।',
+      },
+      why: {
+        en: 'Builds stamina and peripheral circulation safely.',
+        te: 'సహనశక్తిని మరియు కాళ్లు–చేతుల్లో రక్త ప్రసరణను సురక్షితంగా పెంచుతుంది.',
+        hi: 'सुरक्षित रूप से सहनशक्ति एवं रक्तसंचार बढ़ाता है।',
+      },
+      how: {
+        en: 'Hold 15–20 seconds per side.',
+        te: 'ప్రతి వైపు 15–20 సెకన్లు ఉండండి.',
+        hi: 'प्रत्येक ओर 15–20 सेकंड रुकें।',
+      },
+      precautions: {
+        en: 'Keep stance comfortable; lower arms if heart rate rises rapidly.',
+        te: 'గుండె వేగం ఎక్కువైతే చేతులను కిందకు దించి విశ్రాంతి తీసుకోండి.',
+        hi: 'हृदय गति तेज़ हो तो भुजाएँ नीचे लाएँ और विश्राम करें।',
+      },
+    },
+    {
+      name: {
+        en: '3) Supta Baddha Konasana (Supported Reclining Bound Angle)',
+        te: '3) సుప్త బద్ధ కోణాసనం (ఆధారిత విశ్రాంతి భంగిమ)',
+        hi: '3) सुप्त बद्ध कोणासन (समर्थित विश्राम मुद्रा)',
+      },
+      diagram: 'shavasana',
+      what: {
+        en: 'Lying back over a lengthwise bolster with soles of feet together.',
+        te: 'వీపు కింద నిలువుగా దిండు ఉంచి పాదాల అడుగులను కలుపుకుని విశ్రాంతి తీసుకోవడం.',
+        hi: 'लंबाई में रखे बोल्स्टर पर लेटकर तलवों को मिलाने की मुद्रा।',
+      },
+      why: {
+        en: 'Gently opens the chest cavity and promotes deep cardiac rest.',
+        te: 'ఛాతీ భాగాన్ని మృదువుగా తెరిచి గుండెకు గాఢ విశ్రాంతిని అందిస్తుంది.',
+        hi: 'छाती को कोमलता से खोलकर हृदय को गहरा आराम देता है।',
+      },
+      how: {
+        en: 'Rest peacefully for 3–5 minutes.',
+        te: '3–5 నిమిషాలు ప్రశాంతంగా విశ్రాంతి తీసుకోండి.',
+        hi: '3–5 मिनट शांति से विश्राम करें।',
+      },
+      precautions: {
+        en: 'Place soft cushions beneath both knees for hip ease.',
+        te: 'తుంటి సౌకర్యం కోసం మోకాళ్ల కింద దిండ్లు ఉంచండి.',
+        hi: 'सहारे हेतु घुटनों के नीचे कुशन रखें।',
+      },
+    },
+  ],
+  step5Relaxation: {
+    en: '12-minute Shavasana with calm abdominal breathing.',
+    te: 'ప్రశాంతమైన ఉదర శ్వాసతో 12 నిమిషాల శవాసనం సాధన చేయండి.',
+    hi: 'शांत उदर श्वसन के साथ 12 मिनट शवासन करें।',
+  },
+  step5LifestyleTips: {
+    en: [
+      'Engage in 30 minutes of moderate daily walking.',
+      'Eat fiber-rich whole foods, omega-3 seeds (flax/walnuts), and fresh vegetables.',
+      'Avoid tobacco and trans fats.',
+      'Consult a cardiologist before starting any new exercise routine.',
+    ],
+    te: [
+      'ప్రతిరోజూ 30 నిమిషాల మితమైన నడక చేయండి.',
+      'పీచుపదార్థం సమృద్ధిగా ఉండే సంపూర్ణ ఆహారాలు, ఒమేగా-3 విత్తనాలు (అవిసె/వాల్‌నట్స్) మరియు తాజా కూరగాయలు తీసుకోండి.',
+      'పొగాకు మరియు ట్రాన్స్ ఫ్యాట్స్ పూర్తిగా నివారించండి.',
+      'ఏ కొత్త వ్యాయామ క్రమాన్నైనా ప్రారంభించే ముందు హృదయ వైద్యుడిని సంప్రదించండి.',
+    ],
+    hi: [
+      'प्रतिदिन 30 मिनट मध्यम गति से टहलें।',
+      'फाइबर युक्त साबुत अनाज, ओमेगा-3 बीज (अलसी/अखरोट) एवं ताज़ी सब्ज़ियाँ खाएँ।',
+      'तंबाकू व ट्रांस फैट से पूर्णतः बचें।',
+      'कोई भी नया अभ्यास आरंभ करने से पूर्व हृदय रोग विशेषज्ञ से परामर्श लें।',
+    ],
+  },
+};
+
+const PCOD_CONTENT: FiveStepContent = {
+  step1Overview: {
+    en: 'Polycystic Ovarian Syndrome/Disease (PCOD/PCOS) involves insulin resistance, hormonal imbalance, and pelvic congestion. Pelvic-opening asanas, abdominal circulation postures, and stress-lowering pranayama support endocrine harmony and regular menstrual cycles.',
+    te: 'పీసీఓడీ/పీసీఓఎస్ సమస్యలో ఇన్సులిన్ నిరోధకత, హార్మోన్ల అసమతుల్యత మరియు కటి రక్త అడ్డంకి ఉంటాయి. కటిని తెరిచే ఆసనాలు, ఉదర ప్రసరణ భంగిమలు మరియు ఒత్తిడిని తగ్గించే ప్రాణాయామం హార్మోన్ సమతుల్యతకు మరియు క్రమమైన నెలసరికి తోడ్పడతాయి.',
+    hi: 'पीसीओडी/पीसीओएस में इंसुलिन प्रतिरोध, हार्मोनल असंतुलन व श्रोणि जमाव होता है। श्रोणि खोलने वाले आसन, उदर रक्तसंचार मुद्राएँ एवं तनाव-रोधी प्राणायाम हार्मोन संतुलन और नियमित मासिक चक्र में सहायक होते हैं।',
+  },
+  step2Pranayamas: [
+    {
+      name: {
+        en: '1) Kapalbhati (Gentle Cleansing Breath — Non-Menstruating Days Only)',
+        te: '1) కపాలభాతి (రుతుక్రమం లేని రోజుల్లో మాత్రమే)',
+        hi: '1) कपालभाति (केवल गैर-मासिक दिनों में)',
+      },
+      diagram: 'default-pranayama',
+      what: {
+        en: 'Light, rhythmic abdominal exhalations on an empty stomach.',
+        te: 'ఖాళీ కడుపుతో తేలికపాటి, లయబద్ధమైన ఉదర నిశ్వాసాలు.',
+        hi: 'खाली पेट हल्के व लयबद्ध उदर उच्छ्वास।',
+      },
+      why: {
+        en: 'Improves pelvic blood flow and insulin sensitivity.',
+        te: 'కటి రక్త ప్రవాహాన్ని మరియు ఇన్సులిన్ సున్నితత్వాన్ని మెరుగుపరుస్తుంది.',
+        hi: 'श्रोणि रक्त प्रवाह व इंसुलिन संवेदनशीलता सुधारता है।',
+      },
+      how: {
+        en: '30–40 gentle strokes, 2–3 rounds on an empty stomach.',
+        te: 'ఖాళీ కడుపుతో 30–40 మృదువైన స్ట్రోకులు, 2–3 రౌండ్లు.',
+        hi: 'खाली पेट 30–40 सौम्य आवृत्तियाँ, 2–3 चक्र।',
+      },
+      when: {
+        en: 'Early morning on non-menstruating days.',
+        te: 'రుతుక్రమం లేని రోజుల్లో ఉదయాన్నే.',
+        hi: 'मासिक दिनों को छोड़कर प्रातःकाल।',
+      },
+      whoAndPrecautions: {
+        en: 'Strictly avoid during menstruation, pregnancy, or high BP.',
+        te: 'నెలసరి సమయంలో, గర్భధారణ లేదా అధిక బీపీ ఉన్నవారు ఖచ్చితంగా నివారించండి.',
+        hi: 'मासिक धर्म, गर्भावस्था अथवा उच्च बीपी में पूर्णतः वर्जित रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Anulom Vilom & Bhramari (Safe All Month)',
+        te: '2) అనులోమ విలోమ & భ్రామరీ (నెలంతా సురక్షితం)',
+        hi: '2) अनुलोम विलोम एवं भ्रामरी (पूरे माह सुरक्षित)',
+      },
+      diagram: 'anulom-vilom',
+      what: {
+        en: 'Alternate nostril breathing followed by soft humming bee breath.',
+        te: 'ప్రత్యామ్నాయ నాసికా శ్వాస తర్వాత మృదువైన భ్రామరీ హమ్మింగ్ శ్వాస.',
+        hi: 'वैकल्पिक नासिका श्वसन के बाद कोमल भ्रामरी गुंजन।',
+      },
+      why: {
+        en: 'Regulates the Hypothalamic–Pituitary–Ovarian (HPO) stress axis.',
+        te: 'హైపోథాలమిక్–పిట్యూటరీ–ఒవేరియన్ (HPO) హార్మోన్ అక్షాన్ని సమతుల్యం చేస్తుంది.',
+        hi: 'हाइपोथैलेमिक-पिट्यूटरी-ओवेरियन (HPO) तनाव तंत्र को संतुलित करता है।',
+      },
+      how: {
+        en: '10 minutes daily (safe throughout the month).',
+        te: 'ప్రతిరోజూ 10 నిమిషాలు (నెలంతా సురక్షితం).',
+        hi: 'प्रतिदिन 10 मिनट (पूरे महीने सुरक्षित)।',
+      },
+      when: {
+        en: 'Morning or evening before meals.',
+        te: 'ఉదయం లేదా సాయంత్రం భోజనానికి ముందు.',
+        hi: 'प्रातः या संध्या भोजन से पहले।',
+      },
+      whoAndPrecautions: {
+        en: 'Practice without breath holds.',
+        te: 'శ్వాసను బంధించకుండా సాధన చేయండి.',
+        hi: 'बिना श्वास रोके अभ्यास करें।',
+      },
+    },
+  ],
+  step3Mudras: [
+    {
+      name: {
+        en: '1) Yoni Mudra',
+        te: '1) యోని ముద్ర',
+        hi: '1) योनि मुद्रा',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Thumbs pressed together pointing upward, index fingers pressed together pointing downward, remaining fingers interlocked.',
+        te: 'బొటనవేళ్లు పైకి చూస్తూ, చూపుడు వేళ్లు కిందకు చూస్తూ కలిసి ఉండి మిగిలిన వేళ్లు పెనవేసుకోవడం.',
+        hi: 'दोनों अंगूठे ऊपर की ओर व तर्जनियाँ नीचे की ओर मिली हुईं और शेष उँगलियाँ परस्पर जुड़ी हों।',
+      },
+      why: {
+        en: 'Traditionally stabilizes pelvic energy and reproductive hormone balance.',
+        te: 'కటి శక్తిని మరియు పునరుత్పత్తి హార్మోన్ల సమతుల్యతను సంప్రదాయంగా స్థిరపరుస్తుంది.',
+        hi: 'श्रोणि ऊर्जा और प्रजनन हार्मोन संतुलन को स्थिर करने में सहायक मानी जाती है।',
+      },
+      how: {
+        en: 'Hold calmly in front of the lower abdomen during seated breathwork.',
+        te: 'కూర్చున్న శ్వాస సాధనలో పొత్తికడుపు ముందు ప్రశాంతంగా పట్టుకోండి.',
+        hi: 'बैठकर निचले उदर के सामने शांत भाव से धारण करें।',
+      },
+      duration: {
+        en: '10–15 minutes daily.',
+        te: 'రోజుకు 10–15 నిమిషాలు.',
+        hi: 'प्रतिदिन 10–15 मिनट।',
+      },
+      precautions: {
+        en: 'Hold softly without shoulder tension.',
+        te: 'భుజాల ఒత్తిడి లేకుండా మృదువుగా పట్టుకోండి.',
+        hi: 'कंधों में तनाव न रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Apana Mudra',
+        te: '2) అపాన ముద్ర',
+        hi: '2) अपान मुद्रा',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Middle and ring fingertips touch the thumb tip.',
+        te: 'మధ్య మరియు ఉంగరపు వేళ్ల కొనలు బొటనవేలు కొనను తాకుతాయి.',
+        hi: 'मध्यमा एवं अनामिका के सिरे अंगूठे के सिरे से मिलते हैं।',
+      },
+      why: {
+        en: 'Supports healthy downward pelvic flow and cycle regularity.',
+        te: 'ఆరోగ్యకరమైన కటి ప్రవాహానికి మరియు క్రమమైన రుతుచక్రానికి తోడ్పడుతుంది.',
+        hi: 'स्वस्थ श्रोणि प्रवाह व नियमित मासिक चक्र में सहायक है।',
+      },
+      how: {
+        en: 'Rest palms upward on knees.',
+        te: 'అరచేతులను పైకి ఉంచి మోకాళ్లపై విశ్రాంతిగా ఉంచండి.',
+        hi: 'हथेलियाँ ऊपर रखकर घुटनों पर टिकाएँ।',
+      },
+      duration: {
+        en: '15 minutes daily.',
+        te: 'రోజుకు 15 నిమిషాలు.',
+        hi: 'प्रतिदिन 15 मिनट।',
+      },
+      precautions: {
+        en: 'Keep fingers gently touching without pressing.',
+        te: 'వేళ్లను గట్టిగా నొక్కకుండా మృదువుగా తాకించండి.',
+        hi: 'उँगलियों को कोमलता से मिलाकर रखें।',
+      },
+    },
+  ],
+  step4Asanas: [
+    {
+      name: {
+        en: '1) Baddha Konasana (Butterfly / Bound Angle Pose)',
+        te: '1) బద్ధ కోణాసనం (సీతాకోకచిలుక భంగిమ)',
+        hi: '1) बद्ध कोणासन (तितली मुद्रा)',
+      },
+      diagram: 'sukhasana',
+      what: {
+        en: 'Sitting with soles of feet together and gently fluttering or holding knees relaxed.',
+        te: 'పాదాల అడుగులను కలుపుకుని కూర్చుని మోకాళ్లను మృదువుగా కదిలించడం లేదా విశ్రాంతిగా ఉంచడం.',
+        hi: 'दोनों तलवे मिलाकर बैठना व घुटनों को कोमलता से हिलाना या शिथिल रखना।',
+      },
+      why: {
+        en: 'Increases blood circulation to the ovaries and pelvic floor.',
+        te: 'అండాశయాలు మరియు కటి వలయానికి రక్త ప్రసరణను పెంచుతుంది.',
+        hi: 'अंडाशय और पेल्विक फ्लोर में रक्तसंचार बढ़ाता है।',
+      },
+      how: {
+        en: 'Practice comfortably for 1–2 minutes.',
+        te: '1–2 నిమిషాలు సౌకర్యంగా సాధన చేయండి.',
+        hi: '1–2 मिनट आराम से अभ्यास करें।',
+      },
+      precautions: {
+        en: 'Place cushions under knees if hips are tight.',
+        te: 'తుంటి బిగుతుగా ఉంటే మోకాళ్ల కింద దిండ్లు ఉంచండి.',
+        hi: 'कूल्हे सख्त हों तो घुटनों के नीचे कुशन रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Malasana (Garland / Yogic Squat — With Support if Needed)',
+        te: '2) మాలాసనం (ఆధారిత యోగ స్క్వాట్)',
+        hi: '2) मलासन (आवश्यक सहारे सहित योगिक स्क्वाट)',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Deep squat with elbows gently pressing inner knees apart.',
+        te: 'మోచేతులతో లోపలి మోకాళ్లను మృదువుగా పక్కకు తెరుస్తూ కూర్చునే స్క్వాట్ భంగిమ.',
+        hi: 'कोहनियों से घुटनों को हल्के से बाहर की ओर खोलकर बैठना।',
+      },
+      why: {
+        en: 'Releases pelvic congestion and tones pelvic floor muscles.',
+        te: 'కటి ఒత్తిడిని తగ్గించి కటి కండరాలను బలోపేతం చేస్తుంది.',
+        hi: 'श्रोणि जमाव दूर कर पेल्विक फ्लोर मांसपेशियों को मजबूत करता है।',
+      },
+      how: {
+        en: 'Hold 30–45 seconds (use a block or folded blanket under hips if needed).',
+        te: '30–45 సెకన్లు ఉండండి (అవసరమైతే బ్లాక్/దుప్పటి ఆధారం తీసుకోండి).',
+        hi: '30–45 सेकंड रुकें (आवश्यकता होने पर ब्लॉक का सहारा लें)।',
+      },
+      precautions: {
+        en: 'Avoid during heavy menstrual bleeding or severe knee pain.',
+        te: 'అధిక రుతుస్రావం లేదా తీవ్ర మోకాళ్ల నొప్పి ఉన్నప్పుడు నివారించండి.',
+        hi: 'अधिक मासिक रक्तस्राव अथवा गंभीर घुटने के दर्द में न करें।',
+      },
+    },
+    {
+      name: {
+        en: '3) Bhujangasana (Cobra) & Setu Bandhasana (Bridge Pose)',
+        te: '3) భుజంగాసనం & సేతు బంధాసనం',
+        hi: '3) भुजंगासन एवं सेतु बंधासन',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Gentle prone backbend paired with supine pelvic lift.',
+        te: 'మృదువైన వెనుకకు వంగే భుజంగాసనం మరియు తుంటి ఎత్తే సేతు బంధాసనం.',
+        hi: 'सौम्य बैकबेंड और पीठ के बल श्रोणि उठाने का अभ्यास।',
+      },
+      why: {
+        en: 'Stimulates thyroid and ovarian endocrine feedback loops.',
+        te: 'థైరాయిడ్ మరియు అండాశయ హార్మోన్ సమన్వయాన్ని ఉత్తేజపరుస్తుంది.',
+        hi: 'थायरॉइड एवं अंडाशय के हार्मोनल समन्वय को सक्रिय करता है।',
+      },
+      how: {
+        en: 'Hold 20 seconds each for 3 rounds.',
+        te: 'ప్రతి భంగిమను 20 సెకన్లు, 3 రౌండ్లు చేయండి.',
+        hi: 'प्रत्येक को 20 सेकंड, 3 चक्र करें।',
+      },
+      precautions: {
+        en: 'Keep effort gentle and avoid back strain.',
+        te: 'వీపుపై ఒత్తిడి లేకుండా మృదువుగా సాధన చేయండి.',
+        hi: 'पीठ पर तनाव डाले बिना कोमलता से करें।',
+      },
+    },
+  ],
+  step5Relaxation: {
+    en: '12-minute guided Yoga Nidra for hormonal calm and restorative sleep.',
+    te: 'హార్మోన్ల ప్రశాంతత మరియు గాఢ నిద్ర కోసం 12 నిమిషాల యోగ నిద్ర సాధన చేయండి.',
+    hi: 'हार्मोनल शांति व गहरी नींद हेतु 12 मिनट निर्देशित योग निद्रा करें।',
+  },
+  step5LifestyleTips: {
+    en: [
+      'Prioritize protein- and fiber-rich low-glycemic meals.',
+      'Minimize refined sugar and ultra-processed foods.',
+      'Maintain consistent sleep hours every night.',
+      'Practice gentle restorative poses only during active menstruation.',
+    ],
+    te: [
+      'ప్రోటీన్ మరియు పీచుపదార్థం సమృద్ధిగా ఉండే లో-గ్లైసెమిక్ ఆహారానికి ప్రాధాన్యత ఇవ్వండి.',
+      'శుద్ధి చేసిన చక్కెర మరియు ప్రాసెస్ చేసిన ఆహారాలను తగ్గించండి.',
+      'ప్రతిరోజూ నిర్దిష్ట సమయానికి నిద్రపోండి.',
+      'నెలసరి రోజుల్లో సౌమ్య విశ్రాంతి భంగిమలను మాత్రమే సాధన చేయండి.',
+    ],
+    hi: [
+      'प्रोटीन और फाइबर युक्त लो-ग्लाइसेमिक भोजन को प्राथमिकता दें।',
+      'रिफाइंड चीनी एवं अल्ट्रा-प्रोसेस्ड खाद्य पदार्थ कम करें।',
+      'नियमित समय पर पूरी नींद लें।',
+      'सक्रिय मासिक धर्म के दौरान केवल सौम्य विश्रामकारी आसनों का ही अभ्यास करें।',
+    ],
+  },
+};
+
+const HORMONAL_BALANCE_CONTENT: FiveStepContent = {
+  step1Overview: {
+    en: 'Endocrine balance across the thyroid, adrenals, pancreas, and reproductive glands relies on healthy neuro-endocrine signaling. Throat-stimulating poses, gentle inversions, and restorative breathwork harmonize hormone secretion naturally.',
+    te: 'థైరాయిడ్, అడ్రినల్, క్లోమం మరియు పునరుత్పత్తి గ్రంథుల హార్మోన్ సమతుల్యత ఆరోగ్యకరమైన నాడీ–హార్మోన్ సంకేతాలపై ఆధారపడుతుంది. కంఠ ఉత్తేజ భంగిమలు, సౌమ్య విపరీత ఆసనాలు మరియు విశ్రాంతి శ్వాస హార్మోన్ల స్రావాన్ని సహజంగా సమన్వయం చేస్తాయి.',
+    hi: 'थायरॉइड, एड्रेनल, अग्न्याशय और प्रजनन ग्रंथियों का संतुलन स्वस्थ न्यूरो-एंडोक्राइन संकेत प्रणाली पर निर्भर करता है। कंठ-उत्तेजक आसन, सौम्य विपरीत मुद्राएँ एवं विश्रामकारी श्वसन हार्मोन स्राव को प्राकृतिक रूप से संतुलित करते हैं।',
+  },
+  step2Pranayamas: [
+    {
+      name: {
+        en: '1) Ujjayi Pranayama (Gentle Throat Breath)',
+        te: '1) ఉజ్జాయీ ప్రాణాయామం (సౌమ్య కంఠ శ్వాస)',
+        hi: '1) उज्जायी प्राणायाम (सौम्य कंठ श्वसन)',
+      },
+      diagram: 'default-pranayama',
+      what: {
+        en: 'Soft ocean-sounding nasal breath with light throat awareness.',
+        te: 'కంఠం వద్ద మృదువైన సముద్రపు అల వంటి శబ్దంతో చేసే నాసికా శ్వాస.',
+        hi: 'कंठ में हल्की कोमल ध्वनि के साथ धीमा नासिका श्वसन।',
+      },
+      why: {
+        en: 'Gently stimulates the thyroid/parathyroid region and calms adrenal cortisol output.',
+        te: 'థైరాయిడ్/పారాథైరాయిడ్ ప్రాంతాన్ని మృదువుగా ఉత్తేజపరిచి కార్టిసాల్‌ను శాంతపరుస్తుంది.',
+        hi: 'थायरॉइड क्षेत्र को सौम्य रूप से सक्रिय कर कॉर्टिसोल तनाव शांत करता है।',
+      },
+      how: {
+        en: '6–8 minutes daily.',
+        te: 'ప్రతిరోజూ 6–8 నిమిషాలు.',
+        hi: 'प्रतिदिन 6–8 मिनट।',
+      },
+      when: {
+        en: 'Morning or evening on an empty stomach.',
+        te: 'ఉదయం లేదా సాయంత్రం ఖాళీ కడుపుతో.',
+        hi: 'प्रातः या संध्या खाली पेट।',
+      },
+      whoAndPrecautions: {
+        en: 'Keep throat soft and relaxed; never force sound.',
+        te: 'గొంతును మృదువుగా ఉంచండి; బలవంతపు శబ్దం చేయవద్దు.',
+        hi: 'गले पर दबाव डाले बिना ध्वनि को कोमल रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Nadi Shodhana (Alternate Nostril Breathing)',
+        te: '2) నాడీ శోధన ప్రాణాయామం',
+        hi: '2) नाड़ी शोधन प्राणायाम',
+      },
+      diagram: 'anulom-vilom',
+      what: {
+        en: 'Balanced alternate nostril breathing without retention.',
+        te: 'కుంభకం లేకుండా సమతుల్య ప్రత్యామ్నాయ నాసికా శ్వాస.',
+        hi: 'बिना श्वास रोके संतुलित वैकल्पिक नासिका श्वसन।',
+      },
+      why: {
+        en: 'Balances sympathetic and parasympathetic endocrine rhythms.',
+        te: 'సింపథెటిక్ మరియు పారాసింపథెటిక్ హార్మోన్ లయలను సమతుల్యం చేస్తుంది.',
+        hi: 'तंत्रिका एवं अंतःस्रावी लय को संतुलित करता है।',
+      },
+      how: {
+        en: '10 minutes daily.',
+        te: 'ప్రతిరోజూ 10 నిమిషాలు.',
+        hi: 'प्रतिदिन 10 मिनट।',
+      },
+      when: {
+        en: 'Morning and evening.',
+        te: 'ఉదయం మరియు సాయంత్రం.',
+        hi: 'प्रातः एवं संध्या।',
+      },
+      whoAndPrecautions: {
+        en: 'Safe for all; breathe smoothly.',
+        te: 'అందరికీ సురక్షితం; శ్వాసను మృదువుగా ఉంచండి.',
+        hi: 'सभी के लिए सुरक्षित; श्वास सहज रखें।',
+      },
+    },
+  ],
+  step3Mudras: [
+    {
+      name: {
+        en: '1) Shankh Mudra (Conch Mudra — For Thyroid & Throat)',
+        te: '1) శంఖ ముద్ర (థైరాయిడ్ & కంఠ సమతుల్యత)',
+        hi: '1) शंख मुद्रा (थायरॉइड एवं कंठ संतुलन)',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Left thumb wrapped inside right fingers while right thumb touches the extended left middle finger.',
+        te: 'ఎడమ బొటనవేలును కుడి చేతి వేళ్లతో చుట్టి, కుడి బొటనవేలును నిటారుగా ఉన్న ఎడమ మధ్య వేలుకు తాకించడం.',
+        hi: 'बाएँ अंगूठे को दाएँ हाथ की उँगलियों से घेरकर दाएँ अंगूठे को फैली बाईं मध्यमा से मिलाना।',
+      },
+      why: {
+        en: 'Harmonizes Vishuddhi chakra and supports thyroid balance.',
+        te: 'విశుద్ధి చక్రాన్ని సమన్వయం చేసి థైరాయిడ్ సమతుల్యతకు తోడ్పడుతుంది.',
+        hi: 'विशुद्धि चक्र को संतुलित कर थायरॉइड स्वास्थ्य में सहायक है।',
+      },
+      how: {
+        en: 'Hold gently near the sternum while breathing calmly.',
+        te: 'ఛాతీ మధ్యలో మృదువుగా పట్టుకుని ప్రశాంతంగా శ్వాసించండి.',
+        hi: 'छाती के मध्य कोमलता से धारण कर शांत श्वसन करें।',
+      },
+      duration: {
+        en: '10–15 minutes daily.',
+        te: 'రోజుకు 10–15 నిమిషాలు.',
+        hi: 'प्रतिदिन 10–15 मिनट।',
+      },
+      precautions: {
+        en: 'Keep wrists and shoulders relaxed.',
+        te: 'మణికట్లు మరియు భుజాలను విశ్రాంతిగా ఉంచండి.',
+        hi: 'कलाइयों व कंधों को शिथिल रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Prithvi Mudra',
+        te: '2) పృథ్వీ ముద్ర',
+        hi: '2) पृथ्वी मुद्रा',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Ring fingertip gently touches the thumb tip.',
+        te: 'ఉంగరపు వేలు కొన బొటనవేలు కొనను మృదువుగా తాకుతుంది.',
+        hi: 'अनामिका का सिरा अंगूठे के सिरे को छूता है।',
+      },
+      why: {
+        en: 'Builds metabolic steadiness and emotional resilience during hormonal fluctuations.',
+        te: 'హార్మోన్ మార్పుల సమయంలో జీవక్రియ స్థిరత్వం మరియు భావోద్వేగ ధైర్యాన్ని పెంచుతుంది.',
+        hi: 'हार्मोनल उतार-चढ़ाव में चयापचय स्थिरता एवं भावनात्मक संतुलन प्रदान करती है।',
+      },
+      how: {
+        en: 'Rest palms upward on knees.',
+        te: 'అరచేతులను పైకి చూసేలా మోకాళ్లపై ఉంచండి.',
+        hi: 'हथेलियाँ ऊपर रखकर घुटनों पर टिकाएँ।',
+      },
+      duration: {
+        en: '15 minutes daily.',
+        te: 'రోజుకు 15 నిమిషాలు.',
+        hi: 'प्रतिदिन 15 मिनट।',
+      },
+      precautions: {
+        en: 'Hold gently without pressing fingers.',
+        te: 'వేళ్లను గట్టిగా నొక్కకుండా ఉంచండి.',
+        hi: 'उँगलियों पर दबाव न डालें।',
+      },
+    },
+  ],
+  step4Asanas: [
+    {
+      name: {
+        en: '1) Matsyasana (Supported Fish Pose)',
+        te: '1) మత్స్యాసనం (ఆధారిత భంగిమ)',
+        hi: '1) मत्स्यासन (समर्थित मत्स्य मुद्रा)',
+      },
+      diagram: 'shavasana',
+      what: {
+        en: 'Lying back over a rolled blanket under the upper back with throat gently open.',
+        te: 'పై వీపు కింద చుట్టిన దుప్పటి ఉంచి గొంతును మృదువుగా తెరిచి వెల్లకిలా విశ్రాంతి తీసుకోవడం.',
+        hi: 'ऊपरी पीठ के नीचे मुड़ा कंबल रखकर गले को कोमलता से खोलते हुए लेटना।',
+      },
+      why: {
+        en: 'Enhances circulation to the thyroid and pituitary axis without neck compression.',
+        te: 'మెడపై ఒత్తిడి లేకుండా థైరాయిడ్ మరియు పిట్యూటరీ ప్రాంతానికి రక్త ప్రసరణను పెంచుతుంది.',
+        hi: 'गर्दन दबाए बिना थायरॉइड एवं पिट्यूटरी क्षेत्र में रक्तसंचार बढ़ाता है।',
+      },
+      how: {
+        en: 'Hold 1–2 minutes.',
+        te: '1–2 నిమిషాలు ఉండండి.',
+        hi: '1–2 मिनट रुकें।',
+      },
+      precautions: {
+        en: 'Keep crown of head resting comfortably on a cushion if neck feels strained.',
+        te: 'మెడపై ఒత్తిడి అనిపిస్తే తల కింద మెత్తటి దిండు ఉంచండి.',
+        hi: 'गर्दन में तनाव लगे तो सिर के नीचे तकिया रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Setu Bandhasana (Bridge Pose)',
+        te: '2) సేతు బంధాసనం',
+        hi: '2) सेतु बंधासन',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Supine hip lift bringing the chin gently toward the chest (mild Jalandhara lock).',
+        te: 'వెల్లకిలా తుంటిని ఎత్తి గడ్డాన్ని ఛాతీ వైపు మృదువుగా తీసుకువచ్చే భంగిమ.',
+        hi: 'पीठ के बल कूल्हे उठाते हुए ठुड्डी को हल्के से छाती की ओर लाना।',
+      },
+      why: {
+        en: 'Stimulates thyroid circulation and pelvic endocrine organs.',
+        te: 'థైరాయిడ్ రక్త ప్రసరణ మరియు కటి హార్మోన్ గ్రంథులను ఉత్తేజపరుస్తుంది.',
+        hi: 'थायरॉइड रक्तसंचार व श्रोणि अंतःस्रावी अंगों को सक्रिय करता है।',
+      },
+      how: {
+        en: 'Hold 20–30 seconds for 3 rounds.',
+        te: '20–30 సెకన్ల చొప్పున 3 రౌండ్లు.',
+        hi: '20–30 सेकंड के 3 चक्र।',
+      },
+      precautions: {
+        en: 'Keep shoulders flat and avoid turning the head while hips are lifted.',
+        te: 'తుంటి పైకి ఎత్తినప్పుడు తలను పక్కలకు తిప్పవద్దు.',
+        hi: 'कूल्हे उठे होने पर गर्दन इधर-उधर न घुमाएँ।',
+      },
+    },
+    {
+      name: {
+        en: '3) Halasana (Half Plow / Viparita Karani Legs-Up-the-Wall)',
+        te: '3) విపరీత కరణి (గోడపై కాళ్లు ఉంచే సౌమ్య భంగిమ)',
+        hi: '3) विपरीत करणी (दीवार के सहारे पैर)',
+      },
+      diagram: 'viparita-karani',
+      what: {
+        en: 'Gentle leg elevation resting against a wall.',
+        te: 'గోడకు ఆనించి కాళ్లను మృదువుగా పైకి ఉంచే విశ్రాంతి భంగిమ.',
+        hi: 'दीवार के सहारे पैरों को आराम से ऊपर रखने की मुद्रा।',
+      },
+      why: {
+        en: 'Refreshes venous return and soothes adrenal fatigue.',
+        te: 'రక్త ప్రసరణను తాజాపరిచి అడ్రినల్ అలసటను శాంతపరుస్తుంది.',
+        hi: 'रक्त वापसी सुधारकर एड्रेनल थकान को शांत करता है।',
+      },
+      how: {
+        en: 'Rest peacefully for 5–8 minutes.',
+        te: '5–8 నిమిషాలు విశ్రాంతి తీసుకోండి.',
+        hi: '5–8 मिनट विश्राम करें।',
+      },
+      precautions: {
+        en: 'Avoid full inversions with neck injury or uncontrolled BP.',
+        te: 'మెడ గాయం లేదా అనియంత్రిత బీపీ ఉన్నవారు పూర్తి తలకిందులు భంగిమలను నివారించండి.',
+        hi: 'गर्दन चोट अथवा अनियंत्रित बीपी में पूर्ण उल्टे आसन न करें।',
+      },
+    },
+  ],
+  step5Relaxation: {
+    en: '15-minute Yoga Nidra to support circadian and hormonal restoration.',
+    te: 'హార్మోన్ల పునరుద్ధరణ మరియు దినచర్య సమతుల్యత కోసం 15 నిమిషాల యోగ నిద్ర సాధన చేయండి.',
+    hi: 'जैव-घड़ी और हार्मोन संतुलन के लिए 15 मिनट योग निद्रा का अभ्यास करें।',
+  },
+  step5LifestyleTips: {
+    en: [
+      'Ensure 7–8 hours of sleep every night for circadian hormone repair.',
+      'Include selenium, zinc, and healthy fats from nuts, seeds, and legumes.',
+      'Avoid chronic late-night screen exposure.',
+    ],
+    te: [
+      'హార్మోన్ల మరమ్మత్తు కోసం ప్రతి రాత్రి 7–8 గంటల నిద్ర పొందండి.',
+      'సెలీనియం, జింక్ మరియు ఆరోగ్యకరమైన కొవ్వులు లభించే గింజలు, విత్తనాలు మరియు పప్పుధాన్యాలను తీసుకోండి.',
+      'రాత్రిపూట ఆలస్యంగా స్క్రీన్ చూడటం మానుకోండి.',
+    ],
+    hi: [
+      'हार्मोन मरम्मत हेतु प्रतिदिन 7–8 घंटे की अच्छी नींद लें।',
+      'सूखे मेवे, बीज व दालों से सेलेनियम, ज़िंक और स्वस्थ वसा आहार में शामिल करें।',
+      'देर रात तक स्क्रीन के उपयोग से बचें।',
+    ],
+  },
+};
+
+const HYPERACTIVITY_CONTENT: FiveStepContent = {
+  step1Overview: {
+    en: 'Hyperactivity and restlessness (in children, teens, or adults) involve excess nervous energy and difficulty sustaining attention. Channeling movement first through structured rhythmic poses followed by humming breath and grounding mudras builds calm focus.',
+    te: 'హైపర్‌యాక్టివిటీ మరియు అస్థిరత (పిల్లలు, యువత లేదా పెద్దలలో) అధిక నాడీ శక్తి మరియు ఏకాగ్రత నిలపలేకపోవడంతో కూడి ఉంటాయి. ముందుగా లయబద్ధ భంగిమలతో శక్తిని మళ్లించి, ఆపై హమ్మింగ్ శ్వాస మరియు స్థిర ముద్రలను సాధన చేయడం వల్ల ప్రశాంత ఏకాగ్రత ఏర్పడుతుంది.',
+    hi: 'अतिसक्रियता व बेचैनी (बच्चों, किशोरों या वयस्कों में) अतिरिक्त तंत्रिका ऊर्जा और एकाग्रता की कठिनाई से जुड़ी होती है। पहले लयबद्ध आसनों से ऊर्जा को दिशा देकर फिर गुंजन श्वसन व स्थिर मुद्राएँ अपनाने से शांत एकाग्रता बढ़ती है।',
+  },
+  step2Pranayamas: [
+    {
+      name: {
+        en: '1) Bhramari Pranayama (Humming Bee Breath)',
+        te: '1) భ్రామరీ ప్రాణాయామం (తుమ్మెద ఝుంకార శ్వాస)',
+        hi: '1) भ्रामरी प्राणायाम (गुंजन श्वसन)',
+      },
+      diagram: 'bhramari',
+      what: {
+        en: 'Closing ears gently and humming like a bee on exhalation.',
+        te: 'చెవులను మృదువుగా మూసి శ్వాస వదులుతూ తుమ్మెదలా హమ్మింగ్ చేయడం.',
+        hi: 'कानों को हल्के बंद कर उच्छ्वास के साथ भौंरे जैसी गुंजन ध्वनि।',
+      },
+      why: {
+        en: 'Immediately channels restless sensory energy inward and calms impulsive agitation.',
+        te: 'చంచలమైన ఇంద్రియ శక్తిని వెంటనే అంతర్ముఖం చేసి ఆవేశం/అలజడిని శాంతపరుస్తుంది.',
+        hi: 'चंचल ऊर्जा को तुरंत अंदर की ओर शांत कर उत्तेजना कम करता है।',
+      },
+      how: {
+        en: '5–8 fun, steady rounds.',
+        te: '5–8 ఉల్లాసకరమైన, స్థిరమైన రౌండ్లు.',
+        hi: '5–8 सहज और स्थिर चक्र।',
+      },
+      when: {
+        en: 'Before study, homework, or bedtime.',
+        te: 'చదువుకు ముందు లేదా నిద్రకు ముందు.',
+        hi: 'पढ़ाई, ध्यान या सोने से पहले।',
+      },
+      whoAndPrecautions: {
+        en: 'Keep hands light on ears; make it playful and unforced.',
+        te: 'చెవులపై చేతులను తేలికగా ఉంచండి; ఆనందంగా ఒత్తిడి లేకుండా చేయండి.',
+        hi: 'कानों पर हल्का स्पर्श रखें; इसे सहज व आनंददायक रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Belly Balloon Breathing (Dirga Pranayama)',
+        te: '2) బెలూన్ ఉదర శ్వాస (దీర్ఘ ప్రాణాయామం)',
+        hi: '2) बैलून उदर श्वसन (दीर्घ प्राणायाम)',
+      },
+      diagram: 'default-pranayama',
+      what: {
+        en: 'Placing hands on the belly to feel it expand like a balloon on inhale and soften on exhale.',
+        te: 'చేతులను పొట్టపై ఉంచి శ్వాస తీసుకున్నప్పుడు బెలూన్‌లా ఉబ్బడం, వదిలినప్పుడు మెత్తపడటం గమనించడం.',
+        hi: 'हाथ पेट पर रखकर श्वास में उसे गुब्बारे की तरह फूलते और उच्छ्वास में नरम होते महसूस करना।',
+      },
+      why: {
+        en: 'Gives restless minds a tangible physical anchor.',
+        te: 'చంచలమైన మనస్సుకు స్పష్టమైన భౌతిక ఆధారాన్ని అందిస్తుంది.',
+        hi: 'चंचल मन को एक ठोस एवं सरल शारीरिक आधार देता है।',
+      },
+      how: {
+        en: '5 calm minutes.',
+        te: '5 ప్రశాంత నిమిషాలు.',
+        hi: '5 शांत मिनट।',
+      },
+      when: {
+        en: 'Anytime focus drifts or energy feels scattered.',
+        te: 'ఏకాగ్రత చెదిరినప్పుడల్లా లేదా శక్తి అస్థిరంగా ఉన్నప్పుడు.',
+        hi: 'जब भी ध्यान भटके या बेचैनी बढ़े।',
+      },
+      whoAndPrecautions: {
+        en: 'Safe for children, teens, and adults.',
+        te: 'పిల్లలు, యువత మరియు పెద్దలందరికీ సురక్షితం.',
+        hi: 'बच्चों, किशोरों और वयस्कों सभी के लिए सुरक्षित।',
+      },
+    },
+  ],
+  step3Mudras: [
+    {
+      name: {
+        en: '1) Gyan / Chin Mudra',
+        te: '1) జ్ఞాన / చిన్ ముద్ర',
+        hi: '1) ज्ञान / चिन मुद्रा',
+      },
+      diagram: 'gyan-mudra',
+      what: {
+        en: 'Index fingertip touches the thumb tip gently.',
+        te: 'చూపుడు వేలు కొన బొటనవేలు కొనను మృదువుగా తాకుతుంది.',
+        hi: 'तर्जनी का सिरा अंगूठे के सिरे को कोमलता से छूता है।',
+      },
+      why: {
+        en: 'Anchors scattered attention and supports calm concentration.',
+        te: 'చెల్లాచెదురైన మనస్సును స్థిరపరిచి ప్రశాంత ఏకాగ్రతకు తోడ్పడుతుంది.',
+        hi: 'बिखरे ध्यान को समेटकर शांत एकाग्रता बढ़ाती है।',
+      },
+      how: {
+        en: 'Rest palms upward on knees while breathing slowly.',
+        te: 'నెమ్మదిగా శ్వాసిస్తూ అరచేతులను పైకి ఉంచి మోకాళ్లపై ఉంచండి.',
+        hi: 'धीमी श्वास के साथ हथेलियाँ ऊपर रखकर घुटनों पर टिकाएँ।',
+      },
+      duration: {
+        en: '5–10 minutes.',
+        te: '5–10 నిమిషాలు.',
+        hi: '5–10 मिनट।',
+      },
+      precautions: {
+        en: 'Keep touch gentle and shoulders relaxed.',
+        te: 'తాకిడి మృదువుగా మరియు భుజాలు విశ్రాంతిగా ఉంచండి.',
+        hi: 'स्पर्श हल्का व कंधे शिथिल रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Hakini Mudra',
+        te: '2) హాకినీ ముద్ర',
+        hi: '2) हाकिनी मुद्रा',
+      },
+      diagram: 'default-mudra',
+      what: {
+        en: 'Touching all five fingertips of both hands together like a gentle tent.',
+        te: 'రెండు చేతుల ఐదు వేళ్ల కొనలను గుడారంలా మృదువుగా కలిపి ఉంచడం.',
+        hi: 'दोनों हाथों की पाँचों उँगलियों के सिरों को तंबू की तरह कोमलता से मिलाना।',
+      },
+      why: {
+        en: 'Synchronizes left–right brain coordination and improves focus.',
+        te: 'మెదడులోని ఎడమ–కుడి సమన్వయాన్ని పెంచి ఏకాగ్రతను మెరుగుపరుస్తుంది.',
+        hi: 'मस्तिष्क के बाएँ-दाएँ समन्वय और एकाग्रता को बेहतर बनाती है।',
+      },
+      how: {
+        en: 'Hold in front of the chest while taking slow nasal breaths.',
+        te: 'నెమ్మదైన నాసికా శ్వాసతో ఛాతీ ముందు పట్టుకోండి.',
+        hi: 'धीमी नासिका श्वास के साथ छाती के सामने धारण करें।',
+      },
+      duration: {
+        en: '5 minutes before study or focused tasks.',
+        te: 'చదువు లేదా ఏకాగ్రత పనులకు ముందు 5 నిమిషాలు.',
+        hi: 'पढ़ाई अथवा एकाग्र कार्यों से पूर्व 5 मिनट।',
+      },
+      precautions: {
+        en: 'Keep wrists soft and gaze steady.',
+        te: 'మణికట్లను మృదువుగా మరియు చూపును స్థిరంగా ఉంచండి.',
+        hi: 'कलाइयाँ शिथिल व दृष्टि स्थिर रखें।',
+      },
+    },
+  ],
+  step4Asanas: [
+    {
+      name: {
+        en: '1) Vrikshasana (Tree Pose)',
+        te: '1) వృక్షాసనం',
+        hi: '1) वृक्षासन',
+      },
+      diagram: 'default-asana',
+      what: {
+        en: 'Balancing on one foot with the other foot placed on the calf or ankle and hands in Namaste.',
+        te: 'ఒక కాలిపై సమతుల్యంగా నిలబడి రెండవ పాదాన్ని చీలమండ/పిక్క వద్ద ఉంచి నమస్కార ముద్రలో నిలబడటం.',
+        hi: 'एक पैर पर संतुलन बनाकर दूसरा पैर टखने या पिंडली पर रखना और हाथ नमस्कार मुद्रा में।',
+      },
+      why: {
+        en: 'Requires single-pointed visual focus (Drishti), which naturally stills physical restlessness.',
+        te: 'ఏకాగ్ర దృష్టి అవసరం కావడంతో శారీరక అస్థిరత సహజంగానే శాంతపడుతుంది.',
+        hi: 'एकबिंदु दृष्टि एकाग्रता की माँग करता है, जिससे शारीरिक चंचलता सहज ही शांत होती है।',
+      },
+      how: {
+        en: 'Hold 20–30 seconds per leg.',
+        te: 'ప్రతి కాలిపై 20–30 సెకన్లు ఉండండి.',
+        hi: 'प्रत्येक पैर पर 20–30 सेकंड रुकें।',
+      },
+      precautions: {
+        en: 'Stand near a wall for support if needed; avoid placing foot directly on the knee joint.',
+        te: 'అవసరమైతే గోడ ఆధారం తీసుకోండి; పాదాన్ని నేరుగా మోకాలి కీలుపై ఉంచవద్దు.',
+        hi: 'आवश्यकता होने पर दीवार का सहारा लें; पैर को सीधे घुटने के जोड़ पर न रखें।',
+      },
+    },
+    {
+      name: {
+        en: '2) Marjaryasana–Bitilasana (Cat–Cow Breath Flow)',
+        te: '2) మార్జారీ–బితిలాసనం (క్యాట్–కౌ శ్వాస ఫ్లో)',
+        hi: '2) मार्जारी–बितिलासन (कैट–काऊ श्वास फ्लो)',
+      },
+      diagram: 'cat-cow',
+      what: {
+        en: 'Rhythmic spinal movement paired with slow breathing.',
+        te: 'నెమ్మదైన శ్వాసతో జతచేసిన లయబద్ధ వెన్నెముక కదలిక.',
+        hi: 'धीमे श्वसन के साथ जुड़ी लयबद्ध रीढ़ गति।',
+      },
+      why: {
+        en: 'Releases excess physical energy in a structured, soothing way.',
+        te: 'అధిక శారీరక శక్తిని క్రమబద్ధంగా మరియు ప్రశాంతంగా విడుదల చేస్తుంది.',
+        hi: 'अतिरिक्त शारीरिक ऊर्जा को व्यवस्थित एवं शांत ढंग से संतुलित करता है।',
+      },
+      how: {
+        en: '8 smooth rounds.',
+        te: '8 మృదువైన రౌండ్లు.',
+        hi: '8 सहज चक्र।',
+      },
+      precautions: {
+        en: 'Move slowly in rhythm with the breath.',
+        te: 'శ్వాస లయతో నెమ్మదిగా కదలండి.',
+        hi: 'श्वास की लय में धीरे-धीरे गति करें।',
+      },
+    },
+    {
+      name: {
+        en: '3) Balasana (Child’s Pose)',
+        te: '3) బాలాసనం (శిశు భంగిమ)',
+        hi: '3) बालासन (शिशु मुद्रा)',
+      },
+      diagram: 'balasana',
+      what: {
+        en: 'Folding forward with forehead resting softly on the mat.',
+        te: 'ముందుకు వంగి నుదుటిని మ్యాట్‌పై మృదువుగా విశ్రాంతిగా ఉంచడం.',
+        hi: 'आगे झुककर माथे को चटाई पर कोमलता से टिकाने की मुद्रा।',
+      },
+      why: {
+        en: 'Provides deep-pressure sensory grounding that calms an overactive nervous system.',
+        te: 'అతి చురుకైన నాడీ వ్యవస్థను శాంతపరిచే గాఢ స్థిరత్వ అనుభూతిని అందిస్తుంది.',
+        hi: 'अति-सक्रिय तंत्रिका तंत्र को शांत करने वाला गहरा स्थिरता अनुभव प्रदान करता है।',
+      },
+      how: {
+        en: 'Hold calmly for 1–2 minutes.',
+        te: '1–2 నిమిషాలు ప్రశాంతంగా ఉండండి.',
+        hi: '1–2 मिनट शांत भाव से रुकें।',
+      },
+      precautions: {
+        en: 'Use a pillow under forehead or hips for comfort.',
+        te: 'సౌకర్యం కోసం నుదురు లేదా తుంటి కింద దిండు ఉంచండి.',
+        hi: 'आराम हेतु माथे या कूल्हों के नीचे तकिया रखें।',
+      },
+    },
+  ],
+  step5Relaxation: {
+    en: '8–10 minute guided visualization relaxation (imagining floating on a calm cloud or resting in a quiet forest).',
+    te: 'ప్రశాంతమైన మేఘంపై తేలుతున్నట్లు లేదా నిశ్శబ్ద అడవిలో విశ్రాంతి తీసుకుంటున్నట్లు ఊహిస్తూ 8–10 నిమిషాల గైడెడ్ రిలాక్సేషన్ సాధన చేయండి.',
+    hi: 'शांत बादल पर तैरने या शांत वन में विश्राम की कल्पना करते हुए 8–10 मिनट निर्देशित विश्राम करें।',
+  },
+  step5LifestyleTips: {
+    en: [
+      'Reduce refined sugar and artificial food dyes.',
+      'Establish calm, predictable daily routines.',
+      'Encourage outdoor physical play before quiet study time.',
+    ],
+    te: [
+      'శుద్ధి చేసిన చక్కెర మరియు కృత్రిమ ఆహార రంగులను తగ్గించండి.',
+      'ప్రశాంతమైన, క్రమబద్ధమైన రోజువారీ దినచర్యను రూపొందించండి.',
+      'చదువు సమయానికి ముందు బహిరంగ శారీరక ఆటలను ప్రోత్సహించండి.',
+    ],
+    hi: [
+      'रिफाइंड चीनी और कृत्रिम खाद्य रंगों का सेवन कम करें।',
+      'शांत व नियमित दैनिक दिनचर्या स्थापित करें।',
+      'पढ़ाई के शांत समय से पहले बाहर खेलने व शारीरिक गतिविधि को प्रोत्साहित करें।',
+    ],
+  },
+};
+
+// =========================================================================
 // ALL 37 TOPICS (17 Conditions + 15 Goals + 5 Allied Support)
 // =========================================================================
 export const THERAPY_TOPICS: TherapyTopic[] = [
@@ -2528,61 +4468,77 @@ export const THERAPY_TOPICS: TherapyTopic[] = [
     index: 10,
     tab: 'conditions',
     legacyDiseaseId: 'migraine-headache',
+    isComplete: true,
     title: { en: 'Yoga for Headache & Migraine', te: 'తలనొప్పి & మైగ్రేన్ కోసం యోగ', hi: 'सिरदर्द एवं माइग्रेन के लिए योग' },
     shortDesc: { en: 'Cooling breathwork and neck-shoulder tension release for calm clarity.', te: 'చల్లని శ్వాస & మెడ-భుజాల ఒత్తిడి తగ్గింపు సాధనలు.', hi: 'शीतल श्वसन एवं गर्दन-कंधे तनाव मुक्ति अभ्यास।' },
+    content: HEADACHE_MIGRAINE_CONTENT,
   },
   {
     id: 'spondylitis',
     index: 11,
     tab: 'conditions',
+    isComplete: true,
     title: { en: 'Yoga for Spondylitis', te: 'స్పాండిలైటిస్ కోసం యోగ', hi: 'स्पॉन्डिलाइटिस के लिए योग' },
     shortDesc: { en: 'Posture restoration and gentle cervical–thoracic mobility without strain.', te: 'భంగిమ సవరణ & మెడ కదలికల సురక్షిత సాధనలు.', hi: 'मुद्रा सुधार एवं ग्रीवा-वक्ष की सौम्य गतिशीलता।' },
+    content: SPONDYLITIS_CONTENT,
   },
   {
     id: 'arthritis-joint-pain',
     index: 12,
     tab: 'conditions',
     legacyDiseaseId: 'arthritis-joint-pain',
+    isComplete: true,
     title: { en: 'Yoga for Arthritis & Knee Pain', te: 'ఆర్థరైటిస్ & మోకాళ్ల నొప్పికి యోగ', hi: 'गठिया एवं घुटनों के दर्द के लिए योग' },
     shortDesc: { en: 'Low-impact joint loosening and gentle stability support.', te: 'కీళ్ల కదలికల సున్నిత వ్యాయామాలు & స్థిరత్వం.', hi: 'निम्न-प्रभाव संधि संचालन एवं स्थिरता सहयोग।' },
+    content: ARTHRITIS_KNEE_CONTENT,
   },
   {
     id: 'eyesight',
     index: 13,
     tab: 'conditions',
+    isComplete: true,
     title: { en: 'Yoga for Eyesight', te: 'కంటి చూపు కోసం యోగ', hi: 'दृष्टि सुधार के लिए योग' },
     shortDesc: { en: 'Ocular relaxation, warm palming, and visual fatigue recovery.', te: 'కంటి కండరాల వ్యాయామాలు & పామింగ్ విశ్రాంతి.', hi: 'नेत्र व्यायाम, पामिंग विश्राम एवं स्क्रीन थकान मुक्ति।' },
+    content: EYESIGHT_CONTENT,
   },
   {
     id: 'heart-problems',
     index: 14,
     tab: 'conditions',
     legacyDiseaseId: 'heart-problems',
+    isComplete: true,
     title: { en: 'Yoga for Heart Health', te: 'గుండె ఆరోగ్యానికి యోగ', hi: 'हृदय स्वास्थ्य के लिए योग' },
     shortDesc: { en: 'Gentle restorative cardiac yoga and parasympathetic recovery.', te: 'సౌమ్య హృదయ సంరక్షణ & విశ్రాంతి సాధనలు.', hi: 'सौम्य हृदय संरक्षण एवं विश्राम योगाभ्यास।' },
+    content: HEART_HEALTH_CONTENT,
   },
   {
     id: 'pcos-pcod',
     index: 15,
     tab: 'conditions',
     legacyDiseaseId: 'pcos-pcod',
+    isComplete: true,
     title: { en: 'Yoga for PCOD & Irregular Periods', te: 'పీసీఓడీ & అనియమిత నెలసరికి యోగ', hi: 'पीसीओडी एवं अनियमित मासिक धर्म के लिए योग' },
     shortDesc: { en: 'Pelvic circulation and calm endocrine harmony for women.', te: 'కటి రక్త ప్రసరణ & హార్మోన్ సమతుల్యత సాధనలు.', hi: 'श्रोणि रक्तसंचार एवं हार्मोनल संतुलन योग।' },
+    content: PCOD_CONTENT,
   },
   {
     id: 'thyroid-general',
     index: 16,
     tab: 'conditions',
     legacyDiseaseId: 'thyroid-general',
+    isComplete: true,
     title: { en: 'Yoga for Hormonal Balance', te: 'హార్మోన్ల సమతుల్యతకు యోగ', hi: 'हार्मोनल संतुलन के लिए योग' },
     shortDesc: { en: 'Endocrine-friendly gentle breathwork, neck ease, and daily rhythm.', te: 'హార్మోన్ల సమతుల్యతకు తోడ్పడే శ్వాస & దినచర్య.', hi: 'अंतःस्रावी संतुलन हेतु सौम्य श्वसन व दिनचर्या।' },
+    content: HORMONAL_BALANCE_CONTENT,
   },
   {
     id: 'hyperactivity',
     index: 17,
     tab: 'conditions',
+    isComplete: true,
     title: { en: 'Yoga for Hyperactivity', te: 'హైపర్‌యాక్టివిటీ కోసం యోగ', hi: 'अतिसक्रियता के लिए योग' },
     shortDesc: { en: 'Grounding balance poses and calming rhythm breath for steady focus.', te: 'స్థిరమైన సమతుల్య భంగిమలు & ప్రశాంత ఏకాగ్రత సాధనలు.', hi: 'संतुलनकारी आसन एवं शांत एकाग्रता अभ्यास।' },
+    content: HYPERACTIVITY_CONTENT,
   },
 
   // TAB 2: SPECIALIZED YOGA & WELLNESS GOALS (15 Topics)
