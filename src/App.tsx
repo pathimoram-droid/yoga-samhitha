@@ -79,11 +79,23 @@ function parseInitialPath(): ParsedRoute {
   }
   if (parts[0] === 'practices') {
     const sub = parts[1] as PracticeSubTab | undefined;
-    const validSub = sub && VALID_PRACTICE_TABS.includes(sub) ? sub : undefined;
+    // Redirect overlapping legacy sections cleanly to the unified Pose & Practice Guide
+    if (!sub) {
+      return { tab: 'pose-guide' };
+    }
+    if (sub === 'asanas') {
+      return { tab: 'pose-guide', poseCategory: 'asanas' };
+    }
+    if (sub === 'pranayamas') {
+      return { tab: 'pose-guide', poseCategory: 'pranayama' };
+    }
+    if (sub === 'mudras') {
+      return { tab: 'pose-guide', poseCategory: 'mudras' };
+    }
+    const validSub = VALID_PRACTICE_TABS.includes(sub) ? sub : undefined;
     return {
       tab: 'practices',
       practiceSubTab: validSub,
-      mudraId: validSub === 'mudras' ? parts[2] : undefined,
       practiceItemId: validSub ? parts[2] : undefined,
     };
   }
@@ -217,6 +229,17 @@ export default function App() {
   const [newsArticleId, setNewsArticleId] = useState<string | undefined>(
     initial.newsArticleId
   );
+
+  useEffect(() => {
+    const canonicalInitial = buildRoutePath(initial);
+    if (
+      window.location.pathname.startsWith('/practices') &&
+      initial.tab === 'pose-guide' &&
+      window.location.pathname !== canonicalInitial
+    ) {
+      window.history.replaceState({}, '', canonicalInitial);
+    }
+  }, []);
 
   useEffect(() => {
     const onPopState = () => {

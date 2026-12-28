@@ -18,9 +18,6 @@ import {
   YogaTypeCategory,
 } from '../data/excelYogaTypesData';
 import {
-  ASANA_CATALOG,
-  HASTA_MUDRAS_21,
-  PRANAYAMAS_16,
   SACRED_MANTRAS_10,
   SHATKARMAS_6,
 } from '../data/mudrasMantrasData';
@@ -212,36 +209,6 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
       });
     });
 
-    HASTA_MUDRAS_21.forEach((m) => {
-      items.push({
-        id: `mudra-${m.id}`,
-        title: `${m.name} (${m.sanskritName})`,
-        domain: strings.subTabMudras,
-        excerpt: m.purpose,
-        target: { tab: 'practices', practiceSubTab: 'mudras', mudraId: m.id },
-      });
-    });
-
-    PRANAYAMAS_16.forEach((p) => {
-      items.push({
-        id: `pranayama-${p.id}`,
-        title: `${p.name} (${p.sanskrit})`,
-        domain: strings.subTabPranayamas,
-        excerpt: p.benefits,
-        target: { tab: 'practices', practiceSubTab: 'pranayamas' },
-      });
-    });
-
-    ASANA_CATALOG.forEach((a) => {
-      items.push({
-        id: `asana-${a.id}`,
-        title: a.name,
-        domain: `${a.group} Asana`,
-        excerpt: a.focus,
-        target: { tab: 'practices', practiceSubTab: 'asanas' },
-      });
-    });
-
     SHATKARMAS_6.forEach((s) => {
       items.push({
         id: `shatkarma-${s.id}`,
@@ -347,7 +314,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
   );
 
   const navTriggerClass = (tab: MainTab) =>
-    `relative px-1.5 xl:px-2.5 py-3 text-[11.5px] xl:text-[12.5px] font-medium whitespace-nowrap shrink-0 transition-colors inline-flex items-center gap-0.5 xl:gap-1 cursor-pointer ${
+    `relative px-2.5 xl:px-3 py-3 text-[12px] xl:text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors inline-flex items-center gap-1 cursor-pointer ${
       activeTab === tab || openMenu === tab
         ? 'text-[#D4AF37]'
         : 'text-[#FAF8F2]/92 hover:text-[#D4AF37]'
@@ -851,77 +818,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                 )}
               </div>
 
-              {/* 5. Practices & Mudras */}
-              <div
-                className="relative"
-                onMouseEnter={() => handleOpenMenu('practices')}
-                onMouseLeave={scheduleClose}
-              >
-                <button
-                  type="button"
-                  onClick={() => go({ tab: 'practices', practiceSubTab: 'mudras' })}
-                  className={navTriggerClass('practices')}
-                  aria-expanded={openMenu === 'practices'}
-                >
-                  <span>{strings.navPractices}</span>
-                  <ChevronDown className="w-3 h-3 opacity-80" />
-                  {activeTab === 'practices' && (
-                    <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
-                  )}
-                </button>
-
-                {openMenu === 'practices' && (
-                  <div
-                    onMouseEnter={cancelClose}
-                    className="absolute left-0 top-full w-[300px] bg-white text-[#2A2018] border border-[#D4AF37]/70 rounded-b-md shadow-2xl py-2 z-50"
-                  >
-                    {[
-                      {
-                        label: strings.subTabAsanas,
-                        sub: strings.practiceSubItems.asanasSub,
-                        target: { tab: 'practices' as const, practiceSubTab: 'asanas' as const },
-                      },
-                      {
-                        label: strings.subTabSurya,
-                        sub: strings.practiceSubItems.suryaSub,
-                        target: { tab: 'practices' as const, practiceSubTab: 'surya' as const },
-                      },
-                      {
-                        label: strings.subTabShatkarmas,
-                        sub: strings.practiceSubItems.shatkarmasSub,
-                        target: { tab: 'practices' as const, practiceSubTab: 'shatkarmas' as const },
-                      },
-                      {
-                        label: strings.subTabPranayamas,
-                        sub: strings.practiceSubItems.pranayamasSub,
-                        target: { tab: 'practices' as const, practiceSubTab: 'pranayamas' as const },
-                      },
-                      {
-                        label: strings.subTabMudras,
-                        sub: strings.practiceSubItems.mudrasSub,
-                        target: { tab: 'practices' as const, practiceSubTab: 'mudras' as const },
-                      },
-                      {
-                        label: strings.practiceSubItems.mantrasLabel,
-                        sub: strings.practiceSubItems.mantrasSub,
-                        target: { tab: 'mantras' as const },
-                      },
-                    ].map((item) => (
-                      <button
-                        key={item.label}
-                        type="button"
-                        onClick={() => go(item.target)}
-                        className="w-full text-left px-4 py-2.5 hover:bg-[#FAF8F2] transition-colors cursor-pointer"
-                      >
-                        <div className="text-sm font-semibold text-[#14452F]">{item.label}</div>
-                        <div className="text-[11px] text-[#3B1E14]/65">{item.sub}</div>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* 6. Mantras & Soundscapes */}
+              {/* 5. Mantras & Soundscapes */}
               <button
                 type="button"
                 onMouseEnter={() => {
@@ -1106,34 +1003,55 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                       </div>
 
                       {/* Asanas — 4 Posture Types */}
-                      <div className="col-span-5 border-l border-[#D4AF37]/25 pl-5">
-                        <button
-                          type="button"
-                          onClick={() => go({ tab: 'pose-guide', poseCategory: 'asanas' })}
-                          className="w-full text-left text-xs font-bold text-[#3B1E14] hover:text-[#14452F] pb-1.5 mb-2 border-b border-[#D4AF37]/40 flex items-center justify-between cursor-pointer"
-                        >
-                          <span>{pickText(getPoseGuideCategoryMeta('asanas').label, language)}</span>
-                          <ChevronRight className="w-3.5 h-3.5 text-[#D4AF37]" />
-                        </button>
-                        <ul className="space-y-1">
-                          {ASANA_POSTURE_TYPES.map((pt) => (
-                            <li key={pt.id}>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  go({
-                                    tab: 'pose-guide',
-                                    poseCategory: 'asanas',
-                                    posePostureType: pt.id,
-                                  })
-                                }
-                                className="w-full text-left text-[13px] text-[#14452F] hover:text-[#2E7D32] hover:bg-[#FAF8F2] px-2 py-1.5 rounded transition-colors cursor-pointer"
-                              >
-                                {pickText(pt.label, language)}
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
+                      <div className="col-span-5 border-l border-[#D4AF37]/25 pl-5 flex flex-col justify-between gap-4">
+                        <div>
+                          <button
+                            type="button"
+                            onClick={() => go({ tab: 'pose-guide', poseCategory: 'asanas' })}
+                            className="w-full text-left text-xs font-bold text-[#3B1E14] hover:text-[#14452F] pb-1.5 mb-2 border-b border-[#D4AF37]/40 flex items-center justify-between cursor-pointer"
+                          >
+                            <span>{pickText(getPoseGuideCategoryMeta('asanas').label, language)}</span>
+                            <ChevronRight className="w-3.5 h-3.5 text-[#D4AF37]" />
+                          </button>
+                          <ul className="space-y-1">
+                            {ASANA_POSTURE_TYPES.map((pt) => (
+                              <li key={pt.id}>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    go({
+                                      tab: 'pose-guide',
+                                      poseCategory: 'asanas',
+                                      posePostureType: pt.id,
+                                    })
+                                  }
+                                  className="w-full text-left text-[13px] text-[#14452F] hover:text-[#2E7D32] hover:bg-[#FAF8F2] px-2 py-1.5 rounded transition-colors cursor-pointer"
+                                >
+                                  {pickText(pt.label, language)}
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="pt-3 border-t border-[#D4AF37]/25 space-y-1">
+                          <button
+                            type="button"
+                            onClick={() => go({ tab: 'practices', practiceSubTab: 'surya' })}
+                            className="w-full text-left text-[12px] text-[#3B1E14]/85 hover:text-[#14452F] hover:bg-[#FAF8F2] px-2 py-1.5 rounded transition-colors flex items-center justify-between cursor-pointer"
+                          >
+                            <span>{strings.subTabSurya}</span>
+                            <ChevronRight className="w-3 h-3 text-[#D4AF37]" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => go({ tab: 'practices', practiceSubTab: 'shatkarmas' })}
+                            className="w-full text-left text-[12px] text-[#3B1E14]/85 hover:text-[#14452F] hover:bg-[#FAF8F2] px-2 py-1.5 rounded transition-colors flex items-center justify-between cursor-pointer"
+                          >
+                            <span>{strings.subTabShatkarmas}</span>
+                            <ChevronRight className="w-3 h-3 text-[#D4AF37]" />
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -1287,43 +1205,6 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
               )}
             </div>
 
-            {/* Mobile Practices */}
-            <div className="border-b border-[#FAF8F2]/10">
-              <button
-                type="button"
-                onClick={() =>
-                  setMobileExpanded(mobileExpanded === 'practices' ? null : 'practices')
-                }
-                className="w-full flex items-center justify-between py-2.5 px-2 text-[#FAF8F2] font-medium"
-              >
-                <span>{strings.navPractices}</span>
-                <ChevronDown
-                  className={`w-4 h-4 text-[#D4AF37] transition-transform ${
-                    mobileExpanded === 'practices' ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              {mobileExpanded === 'practices' && (
-                <div className="pl-4 pb-3 space-y-1.5 text-xs text-[#FAF8F2]/85">
-                  <button type="button" onClick={() => go({ tab: 'practices', practiceSubTab: 'asanas' })} className="block w-full text-left py-1">
-                    {strings.subTabAsanas}
-                  </button>
-                  <button type="button" onClick={() => go({ tab: 'practices', practiceSubTab: 'surya' })} className="block w-full text-left py-1">
-                    {strings.subTabSurya}
-                  </button>
-                  <button type="button" onClick={() => go({ tab: 'practices', practiceSubTab: 'shatkarmas' })} className="block w-full text-left py-1">
-                    {strings.subTabShatkarmas}
-                  </button>
-                  <button type="button" onClick={() => go({ tab: 'practices', practiceSubTab: 'pranayamas' })} className="block w-full text-left py-1">
-                    {strings.subTabPranayamas}
-                  </button>
-                  <button type="button" onClick={() => go({ tab: 'practices', practiceSubTab: 'mudras' })} className="block w-full text-left py-1">
-                    {strings.subTabMudras}
-                  </button>
-                </div>
-              )}
-            </div>
-
             {/* Mobile Mantras */}
             <button
               type="button"
@@ -1450,6 +1331,22 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                         </button>
                       ))}
                     </div>
+                  </div>
+                  <div className="pt-1.5 border-t border-[#FAF8F2]/10 space-y-1">
+                    <button
+                      type="button"
+                      onClick={() => go({ tab: 'practices', practiceSubTab: 'surya' })}
+                      className="block w-full text-left py-1 text-[#FAF8F2]/80"
+                    >
+                      {strings.subTabSurya}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => go({ tab: 'practices', practiceSubTab: 'shatkarmas' })}
+                      className="block w-full text-left py-1 text-[#FAF8F2]/80"
+                    >
+                      {strings.subTabShatkarmas}
+                    </button>
                   </div>
                 </div>
               )}

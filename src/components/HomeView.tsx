@@ -36,7 +36,7 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
     {
       value: strings.metric4Value,
       label: strings.metric4Label,
-      target: { tab: 'practices' as const, practiceSubTab: 'mudras' as const },
+      target: { tab: 'pose-guide' as const, poseCategory: 'mudras' as const },
     },
   ];
 

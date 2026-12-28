@@ -5,9 +5,6 @@ import { DISEASES_DATA } from '../src/data/diseasesData';
 import { THERAPY_TOPICS } from '../src/data/therapyTopics';
 import { YOGA_TYPE_TABS } from '../src/data/excelYogaTypesData';
 import {
-  ASANA_CATALOG,
-  HASTA_MUDRAS_21,
-  PRANAYAMAS_16,
   SACRED_MANTRAS_10,
   SHATKARMAS_6,
 } from '../src/data/mudrasMantrasData';
@@ -54,12 +51,8 @@ function buildSitemapEntries(): SitemapEntry[] {
   add('/syllabus', 'weekly', '0.9');
   add('/diseases', 'weekly', '0.9');
   add('/types', 'monthly', '0.8');
-  add('/practices', 'monthly', '0.8');
-  add('/practices/asanas', 'monthly', '0.8');
   add('/practices/surya', 'monthly', '0.75');
   add('/practices/shatkarmas', 'monthly', '0.75');
-  add('/practices/pranayamas', 'monthly', '0.8');
-  add('/practices/mudras', 'monthly', '0.8');
   add('/mantras', 'weekly', '0.85');
   add('/life-stage', 'weekly', '0.8');
   add('/pose-guide', 'weekly', '0.85');
@@ -92,18 +85,9 @@ function buildSitemapEntries(): SitemapEntry[] {
     add(`/types/${tab.id}`, 'monthly', '0.7');
   }
 
-  // Individual Asanas, Shatkarmas, Pranayamas & Mudras
-  for (const asana of ASANA_CATALOG) {
-    add(`/practices/asanas/${asana.id}`, 'monthly', '0.65');
-  }
+  // Individual Shatkarmas (Asanas, Pranayamas & Mudras live canonically under /pose-guide)
   for (const shatkarma of SHATKARMAS_6) {
     add(`/practices/shatkarmas/${shatkarma.id}`, 'monthly', '0.65');
-  }
-  for (const pranayama of PRANAYAMAS_16) {
-    add(`/practices/pranayamas/${pranayama.id}`, 'monthly', '0.65');
-  }
-  for (const mudra of HASTA_MUDRAS_21) {
-    add(`/practices/mudras/${mudra.id}`, 'monthly', '0.65');
   }
 
   // Individual Sacred Mantras

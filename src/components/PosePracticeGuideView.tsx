@@ -9,7 +9,6 @@ import {
   Info,
   ListChecks,
   Search,
-  Sparkles,
   Target,
 } from 'lucide-react';
 import { LanguageCode, UI_STRINGS } from '../data/i18n';
@@ -19,77 +18,13 @@ import {
   POSE_GUIDE_CATEGORIES,
   POSE_GUIDE_ITEMS,
   PoseGuideCategory,
-  PoseGuideEntry,
-  PoseImageKey,
   findPoseGuideItem,
   getAsanaPostureTypeMeta,
   getPoseGuideCategoryMeta,
   pickList,
   pickText,
 } from '../data/posePracticeGuide';
-import { SafeImage } from './SafeImage';
-
-import pranayamaNadiImg from '../assets/images/pose_pranayama_nadi_1798422846748.jpg';
-import mudraGyanImg from '../assets/images/pose_mudra_gyan_1798422847383.jpg';
-import standingTadasanaImg from '../assets/images/pose_standing_tadasana_1798422847141.jpg';
-import standingVrikshasanaImg from '../assets/images/pose_standing_vrikshasana_1798424999146.jpg';
-import standingTrikonasanaImg from '../assets/images/pose_standing_trikonasana_1798424999795.jpg';
-import standingUtkatasanaImg from '../assets/images/pose_standing_utkatasana_photo_1798425022825.jpg';
-import standingVirabhadrasanaImg from '../assets/images/pose_standing_virabhadrasana_1798425001690.jpg';
-import standingArdhaChakrasanaImg from '../assets/images/pose_standing_ardha_chakrasana_1798425002634.jpg';
-import standingParsvakonasanaImg from '../assets/images/pose_standing_parsvakonasana_1798425002757.jpg';
-import standingNatarajasanaImg from '../assets/images/pose_standing_natarajasana_1798425002780.jpg';
-import sittingPadmasanaImg from '../assets/images/pose_sitting_padmasana_1798422850142.jpg';
-import sittingSukhasanaImg from '../assets/images/pose_sitting_sukhasana_1798425023994.jpg';
-import sittingVajrasanaImg from '../assets/images/pose_sitting_vajrasana_1798425026666.jpg';
-import sittingBaddhaKonasanaImg from '../assets/images/pose_sitting_baddha_konasana_1798425025739.jpg';
-import sittingArdhaMatsyendrasanaImg from '../assets/images/pose_sitting_ardha_matsyendrasana_1798425025996.jpg';
-import sittingGomukhasanaImg from '../assets/images/pose_sitting_gomukhasana_1798425027259.jpg';
-import sittingPaschimottanasanaImg from '../assets/images/pose_sitting_paschimottanasana_1798425025693.jpg';
-import sittingDandasanaImg from '../assets/images/pose_sitting_dandasana_1798425030395.jpg';
-import supineShavasanaImg from '../assets/images/pose_supine_shavasana_1798425050083.jpg';
-import supineSetuBandhaImg from '../assets/images/pose_supine_setu_bandha_1798422848478.jpg';
-import supinePavanamuktasanaImg from '../assets/images/pose_supine_pavanamuktasana_1798425052883.jpg';
-import supineNaukasanaImg from '../assets/images/pose_supine_naukasana_1798425055794.jpg';
-import supineMatsyasanaImg from '../assets/images/pose_supine_matsyasana_1798425054559.jpg';
-import proneBhujangasanaImg from '../assets/images/pose_prone_bhujangasana_1798422849636.jpg';
-import proneSalabhasanaImg from '../assets/images/pose_prone_salabhasana_1798425052666.jpg';
-import proneDhanurasanaImg from '../assets/images/pose_prone_dhanurasana_1798425054524.jpg';
-
-const POSE_IMAGES: Record<PoseImageKey, string> = {
-  'pranayama-nadi': pranayamaNadiImg,
-  'mudra-gyan': mudraGyanImg,
-  'standing-tadasana': standingTadasanaImg,
-  'standing-vrikshasana': standingVrikshasanaImg,
-  'standing-trikonasana': standingTrikonasanaImg,
-  'standing-utkatasana': standingUtkatasanaImg,
-  'standing-virabhadrasana': standingVirabhadrasanaImg,
-  'standing-ardha-chakrasana': standingArdhaChakrasanaImg,
-  'standing-parsvakonasana': standingParsvakonasanaImg,
-  'standing-natarajasana': standingNatarajasanaImg,
-  'sitting-padmasana': sittingPadmasanaImg,
-  'sitting-sukhasana': sittingSukhasanaImg,
-  'sitting-vajrasana': sittingVajrasanaImg,
-  'sitting-baddha-konasana': sittingBaddhaKonasanaImg,
-  'sitting-ardha-matsyendrasana': sittingArdhaMatsyendrasanaImg,
-  'sitting-gomukhasana': sittingGomukhasanaImg,
-  'sitting-paschimottanasana': sittingPaschimottanasanaImg,
-  'sitting-dandasana': sittingDandasanaImg,
-  'supine-shavasana': supineShavasanaImg,
-  'supine-setu-bandha': supineSetuBandhaImg,
-  'supine-pavanamuktasana': supinePavanamuktasanaImg,
-  'supine-naukasana': supineNaukasanaImg,
-  'supine-matsyasana': supineMatsyasanaImg,
-  'prone-bhujangasana': proneBhujangasanaImg,
-  'prone-salabhasana': proneSalabhasanaImg,
-  'prone-dhanurasana': proneDhanurasanaImg,
-};
-
-function resolvePoseImageSrc(item: PoseGuideEntry): string | undefined {
-  if (item.imageUrl) return item.imageUrl;
-  if (item.imageKey) return POSE_IMAGES[item.imageKey];
-  return undefined;
-}
+import { PoseDiagramCard } from './PoseDiagramCard';
 
 interface PosePracticeGuideViewProps {
   language: LanguageCode;
@@ -139,7 +74,6 @@ export function PosePracticeGuideView({
     const postureMeta = activeItem.postureType
       ? getAsanaPostureTypeMeta(activeItem.postureType)
       : undefined;
-    const imgSrc = resolvePoseImageSrc(activeItem);
     const sameCategoryItems = POSE_GUIDE_ITEMS.filter(
       (it) => it.id !== activeItem.id && it.category === activeItem.category
     );
@@ -185,22 +119,7 @@ export function PosePracticeGuideView({
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
             <div className="lg:col-span-6 bg-[#FAF8F2] flex flex-col">
               <div className="relative aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[340px] w-full overflow-hidden">
-                {imgSrc ? (
-                  <SafeImage
-                    src={imgSrc}
-                    alt={`${pickText(activeItem.name, language)} — ${activeItem.sanskritName}`}
-                    className="w-full h-full object-cover object-center"
-                    fallbackTitle={pickText(activeItem.name, language)}
-                  />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#F3EFE4] to-[#E6ECE5] text-[#14452F] p-8 text-center">
-                    <Sparkles className="w-8 h-8 mb-3 text-[#D4AF37]" />
-                    <p className="font-display text-2xl font-semibold">
-                      {pickText(activeItem.name, language)}
-                    </p>
-                    <p className="text-xs text-[#3B1E14]/70 mt-1">{activeItem.sanskritName}</p>
-                  </div>
-                )}
+                <PoseDiagramCard item={activeItem} variant="detail" />
               </div>
               <div className="px-5 py-3 border-t border-[#D4AF37]/30 bg-white/80 text-xs text-[#2A2018]/80 leading-relaxed">
                 <span className="font-semibold text-[#14452F]">
@@ -506,7 +425,6 @@ export function PosePracticeGuideView({
             const postureMeta = item.postureType
               ? getAsanaPostureTypeMeta(item.postureType)
               : undefined;
-            const imgSrc = resolvePoseImageSrc(item);
 
             return (
               <button
@@ -516,21 +434,11 @@ export function PosePracticeGuideView({
                 className="text-left glass-card rounded-lg overflow-hidden hover:border-[#14452F]/50 transition-colors flex flex-col group cursor-pointer"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#FAF8F2]">
-                  {imgSrc ? (
-                    <SafeImage
-                      src={imgSrc}
-                      alt={`${pickText(item.name, language)} — ${item.sanskritName}`}
-                      className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
-                      fallbackTitle={pickText(item.name, language)}
-                    />
-                  ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#F3EFE4] to-[#E6ECE5] text-[#14452F] p-6 text-center">
-                      <Sparkles className="w-7 h-7 mb-2 text-[#D4AF37]" />
-                      <span className="font-display text-xl font-semibold">
-                        {pickText(item.name, language)}
-                      </span>
-                    </div>
-                  )}
+                  <PoseDiagramCard
+                    item={item}
+                    variant="card"
+                    className="group-hover:scale-[1.03] transition-transform duration-300"
+                  />
                 </div>
 
                 <div className="p-5 flex-1 flex flex-col justify-between gap-4">
