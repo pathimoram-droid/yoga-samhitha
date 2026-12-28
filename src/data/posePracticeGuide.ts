@@ -25,6 +25,16 @@ export interface AsanaPostureTypeMeta {
   description: LocalizedText;
 }
 
+/**
+ * Standardized 7-field Pose & Practice Guide entry:
+ * 1. Meaning & What        -> `what`
+ * 2. Goal & Benefits       -> `whySummary` + `benefits`
+ * 3. Technique & Steps     -> `howSteps`
+ * 4. Target Body Area      -> `targetBodyArea`
+ * 5. When & Duration       -> `bestTimeAndDuration`
+ * 6. Who Should Do         -> `whoShouldDo`
+ * 7. Precautions           -> `precautions`
+ */
 export interface PoseGuideEntry {
   id: string;
   category: PoseGuideCategory;
@@ -40,9 +50,15 @@ export interface PoseGuideEntry {
   whySummary: LocalizedText;
   benefits: LocalizedList;
   howSteps: LocalizedList;
+  targetBodyArea: LocalizedText;
   bestTimeAndDuration: LocalizedText;
-  whoAndPrecautions: LocalizedText;
+  whoShouldDo: LocalizedText;
+  precautions: LocalizedText;
 }
+
+/** Clean English-only helpers keeping full compatibility with LocalizedText/LocalizedList UI pickers. */
+const en = (text: string): LocalizedText => ({ en: text, te: text, hi: text });
+const enList = (items: string[]): LocalizedList => ({ en: items, te: items, hi: items });
 
 export const POSE_GUIDE_CATEGORIES: PoseGuideCategoryMeta[] = [
   {
@@ -53,9 +69,9 @@ export const POSE_GUIDE_CATEGORIES: PoseGuideCategoryMeta[] = [
       hi: 'प्राणायाम',
     },
     description: {
-      en: 'Structured breath-regulation practices with anatomical posture cues, rhythmic counts, benefits, and safety limits.',
-      te: 'శారీరక భంగిమ సూచనలు, శ్వాస లయ, ప్రయోజనాలు మరియు భద్రతా పరిమితులతో కూడిన ప్రాణాయామ మార్గదర్శకాలు.',
-      hi: 'सटीक मुद्रा, श्वास लय, लाभ और सुरक्षा सावधानियों सहित व्यवस्थित प्राणायाम मार्गदर्शिकाएँ।',
+      en: '12 classical pranayamas and 4 foundational breath phases structured with benefits, technique steps, target areas, timing, suitability, and safety precautions.',
+      te: 'శారీరక భంగిమ సూచనలు, శ్వాస లయ, ప్రయోజనాలు మరియు భద్రతా పరిమితులతో కూడిన 12 ప్రాణాయామాలు మరియు 4 శ్వాస దశలు.',
+      hi: 'लाभ, तकनीक चरण, लक्षित अंग, समय, उपयुक्तता और सावधानियों सहित 12 शास्त्रीय प्राणायाम एवं 4 श्वास चरण।',
     },
   },
   {
@@ -66,9 +82,9 @@ export const POSE_GUIDE_CATEGORIES: PoseGuideCategoryMeta[] = [
       hi: 'मुद्राएँ',
     },
     description: {
-      en: 'Classical hand gestures with close-up finger placement guidance, duration, energetic focus, and precautions.',
-      te: 'వేళ్ల అమరిక దృశ్య మార్గదర్శనం, సమయం, శక్తి దృష్టి మరియు జాగ్రత్తలతో కూడిన సంప్రదాయ హస్త ముద్రలు.',
-      hi: 'उंगलियों की सटीक स्थिति, अवधि, ऊर्जा संतुलन और सावधानियों सहित शास्त्रीय हस्त मुद्राएँ।',
+      en: '8 core classical hand gestures covering elemental focus, step-by-step finger placement, benefits, target areas, duration, suitability, and precautions.',
+      te: 'వేళ్ల అమరిక దృశ్య మార్గదర్శనం, సమయం, శక్తి దృష్టి మరియు జాగ్రత్తలతో కూడిన 8 ప్రధాన హస్త ముద్రలు.',
+      hi: 'उंगलियों की सटीक स्थिति, अवधि, ऊर्जा संतुलन और सावधानियों सहित 8 प्रमुख शास्त्रीय हस्त मुद्राएँ।',
     },
   },
   {
@@ -163,175 +179,816 @@ export const ASANA_POSTURE_TYPES: AsanaPostureTypeMeta[] = [
 
 /**
  * Modular Pose & Practice Guide catalog.
- * Append additional curated Pranayamas, Hasta Mudras, and Standing/Sitting/Supine/Prone
- * Asanas directly into this array — routes, filters, search, and sitemap update automatically.
+ * Category 1 (Pranayama: 12 Core + 4 Breath Phases) and Category 2 (8 Hasta Mudras)
+ * use clean English-only content via `en()` / `enList()`.
  */
 export const POSE_GUIDE_ITEMS: PoseGuideEntry[] = [
-  // 1. Pranayama
+  // =========================================================================
+  // CATEGORY 1: PRANAYAMA (12 Core Pranayamas + 4 Breath Phases)
+  // =========================================================================
+
+  // 1. Bhramari Pranayama
+  {
+    id: 'bhramari-pranayama',
+    category: 'pranayama',
+    name: en('Bhramari Pranayama (Bee Breathing)'),
+    sanskritName: 'भ्रामरी प्राणायाम',
+    difficulty: en('Beginner · Calming'),
+    alignmentCue: en(
+      'Keep spine tall, jaw relaxed with teeth slightly parted, thumbs gently sealing the ears, and fingers resting lightly over closed eyes.'
+    ),
+    what: en('Bee Breathing creating a soothing internal humming vibration.'),
+    whySummary: en(
+      'Calms the mind, reduces anxiety, relieves anger, relaxes brain nerves, and improves sleep quality.'
+    ),
+    benefits: enList([
+      'Calms mental chatter and reduces anxiety quickly.',
+      'Relieves anger, irritability, and emotional tension.',
+      'Relaxes cranial and brain nerves through gentle humming resonance.',
+      'Supports deeper, more restful sleep quality.',
+    ]),
+    howSteps: enList([
+      'Sit upright with the spine straight and shoulders relaxed.',
+      'Inhale deeply and steadily through the nose.',
+      'Gently close the ears with your thumbs and rest your fingers lightly over your closed eyes.',
+      'Hum a steady “Mmmm” sound while exhaling slowly through the nose.',
+    ]),
+    targetBodyArea: en('Brain, cranial nerves, vagus nerve, sinuses.'),
+    bestTimeAndDuration: en('Morning or evening, before meditation or sleep (5–9 rounds).'),
+    whoShouldDo: en('People experiencing stress, insomnia, mental tension, and students.'),
+    precautions: en(
+      'Avoid if you have severe active ear infections; never press hard on eyeballs or ears.'
+    ),
+  },
+
+  // 2. Anulom Vilom
+  {
+    id: 'anulom-vilom',
+    category: 'pranayama',
+    name: en('Anulom Vilom (Alternate Nostril Breathing)'),
+    sanskritName: 'अनुलोम विलोम प्राणायाम',
+    difficulty: en('Beginner · Balancing'),
+    alignmentCue: en(
+      'Maintain an upright spine, relaxed shoulders, and gentle alternate finger pressure on the nostrils without tilting the head.'
+    ),
+    what: en('Rhythmic alternate nostril breathing without breath retention.'),
+    whySummary: en(
+      'Balances Ida and Pingala nadis, improves lung capacity, and reduces mental stress.'
+    ),
+    benefits: enList([
+      'Balances Ida (cooling) and Pingala (warming) energy nadis.',
+      'Gradually improves lung capacity and nasal airflow awareness.',
+      'Reduces everyday mental stress and promotes calm focus.',
+    ]),
+    howSteps: enList([
+      'Close the right nostril gently with your right thumb.',
+      'Inhale slowly through the left nostril.',
+      'Close the left nostril with your ring finger and exhale smoothly through the right.',
+      'Inhale through the right nostril.',
+      'Close the right nostril and exhale smoothly through the left.',
+    ]),
+    targetBodyArea: en('Lungs, respiratory tract, autonomic nervous system.'),
+    bestTimeAndDuration: en('Morning or evening on an empty stomach (5–10 minutes).'),
+    whoShouldDo: en('Beginners, office workers, seniors, and anyone seeking calm focus.'),
+    precautions: en('Do not force breathing if nostrils are severely blocked due to a cold.'),
+  },
+
+  // 3. Nadi Shodhana (keeps existing realistic illustration)
   {
     id: 'nadi-shodhana',
     category: 'pranayama',
-    name: {
-      en: 'Nadi Shodhana (Alternate Nostril Breathing)',
-      te: 'నాడీ శోధన ప్రాణాయామం',
-      hi: 'नाड़ी शोधन प्राणायाम (अनुलोम-विलोम)',
-    },
+    name: en('Nadi Shodhana (Energy Channel Purification)'),
     sanskritName: 'नाडी शोधन प्राणायाम',
-    difficulty: { en: 'Beginner · Gentle', te: 'ప్రారంభ స్థాయి · సౌమ్యం', hi: 'शुरुआती स्तर · सौम्य' },
+    difficulty: en('Beginner–Intermediate · Purifying'),
     imageKey: 'pranayama-nadi',
-    alignmentCue: {
-      en: 'Keep the spine tall, shoulders soft, right hand in Vishnu Mudra at the nostrils, and left hand resting calmly in Gyan Mudra.',
-      te: 'వెన్నెముక నిటారుగా, భుజాలు వదులుగా ఉంచి, కుడి చేతిని విష్ణు ముద్రలో ముక్కు దగ్గర, ఎడమ చేతిని జ్ఞాన ముద్రలో మోకాలిపై ఉంచండి.',
-      hi: 'रीढ़ सीधी, कंधे ढीले रखें; दायाँ हाथ विष्णु मुद्रा में नासिका पर और बायाँ हाथ ज्ञान मुद्रा में घुटने पर टिकाएँ।',
-    },
-    what: {
-      en: 'Nadi Shodhana is a slow, rhythmic alternate nostril breathing technique performed without force to purify and balance the subtle energy channels (Ida and Pingala Nadis).',
-      te: 'నాడీ శోధన అనేది బలవంతం లేకుండా నెమ్మదిగా, లయబద్ధంగా ఎడమ మరియు కుడి నాసికా రంధ్రాల ద్వారా చేసే ప్రాణాయామం. ఇది ఇడా మరియు పింగళ నాడులను శుద్ధి చేసి సమతుల్యం చేస్తుంది.',
-      hi: 'नाड़ी शोधन बिना किसी ज़ोर के धीरे और लयबद्ध रूप से दोनों नथुनों से बारी-बारी की जाने वाली श्वास तकनीक है, जो इड़ा और पिंगला नाड़ियों को शुद्ध व संतुलित करती है।',
-    },
-    whySummary: {
-      en: 'Balances sympathetic and parasympathetic nervous activity, calms racing thoughts, lowers stress hormones, and prepares the mind for steady meditation.',
-      te: 'నాడీ వ్యవస్థను సమతుల్యం చేసి, వేగవంతమైన ఆలోచనలను ప్రశాంతపరిచి, ఒత్తిడి హార్మోన్లను తగ్గించి ధ్యానానికి మనసును సిద్ధం చేస్తుంది.',
-      hi: 'स्वायत्त तंत्रिका तंत्र को संतुलित कर विचारों की चंचलता शांत करता है, तनाव हार्मोन घटाता है और ध्यान के लिए मन तैयार करता है।',
-    },
-    benefits: {
-      en: [
-        'Harmonizes left and right brain hemispheres for clearer mental focus.',
-        'Supports healthy blood pressure regulation and calmer heart rate variability.',
-        'Relieves anxiety, mental fatigue, and pre-sleep restlessness.',
-        'Gently improves nasal airflow awareness and diaphragmatic efficiency.',
-      ],
-      te: [
-        'స్పష్టమైన ఏకాగ్రత కోసం మెదడు యొక్క ఎడమ మరియు కుడి భాగాలను సమన్వయం చేస్తుంది.',
-        'ఆరోగ్యకరమైన రక్తపోటు నియంత్రణకు మరియు ప్రశాంత హృదయ స్పందనకు తోడ్పడుతుంది.',
-        'ఆందోళన, మానసిక అలసట మరియు నిద్రకు ముందు అశాంతిని తగ్గిస్తుంది.',
-        'ముక్కు శ్వాస అవగాహనను మరియు ఉదర శ్వాస సామర్థ్యాన్ని మెరుగుపరుస్తుంది.',
-      ],
-      hi: [
-        'स्पष्ट एकाग्रता के लिए मस्तिष्क के बाएँ और दाएँ गोलार्ध में संतुलन लाता है।',
-        'स्वस्थ रक्तचाप नियंत्रण और शांत हृदय गति बनाए रखने में सहायक है।',
-        'चिंता, मानसिक थकान और सोने से पूर्व बेचैनी को दूर करता है।',
-        'नासिक श्वास जागरूकता और डायाफ्रामैटिक क्षमता को बढ़ाता है।',
-      ],
-    },
-    howSteps: {
-      en: [
-        'Sit comfortably in Sukhasana, Ardha Padmasana, or on a straight-backed chair with spine tall and eyes softly closed.',
-        'Rest your left hand on your left knee in Gyan Mudra. Raise your right hand into Vishnu Mudra (fold index and middle fingers inward).',
-        'Gently close the right nostril with your right thumb and inhale slowly through the left nostril for 4 calm counts.',
-        'Close the left nostril with your ring finger, release the thumb, and exhale softly through the right nostril for 6 counts.',
-        'Inhale through the right nostril for 4 counts, close it with the thumb, release the left, and exhale through the left nostril for 6 counts. This completes 1 round.',
-      ],
-      te: [
-        'సుఖాసనం, అర్ధ పద్మాసనం లేదా నిటారు కుర్చీలో వెన్నెముక నిటారుగా ఉంచి కళ్లు సున్నితంగా మూసుకోండి.',
-        'ఎడమ చేతిని జ్ఞాన ముద్రలో ఎడమ మోకాలిపై ఉంచండి. కుడి చేతిని విష్ణు ముద్రలో (చూపుడు, మధ్య వేళ్లను మడిచి) ఉంచండి.',
-        'కుడి బొటనవేలితో కుడి నాసికా రంధ్రాన్ని మెల్లగా మూసి ఎడమ నాసికా రంధ్రం ద్వారా 4 కౌంట్లలో నెమ్మదిగా శ్వాస తీసుకోండి.',
-        'ఉంగరపు వేలితో ఎడమ నాసికను మూసి, బొటనవేలు వదిలి కుడి నాసిక ద్వారా 6 కౌంట్లలో సున్నితంగా వదలండి.',
-        'కుడి నాసిక ద్వారా 4 కౌంట్లు శ్వాస తీసుకుని, మూసి, ఎడమ నాసిక ద్వారా 6 కౌంట్లలో వదలండి. ఇది 1 రౌండ్ అవుతుంది.',
-      ],
-      hi: [
-        'सुखासन, अर्ध पद्मासन या सीधी कुर्सी पर रीढ़ सीधी कर बैठें और आँखें हल्के से बंद करें।',
-        'बाएँ हाथ को ज्ञान मुद्रा में घुटने पर रखें। दाएँ हाथ से विष्णु मुद्रा (तर्जनी व मध्यमा को मोड़कर) बनाएँ।',
-        'दाएँ अंगूठे से दायाँ नथुना हल्के बंद कर बाएँ से 4 गिनती में धीमी श्वास लें।',
-        'अनामिका से बायाँ नथुना बंद करें, अंगूठा हटाएँ और दाएँ से 6 गिनती में सहज रेचन करें।',
-        'अब दाएँ से 4 गिनती में श्वास लें, उसे बंद कर बाएँ से 6 गिनती में छोड़ें। यह 1 चक्र पूरा होता है।',
-      ],
-    },
-    bestTimeAndDuration: {
-      en: 'Early morning at sunrise or evening on an empty stomach. Practice 8–12 slow rounds (5–10 minutes daily) before meditation.',
-      te: 'ఉదయం సూర్యోదయ వేళ లేదా సాయంత్రం ఖాళీ కడుపుతో. ధ్యానానికి ముందు రోజుకు 8–12 నెమ్మదైన రౌండ్లు (5–10 నిమిషాలు) సాధన చేయండి.',
-      hi: 'प्रातः सूर्योदय के समय या शाम को खाली पेट। ध्यान से पहले प्रतिदिन 8–12 धीमे चक्र (5–10 मिनट) अभ्यास करें।',
-    },
-    whoAndPrecautions: {
-      en: 'Safe for beginners, elders, and most therapeutic groups when practiced without breath retention (Kumbhaka). Avoid forceful sniffing or holding breath if you have high BP, heart conditions, or are pregnant; wait if nostrils are severely blocked.',
-      te: 'కుంభకం (శ్వాస ఆపడం) లేకుండా సాధన చేసినప్పుడు ప్రారంభకులు, వృద్ధులు మరియు చాలా మందికి సురక్షితం. అధిక రక్తపోటు, గుండె సమస్యలు లేదా గర్భధారణలో శ్వాసను ఆపకండి. ముక్కు పూర్తిగా మూసుకుపోయినప్పుడు బలవంతం చేయకండి.',
-      hi: 'बिना कुंभक (श्वास रोके) किए जाने पर यह शुरुआती लोगों व वरिष्ठों सभी के लिए सुरक्षित है। उच्च रक्तचाप, हृदय रोग या गर्भावस्था में श्वास न रोकें। नाक अधिक बंद होने पर ज़ोर न लगाएँ।',
-    },
+    alignmentCue: en(
+      'Keep the spine tall, shoulders soft, right hand in Nasagra / Vishnu Mudra at the nostrils, and left hand resting calmly in Gyan Mudra.'
+    ),
+    what: en(
+      'Mindful, slow alternate nostril breathing with controlled ratios to purify subtle energy channels.'
+    ),
+    whySummary: en(
+      'Purifies subtle nadis, brings deep mental clarity, and stabilizes emotional fluctuations.'
+    ),
+    benefits: enList([
+      'Purifies subtle energy channels (nadis) systematically.',
+      'Brings deep mental clarity and sharpens meditative awareness.',
+      'Stabilizes emotional fluctuations through lengthened exhalations.',
+    ]),
+    howSteps: enList([
+      'Sit comfortably in Sukhasana or Padmasana with an upright spine.',
+      'Adopt Nasagra Mudra with the right hand.',
+      'Inhale slowly through the left nostril for 4 calm counts.',
+      'Exhale smoothly through the right nostril for 6–8 counts, then reverse the cycle.',
+    ]),
+    targetBodyArea: en('Central nervous system, brain hemispheres, lungs.'),
+    bestTimeAndDuration: en('Before yoga or meditation on an empty stomach (8–10 minutes).'),
+    whoShouldDo: en('Individuals with anxiety, overthinking, and meditation practitioners.'),
+    precautions: en(
+      'Avoid breath retention (Kumbhaka) if you have high BP, heart conditions, or acute asthma.'
+    ),
   },
 
-  // 2. Hasta Mudra
+  // 4. Kapalabhati
+  {
+    id: 'kapalabhati',
+    category: 'pranayama',
+    name: en('Kapalabhati (Frontal Brain Cleansing Breath)'),
+    sanskritName: 'कपालभाति प्राणायाम',
+    difficulty: en('Intermediate · Energizing'),
+    alignmentCue: en(
+      'Keep chest lifted and steady while isolating brisk, rhythmic movement strictly in the lower abdomen.'
+    ),
+    what: en(
+      '“Skull shining breath” — active, forceful abdominal exhalations paired with passive inhalations.'
+    ),
+    whySummary: en(
+      'Detoxifies respiratory passages, boosts metabolic energy, aids weight management, and stimulates digestion.'
+    ),
+    benefits: enList([
+      'Cleanses and detoxifies respiratory passages and frontal sinuses.',
+      'Boosts metabolic energy and wakes up sluggish circulation.',
+      'Aids healthy weight management and stimulates abdominal digestion.',
+    ]),
+    howSteps: enList([
+      'Sit upright with spine straight and shoulders relaxed.',
+      'Take a normal, effortless breath in through the nose.',
+      'Exhale briskly through the nose by contracting the lower abdomen inward.',
+      'Let each inhalation happen automatically and passively as the belly relaxes.',
+    ]),
+    targetBodyArea: en('Abdomen, diaphragm, lungs, frontal sinuses.'),
+    bestTimeAndDuration: en('Early morning on an empty stomach (30–50 strokes × 2–3 rounds).'),
+    whoShouldDo: en(
+      'Intermediate practitioners and those seeking metabolic and digestive boost.'
+    ),
+    precautions: en(
+      'Strictly avoid during pregnancy, menstruation, high BP, heart disease, hernia, or recent abdominal surgery.'
+    ),
+  },
+
+  // 5. Bhastrika
+  {
+    id: 'bhastrika',
+    category: 'pranayama',
+    name: en('Bhastrika (Bellows Breath)'),
+    sanskritName: 'भस्त्रिका प्राणायाम',
+    difficulty: en('Intermediate · Invigorating'),
+    alignmentCue: en(
+      'Sit firmly grounded, expand the ribcage and chest symmetrically on each inhale, and keep facial muscles completely soft.'
+    ),
+    what: en('“Bellows breath” involving equal, vigorous inhalations and exhalations.'),
+    whySummary: en(
+      'Rapidly increases oxygen supply, boosts stamina, and removes lethargy and sluggishness.'
+    ),
+    benefits: enList([
+      'Rapidly increases oxygen uptake across the lungs and bloodstream.',
+      'Builds respiratory stamina and energetic alertness.',
+      'Clears physical lethargy, morning drowsiness, and sluggishness.',
+    ]),
+    howSteps: enList([
+      'Sit straight in a stable seated posture.',
+      'Inhale deeply and forcefully through the nose, expanding the chest.',
+      'Exhale forcefully through the nose without straining the face or shoulders.',
+      'Repeat rhythmically in controlled rounds, pausing to breathe normally between rounds.',
+    ]),
+    targetBodyArea: en('Chest, lungs, respiratory muscles, nervous system.'),
+    bestTimeAndDuration: en('Morning on an empty stomach (15–20 breaths × 2–3 rounds).'),
+    whoShouldDo: en(
+      'Individuals with low energy, sluggishness, or mild Kapha congestion.'
+    ),
+    precautions: en(
+      'Strictly avoid with high BP, heart disease, vertigo, epilepsy, or pregnancy.'
+    ),
+  },
+
+  // 6. Sheetali / Sheetkari
+  {
+    id: 'sheetali-sheetkari',
+    category: 'pranayama',
+    name: en('Sheetali / Sheetkari (Cooling Breath)'),
+    sanskritName: 'शीतली / शीतकारी प्राणायाम',
+    difficulty: en('Beginner · Cooling'),
+    alignmentCue: en(
+      'Sit tall with relaxed neck and shoulders; curl tongue sides softly (or bring teeth lightly together) without jaw tension.'
+    ),
+    what: en(
+      'Cooling breath practiced by inhaling through a rolled tongue (Sheetali) or lightly clenched teeth (Sheetkari).'
+    ),
+    whySummary: en('Lowers excess body heat, calms anger, and relieves hyperacidity and thirst.'),
+    benefits: enList([
+      'Lowers excess internal body heat and refreshes tired senses.',
+      'Calms anger, frustration, and Pitta-related irritability.',
+      'Relieves hyperacidity discomfort and quenches mild thirst.',
+    ]),
+    howSteps: enList([
+      'Roll the edges of the tongue upward like a straw (Sheetali), or press teeth gently together (Sheetkari).',
+      'Inhale slowly and steadily through the mouth, feeling the cool air.',
+      'Close the mouth gently.',
+      'Exhale smoothly and completely through the nose.',
+    ]),
+    targetBodyArea: en('Mouth, throat, digestive tract, nervous system.'),
+    bestTimeAndDuration: en('Warm afternoons or after active practice (6–8 rounds).'),
+    whoShouldDo: en('People with excess Pitta heat, acidity, stress, or anger.'),
+    precautions: en(
+      'Avoid in cold weather, low BP, asthma, bronchitis, or chronic sinus/cold.'
+    ),
+  },
+
+  // 7. Ujjayi Pranayama
+  {
+    id: 'ujjayi-pranayama',
+    category: 'pranayama',
+    name: en('Ujjayi Pranayama (Victorious Ocean Breath)'),
+    sanskritName: 'उज्जायी प्राणायाम',
+    difficulty: en('Beginner · Grounding'),
+    alignmentCue: en(
+      'Keep lips softly sealed, neck long, and maintain only a gentle whispered narrowing at the back of the throat.'
+    ),
+    what: en('“Victorious breath” creating a soft, soothing ocean-wave sound in the throat.'),
+    whySummary: en(
+      'Induces deep relaxation, improves focus, lengthens breath, and gently stimulates the throat/thyroid region.'
+    ),
+    benefits: enList([
+      'Induces steady parasympathetic relaxation during practice or rest.',
+      'Sharpens concentration using the soft internal sound as an anchor.',
+      'Naturally lengthens breath cycles and gently stimulates the throat/thyroid region.',
+    ]),
+    howSteps: enList([
+      'Sit comfortably with your mouth gently closed.',
+      'Slightly constrict the glottis at the back of the throat.',
+      'Inhale slowly through the nose, producing a soft ocean-wave whisper sound.',
+      'Exhale smoothly through the nose maintaining the same gentle whisper.',
+    ]),
+    targetBodyArea: en('Throat, thyroid, lungs, parasympathetic nervous system.'),
+    bestTimeAndDuration: en('During asana flows, meditation, or evening relaxation (5–8 minutes).'),
+    whoShouldDo: en('Yoga practitioners, meditators, and those seeking calm focus.'),
+    precautions: en(
+      'Keep throat constriction gentle without harsh scraping; avoid during acute throat infection.'
+    ),
+  },
+
+  // 8. Surya Bhedana
+  {
+    id: 'surya-bhedana',
+    category: 'pranayama',
+    name: en('Surya Bhedana (Right Nostril Solar Breath)'),
+    sanskritName: 'सूर्य भेदन प्राणायाम',
+    difficulty: en('Beginner–Intermediate · Warming'),
+    alignmentCue: en(
+      'Sit tall facing comfort, resting the left hand in Gyan Mudra and using light finger pressure with the right hand.'
+    ),
+    what: en(
+      'Inhaling exclusively through the right nostril (Pingala Nadi) and exhaling through the left.'
+    ),
+    whySummary: en(
+      'Activates solar heat and vitality, boosts metabolism, and improves sluggish digestion.'
+    ),
+    benefits: enList([
+      'Activates solar warmth and bright daytime vitality.',
+      'Supports metabolic energy and counteracts sluggishness.',
+      'Encourages stronger digestive fire (Agni).',
+    ]),
+    howSteps: enList([
+      'Close the left nostril gently with your ring finger.',
+      'Inhale slowly and steadily through the right nostril.',
+      'Close the right nostril with your thumb.',
+      'Exhale smoothly and completely through the left nostril.',
+    ]),
+    targetBodyArea: en('Pingala Nadi, digestive fire (Agni), nervous system.'),
+    bestTimeAndDuration: en('Morning on an empty stomach (8–10 rounds).'),
+    whoShouldDo: en('People with cold extremities, low energy, or sluggish digestion.'),
+    precautions: en(
+      'Avoid in fever, high BP, heart disease, hyperacidity, or extreme summer heat.'
+    ),
+  },
+
+  // 9. Chandra Bhedana
+  {
+    id: 'chandra-bhedana',
+    category: 'pranayama',
+    name: en('Chandra Bhedana (Left Nostril Lunar Breath)'),
+    sanskritName: 'चन्द्र भेदन प्राणायाम',
+    difficulty: en('Beginner · Cooling'),
+    alignmentCue: en(
+      'Keep spine relaxed and tall, close the right nostril gently, and breathe quietly without audible force.'
+    ),
+    what: en(
+      'Inhaling exclusively through the left nostril (Ida Nadi) and exhaling through the right.'
+    ),
+    whySummary: en(
+      'Cools excess body heat, lowers blood pressure, and calms mental agitation and anger.'
+    ),
+    benefits: enList([
+      'Cools excess internal heat and refreshes after warm or hectic days.',
+      'Supports lower blood pressure through parasympathetic calming.',
+      'Soothes mental agitation, anger, and evening restlessness.',
+    ]),
+    howSteps: enList([
+      'Close the right nostril gently with your thumb.',
+      'Inhale slowly through the left nostril.',
+      'Close the left nostril with your ring finger.',
+      'Exhale smoothly through the right nostril.',
+    ]),
+    targetBodyArea: en('Ida Nadi, parasympathetic nervous system, heart.'),
+    bestTimeAndDuration: en('Evening or warm days on an empty stomach (8–10 rounds).'),
+    whoShouldDo: en('People with high BP, stress, excess body heat, or insomnia.'),
+    precautions: en(
+      'Avoid in severe depression, extreme lethargy, cold/sinusitis, or cold-triggered asthma.'
+    ),
+  },
+
+  // 10. Sama Vritti / Box Breathing
+  {
+    id: 'sama-vritti',
+    category: 'pranayama',
+    name: en('Sama Vritti / Box Breathing (Equal Ratio Breathing)'),
+    sanskritName: 'समवृत्ति प्राणायाम',
+    difficulty: en('Beginner · Stabilizing'),
+    alignmentCue: en(
+      'Keep shoulders level and abdomen supple; count steadily in silence without tensing the neck during pauses.'
+    ),
+    what: en(
+      'Equal-ratio breathing where inhalation, retention, and exhalation follow matching counts.'
+    ),
+    whySummary: en(
+      'Balances autonomic nervous rhythm, reduces acute stress, and sharpens concentration.'
+    ),
+    benefits: enList([
+      'Balances autonomic nervous system rhythm smoothly.',
+      'Reduces acute work or situational stress within minutes.',
+      'Sharpens sustained mental focus and emotional steadiness.',
+    ]),
+    howSteps: enList([
+      'Inhale steadily through the nose for 4 counts.',
+      'Hold the breath gently inside for 4 counts (beginners may omit holds and use 4-in / 4-out).',
+      'Exhale smoothly through the nose for 4 counts.',
+      'Pause comfortably empty for 4 counts before beginning the next round.',
+    ]),
+    targetBodyArea: en('Lungs, diaphragm, prefrontal cortex.'),
+    bestTimeAndDuration: en('Anytime during work stress or before focus tasks (5 minutes).'),
+    whoShouldDo: en('Beginners, working professionals, and students.'),
+    precautions: en('Omit breath holds if you have high BP, anxiety panic, or pregnancy.'),
+  },
+
+  // 11. Dirgha Pranayama
+  {
+    id: 'dirgha-pranayama',
+    category: 'pranayama',
+    name: en('Dirgha Pranayama (Three-Part Yogic Breath)'),
+    sanskritName: 'दीर्घ प्राणायाम',
+    difficulty: en('Beginner · Restorative'),
+    alignmentCue: en(
+      'Keep shoulders relaxed down as the breath flows smoothly like a wave through belly, side ribs, and upper chest.'
+    ),
+    what: en('Full yogic breath expanding abdomen, ribcage, and upper chest sequentially.'),
+    whySummary: en('Maximizes lung vital capacity, relieves anxiety, and improves sleep quality.'),
+    benefits: enList([
+      'Expands full diaphragmatic, costal, and clavicular lung capacity.',
+      'Relieves anxiety and shallow stress-breathing patterns.',
+      'Prepares the nervous system for deeper rest and sleep quality.',
+    ]),
+    howSteps: enList([
+      'Inhale slowly into the lower belly, allowing it to expand gently.',
+      'Continue inhaling to widen the side ribs.',
+      'Complete the inhale by softly filling the upper chest below the collarbones.',
+      'Exhale smoothly in reverse order: upper chest → side ribs → belly.',
+    ]),
+    targetBodyArea: en('Diaphragm, intercostal muscles, entire lung volume.'),
+    bestTimeAndDuration: en(
+      'Morning, before meditation, or lying in bed before sleep (5–8 minutes).'
+    ),
+    whoShouldDo: en('Everyone, especially beginners, pregnant women, and seniors.'),
+    precautions: en('Keep breath smooth and effortless without straining shoulders upward.'),
+  },
+
+  // 12. Murcha Pranayama
+  {
+    id: 'murcha-pranayama',
+    category: 'pranayama',
+    name: en('Murcha Pranayama (Swooning / Deep Stillness Breath)'),
+    sanskritName: 'मूर्च्छा प्राणायाम',
+    difficulty: en('Advanced · Supervised Practice'),
+    alignmentCue: en(
+      'Practice only seated firmly with upright spine and gentle Jalandhara Bandha under qualified supervision.'
+    ),
+    what: en(
+      'Advanced breath retention technique inducing profound mental stillness and sense withdrawal.'
+    ),
+    whySummary: en(
+      'Induces deep Pratyahara (sense withdrawal), reduces anger, and enhances meditative absorption.'
+    ),
+    benefits: enList([
+      'Induces deep Pratyahara (withdrawal of outward sensory distraction).',
+      'Helps dissolve acute anger and intense mental turbulence.',
+      'Deepens stillness for advanced meditative absorption.',
+    ]),
+    howSteps: enList([
+      'Sit upright in a stable meditation posture and inhale deeply through the nose.',
+      'Apply Jalandhara Bandha (gentle chin lock toward the chest notch).',
+      'Retain the breath comfortably while holding soft awareness at the eyebrow center (Shambhavi Drishti).',
+      'Release the chin lock first, then exhale very slowly and smoothly through the nose.',
+    ]),
+    targetBodyArea: en('Brain, vagus nerve, carotid sinus baroreceptors.'),
+    bestTimeAndDuration: en(
+      'Early morning on an empty stomach (3–5 rounds under teacher guidance).'
+    ),
+    whoShouldDo: en('Experienced, advanced yoga practitioners only.'),
+    precautions: en(
+      'Strictly avoid if you have high/low BP, heart disease, vertigo, epilepsy, or pregnancy.'
+    ),
+  },
+
+  // 13. Breath Phase 1: Puraka
+  {
+    id: 'puraka',
+    category: 'pranayama',
+    name: en('Breath Phase 1: Puraka (Controlled Inhalation)'),
+    sanskritName: 'पूरक',
+    difficulty: en('Beginner · Breath Phase'),
+    alignmentCue: en(
+      'Lengthen the spine softly upward while keeping shoulders dropped and nostrils relaxed during every inward breath.'
+    ),
+    what: en('Conscious, slow, uninterrupted inward flow of breath through the nostrils.'),
+    whySummary: en('Increases oxygen uptake, expands alveoli, and energizes the body.'),
+    benefits: enList([
+      'Increases efficient oxygen uptake into the lungs.',
+      'Gently expands lung alveoli and intercostal mobility.',
+      'Energizes the body evenly without agitation.',
+    ]),
+    howSteps: enList([
+      'Keep the spine comfortably upright and jaw relaxed.',
+      'Inhale silently, slowly, and steadily through the nose without gasping.',
+      'Maintain an even pace from the start to the gentle finish of the inhalation.',
+    ]),
+    targetBodyArea: en('Lungs, diaphragm, respiratory tract.'),
+    bestTimeAndDuration: en('Foundational first phase in every pranayama sequence.'),
+    whoShouldDo: en('Everyone.'),
+    precautions: en('Never inhale forcefully to the point of chest tightness.'),
+  },
+
+  // 14. Breath Phase 2: Rechaka
+  {
+    id: 'rechaka',
+    category: 'pranayama',
+    name: en('Breath Phase 2: Rechaka (Controlled Exhalation)'),
+    sanskritName: 'रेचक',
+    difficulty: en('Beginner · Breath Phase'),
+    alignmentCue: en(
+      'Soften the chest, jaw, and abdominal wall so the outgoing breath glides silently without collapsing the posture.'
+    ),
+    what: en('Smooth, prolonged, controlled release of breath through the nostrils.'),
+    whySummary: en(
+      'Expels carbon dioxide thoroughly, activates parasympathetic calm, and lowers blood pressure.'
+    ),
+    benefits: enList([
+      'Expels stale carbon dioxide thoroughly from the lungs.',
+      'Activates vagal parasympathetic calm and nervous relaxation.',
+      'Supports healthy blood pressure reduction when lengthened smoothly.',
+    ]),
+    howSteps: enList([
+      'Relax the chest and abdomen softly after inhalation.',
+      'Allow the breath to flow out slowly and evenly through the nose.',
+      'Aim for an exhalation that is smoothly equal to or longer than the inhalation.',
+    ]),
+    targetBodyArea: en('Lungs, abdomen, vagus nerve.'),
+    bestTimeAndDuration: en('Foundational exhalation phase in all pranayama practices.'),
+    whoShouldDo: en('Everyone.'),
+    precautions: en('Do not empty lungs aggressively to the point of gasping on the next inhale.'),
+  },
+
+  // 15. Breath Phase 3: Antara Kumbhaka
+  {
+    id: 'antara-kumbhaka',
+    category: 'pranayama',
+    name: en('Breath Phase 3: Puraka–Kumbhaka / Antara Kumbhaka (Internal Retention)'),
+    sanskritName: 'अन्तः कुम्भक',
+    difficulty: en('Intermediate–Advanced · Breath Phase'),
+    alignmentCue: en(
+      'Stay quiet and soft across the throat, eyes, and shoulders throughout the internal pause; stop well before air hunger arises.'
+    ),
+    what: en('Holding the breath comfortably inside after complete inhalation.'),
+    whySummary: en(
+      'Enhances gas exchange efficiency, strengthens respiratory control, and steadies mental focus.'
+    ),
+    benefits: enList([
+      'Enhances oxygen–carbon dioxide exchange efficiency in the alveoli.',
+      'Strengthens conscious respiratory control and lung resilience.',
+      'Steadies fluctuating thoughts and deepens inward focus.',
+    ]),
+    howSteps: enList([
+      'Complete a calm, full Puraka (inhalation).',
+      'Close the glottis or nostrils gently without pressure.',
+      'Hold the breath comfortably inside without physical or facial strain.',
+      'Release smoothly into a slow, controlled Rechaka (exhalation).',
+    ]),
+    targetBodyArea: en('Alveoli, diaphragm, heart-lung coordination.'),
+    bestTimeAndDuration: en(
+      'Early morning during structured pranayama (only after mastering Puraka & Rechaka).'
+    ),
+    whoShouldDo: en('Intermediate and advanced practitioners.'),
+    precautions: en('Strictly avoid with high BP, heart issues, anxiety, or pregnancy.'),
+  },
+
+  // 16. Breath Phase 4: Bahya Kumbhaka
+  {
+    id: 'bahya-kumbhaka',
+    category: 'pranayama',
+    name: en('Breath Phase 4: Rechaka–Kumbhaka / Bahya Kumbhaka (External Retention)'),
+    sanskritName: 'बाह्य कुम्भक',
+    difficulty: en('Advanced · Breath Phase'),
+    alignmentCue: en(
+      'Keep the abdomen softly drawn inward and spine upright during the empty pause, staying calm and unforced.'
+    ),
+    what: en('Pausing comfortably in stillness after complete exhalation before the next inhale.'),
+    whySummary: en(
+      'Cultivates deep mental stillness, abdominal tone, and mastery over breath urgency.'
+    ),
+    benefits: enList([
+      'Cultivates profound mental stillness in the pause between breaths.',
+      'Encourages gentle core and diaphragmatic awareness and tone.',
+      'Builds steady mastery over breath urgency under calm conditions.',
+    ]),
+    howSteps: enList([
+      'Exhale completely and smoothly (Rechaka).',
+      'Pause gently with empty lungs without clenching the throat or belly.',
+      'Inhale smoothly and silently as soon as the natural urge arises.',
+    ]),
+    targetBodyArea: en('Diaphragm, abdomen, autonomic nervous system.'),
+    bestTimeAndDuration: en('Morning advanced sessions.'),
+    whoShouldDo: en('Experienced yogis only.'),
+    precautions: en('Strictly avoid with BP, heart disease, asthma, anxiety, or pregnancy.'),
+  },
+
+  // =========================================================================
+  // CATEGORY 2: HASTA MUDRAS (8 Core Mudras — English-Only)
+  // =========================================================================
+
+  // 1. Gyan Mudra (keeps existing realistic illustration)
   {
     id: 'gyan-mudra',
     category: 'mudras',
-    name: {
-      en: 'Gyan Mudra (Seal of Wisdom)',
-      te: 'జ్ఞాన ముద్ర',
-      hi: 'ज्ञान मुद्रा (चिन्मय बोध मुद्रा)',
-    },
+    name: en('Gyan Mudra (Jnana Mudra)'),
     sanskritName: 'ज्ञान मुद्रा',
-    difficulty: { en: 'Beginner · All Ages', te: 'ప్రారంభ స్థాయి · అందరికీ', hi: 'शुरुआती स्तर · सभी आयु' },
+    difficulty: en('Beginner · All Ages'),
     imageKey: 'mudra-gyan',
-    alignmentCue: {
-      en: 'Lightly join the tip of each thumb and index finger in a soft circle; keep the middle, ring, and little fingers straight and relaxed with palms facing upward.',
-      te: 'రెండు చేతుల బొటనవేలు మరియు చూపుడువేలు చివరలను మృదువైన వృత్తంలా తాకించండి; మిగిలిన మూడు వేళ్లను వదులుగా నిటారుగా ఉంచి అరచేతులను పైకి తిప్పండి.',
-      hi: 'दोनों हाथों में अंगूठे और तर्जनी के सिरों को हल्के वृत्त में मिलाएँ; शेष तीनों उंगलियाँ सीधी व शिथिल रखें तथा हथेलियाँ ऊपर की ओर रखें।',
-    },
-    what: {
-      en: 'Gyan Mudra is the foundational classical Hasta Mudra symbolizing the gentle union of individual awareness (index finger / Vayu element) with universal consciousness (thumb / Agni element).',
-      te: 'జ్ఞాన ముద్ర అనేది జీవాత్మ (చూపుడువేలు / వాయు తత్వం) మరియు పరమాత్మ (బొటనవేలు / అగ్ని తత్వం)ల సామరస్య ఐక్యతను సూచించే ప్రాథమిక హస్త ముద్ర.',
-      hi: 'ज्ञान मुद्रा एक मूलभूत शास्त्रीय हस्त मुद्रा है जो व्यक्तिगत चेतना (तर्जनी / वायु तत्व) और सार्वभौमिक चेतना (अंगूठा / अग्नि तत्व) के शांत मिलन का प्रतीक है।',
-    },
-    whySummary: {
-      en: 'Calms mental agitation, sharpens memory and concentration, eases mild insomnia, and stabilizes focus during pranayama or quiet sitting.',
-      te: 'మానసిక చంచలత్వాన్ని శాంతింపజేసి, జ్ఞాపకశక్తి మరియు ఏకాగ్రతను పెంచి, నిద్రలేమిని తగ్గించి ప్రాణాయామం మరియు ధ్యానంలో స్థిరత్వాన్ని ఇస్తుంది.',
-      hi: 'मानसिक चंचलता को शांत करती है, स्मृति व एकाग्रता बढ़ाती है, अनिद्रा में आराम देती है और प्राणायाम व ध्यान में स्थिरता लाती है।',
-    },
-    benefits: {
-      en: [
-        'Enhances clarity, retention, and steady attention for students and thinkers.',
-        'Soothes nervous irritability, anger, and mild mental fatigue.',
-        'Supports deeper, calmer meditation posture without wrist strain.',
-        'Easy to pair safely with slow breathing practices like Nadi Shodhana and Bhramari.',
-      ],
-      te: [
-        'విద్యార్థులకు మరియు మేధావులకు స్పష్టత, జ్ఞాపకశక్తి మరియు స్థిర ఏకాగ్రతను పెంచుతుంది.',
-        'మానసిక చిరాకు, కోపం మరియు అలసటను శాంతింపజేస్తుంది.',
-        'మణికట్లపై ఒత్తిడి లేకుండా ధ్యాన భంగిమను స్థిరపరుస్తుంది.',
-        'నాడీ శోధన మరియు భ్రామరీ వంటి సౌమ్య శ్వాస సాధనలతో సులభంగా జత చేయవచ్చు.',
-      ],
-      hi: [
-        'विद्यार्थियों और चिंतकों के लिए स्पष्टता, स्मरणशक्ति व एकाग्रता बढ़ाती है।',
-        'मानसिक चिड़चिड़ापन, क्रोध और हल्की थकान को शांत करती है।',
-        'कलाइयों पर तनाव के बिना ध्यान मुद्रा को स्थिर करती है।',
-        'नाड़ी शोधन और भ्रामरी जैसे सौम्य प्राणायाम के साथ सहजता से जुड़ी जा सकती है।',
-      ],
-    },
-    howSteps: {
-      en: [
-        'Sit upright in a comfortable meditation pose or on a chair with feet resting flat on the floor.',
-        'Place the backs of both hands lightly onto your knees or thighs with palms facing upward.',
-        'Bring the tip of the index finger to gently touch the tip of the thumb on both hands — avoid pressing hard.',
-        'Extend the middle, ring, and little fingers softly together without tension.',
-        'Close your eyes softly, relax the shoulders and jaw, and observe your natural breath.',
-      ],
-      te: [
-        'హాయిగా ఉండే ధ్యాన భంగిమలో లేదా పాదాలు నేలపై ఆనించి కుర్చీలో నిటారుగా కూర్చోండి.',
-        'రెండు అరచేతులు పైకి ఉండేలా చేతుల వెనుక భాగాన్ని మోకాళ్లు లేదా తొడలపై మృదువుగా ఉంచండి.',
-        'చూపుడువేలు చివరను బొటనవేలు చివరకు సున్నితంగా తాకించండి — గట్టిగా నొక్కకండి.',
-        'మధ్య, ఉంగరపు మరియు చిటికెన వేళ్లను ఒత్తిడి లేకుండా నిటారుగా ఉంచండి.',
-        'కళ్లు మూసుకుని, భుజాలు మరియు దవడను వదులు చేసి సహజ శ్వాసను గమనించండి.',
-      ],
-      hi: [
-        'आरामदायक ध्यान आसन में या पैर ज़मीन पर टिकाकर कुर्सी पर सीधे बैठें।',
-        'दोनों हाथों के पिछले हिस्से को घुटनों या जांघों पर टिकाएँ और हथेलियाँ ऊपर रखें।',
-        'दोनों हाथों में तर्जनी के अग्रभाग को अंगूठे के सिरे से हल्के से स्पर्श कराएँ — ज़ोर न दबाएँ।',
-        'मध्यमा, अनामिका और कनिष्ठा उंगलियों को बिना तनाव के सीधा रखें।',
-        'आँखें बंद करें, कंधे व जबड़ा ढीला छोड़ें और सहज श्वास का निरीक्षण करें।',
-      ],
-    },
-    bestTimeAndDuration: {
-      en: 'Ideal during morning meditation, study breaks, or evening relaxation. Hold for 15–30 minutes daily (or split into 10-minute sessions).',
-      te: 'ఉదయపు ధ్యానం, చదువు విరామాలు లేదా సాయంత్రం విశ్రాంతికి అనుకూలం. రోజుకు 15–30 నిమిషాలు (లేదా 10 నిమిషాల సెషన్లుగా) సాధన చేయండి.',
-      hi: 'प्रातः ध्यान, अध्ययन विराम या शाम के विश्राम में उत्तम। प्रतिदिन 15–30 मिनट (या 10–10 मिनट के सत्रों में) अभ्यास करें।',
-    },
-    whoAndPrecautions: {
-      en: 'Suitable for all age groups including children, students, pregnant women, and seniors. Keep the finger touch feather-light; release gently if hands feel cold, tense, or numb.',
-      te: 'పిల్లలు, విద్యార్థులు, గర్భిణీలు మరియు వృద్ధులతో సహా అన్ని వయసుల వారికి సురక్షితం. వేళ్ల స్పర్శను చాలా సున్నితంగా ఉంచండి; చేతుల్లో బిగుతు లేదా తిమ్మిరి అనిపిస్తే మెల్లగా వదలండి.',
-      hi: 'बच्चों, विद्यार्थियों, गर्भवती महिलाओं व वरिष्ठों सभी के लिए उपयुक्त। उंगलियों का स्पर्श बिल्कुल हल्का रखें; झुनझुनी या खिंचाव लगे तो धीरे से छोड़ दें।',
-    },
+    alignmentCue: en(
+      'Touch the tip of each index finger lightly to the thumb tip; keep the other three fingers relaxed and straight with palms resting downward on knees.'
+    ),
+    what: en('Gesture of wisdom and knowledge.'),
+    whySummary: en(
+      'Improves focus, memory, and mental clarity; reduces stress and deepens meditation.'
+    ),
+    benefits: enList([
+      'Improves concentration, memory retention, and mental clarity.',
+      'Reduces daily stress and calms restless thoughts.',
+      'Deepens stillness during meditation and slow pranayama.',
+    ]),
+    howSteps: enList([
+      'Sit comfortably upright with relaxed shoulders.',
+      'Gently touch the tip of the index finger to the tip of the thumb.',
+      'Keep the other three fingers relaxed and extended.',
+      'Rest both hands on the knees with palms facing downward.',
+    ]),
+    targetBodyArea: en('Brain, pituitary/pineal axis, nervous system.'),
+    bestTimeAndDuration: en('Morning or during meditation/pranayama (15–30 minutes).'),
+    whoShouldDo: en('Students, meditators, professionals, and everyone.'),
+    precautions: en('Safe for everyone; keep finger contact gentle without pressing hard.'),
   },
 
-  // 3. Standing Asana
+  // 2. Chin Mudra
+  {
+    id: 'chin-mudra',
+    category: 'mudras',
+    name: en('Chin Mudra'),
+    sanskritName: 'चिन्मुद्रा',
+    difficulty: en('Beginner · All Ages'),
+    alignmentCue: en(
+      'Form a gentle circle joining index tip and thumb tip while resting backs of hands on thighs with palms open upward.'
+    ),
+    what: en('Gesture of pure consciousness and receptivity.'),
+    whySummary: en('Reduces anxiety, calms restlessness, and awakens meditative awareness.'),
+    benefits: enList([
+      'Reduces mild anxiety and eases nervous restlessness.',
+      'Encourages open, receptive calm during breathing practices.',
+      'Awakens steady meditative awareness.',
+    ]),
+    howSteps: enList([
+      'Sit comfortably with an upright spine.',
+      'Touch the tip of the index finger lightly to the tip of the thumb (same finger shape as Gyan Mudra).',
+      'Keep the middle, ring, and little fingers extended and soft.',
+      'Rest both hands on thighs/knees with palms facing upward.',
+    ]),
+    targetBodyArea: en('Brain, mind, nervous system.'),
+    bestTimeAndDuration: en('Anytime during pranayama or relaxation (15–20 minutes).'),
+    whoShouldDo: en('Meditators and individuals seeking emotional calm and relaxation.'),
+    precautions: en('Safe for all ages.'),
+  },
+
+  // 3. Prana Mudra
+  {
+    id: 'prana-mudra',
+    category: 'mudras',
+    name: en('Prana Mudra'),
+    sanskritName: 'प्राण मुद्रा',
+    difficulty: en('Beginner · Vitalizing'),
+    alignmentCue: en(
+      'Join the tips of the ring and little fingers smoothly to the thumb tip while index and middle fingers remain extended and relaxed.'
+    ),
+    what: en('Gesture of vital life energy activation.'),
+    whySummary: en(
+      'Boosts immunity and stamina, removes chronic tiredness, and supports eyesight.'
+    ),
+    benefits: enList([
+      'Boosts natural immunity and steady physical stamina.',
+      'Helps relieve chronic tiredness, weakness, and afternoon sluggishness.',
+      'Supports eye health and reduces visual fatigue.',
+    ]),
+    howSteps: enList([
+      'Sit upright or comfortably supported with relaxed shoulders.',
+      'Touch the tips of the ring finger and little finger to the tip of the thumb.',
+      'Keep the index and middle fingers straight and relaxed.',
+      'Rest the backs of both hands lightly on the knees or thighs.',
+    ]),
+    targetBodyArea: en('Eyes, immune system, cellular vitality.'),
+    bestTimeAndDuration: en('Morning or afternoon fatigue (15 minutes daily).'),
+    whoShouldDo: en('People experiencing weakness, fatigue, low immunity, or eye strain.'),
+    precautions: en(
+      'Avoid practicing late at night if it makes you feel overly energized before sleep.'
+    ),
+  },
+
+  // 4. Apana Mudra
+  {
+    id: 'apana-mudra',
+    category: 'mudras',
+    name: en('Apana Mudra'),
+    sanskritName: 'अपान मुद्रा',
+    difficulty: en('Beginner · Purifying'),
+    alignmentCue: en(
+      'Keep finger contact light at the middle and ring tips with the thumb, letting index and little fingers extend freely.'
+    ),
+    what: en('Gesture of purification and downward elimination energy.'),
+    whySummary: en(
+      'Improves digestion, relieves constipation and bloating, and supports natural detoxification.'
+    ),
+    benefits: enList([
+      'Improves digestive movement and relieves sluggishness.',
+      'Helps ease constipation, gas, and abdominal bloating.',
+      'Supports the body’s natural downward detoxification processes.',
+    ]),
+    howSteps: enList([
+      'Sit comfortably with an upright, relaxed posture.',
+      'Touch the tips of the middle finger and ring finger to the tip of the thumb.',
+      'Keep the index and little fingers straight and soft.',
+      'Rest hands gently on thighs with palms facing upward.',
+    ]),
+    targetBodyArea: en('Lower abdomen, colon, kidneys, pelvic region.'),
+    bestTimeAndDuration: en('Morning or 15 minutes after meals (15 minutes twice daily).'),
+    whoShouldDo: en('Individuals with indigestion, constipation, or sluggish elimination.'),
+    precautions: en('Avoid during acute diarrhea or dysentery.'),
+  },
+
+  // 5. Apana Vayu Mudra (Hridaya Mudra)
+  {
+    id: 'apana-vayu-mudra',
+    category: 'mudras',
+    name: en('Apana Vayu Mudra (Hridaya Mudra)'),
+    sanskritName: 'अपान वायु / हृदय मुद्रा',
+    difficulty: en('Beginner · Heart-Calming'),
+    alignmentCue: en(
+      'Fold the index finger cleanly to the thumb base while middle and ring fingertips meet the thumb tip without cramping the palm.'
+    ),
+    what: en('Classical heart-calming gesture combining Vayu and Apana mudras.'),
+    whySummary: en(
+      'Supports cardiac function, helps regulate high blood pressure, and relieves chest tension, palpitations, and anxiety.'
+    ),
+    benefits: enList([
+      'Supports calm, steady cardiac function and vascular ease.',
+      'Helps regulate elevated blood pressure when paired with slow breathing.',
+      'Relieves chest tension, stress palpitations, and acute anxiety.',
+    ]),
+    howSteps: enList([
+      'Sit calmly in an upright seated pose with eyes softly closed.',
+      'Bend the index finger inward to touch the base of the thumb.',
+      'Bring the tips of the middle and ring fingers to gently touch the tip of the thumb.',
+      'Keep the little finger straight and rest hands comfortably palms upward.',
+    ]),
+    targetBodyArea: en('Heart, circulatory system, autonomic nerves.'),
+    bestTimeAndDuration: en('Morning, evening, or stressful moments (15 minutes twice daily).'),
+    whoShouldDo: en('Individuals with high BP, anxiety, stress, or cardiac wellness goals.'),
+    precautions: en(
+      'Use gently if prone to very low blood pressure; never substitute for emergency medical care during acute chest pain.'
+    ),
+  },
+
+  // 6. Surya Mudra
+  {
+    id: 'surya-mudra',
+    category: 'mudras',
+    name: en('Surya Mudra'),
+    sanskritName: 'सूर्य मुद्रा',
+    difficulty: en('Beginner · Warming'),
+    alignmentCue: en(
+      'Tuck the ring fingertip comfortably against the mound at the base of the thumb and apply only soft thumb pressure across its back.'
+    ),
+    what: en('Fire-element (Agni) activating gesture.'),
+    whySummary: en(
+      'Boosts metabolism, supports healthy weight management, improves sluggish digestion, and reduces coldness.'
+    ),
+    benefits: enList([
+      'Activates internal fire (Agni) and supports healthy metabolic rate.',
+      'Assists healthy weight management alongside active lifestyle habits.',
+      'Improves sluggish digestion and warms cold hands and feet.',
+    ]),
+    howSteps: enList([
+      'Sit upright with relaxed shoulders and steady natural breath.',
+      'Bend the ring finger so its tip rests lightly at the base of the thumb.',
+      'Gently press the back of the ring finger with the thumb.',
+      'Keep the index, middle, and little fingers straight and extended.',
+    ]),
+    targetBodyArea: en('Digestive fire (Agni), thyroid, metabolic system.'),
+    bestTimeAndDuration: en('Morning on an empty stomach (10–15 minutes daily).'),
+    whoShouldDo: en(
+      'People with weight-loss goals, slow metabolism, or cold body constitution.'
+    ),
+    precautions: en(
+      'Strictly avoid during fever, severe hyperacidity, ulcers, extreme summer heat, or if underweight.'
+    ),
+  },
+
+  // 7. Varuna Mudra
+  {
+    id: 'varuna-mudra',
+    category: 'mudras',
+    name: en('Varuna Mudra'),
+    sanskritName: 'वरुण मुद्रा',
+    difficulty: en('Beginner · Hydrating'),
+    alignmentCue: en(
+      'Bring the little fingertip softly to meet the thumb tip without bending it awkwardly or pressing the nail into the thumb pad.'
+    ),
+    what: en('Water-element (Jala) balancing gesture.'),
+    whySummary: en(
+      'Improves skin hydration and glow, relieves dryness, muscle cramps, and dehydration discomfort.'
+    ),
+    benefits: enList([
+      'Promotes skin hydration, suppleness, and natural healthy glow.',
+      'Relieves excess internal and external dryness.',
+      'Helps soothe mild muscle cramps and dehydration discomfort.',
+    ]),
+    howSteps: enList([
+      'Sit or rest comfortably with shoulders relaxed.',
+      'Lightly touch the tip of the little finger to the tip of the thumb.',
+      'Keep the index, middle, and ring fingers straight and relaxed.',
+      'Hold evenly on both hands resting on the thighs or knees.',
+    ]),
+    targetBodyArea: en('Skin, mucous membranes, fluid balance.'),
+    bestTimeAndDuration: en('Anytime during the day (15 minutes daily).'),
+    whoShouldDo: en('People with dry skin, cracked lips/heels, or excess body dryness.'),
+    precautions: en(
+      'Avoid if you have severe water retention, edema, or excess phlegm/cold.'
+    ),
+  },
+
+  // 8. Shunya Mudra
+  {
+    id: 'shunya-mudra',
+    category: 'mudras',
+    name: en('Shunya Mudra'),
+    sanskritName: 'शून्य मुद्रा',
+    difficulty: en('Beginner · Balancing'),
+    alignmentCue: en(
+      'Fold the middle finger comfortably to the thumb base and hold it lightly with the thumb without squeezing the knuckles.'
+    ),
+    what: en('Space-element (Akasha) balancing gesture.'),
+    whySummary: en(
+      'Relieves earache, tinnitus, vertigo/motion dizziness, and Vata-related stiffness.'
+    ),
+    benefits: enList([
+      'Helps soothe mild earache, fullness, and tinnitus discomfort.',
+      'Supports steadiness during vertigo or travel motion dizziness.',
+      'Eases mild Vata-related stiffness and heaviness.',
+    ]),
+    howSteps: enList([
+      'Sit still and comfortably with upright posture.',
+      'Bend the middle finger inward to touch the base of the thumb.',
+      'Press the back of the middle finger lightly with the thumb.',
+      'Keep the index, ring, and little fingers straight and relaxed.',
+    ]),
+    targetBodyArea: en('Ears, vestibular balance system, space element.'),
+    bestTimeAndDuration: en('During ear discomfort or travel dizziness (10–15 minutes).'),
+    whoShouldDo: en(
+      'Individuals experiencing mild ear fullness, vertigo, or travel sickness.'
+    ),
+    precautions: en(
+      'Practice only until symptoms subside—do not practice for prolonged months without need; avoid while eating or walking.'
+    ),
+  },
+
+  // =========================================================================
+  // CATEGORY 3: ASANAS (Standing, Sitting, Supine, Prone Flagship Guides)
+  // =========================================================================
+
+  // Standing Asana
   {
     id: 'tadasana',
     category: 'asanas',
@@ -402,19 +1059,29 @@ export const POSE_GUIDE_ITEMS: PoseGuideEntry[] = [
         'ठोड़ी को ज़मीन के समानांतर रखकर सामने स्थिर दृष्टि से 5–10 गहरी नासिक श्वास तक रुकें।',
       ],
     },
+    targetBodyArea: {
+      en: 'Feet, ankles, thighs, core stabilizers, spine, shoulders.',
+      te: 'పాదాలు, చీలమండలు, తొడలు, కోర్ కండరాలు, వెన్నెముక, భుజాలు.',
+      hi: 'पैर, टखने, जांघें, कोर मांसपेशियाँ, रीढ़, कंधे।',
+    },
     bestTimeAndDuration: {
       en: 'Anytime during morning warm-up, between standing postures, or as a 2-minute midday posture reset. Hold 30–60 seconds (5–10 slow breaths).',
       te: 'ఉదయపు వార్మ్-అప్‌లో, ఆసనాల మధ్య లేదా మధ్యాహ్నం 2 నిమిషాల భంగిమ విరామంగా ఎప్పుడైనా. 30–60 సెకన్లు (5–10 నెమ్మదైన శ్వాసలు) నిలపండి.',
       hi: 'सुबह के वार्म-अप, आसनों के बीच या दोपहर में 2 मिनट की मुद्रा-सुधार विराम के रूप में कभी भी। 30–60 सेकंड (5–10 धीमी श्वास) रुकें।',
     },
-    whoAndPrecautions: {
-      en: 'Safe for nearly everyone, including beginners and seniors. Widen feet to hip-width or stand near a wall if you experience dizziness, vertigo, or low blood pressure; avoid locking knees backward.',
-      te: 'ప్రారంభకులు మరియు వృద్ధులతో సహా దాదాపు అందరికీ సురక్షితం. తలతిరగడం లేదా తక్కువ రక్తపోటు ఉంటే పాదాలను వెడల్పుగా ఉంచి లేదా గోడ దగ్గర నిలబడండి; మోకాళ్లను వెనక్కి లాక్ చేయకండి.',
-      hi: 'शुरुआती लोगों और वरिष्ठों सहित लगभग सभी के लिए सुरक्षित। चक्कर या निम्न रक्तचाप होने पर पैर चौड़े रखें या दीवार के पास खड़े हों; घुटनों को पीछे की ओर लॉक न करें।',
+    whoShouldDo: {
+      en: 'Safe for nearly everyone, including beginners, students, desk workers, and seniors.',
+      te: 'ప్రారంభకులు, విద్యార్థులు, డెస్క్ ఉద్యోగులు మరియు వృద్ధులతో సహా దాదాపు అందరికీ అనుకూలం.',
+      hi: 'शुरुआती लोगों, विद्यार्थियों, डेस्क कर्मियों और वरिष्ठों सहित लगभग सभी के लिए उपयुक्त।',
+    },
+    precautions: {
+      en: 'Widen feet to hip-width or stand near a wall if you experience dizziness, vertigo, or low blood pressure; avoid locking knees backward.',
+      te: 'తలతిరగడం, వర్టిగో లేదా తక్కువ రక్తపోటు ఉంటే పాదాలను వెడల్పుగా ఉంచి లేదా గోడ దగ్గర నిలబడండి; మోకాళ్లను వెనక్కి లాక్ చేయకండి.',
+      hi: 'चक्कर, वर्टिगो या निम्न रक्तचाप होने पर पैर चौड़े रखें या दीवार के पास खड़े हों; घुटनों को पीछे की ओर लॉक न करें।',
     },
   },
 
-  // 4. Sitting Asana
+  // Sitting Asana
   {
     id: 'padmasana',
     category: 'asanas',
@@ -485,19 +1152,29 @@ export const POSE_GUIDE_ITEMS: PoseGuideEntry[] = [
         'नाक से शांत श्वास लें और अगले अभ्यास में ऊपर वाले पैर को बदलें।',
       ],
     },
+    targetBodyArea: {
+      en: 'Hips, pelvis, knees, ankles, upright spine.',
+      te: 'తుంటి, కటి భాగం, మోకాళ్లు, చీలమండలు, నిటారు వెన్నెముక.',
+      hi: 'कूल्हे, श्रोणि, घुटने, टखने, सीधी रीढ़।',
+    },
     bestTimeAndDuration: {
       en: 'Early morning or quiet evening before/during pranayama and meditation. Hold 2–15 minutes comfortably (start with Sukhasana if hips feel tight).',
       te: 'ఉదయం లేదా సాయంత్రం ప్రాణాయామం మరియు ధ్యానానికి ముందు/సమయంలో. 2–15 నిమిషాలు హాయిగా నిలపండి (తుంటి బిగుతుగా ఉంటే సుఖాసనంతో ప్రారంభించండి).',
       hi: 'प्रातः या शांत संध्या में प्राणायाम व ध्यान के समय। आराम से 2–15 मिनट रुकें (कूल्हे जकड़े हों तो सुखासन से शुरुआत करें)।',
     },
-    whoAndPrecautions: {
-      en: 'Great for healthy hips and knees. Never force a knee toward the floor — stop immediately if you feel knee twisting or sharp pain; choose Sukhasana or chair sitting with knee injuries, severe sciatica, or advanced arthritis.',
-      te: 'ఆరోగ్యకరమైన తుంటి మరియు మోకాళ్లు ఉన్నవారికి ఉత్తమం. మోకాలిని బలవంతంగా నేలపైకి నెట్టకండి — నొప్పి అనిపిస్తే వెంటనే ఆపండి; మోకాలి గాయాలు, తీవ్ర సయాటికా లేదా ఆర్థరైటిస్ ఉంటే సుఖాసనం లేదా కుర్చీని ఉపయోగించండి.',
-      hi: 'स्वस्थ कूल्हों व घुटनों वालों के लिए उत्तम। घुटने को ज़मीन की ओर ज़बरदस्ती न दबाएँ — खिंचाव या दर्द होने पर तुरंत रुकें; घुटने की चोट, गंभीर साइटिका या आर्थराइटिस में सुखासन या कुर्सी चुनें।',
+    whoShouldDo: {
+      en: 'Healthy hip and knee mobility practitioners, meditators, and pranayama learners.',
+      te: 'ఆరోగ్యకరమైన తుంటి మరియు మోకాళ్లు ఉన్నవారు, ధ్యాన మరియు ప్రాణాయామ సాధకులు.',
+      hi: 'स्वस्थ कूल्हों व घुटनों वाले साधक, ध्यानी और प्राणायाम अभ्यासी।',
+    },
+    precautions: {
+      en: 'Never force a knee toward the floor — stop immediately if you feel knee twisting or sharp pain; choose Sukhasana or chair sitting with knee injuries, severe sciatica, or advanced arthritis.',
+      te: 'మోకాలిని బలవంతంగా నేలపైకి నెట్టకండి — నొప్పి అనిపిస్తే వెంటనే ఆపండి; మోకాలి గాయాలు, తీవ్ర సయాటికా లేదా ఆర్థరైటిస్ ఉంటే సుఖాసనం లేదా కుర్చీని ఉపయోగించండి.',
+      hi: 'घुटने को ज़मीन की ओर ज़बरदस्ती न दबाएँ — खिंचाव या दर्द होने पर तुरंत रुकें; घुटने की चोट, गंभीर साइटिका या आर्थराइटिस में सुखासन या कुर्सी चुनें।',
     },
   },
 
-  // 5. Supine Asana
+  // Supine Asana
   {
     id: 'setu-bandhasana',
     category: 'asanas',
@@ -568,19 +1245,29 @@ export const POSE_GUIDE_ITEMS: PoseGuideEntry[] = [
         'सिर घुमाए बिना ऊपर देखते हुए 5–8 धीमी श्वास रुकें; फिर रेचन के साथ रीढ़ को धीरे-धीरे नीचे उतारें।',
       ],
     },
+    targetBodyArea: {
+      en: 'Glutes, hamstrings, lower back, chest wall, hip flexors, thyroid region.',
+      te: 'పిరుదులు, తొడల వెనుక భాగం, నడుము, ఛాతీ, తుంటి ముందు భాగం, థైరాయిడ్ ప్రాంతం.',
+      hi: 'ग्लूट्स, हैमस्ट्रिंग, कमर, छाती, हिप-फ्लेक्सर्स, थायरॉइड क्षेत्र।',
+    },
     bestTimeAndDuration: {
       en: 'Morning or evening on an empty stomach, ideally toward the end of your asana flow before Shavasana. Hold 20–40 seconds, 2–3 gentle rounds.',
       te: 'ఉదయం లేదా సాయంత్రం ఖాళీ కడుపుతో, శవాసనానికి ముందు. ఒక్కో రౌండ్ 20–40 సెకన్లు చొప్పున 2–3 సౌమ్య రౌండ్లు చేయండి.',
       hi: 'सुबह या शाम खाली पेट, शवासन से पहले के भाग में। प्रत्येक चक्र 20–40 सेकंड के 2–3 सौम्य चक्र करें।',
     },
-    whoAndPrecautions: {
-      en: 'Helpful for desk workers, gentle postnatal recovery (with clearance), and mild fatigue. Never turn your head sideways while hips are lifted. Avoid high lifts with acute neck injury, severe lumbar disc herniation, or supine positioning after the first trimester of pregnancy.',
-      te: 'డెస్క్ ఉద్యోగులు మరియు తేలికపాటి అలసటకు ఉపయోగకరం. కటి పైకి ఎత్తినప్పుడు తలను ఎప్పుడూ పక్కకు తిప్పకండి. తీవ్ర మెడ గాయం, తీవ్ర డిస్క్ సమస్య లేదా గర్భధారణ మొదటి త్రైమాసికం తర్వాత వెల్లకిలా ఎత్తే భంగిమలను నివారించండి.',
-      hi: 'डेस्क कर्मियों व हल्की थकान में लाभकारी। कूल्हे उठे होने पर सिर कभी दाएँ-बाएँ न घुमाएँ। गंभीर गर्दन की चोट, तीव्र स्लिप डिस्क या पहली तिमाही के बाद गर्भावस्था में ऊँचे उठाव से बचें।',
+    whoShouldDo: {
+      en: 'Helpful for desk workers, gentle postnatal recovery (with clearance), and mild fatigue.',
+      te: 'డెస్క్ ఉద్యోగులు, ప్రసవానంతర సౌమ్య పునరుద్ధరణ (వైద్య అనుమతితో) మరియు తేలికపాటి అలసట ఉన్నవారికి ఉపయోగకరం.',
+      hi: 'डेस्क कर्मियों, प्रसवोत्तर सौम्य पुनर्वास (सलाह सहित) और हल्की थकान वालों के लिए लाभकारी।',
+    },
+    precautions: {
+      en: 'Never turn your head sideways while hips are lifted. Avoid high lifts with acute neck injury, severe lumbar disc herniation, or supine positioning after the first trimester of pregnancy.',
+      te: 'కటి పైకి ఎత్తినప్పుడు తలను ఎప్పుడూ పక్కకు తిప్పకండి. తీవ్ర మెడ గాయం, తీవ్ర డిస్క్ సమస్య లేదా గర్భధారణ మొదటి త్రైమాసికం తర్వాత వెల్లకిలా ఎత్తే భంగిమలను నివారించండి.',
+      hi: 'कूल्हे उठे होने पर सिर कभी दाएँ-बाएँ न घुमाएँ। गंभीर गर्दन की चोट, तीव्र स्लिप डिस्क या पहली तिमाही के बाद गर्भावस्था में ऊँचे उठाव से बचें।',
     },
   },
 
-  // 6. Prone Asana
+  // Prone Asana
   {
     id: 'bhujangasana',
     category: 'asanas',
@@ -651,15 +1338,25 @@ export const POSE_GUIDE_ITEMS: PoseGuideEntry[] = [
         'कोहनियाँ हल्की मुड़ी रखें, कंधे कानों से दूर खींचें और 3–5 धीमी श्वास रुककर रेचन के साथ नीचे लौटें।',
       ],
     },
+    targetBodyArea: {
+      en: 'Spine extensors, upper/lower back, chest, shoulders, abdominal muscles.',
+      te: 'వెన్నెముక కండరాలు, పై/దిగువ వీపు, ఛాతీ, భుజాలు, ఉదర కండరాలు.',
+      hi: 'रीढ़ की मांसपेशियाँ, ऊपरी/निचली पीठ, छाती, कंधे, पेट की मांसपेशियाँ।',
+    },
     bestTimeAndDuration: {
       en: 'Early morning on an empty stomach (also step 7 of Surya Namaskara). Hold 15–30 seconds per round for 2–3 smooth rounds, followed by Balasana.',
       te: 'ఉదయం ఖాళీ కడుపుతో (సూర్య నమస్కారంలో 7వ దశ). ఒక్కో రౌండ్ 15–30 సెకన్లు చొప్పున 2–3 రౌండ్లు చేసి తర్వాత బాలాసనం చేయండి.',
       hi: 'प्रातः खाली पेट (सूर्य नमस्कार का 7वाँ चरण)। प्रत्येक चक्र 15–30 सेकंड के 2–3 सहज चक्र करें, तत्पश्चात बालासन करें।',
     },
-    whoAndPrecautions: {
-      en: 'Beneficial for mild back stiffness and sedentary posture. Lift only to a low, pain-free Baby Cobra if your lower back feels compressed. Strictly avoid deep prone backbends during pregnancy, recent abdominal surgery, hernia, or acute lumbar disc injury.',
-      te: 'తేలికపాటి వీపు బిగుతుకు మరియు కూర్చునే పని చేసే వారికి లాభకరం. నడుములో ఒత్తిడి అనిపిస్తే చిన్న బేబీ కోబ్రా వరకే ఎత్తండి. గర్భధారణ, ఇటీవలి ఉదర శస్త్రచికిత్స, హెర్నియా లేదా తీవ్ర డిస్క్ గాయంలో బోర్లా వెనుక వంపులను నివారించండి.',
-      hi: 'हल्की पीठ जकड़न व डेस्क मुद्रा में लाभकारी। कमर में दबाव लगे तो केवल लो कोबरा तक ही उठें। गर्भावस्था, हाल की पेट की सर्जरी, हर्निया या तीव्र स्लिप डिस्क में पेट के बल गहरे बैकबेंड न करें।',
+    whoShouldDo: {
+      en: 'Beneficial for mild back stiffness, sedentary posture, and gentle daytime vitality.',
+      te: 'తేలికపాటి వీపు బిగుతు, కూర్చునే పని చేసేవారు మరియు తేలికపాటి అలసట ఉన్నవారికి లాభకరం.',
+      hi: 'हल्की पीठ जकड़न, डेस्क मुद्रा और सौम्य दैनिक स्फूर्ति चाहने वालों के लिए लाभकारी।',
+    },
+    precautions: {
+      en: 'Lift only to a low, pain-free Baby Cobra if your lower back feels compressed. Strictly avoid deep prone backbends during pregnancy, recent abdominal surgery, hernia, or acute lumbar disc injury.',
+      te: 'నడుములో ఒత్తిడి అనిపిస్తే చిన్న బేబీ కోబ్రా వరకే ఎత్తండి. గర్భధారణ, ఇటీవలి ఉదర శస్త్రచికిత్స, హెర్నియా లేదా తీవ్ర డిస్క్ గాయంలో బోర్లా వెనుక వంపులను నివారించండి.',
+      hi: 'कमर में दबाव लगे तो केवल लो कोबरा तक ही उठें। गर्भावस्था, हाल की पेट की सर्जरी, हर्निया या तीव्र स्लिप डिस्क में पेट के बल गहरे बैकबेंड न करें।',
     },
   },
 ];

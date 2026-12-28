@@ -3,12 +3,14 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  CheckCircle2,
   Clock,
   Heart,
   Info,
   ListChecks,
   Search,
   Sparkles,
+  Target,
 } from 'lucide-react';
 import { LanguageCode, UI_STRINGS } from '../data/i18n';
 import {
@@ -85,7 +87,8 @@ export function PosePracticeGuideView({
         pickText(item.name, language).toLowerCase().includes(q) ||
         item.name.en.toLowerCase().includes(q) ||
         item.sanskritName.toLowerCase().includes(q) ||
-        pickText(item.what, language).toLowerCase().includes(q)
+        pickText(item.what, language).toLowerCase().includes(q) ||
+        pickText(item.targetBodyArea, language).toLowerCase().includes(q)
       );
     });
   }, [category, postureType, searchTerm, language]);
@@ -97,7 +100,13 @@ export function PosePracticeGuideView({
       ? getAsanaPostureTypeMeta(activeItem.postureType)
       : undefined;
     const imgSrc = resolvePoseImageSrc(activeItem);
-    const relatedItems = POSE_GUIDE_ITEMS.filter((it) => it.id !== activeItem.id);
+    const sameCategoryItems = POSE_GUIDE_ITEMS.filter(
+      (it) => it.id !== activeItem.id && it.category === activeItem.category
+    );
+    const otherCategoryItems = POSE_GUIDE_ITEMS.filter(
+      (it) => it.id !== activeItem.id && it.category !== activeItem.category
+    );
+    const relatedItems = [...sameCategoryItems, ...otherCategoryItems];
 
     return (
       <div className="space-y-8">
@@ -192,14 +201,26 @@ export function PosePracticeGuideView({
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-[#D4AF37]/25 space-y-1.5">
-                <h3 className="flex items-center gap-2 text-sm font-semibold text-[#14452F]">
-                  <Clock className="w-4 h-4 text-[#2E7D32] shrink-0" />
-                  <span>{strings.poseWhenDurationHeading}</span>
-                </h3>
-                <p className="text-sm text-[#2A2018]/85 leading-relaxed">
-                  {pickText(activeItem.bestTimeAndDuration, language)}
-                </p>
+              <div className="pt-4 border-t border-[#D4AF37]/25 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <h3 className="flex items-center gap-2 text-sm font-semibold text-[#14452F]">
+                    <Target className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                    <span>{strings.poseTargetAreaHeading}</span>
+                  </h3>
+                  <p className="text-sm text-[#2A2018]/85 leading-relaxed">
+                    {pickText(activeItem.targetBodyArea, language)}
+                  </p>
+                </div>
+
+                <div className="space-y-1.5">
+                  <h3 className="flex items-center gap-2 text-sm font-semibold text-[#14452F]">
+                    <Clock className="w-4 h-4 text-[#2E7D32] shrink-0" />
+                    <span>{strings.poseWhenDurationHeading}</span>
+                  </h3>
+                  <p className="text-sm text-[#2A2018]/85 leading-relaxed">
+                    {pickText(activeItem.bestTimeAndDuration, language)}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -245,16 +266,28 @@ export function PosePracticeGuideView({
               </ol>
             </section>
 
-            {/* Who Should Practice / Precautions */}
-            <section className="glass-card rounded-lg p-6 space-y-2.5 border border-[#3B1E14]/20">
-              <h3 className="font-display text-2xl font-semibold text-[#3B1E14] flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-[#3B1E14] shrink-0" />
-                <span>{strings.posePrecautionsHeading}</span>
-              </h3>
-              <p className="text-sm sm:text-[15px] text-[#2A2018]/90 leading-relaxed">
-                {pickText(activeItem.whoAndPrecautions, language)}
-              </p>
-            </section>
+            {/* Who Should Do & Precautions (Fields 6 & 7) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <section className="glass-card rounded-lg p-6 space-y-2.5 border border-[#2E7D32]/25">
+                <h3 className="font-display text-2xl font-semibold text-[#14452F] flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-[#2E7D32] shrink-0" />
+                  <span>{strings.poseWhoShouldDoHeading}</span>
+                </h3>
+                <p className="text-sm sm:text-[15px] text-[#2A2018]/90 leading-relaxed">
+                  {pickText(activeItem.whoShouldDo, language)}
+                </p>
+              </section>
+
+              <section className="glass-card rounded-lg p-6 space-y-2.5 border border-[#3B1E14]/20">
+                <h3 className="font-display text-2xl font-semibold text-[#3B1E14] flex items-center gap-2">
+                  <AlertTriangle className="w-5 h-5 text-[#3B1E14] shrink-0" />
+                  <span>{strings.posePrecautionsHeading}</span>
+                </h3>
+                <p className="text-sm sm:text-[15px] text-[#2A2018]/90 leading-relaxed">
+                  {pickText(activeItem.precautions, language)}
+                </p>
+              </section>
+            </div>
           </div>
 
           {/* Right Quick Switcher */}
@@ -263,7 +296,7 @@ export function PosePracticeGuideView({
               <div className="bg-[#14452F] text-[#FAF8F2] px-4 py-3 text-sm font-semibold">
                 {strings.poseMorePracticesHeading}
               </div>
-              <div className="divide-y divide-[#D4AF37]/25">
+              <div className="divide-y divide-[#D4AF37]/25 max-h-[540px] overflow-y-auto">
                 {relatedItems.map((rel) => {
                   const relCat = getPoseGuideCategoryMeta(rel.category);
                   const relPosture = rel.postureType

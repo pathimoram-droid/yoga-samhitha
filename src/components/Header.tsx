@@ -1049,7 +1049,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                 {openMenu === 'pose-guide' && (
                   <div
                     onMouseEnter={cancelClose}
-                    className="absolute right-0 top-full w-[560px] max-w-[92vw] bg-white text-[#2A2018] border border-[#D4AF37]/70 rounded-b-md shadow-2xl p-5 z-50"
+                    className="absolute right-0 top-full w-[620px] max-w-[92vw] bg-white text-[#2A2018] border border-[#D4AF37]/70 rounded-b-md shadow-2xl p-5 z-50"
                   >
                     <div className="flex items-center justify-between border-b border-[#D4AF37]/30 pb-2.5 mb-4">
                       <span className="text-xs font-semibold text-[#3B1E14]/75">
@@ -1065,7 +1065,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                     </div>
                     <div className="grid grid-cols-12 gap-5">
                       {/* Pranayama & Hasta Mudras */}
-                      <div className="col-span-6 space-y-2.5">
+                      <div className="col-span-7 space-y-3 max-h-[360px] overflow-y-auto pr-1.5">
                         {POSE_GUIDE_CATEGORIES.filter((c) => c.id !== 'asanas').map((cat) => {
                           const catItems = POSE_GUIDE_ITEMS.filter((it) => it.category === cat.id);
                           return (
@@ -1106,7 +1106,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                       </div>
 
                       {/* Asanas — 4 Posture Types */}
-                      <div className="col-span-6 border-l border-[#D4AF37]/25 pl-5">
+                      <div className="col-span-5 border-l border-[#D4AF37]/25 pl-5">
                         <button
                           type="button"
                           onClick={() => go({ tab: 'pose-guide', poseCategory: 'asanas' })}

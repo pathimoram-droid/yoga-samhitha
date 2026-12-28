@@ -202,7 +202,9 @@ export interface UIStrings {
   poseWhatHeading: string;
   poseWhyBenefitsHeading: string;
   poseHowHeading: string;
+  poseTargetAreaHeading: string;
   poseWhenDurationHeading: string;
+  poseWhoShouldDoHeading: string;
   posePrecautionsHeading: string;
   poseMorePracticesHeading: string;
   poseExpansionNote: string;
@@ -432,11 +434,13 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     poseViewDetailLabel: 'Open Visual Guide',
     poseGuideBackToList: '← Back to Pose & Practice Guide',
     poseAlignmentLabel: 'Alignment Cue',
-    poseWhatHeading: 'What It Is',
-    poseWhyBenefitsHeading: 'Why & Key Benefits',
-    poseHowHeading: 'How to Practice Step-by-Step',
-    poseWhenDurationHeading: 'Best Time & Duration',
-    posePrecautionsHeading: 'Who Should Practice / Precautions',
+    poseWhatHeading: 'Meaning & What',
+    poseWhyBenefitsHeading: 'Goal & Benefits',
+    poseHowHeading: 'Technique & How to Steps',
+    poseTargetAreaHeading: 'Target Body Area',
+    poseWhenDurationHeading: 'When & Duration',
+    poseWhoShouldDoHeading: 'Who Should Do (Suitable)',
+    posePrecautionsHeading: 'Precautions (Not Suitable)',
     poseMorePracticesHeading: 'Explore More Guides',
     poseExpansionNote:
       'This modular visual library is structured to grow with our full curated lists of Pranayamas, Hasta Mudras, and Standing, Sitting, Supine, and Prone Asanas.',
@@ -705,11 +709,13 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     poseViewDetailLabel: 'పూర్తి మార్గదర్శిని తెరవండి',
     poseGuideBackToList: '← భంగిమలు & సాధన మార్గదర్శికి తిరిగి వెళ్లండి',
     poseAlignmentLabel: 'శరీర అమరిక సూచన',
-    poseWhatHeading: 'ఏమిటి',
-    poseWhyBenefitsHeading: 'ఎందుకు & ఉపయోగాలు',
-    poseHowHeading: 'ఎలా చేయాలి (దశలవారీగా)',
+    poseWhatHeading: 'అర్థం & ఏమిటి',
+    poseWhyBenefitsHeading: 'లక్ష్యం & ప్రయోజనాలు',
+    poseHowHeading: 'పద్ధతి & దశలవారీ విధానం',
+    poseTargetAreaHeading: 'ప్రభావిత శరీర భాగం',
     poseWhenDurationHeading: 'ఎప్పుడు & ఎంతసేపు',
-    posePrecautionsHeading: 'ఎవరు చేయాలి / జాగ్రత్తలు',
+    poseWhoShouldDoHeading: 'ఎవరు చేయాలి (అనుకూలం)',
+    posePrecautionsHeading: 'జాగ్రత్తలు (అనుకూలం కాదు)',
     poseMorePracticesHeading: 'మరిన్ని మార్గదర్శకాలు',
     poseExpansionNote:
       'రాబోయే అప్‌డేట్లలో మరిన్ని ప్రాణాయామాలు, హస్త ముద్రలు మరియు నిలబడే, కూర్చునే, వెల్లకిలా, బోర్లా ఆసనాలను సులభంగా చేర్చే విధంగా ఈ మాడ్యులర్ విభాగం రూపొందించబడింది.',
@@ -978,11 +984,13 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     poseViewDetailLabel: 'दृश्य मार्गदर्शिका खोलें',
     poseGuideBackToList: '← आसन एवं अभ्यास मार्गदर्शिका पर लौटें',
     poseAlignmentLabel: 'संरेखण संकेत',
-    poseWhatHeading: 'यह क्या है',
-    poseWhyBenefitsHeading: 'क्यों और प्रमुख लाभ',
-    poseHowHeading: 'चरणबद्ध अभ्यास विधि',
-    poseWhenDurationHeading: 'सर्वोत्तम समय एवं अवधि',
-    posePrecautionsHeading: 'किन्हें अभ्यास करना चाहिए / सावधानियाँ',
+    poseWhatHeading: 'अर्थ एवं परिचय',
+    poseWhyBenefitsHeading: 'लक्ष्य एवं लाभ',
+    poseHowHeading: 'तकनीक एवं चरणबद्ध विधि',
+    poseTargetAreaHeading: 'लक्षित शारीरिक क्षेत्र',
+    poseWhenDurationHeading: 'समय एवं अवधि',
+    poseWhoShouldDoHeading: 'किन्हें करना चाहिए (उपयुक्त)',
+    posePrecautionsHeading: 'सावधानियाँ (अनुपयुक्त)',
     poseMorePracticesHeading: 'अन्य मार्गदर्शिकाएँ देखें',
     poseExpansionNote:
       'यह मॉड्यूलर दृश्य संग्रह आगामी चरणों में प्राणायाम, हस्त मुद्राओं तथा खड़े, बैठे, पीठ के बल व पेट के बल किए जाने वाले आसनों की विस्तृत सूचियों के लिए तैयार है।',
