@@ -1649,7 +1649,7 @@ export const POSE_GUIDE_ITEMS: PoseGuideEntry[] = [
       'Essential supine restorative posture allowing complete physical, mental, and nervous-system assimilation.'
     ),
     whySummary: en(
-      'Lowers blood pressure and cortisol, relieves fatigue and insomnia, and integrates benefits of the entire yoga session.'
+      'Lowers blood pressure and cortisol, relieves fatigue and insomnia, and integrates the benefits of the entire yoga session.'
     ),
     benefits: enList([
       'Helps lower elevated blood pressure and stress cortisol levels.',
@@ -1657,10 +1657,9 @@ export const POSE_GUIDE_ITEMS: PoseGuideEntry[] = [
       'Integrates physical and nervous-system benefits of the full yoga session.',
     ]),
     howSteps: enList([
-      'Lie flat on your back with legs comfortably apart and feet falling outward.',
+      'Lie flat on the back with legs comfortably apart and feet falling outward.',
       'Rest arms slightly away from the torso with palms facing upward.',
-      'Close the eyes gently and mentally release tension from every muscle group.',
-      'Observe your natural, unforced breath in quiet stillness.',
+      'Close eyes and release every muscle while observing natural breath.',
     ]),
     targetBodyArea: en('Entire musculoskeletal and autonomic nervous system.'),
     bestTimeAndDuration: en(
@@ -1694,10 +1693,9 @@ export const POSE_GUIDE_ITEMS: PoseGuideEntry[] = [
       'Gently stimulates thyroid region circulation.',
     ]),
     howSteps: enList([
-      'Lie flat on your back with knees bent and feet hip-width apart close to the hips.',
-      'Press evenly through both feet and arms alongside the torso.',
-      'Inhale and lift hips upward smoothly while keeping thighs parallel.',
-      'Maintain natural space between chin and chest without turning the head.',
+      'Lie on back with knees bent and feet hip-width apart close to hips.',
+      'Press evenly through feet and arms.',
+      'Inhale and lift hips upward while keeping thighs parallel and chin slightly away from chest.',
     ]),
     targetBodyArea: en('Glutes, hamstrings, lumbar spine, chest, thyroid region.'),
     bestTimeAndDuration: en('Morning or evening practice (20–30 seconds, 2–3 rounds).'),
@@ -1733,10 +1731,9 @@ export const POSE_GUIDE_ITEMS: PoseGuideEntry[] = [
       'Releases mild lower-back tightness comfortably.',
     ]),
     howSteps: enList([
-      'Lie flat on your back on the mat.',
-      'Inhale, bend the right knee, and hug it gently into the chest with interlocked fingers while keeping the left leg straight.',
-      'Hold smoothly, switch sides to repeat on the left leg.',
-      'Finish by hugging both knees comfortably together toward the chest.',
+      'Lie on back.',
+      'Inhale, bend right knee and hug it gently into the chest with interlocked fingers while keeping left leg straight.',
+      'Repeat on left side, then hug both knees together.',
     ]),
     targetBodyArea: en('Colon, abdomen, hip flexors, lower lumbar spine.'),
     bestTimeAndDuration: en(
@@ -1762,7 +1759,9 @@ export const POSE_GUIDE_ITEMS: PoseGuideEntry[] = [
     alignmentCue: en(
       'Balance cleanly on the sitting bones (not rounding the lower back), lift the breastbone forward, and keep neck long in line with the spine.'
     ),
-    what: en('V-shaped core-balancing posture resting on the sitting bones/sacrum.'),
+    what: en(
+      'V-shaped supine core-balancing posture lifting upper body and legs simultaneously.'
+    ),
     whySummary: en(
       'Builds deep abdominal and hip-flexor strength, stimulates digestion, and enhances balance and willpower.'
     ),
@@ -1772,17 +1771,16 @@ export const POSE_GUIDE_ITEMS: PoseGuideEntry[] = [
       'Sharpens physical balance, poise, and steady willpower.',
     ]),
     howSteps: enList([
-      'Sit upright with knees bent and feet flat on the mat.',
-      'Lean the torso back slightly while keeping the chest lifted and straight.',
-      'Lift feet off the floor until shins are parallel (or legs extended at 45 degrees).',
-      'Reach both arms forward parallel to the floor beside the knees.',
+      'Lie flat on your back with legs together and arms alongside the body.',
+      'Inhale deeply, and on exhalation smoothly lift both head/chest and straight legs off the floor to a 45-degree V-shape.',
+      'Extend arms parallel to the floor toward the feet while balancing on the sitting bones/sacrum.',
     ]),
     targetBodyArea: en('Rectus abdominis, transverse abdominis, hip flexors, quadriceps.'),
     bestTimeAndDuration: en(
       'Morning fitness or core-toning sessions (15–25 seconds, 2–3 rounds).'
     ),
     whoShouldDo: en(
-      'Beginners (with bent knees) to intermediate practitioners building core strength.'
+      'Beginners (with slightly bent knees) to intermediate practitioners building core strength.'
     ),
     precautions: en(
       'Avoid during pregnancy, menstruation, hernia, or acute lower-back pain.'
@@ -1813,10 +1811,9 @@ export const POSE_GUIDE_ITEMS: PoseGuideEntry[] = [
       'Gently stimulates the throat, thyroid, and parathyroid glands.',
     ]),
     howSteps: enList([
-      'Lie flat on your back with legs extended together and hands tucked palms-down beneath the hips.',
-      'Press forearms and elbows firmly into the mat to arch the upper back and lift the chest.',
-      'Rest the crown of the head lightly on the mat (or support upper back on a folded blanket for Supported Fish).',
-      'Breathe deeply into the open upper chest before gently lowering.',
+      'Lie on back with legs extended and hands tucked palms-down beneath hips.',
+      'Press forearms and elbows into the mat to arch upper back and lift chest.',
+      'Rest crown of head lightly on the mat (or use a folded blanket under upper back for Supported Fish).',
     ]),
     targetBodyArea: en('Chest, throat, thyroid, intercostal muscles, thoracic spine.'),
     bestTimeAndDuration: en(
@@ -1856,10 +1853,9 @@ export const POSE_GUIDE_ITEMS: PoseGuideEntry[] = [
       'Tones abdominal organs and eases mild back stiffness.',
     ]),
     howSteps: enList([
-      'Lie prone with legs extended straight back and tops of the feet pressing softly into the mat.',
-      'Place palms beside the lower ribs with elbows hugging close to the body.',
-      'Inhale and peel the chest forward and upward using back strength while keeping the pelvis grounded.',
-      'Hold gently with shoulders down away from the ears before lowering smoothly.',
+      'Lie prone with legs extended and tops of feet pressing into mat.',
+      'Place palms beside lower ribs with elbows hugging body.',
+      'Inhale and peel chest forward and upward using back muscles while keeping pelvis grounded.',
     ]),
     targetBodyArea: en('Thoracic and lumbar spine, chest, shoulders, abdominal organs.'),
     bestTimeAndDuration: en(
@@ -1897,10 +1893,9 @@ export const POSE_GUIDE_ITEMS: PoseGuideEntry[] = [
       'Improves healthy circulation across the pelvic and back regions.',
     ]),
     howSteps: enList([
-      'Lie prone with forehead resting on the mat and arms alongside the body.',
-      'Engage glutes and deep back muscles firmly.',
-      'Inhale and lift head, chest, arms, and straight legs off the floor simultaneously.',
-      'Lengthen evenly backward through the toes while breathing smoothly.',
+      'Lie prone with forehead on mat and arms alongside body.',
+      'Engage glutes and back muscles.',
+      'Inhale and lift head, chest, arms, and straight legs off the floor while lengthening backward through the toes.',
     ]),
     targetBodyArea: en('Erector spinae, glutes, hamstrings, posterior shoulders.'),
     bestTimeAndDuration: en('Morning strength sequences (15–20 seconds, 2–3 rounds).'),
@@ -1936,10 +1931,9 @@ export const POSE_GUIDE_ITEMS: PoseGuideEntry[] = [
       'Builds holistic spinal extension flexibility and vitality.',
     ]),
     howSteps: enList([
-      'Lie flat on the stomach (prone) with arms beside the torso.',
-      'Bend both knees and hold the outer ankles firmly with your hands.',
-      'Inhale and press ankles backward into your hands to lift chest and thighs off the mat.',
-      'Balance smoothly on the soft center of the abdomen while gazing calmly forward.',
+      'Lie prone.',
+      'Bend knees and hold outer ankles with hands.',
+      'Inhale, press ankles backward into hands to lift chest and thighs off the mat, balancing smoothly on the abdomen.',
     ]),
     targetBodyArea: en(
       'Abdomen, digestive organs, chest, shoulders, hip flexors, entire spine.'
