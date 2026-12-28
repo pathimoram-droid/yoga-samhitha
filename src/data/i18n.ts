@@ -30,6 +30,7 @@ export interface UIStrings {
   navPractices: string;
   navMantras: string;
   navLifeStage: string;
+  navPoseGuide: string;
   navNews: string;
   // Dropdown headers
   coursesAndLevels: string;
@@ -184,6 +185,27 @@ export interface UIStrings {
   safetyGuidelinesHeading: string;
   contentStatusLabel: string;
   backToOverview: string;
+  // Pose & Practice Guide UI
+  poseGuideEyebrow: string;
+  poseGuideIntro: string;
+  poseGuideDropdownHeading: string;
+  poseGuideViewAll: string;
+  poseAllLabel: string;
+  poseAsanaTypesLabel: string;
+  poseAllPosturesLabel: string;
+  poseSearchPlaceholder: string;
+  poseNoResults: string;
+  poseResetFilters: string;
+  poseViewDetailLabel: string;
+  poseGuideBackToList: string;
+  poseAlignmentLabel: string;
+  poseWhatHeading: string;
+  poseWhyBenefitsHeading: string;
+  poseHowHeading: string;
+  poseWhenDurationHeading: string;
+  posePrecautionsHeading: string;
+  poseMorePracticesHeading: string;
+  poseExpansionNote: string;
   // News UI
   newsEyebrow: string;
   newsTitle: string;
@@ -233,11 +255,12 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     mobileExploreLabel: 'Explore YOGA SAMHITHA',
     navHome: 'Home',
     navSyllabus: 'Yoga Syllabus',
-    navDiseases: 'Diseases & Solution',
+    navDiseases: 'Diseases & Yoga Therapy',
     navTypes: 'Types & Paths',
     navPractices: 'Practices & Mudras',
     navMantras: 'Mantras & Soundscapes',
     navLifeStage: 'Yoga by Life Stage',
+    navPoseGuide: 'Pose & Practice Guide',
     navNews: 'Latest News',
     coursesAndLevels: 'Courses & Levels',
     unitsLabel: 'Units',
@@ -395,6 +418,28 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     safetyGuidelinesHeading: 'Essential Safety Guidelines',
     contentStatusLabel: 'Content Preparation Notice',
     backToOverview: '← All Life Stages',
+    poseGuideEyebrow: 'Illustrated Practice & Alignment Library',
+    poseGuideIntro:
+      'Visual reference guides for Pranayama, Hasta Mudras, and Asanas organized into Standing, Sitting, Supine, and Prone posture types. Select any entry to study anatomical form, benefits, steps, timing, and precautions.',
+    poseGuideDropdownHeading: 'Visual Reference · Pranayama, Mudras & Asanas',
+    poseGuideViewAll: 'Browse All Guides →',
+    poseAllLabel: 'All Guides',
+    poseAsanaTypesLabel: 'Asana Posture Types',
+    poseAllPosturesLabel: 'All Asanas',
+    poseSearchPlaceholder: 'Search pose, mudra, or pranayama...',
+    poseNoResults: 'No matching pose or practice found.',
+    poseResetFilters: 'Show all practices',
+    poseViewDetailLabel: 'Open Visual Guide',
+    poseGuideBackToList: '← Back to Pose & Practice Guide',
+    poseAlignmentLabel: 'Alignment Cue',
+    poseWhatHeading: 'What It Is',
+    poseWhyBenefitsHeading: 'Why & Key Benefits',
+    poseHowHeading: 'How to Practice Step-by-Step',
+    poseWhenDurationHeading: 'Best Time & Duration',
+    posePrecautionsHeading: 'Who Should Practice / Precautions',
+    poseMorePracticesHeading: 'Explore More Guides',
+    poseExpansionNote:
+      'This modular visual library is structured to grow with our full curated lists of Pranayamas, Hasta Mudras, and Standing, Sitting, Supine, and Prone Asanas.',
     newsEyebrow: 'Educational Announcements & Updates',
     newsTitle: 'Latest News',
     newsIntro:
@@ -483,11 +528,12 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     mobileExploreLabel: 'యోగ సంహితను అన్వేషించండి',
     navHome: 'హోమ్',
     navSyllabus: 'యోగ సిలబస్',
-    navDiseases: 'వ్యాధులు & పరిష్కారం',
+    navDiseases: 'వ్యాధులు & యోగ చికిత్స',
     navTypes: 'యోగ రకాలు',
     navPractices: 'సాధనలు & ముద్రలు',
     navMantras: 'మంత్రాలు & నాదం',
     navLifeStage: 'వయస్సు ఆధారిత యోగ',
+    navPoseGuide: 'భంగిమలు & సాధన మార్గదర్శి',
     navNews: 'తాజా వార్తలు',
     coursesAndLevels: 'కోర్సులు & స్థాయిలు',
     unitsLabel: 'యూనిట్లు',
@@ -645,6 +691,28 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     safetyGuidelinesHeading: 'ముఖ్యమైన భద్రతా సూచనలు',
     contentStatusLabel: 'సమాచార తయారీ గమనిక',
     backToOverview: '← అన్ని జీవన దశలు',
+    poseGuideEyebrow: 'సచిత్ర భంగిమ & సాధన విజ్ఞాన భాండాగారం',
+    poseGuideIntro:
+      'ప్రాణాయామం, హస్త ముద్రలు మరియు నిలబడి, కూర్చుని, వెల్లకిలా, బోర్లా పడుకుని చేసే ఆసనాల దృశ్య మార్గదర్శకాలు. సరియైన అమరిక, ఉపయోగాలు, దశలవారీ విధానం, సమయం మరియు జాగ్రత్తల కోసం ఏదైనా సాధనను ఎంచుకోండి.',
+    poseGuideDropdownHeading: 'దృశ్య మార్గదర్శి · ప్రాణాయామం, ముద్రలు & ఆసనాలు',
+    poseGuideViewAll: 'అన్ని మార్గదర్శకాలు →',
+    poseAllLabel: 'అన్ని సాధనలు',
+    poseAsanaTypesLabel: 'ఆసనాల రకాలు',
+    poseAllPosturesLabel: 'అన్ని ఆసనాలు',
+    poseSearchPlaceholder: 'ఆసనం, ముద్ర లేదా ప్రాణాయామం వెతకండి...',
+    poseNoResults: 'సరిపోయే భంగిమ లేదా సాధన కనుగొనబడలేదు.',
+    poseResetFilters: 'అన్ని సాధనలను చూపించు',
+    poseViewDetailLabel: 'పూర్తి మార్గదర్శిని తెరవండి',
+    poseGuideBackToList: '← భంగిమలు & సాధన మార్గదర్శికి తిరిగి వెళ్లండి',
+    poseAlignmentLabel: 'శరీర అమరిక సూచన',
+    poseWhatHeading: 'ఏమిటి',
+    poseWhyBenefitsHeading: 'ఎందుకు & ఉపయోగాలు',
+    poseHowHeading: 'ఎలా చేయాలి (దశలవారీగా)',
+    poseWhenDurationHeading: 'ఎప్పుడు & ఎంతసేపు',
+    posePrecautionsHeading: 'ఎవరు చేయాలి / జాగ్రత్తలు',
+    poseMorePracticesHeading: 'మరిన్ని మార్గదర్శకాలు',
+    poseExpansionNote:
+      'రాబోయే అప్‌డేట్లలో మరిన్ని ప్రాణాయామాలు, హస్త ముద్రలు మరియు నిలబడే, కూర్చునే, వెల్లకిలా, బోర్లా ఆసనాలను సులభంగా చేర్చే విధంగా ఈ మాడ్యులర్ విభాగం రూపొందించబడింది.',
     newsEyebrow: 'విద్యా ప్రకటనలు & తాజా సమాచారం',
     newsTitle: 'తాజా వార్తలు',
     newsIntro:
@@ -733,11 +801,12 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     mobileExploreLabel: 'योग संहिता का अन्वेषण करें',
     navHome: 'होम',
     navSyllabus: 'योग पाठ्यक्रम',
-    navDiseases: 'रोग एवं समाधान',
+    navDiseases: 'रोग एवं योग चिकित्सा',
     navTypes: 'योग के प्रकार',
     navPractices: 'अभ्यास एवं मुद्राएँ',
     navMantras: 'मंत्र एवं ध्वनि',
     navLifeStage: 'जीवन-चरण योग',
+    navPoseGuide: 'आसन एवं अभ्यास मार्गदर्शिका',
     navNews: 'ताज़ा समाचार',
     coursesAndLevels: 'पाठ्यक्रम एवं स्तर',
     unitsLabel: 'इकाइयाँ',
@@ -895,6 +964,28 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     safetyGuidelinesHeading: 'आवश्यक सुरक्षा निर्देश',
     contentStatusLabel: 'सामग्री प्रकाशन सूचना',
     backToOverview: '← सभी जीवन चरण',
+    poseGuideEyebrow: 'सचित्र मुद्रा एवं अभ्यास संदर्भ संग्रह',
+    poseGuideIntro:
+      'प्राणायाम, हस्त मुद्राओं और खड़े, बैठे, पीठ के बल तथा पेट के बल किए जाने वाले आसनों की दृश्य मार्गदर्शिका। सटीक शारीरिक संरेखण, लाभ, चरणबद्ध विधि, समय और सावधानियों हेतु किसी भी अभ्यास को चुनें।',
+    poseGuideDropdownHeading: 'दृश्य संदर्भ · प्राणायाम, मुद्राएँ एवं आसन',
+    poseGuideViewAll: 'सभी मार्गदर्शिकाएँ देखें →',
+    poseAllLabel: 'सभी अभ्यास',
+    poseAsanaTypesLabel: 'आसन के प्रकार',
+    poseAllPosturesLabel: 'सभी आसन',
+    poseSearchPlaceholder: 'आसन, मुद्रा या प्राणायाम खोजें...',
+    poseNoResults: 'कोई मेल खाने वाला अभ्यास नहीं मिला।',
+    poseResetFilters: 'सभी अभ्यास दिखाएँ',
+    poseViewDetailLabel: 'दृश्य मार्गदर्शिका खोलें',
+    poseGuideBackToList: '← आसन एवं अभ्यास मार्गदर्शिका पर लौटें',
+    poseAlignmentLabel: 'संरेखण संकेत',
+    poseWhatHeading: 'यह क्या है',
+    poseWhyBenefitsHeading: 'क्यों और प्रमुख लाभ',
+    poseHowHeading: 'चरणबद्ध अभ्यास विधि',
+    poseWhenDurationHeading: 'सर्वोत्तम समय एवं अवधि',
+    posePrecautionsHeading: 'किन्हें अभ्यास करना चाहिए / सावधानियाँ',
+    poseMorePracticesHeading: 'अन्य मार्गदर्शिकाएँ देखें',
+    poseExpansionNote:
+      'यह मॉड्यूलर दृश्य संग्रह आगामी चरणों में प्राणायाम, हस्त मुद्राओं तथा खड़े, बैठे, पीठ के बल व पेट के बल किए जाने वाले आसनों की विस्तृत सूचियों के लिए तैयार है।',
     newsEyebrow: 'शैक्षिक घोषणाएँ एवं ताज़ा अपडेट',
     newsTitle: 'ताज़ा समाचार',
     newsIntro:

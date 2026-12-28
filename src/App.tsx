@@ -17,9 +17,11 @@ import {
 } from './components/AsanasShatkarmasMudrasView';
 import { MantrasMediaView } from './components/MantrasMediaView';
 import { LifeStageView } from './components/LifeStageView';
+import { PosePracticeGuideView } from './components/PosePracticeGuideView';
 import { NewsView } from './components/NewsView';
 import { GlobalYouTubeSection } from './components/GlobalYouTubeSection';
 import { LifeStageGender } from './data/lifeStageData';
+import { AsanaPostureType, PoseGuideCategory } from './data/posePracticeGuide';
 import { YogaTypeCategory } from './data/excelYogaTypesData';
 import { applyRouteSeo, resolveRouteSeo } from './utils/seo';
 
@@ -39,6 +41,13 @@ const VALID_TYPE_CATEGORIES: YogaTypeCategory[] = [
 ];
 
 const VALID_LIFE_STAGE_GENDERS: LifeStageGender[] = ['male', 'female'];
+const VALID_POSE_CATEGORIES: PoseGuideCategory[] = ['pranayama', 'mudras', 'asanas'];
+const VALID_ASANA_POSTURE_TYPES: AsanaPostureType[] = [
+  'standing',
+  'sitting',
+  'supine',
+  'prone',
+];
 
 interface ParsedRoute extends NavigationTarget {
   practiceItemId?: string;
@@ -90,6 +99,25 @@ function parseInitialPath(): ParsedRoute {
       lifeStageId: validGender ? parts[2] : undefined,
     };
   }
+  if (parts[0] === 'pose-guide') {
+    const cat = parts[1] as PoseGuideCategory | undefined;
+    const validCat = cat && VALID_POSE_CATEGORIES.includes(cat) ? cat : undefined;
+    if (validCat === 'asanas') {
+      const pt = parts[2] as AsanaPostureType | undefined;
+      const validPt = pt && VALID_ASANA_POSTURE_TYPES.includes(pt) ? pt : undefined;
+      return {
+        tab: 'pose-guide',
+        poseCategory: 'asanas',
+        posePostureType: validPt,
+        poseItemId: validPt ? parts[3] : undefined,
+      };
+    }
+    return {
+      tab: 'pose-guide',
+      poseCategory: validCat,
+      poseItemId: validCat ? parts[2] : undefined,
+    };
+  }
   if (parts[0] === 'news') {
     return { tab: 'news', newsArticleId: parts[1] };
   }
@@ -129,6 +157,22 @@ function buildRoutePath(target: ParsedRoute): string {
         return `/life-stage/${target.lifeStageGender}/${target.lifeStageId}`;
       }
       return '/life-stage';
+    case 'pose-guide': {
+      if (!target.poseCategory) return '/pose-guide';
+      if (target.poseCategory === 'asanas') {
+        if (target.posePostureType && target.poseItemId) {
+          return `/pose-guide/asanas/${target.posePostureType}/${target.poseItemId}`;
+        }
+        if (target.posePostureType) {
+          return `/pose-guide/asanas/${target.posePostureType}`;
+        }
+        return '/pose-guide/asanas';
+      }
+      if (target.poseItemId) {
+        return `/pose-guide/${target.poseCategory}/${target.poseItemId}`;
+      }
+      return `/pose-guide/${target.poseCategory}`;
+    }
     case 'news':
       return target.newsArticleId ? `/news/${target.newsArticleId}` : '/news';
     default:
@@ -163,6 +207,13 @@ export default function App() {
     initial.lifeStageGender
   );
   const [lifeStageId, setLifeStageId] = useState<string | undefined>(initial.lifeStageId);
+  const [poseCategory, setPoseCategory] = useState<PoseGuideCategory | undefined>(
+    initial.poseCategory
+  );
+  const [posePostureType, setPosePostureType] = useState<AsanaPostureType | undefined>(
+    initial.posePostureType
+  );
+  const [poseItemId, setPoseItemId] = useState<string | undefined>(initial.poseItemId);
   const [newsArticleId, setNewsArticleId] = useState<string | undefined>(
     initial.newsArticleId
   );
@@ -182,6 +233,9 @@ export default function App() {
       setMantraId(next.mantraId);
       setLifeStageGender(next.lifeStageGender);
       setLifeStageId(next.lifeStageId);
+      setPoseCategory(next.poseCategory);
+      setPosePostureType(next.posePostureType);
+      setPoseItemId(next.poseItemId);
       setNewsArticleId(next.newsArticleId);
     };
     window.addEventListener('popstate', onPopState);
@@ -202,6 +256,9 @@ export default function App() {
         mantraId,
         lifeStageGender,
         lifeStageId,
+        poseCategory,
+        posePostureType,
+        poseItemId,
         newsArticleId,
       },
       language
@@ -220,6 +277,9 @@ export default function App() {
     mantraId,
     lifeStageGender,
     lifeStageId,
+    poseCategory,
+    posePostureType,
+    poseItemId,
     newsArticleId,
     language,
   ]);
@@ -252,6 +312,11 @@ export default function App() {
     if (target.tab === 'life-stage') {
       setLifeStageGender(target.lifeStageGender);
       setLifeStageId(target.lifeStageId);
+    }
+    if (target.tab === 'pose-guide') {
+      setPoseCategory(target.poseCategory);
+      setPosePostureType(target.posePostureType);
+      setPoseItemId(target.poseItemId);
     }
     if (target.tab === 'news') {
       setNewsArticleId(target.newsArticleId);
@@ -339,6 +404,26 @@ export default function App() {
     }
   };
 
+  const handleSelectPoseGuide = (
+    nextCategory?: PoseGuideCategory,
+    nextPostureType?: AsanaPostureType,
+    nextItemId?: string
+  ) => {
+    setPoseCategory(nextCategory);
+    setPosePostureType(nextPostureType);
+    setPoseItemId(nextItemId);
+    const nextPath = buildRoutePath({
+      tab: 'pose-guide',
+      poseCategory: nextCategory,
+      posePostureType: nextPostureType,
+      poseItemId: nextItemId,
+    });
+    if (window.location.pathname !== nextPath) {
+      window.history.replaceState({}, '', nextPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-screen flex flex-col text-[#2A2018]">
       <Header
@@ -404,6 +489,16 @@ export default function App() {
             gender={lifeStageGender}
             stageId={lifeStageId}
             onSelectStage={handleSelectLifeStage}
+          />
+        )}
+
+        {activeTab === 'pose-guide' && (
+          <PosePracticeGuideView
+            language={language}
+            category={poseCategory}
+            postureType={posePostureType}
+            itemId={poseItemId}
+            onSelectRoute={handleSelectPoseGuide}
           />
         )}
 

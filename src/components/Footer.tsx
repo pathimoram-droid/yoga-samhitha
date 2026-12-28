@@ -73,6 +73,11 @@ export function Footer({ language, onNavigate }: FooterProps) {
                 </button>
               </li>
               <li>
+                <button type="button" onClick={() => onNavigate({ tab: 'pose-guide' })} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
+                  {strings.navPoseGuide}
+                </button>
+              </li>
+              <li>
                 <button type="button" onClick={() => onNavigate({ tab: 'mantras' })} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
                   {strings.navMantras}
                 </button>

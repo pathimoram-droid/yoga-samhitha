@@ -12,6 +12,13 @@ import {
   YOUTUBE_CHANNELS,
 } from '../data/mudrasMantrasData';
 import { LifeStageGender, findLifeStage, pickText } from '../data/lifeStageData';
+import {
+  AsanaPostureType,
+  PoseGuideCategory,
+  findPoseGuideItem,
+  getAsanaPostureTypeMeta,
+  getPoseGuideCategoryMeta,
+} from '../data/posePracticeGuide';
 import { NEWS_ARTICLES } from '../data/newsData';
 
 export const SITE_ORIGIN = 'https://yoga.wantiva.in';
@@ -28,6 +35,7 @@ export interface SeoRouteInput {
     | 'practices'
     | 'mantras'
     | 'life-stage'
+    | 'pose-guide'
     | 'news';
   courseId?: string;
   unitId?: string;
@@ -39,6 +47,9 @@ export interface SeoRouteInput {
   mantraId?: string;
   lifeStageGender?: LifeStageGender;
   lifeStageId?: string;
+  poseCategory?: PoseGuideCategory;
+  posePostureType?: AsanaPostureType;
+  poseItemId?: string;
   newsArticleId?: string;
 }
 
@@ -251,7 +262,7 @@ export function resolveRouteSeo(input: SeoRouteInput, language: LanguageCode): R
     }
 
     const canonicalUrl = normalizeCanonical('/diseases');
-    const title = `Diseases, Wellness Goals & Therapy Protocols | ${SITE_NAME}`;
+    const title = `Diseases & Yoga Therapy — 37 Wellness Protocols | ${SITE_NAME}`;
     const description =
       'Browse 37 structured yoga therapy conditions, specialized wellness goals, and allied fitness support guides featuring a standardized 5-step format on YOGA SAMHITHA.';
     return {
@@ -641,6 +652,107 @@ export function resolveRouteSeo(input: SeoRouteInput, language: LanguageCode): R
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: 'Latest News & Yoga Updates',
+        url: canonicalUrl,
+        inLanguage: ['en', 'te', 'hi'],
+        publisher: baseOrganizationSchema(),
+      },
+    };
+  }
+
+  if (input.tab === 'pose-guide') {
+    const item = findPoseGuideItem(input.poseItemId);
+    if (item) {
+      const canonicalPath =
+        item.category === 'asanas' && item.postureType
+          ? `/pose-guide/asanas/${item.postureType}/${item.id}`
+          : `/pose-guide/${item.category}/${item.id}`;
+      const canonicalUrl = normalizeCanonical(canonicalPath);
+      const itemTitle = `${pickText(item.name, language)} (${item.sanskritName})`;
+      const title = `${itemTitle} — Pose & Practice Guide | ${SITE_NAME}`;
+      const description = truncateText(pickText(item.what, language));
+      return {
+        title,
+        description,
+        canonicalUrl,
+        ogType: 'article',
+        lang: language,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'HowTo',
+          name: itemTitle,
+          description,
+          url: canonicalUrl,
+          inLanguage: language,
+          step: item.howSteps[language].map((text, idx) => ({
+            '@type': 'HowToStep',
+            position: idx + 1,
+            text,
+          })),
+          publisher: baseOrganizationSchema(),
+        },
+      };
+    }
+
+    if (input.poseCategory === 'asanas' && input.posePostureType) {
+      const ptMeta = getAsanaPostureTypeMeta(input.posePostureType);
+      const canonicalUrl = normalizeCanonical(`/pose-guide/asanas/${ptMeta.id}`);
+      const label = pickText(ptMeta.label, language);
+      const title = `${label} — Pose & Practice Guide | ${SITE_NAME}`;
+      const description = truncateText(pickText(ptMeta.description, language));
+      return {
+        title,
+        description,
+        canonicalUrl,
+        ogType: 'website',
+        lang: language,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: label,
+          description,
+          url: canonicalUrl,
+          inLanguage: language,
+          publisher: baseOrganizationSchema(),
+        },
+      };
+    }
+
+    if (input.poseCategory) {
+      const catMeta = getPoseGuideCategoryMeta(input.poseCategory);
+      const canonicalUrl = normalizeCanonical(`/pose-guide/${catMeta.id}`);
+      const label = pickText(catMeta.label, language);
+      const title = `${label} — Pose & Practice Guide | ${SITE_NAME}`;
+      const description = truncateText(pickText(catMeta.description, language));
+      return {
+        title,
+        description,
+        canonicalUrl,
+        ogType: 'website',
+        lang: language,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: label,
+          description,
+          url: canonicalUrl,
+          inLanguage: language,
+          publisher: baseOrganizationSchema(),
+        },
+      };
+    }
+
+    const canonicalUrl = normalizeCanonical('/pose-guide');
+    return {
+      title: `Pose & Practice Guide — Pranayama, Mudras & Asanas | ${SITE_NAME}`,
+      description:
+        'Visual reference guide for Pranayama, Hasta Mudras, and Standing, Sitting, Supine, and Prone Asanas with step-by-step posture cues, benefits, timing, and precautions.',
+      canonicalUrl,
+      ogType: 'website',
+      lang: language,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'Pose & Practice Guide',
         url: canonicalUrl,
         inLanguage: ['en', 'te', 'hi'],
         publisher: baseOrganizationSchema(),

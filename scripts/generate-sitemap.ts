@@ -13,6 +13,11 @@ import {
 } from '../src/data/mudrasMantrasData';
 import { LIFE_STAGE_ENTRIES } from '../src/data/lifeStageData';
 import { NEWS_ARTICLES } from '../src/data/newsData';
+import {
+  ASANA_POSTURE_TYPES,
+  POSE_GUIDE_CATEGORIES,
+  POSE_GUIDE_ITEMS,
+} from '../src/data/posePracticeGuide';
 
 const SITE_ORIGIN = 'https://yoga.wantiva.in';
 const TODAY = new Date().toISOString().split('T')[0];
@@ -57,6 +62,7 @@ function buildSitemapEntries(): SitemapEntry[] {
   add('/practices/mudras', 'monthly', '0.8');
   add('/mantras', 'weekly', '0.85');
   add('/life-stage', 'weekly', '0.8');
+  add('/pose-guide', 'weekly', '0.85');
   add('/news', 'weekly', '0.85');
 
   // All Syllabus Courses -> Units -> Chapters (auto-expands as new units/chapters are added)
@@ -108,6 +114,21 @@ function buildSitemapEntries(): SitemapEntry[] {
   // Yoga by Life Stage (Male & Female categories)
   for (const stage of LIFE_STAGE_ENTRIES) {
     add(`/life-stage/${stage.gender}/${stage.id}`, 'monthly', '0.75');
+  }
+
+  // Pose & Practice Guide (categories, posture types, and individual visual guides)
+  for (const cat of POSE_GUIDE_CATEGORIES) {
+    add(`/pose-guide/${cat.id}`, 'weekly', '0.8');
+  }
+  for (const pt of ASANA_POSTURE_TYPES) {
+    add(`/pose-guide/asanas/${pt.id}`, 'weekly', '0.75');
+  }
+  for (const item of POSE_GUIDE_ITEMS) {
+    if (item.category === 'asanas' && item.postureType) {
+      add(`/pose-guide/asanas/${item.postureType}/${item.id}`, 'monthly', '0.75');
+    } else {
+      add(`/pose-guide/${item.category}/${item.id}`, 'monthly', '0.75');
+    }
   }
 
   // Latest News & Updates articles

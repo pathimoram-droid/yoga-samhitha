@@ -30,6 +30,15 @@ import {
   pickText,
 } from '../data/lifeStageData';
 import {
+  ASANA_POSTURE_TYPES,
+  AsanaPostureType,
+  POSE_GUIDE_CATEGORIES,
+  POSE_GUIDE_ITEMS,
+  PoseGuideCategory,
+  getAsanaPostureTypeMeta,
+  getPoseGuideCategoryMeta,
+} from '../data/posePracticeGuide';
+import {
   DISEASE_CATEGORY_TRANSLATIONS,
   DISEASE_TRANSLATIONS,
   FUTURE_COURSE_TRANSLATIONS,
@@ -59,6 +68,7 @@ export type MainTab =
   | 'practices'
   | 'mantras'
   | 'life-stage'
+  | 'pose-guide'
   | 'news';
 
 export interface NavigationTarget {
@@ -75,6 +85,9 @@ export interface NavigationTarget {
   mantraId?: string;
   lifeStageGender?: LifeStageGender;
   lifeStageId?: string;
+  poseCategory?: PoseGuideCategory;
+  posePostureType?: AsanaPostureType;
+  poseItemId?: string;
   newsArticleId?: string;
 }
 
@@ -249,6 +262,27 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
       });
     });
 
+    POSE_GUIDE_ITEMS.forEach((entry) => {
+      const catMeta = getPoseGuideCategoryMeta(entry.category);
+      const postureMeta = entry.postureType
+        ? getAsanaPostureTypeMeta(entry.postureType)
+        : undefined;
+      items.push({
+        id: `pose-guide-${entry.id}`,
+        title: `${pickText(entry.name, language)} (${entry.sanskritName})`,
+        domain: postureMeta
+          ? `${pickText(postureMeta.label, language)} · ${strings.navPoseGuide}`
+          : `${pickText(catMeta.label, language)} · ${strings.navPoseGuide}`,
+        excerpt: pickText(entry.what, language),
+        target: {
+          tab: 'pose-guide',
+          poseCategory: entry.category,
+          posePostureType: entry.postureType,
+          poseItemId: entry.id,
+        },
+      });
+    });
+
     return items;
   }, [language, strings]);
 
@@ -313,7 +347,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
   );
 
   const navTriggerClass = (tab: MainTab) =>
-    `relative px-2.5 xl:px-3 py-3 text-[12px] xl:text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors inline-flex items-center gap-1 cursor-pointer ${
+    `relative px-1.5 xl:px-2.5 py-3 text-[11.5px] xl:text-[12.5px] font-medium whitespace-nowrap shrink-0 transition-colors inline-flex items-center gap-0.5 xl:gap-1 cursor-pointer ${
       activeTab === tab || openMenu === tab
         ? 'text-[#D4AF37]'
         : 'text-[#FAF8F2]/92 hover:text-[#D4AF37]'
@@ -468,7 +502,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
         className="bg-[#14452F] text-[#FAF8F2] sticky top-0 z-30 border-b-2 border-[#D4AF37]/60"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Desktop Navigation (8 Items cleanly aligned) */}
+          {/* Desktop Navigation (9 Items cleanly aligned) */}
           <div className="hidden lg:flex items-center justify-between w-full gap-0.5">
             <div className="flex items-center gap-0.5">
               {/* 1. Home */}
@@ -664,7 +698,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                 )}
               </div>
 
-              {/* 3. Diseases & Solution */}
+              {/* 3. Diseases & Yoga Therapy */}
               <div
                 className="static"
                 onMouseEnter={() => handleOpenMenu('diseases')}
@@ -992,9 +1026,122 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                   </div>
                 )}
               </div>
+
+              {/* 8. Pose & Practice Guide Dropdown */}
+              <div
+                className="relative"
+                onMouseEnter={() => handleOpenMenu('pose-guide')}
+                onMouseLeave={scheduleClose}
+              >
+                <button
+                  type="button"
+                  onClick={() => go({ tab: 'pose-guide' })}
+                  className={navTriggerClass('pose-guide')}
+                  aria-expanded={openMenu === 'pose-guide'}
+                >
+                  <span>{strings.navPoseGuide}</span>
+                  <ChevronDown className="w-3 h-3 opacity-80" />
+                  {activeTab === 'pose-guide' && (
+                    <span className="absolute left-1.5 right-1.5 bottom-0 h-[2px] bg-[#D4AF37]" />
+                  )}
+                </button>
+
+                {openMenu === 'pose-guide' && (
+                  <div
+                    onMouseEnter={cancelClose}
+                    className="absolute right-0 top-full w-[560px] max-w-[92vw] bg-white text-[#2A2018] border border-[#D4AF37]/70 rounded-b-md shadow-2xl p-5 z-50"
+                  >
+                    <div className="flex items-center justify-between border-b border-[#D4AF37]/30 pb-2.5 mb-4">
+                      <span className="text-xs font-semibold text-[#3B1E14]/75">
+                        {strings.poseGuideDropdownHeading}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => go({ tab: 'pose-guide' })}
+                        className="text-xs font-semibold text-[#14452F] hover:text-[#2E7D32] cursor-pointer"
+                      >
+                        {strings.poseGuideViewAll}
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-12 gap-5">
+                      {/* Pranayama & Hasta Mudras */}
+                      <div className="col-span-6 space-y-2.5">
+                        {POSE_GUIDE_CATEGORIES.filter((c) => c.id !== 'asanas').map((cat) => {
+                          const catItems = POSE_GUIDE_ITEMS.filter((it) => it.category === cat.id);
+                          return (
+                            <div
+                              key={cat.id}
+                              className="pb-2.5 border-b border-[#D4AF37]/25 last:border-b-0 last:pb-0"
+                            >
+                              <button
+                                type="button"
+                                onClick={() => go({ tab: 'pose-guide', poseCategory: cat.id })}
+                                className="w-full text-left text-xs font-bold text-[#14452F] hover:text-[#2E7D32] flex items-center justify-between py-1 cursor-pointer"
+                              >
+                                <span>{pickText(cat.label, language)}</span>
+                                <ChevronRight className="w-3.5 h-3.5 text-[#D4AF37]" />
+                              </button>
+                              <ul className="space-y-0.5 pl-1 mt-0.5">
+                                {catItems.map((it) => (
+                                  <li key={it.id}>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        go({
+                                          tab: 'pose-guide',
+                                          poseCategory: it.category,
+                                          poseItemId: it.id,
+                                        })
+                                      }
+                                      className="w-full text-left text-[13px] text-[#14452F] hover:text-[#2E7D32] hover:bg-[#FAF8F2] px-2 py-1 rounded transition-colors cursor-pointer"
+                                    >
+                                      {pickText(it.name, language)}
+                                    </button>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {/* Asanas — 4 Posture Types */}
+                      <div className="col-span-6 border-l border-[#D4AF37]/25 pl-5">
+                        <button
+                          type="button"
+                          onClick={() => go({ tab: 'pose-guide', poseCategory: 'asanas' })}
+                          className="w-full text-left text-xs font-bold text-[#3B1E14] hover:text-[#14452F] pb-1.5 mb-2 border-b border-[#D4AF37]/40 flex items-center justify-between cursor-pointer"
+                        >
+                          <span>{pickText(getPoseGuideCategoryMeta('asanas').label, language)}</span>
+                          <ChevronRight className="w-3.5 h-3.5 text-[#D4AF37]" />
+                        </button>
+                        <ul className="space-y-1">
+                          {ASANA_POSTURE_TYPES.map((pt) => (
+                            <li key={pt.id}>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  go({
+                                    tab: 'pose-guide',
+                                    poseCategory: 'asanas',
+                                    posePostureType: pt.id,
+                                  })
+                                }
+                                className="w-full text-left text-[13px] text-[#14452F] hover:text-[#2E7D32] hover:bg-[#FAF8F2] px-2 py-1.5 rounded transition-colors cursor-pointer"
+                              >
+                                {pickText(pt.label, language)}
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
 
-            {/* 8. Latest News (Far Right Item) */}
+            {/* 9. Latest News (Far Right Item) */}
             <button
               type="button"
               onMouseEnter={() => {
@@ -1006,7 +1153,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
             >
               {strings.navNews}
               {activeTab === 'news' && (
-                <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
+                <span className="absolute left-1.5 right-1.5 bottom-0 h-[2px] bg-[#D4AF37]" />
               )}
             </button>
           </div>
@@ -1234,6 +1381,72 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                           className="block w-full text-left py-1 text-[#FAF8F2]/85"
                         >
                           {pickText(st.shortTitle, language)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Mobile Pose & Practice Guide */}
+            <div className="border-b border-[#FAF8F2]/10">
+              <button
+                type="button"
+                onClick={() =>
+                  setMobileExpanded(mobileExpanded === 'pose-guide' ? null : 'pose-guide')
+                }
+                className="w-full flex items-center justify-between py-2.5 px-2 text-[#FAF8F2] font-medium"
+              >
+                <span>{strings.navPoseGuide}</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#D4AF37] transition-transform ${
+                    mobileExpanded === 'pose-guide' ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {mobileExpanded === 'pose-guide' && (
+                <div className="pl-4 pb-3 space-y-2.5 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => go({ tab: 'pose-guide' })}
+                    className="block w-full text-left py-1 font-semibold text-[#D4AF37]"
+                  >
+                    {strings.poseGuideViewAll}
+                  </button>
+                  {POSE_GUIDE_CATEGORIES.filter((c) => c.id !== 'asanas').map((cat) => (
+                    <button
+                      key={`mpg-${cat.id}`}
+                      type="button"
+                      onClick={() => go({ tab: 'pose-guide', poseCategory: cat.id })}
+                      className="block w-full text-left py-1 text-[#FAF8F2]/90 font-medium"
+                    >
+                      {pickText(cat.label, language)}
+                    </button>
+                  ))}
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => go({ tab: 'pose-guide', poseCategory: 'asanas' })}
+                      className="block w-full text-left py-1 font-semibold text-[#D4AF37]"
+                    >
+                      {pickText(getPoseGuideCategoryMeta('asanas').label, language)}
+                    </button>
+                    <div className="space-y-1 pl-2 mt-1">
+                      {ASANA_POSTURE_TYPES.map((pt) => (
+                        <button
+                          key={`mpg-a-${pt.id}`}
+                          type="button"
+                          onClick={() =>
+                            go({
+                              tab: 'pose-guide',
+                              poseCategory: 'asanas',
+                              posePostureType: pt.id,
+                            })
+                          }
+                          className="block w-full text-left py-1 text-[#FAF8F2]/85"
+                        >
+                          {pickText(pt.label, language)}
                         </button>
                       ))}
                     </div>
