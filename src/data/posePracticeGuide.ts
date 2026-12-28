@@ -8,9 +8,29 @@ export type PoseImageKey =
   | 'pranayama-nadi'
   | 'mudra-gyan'
   | 'standing-tadasana'
+  | 'standing-vrikshasana'
+  | 'standing-trikonasana'
+  | 'standing-utkatasana'
+  | 'standing-virabhadrasana'
+  | 'standing-ardha-chakrasana'
+  | 'standing-parsvakonasana'
+  | 'standing-natarajasana'
   | 'sitting-padmasana'
+  | 'sitting-sukhasana'
+  | 'sitting-vajrasana'
+  | 'sitting-baddha-konasana'
+  | 'sitting-ardha-matsyendrasana'
+  | 'sitting-gomukhasana'
+  | 'sitting-paschimottanasana'
+  | 'sitting-dandasana'
+  | 'supine-shavasana'
   | 'supine-setu-bandha'
-  | 'prone-bhujangasana';
+  | 'supine-pavanamuktasana'
+  | 'supine-naukasana'
+  | 'supine-matsyasana'
+  | 'prone-bhujangasana'
+  | 'prone-salabhasana'
+  | 'prone-dhanurasana';
 
 export interface PoseGuideCategoryMeta {
   id: PoseGuideCategory;
@@ -985,379 +1005,952 @@ export const POSE_GUIDE_ITEMS: PoseGuideEntry[] = [
   },
 
   // =========================================================================
-  // CATEGORY 3: ASANAS (Standing, Sitting, Supine, Prone Flagship Guides)
+  // CATEGORY 3: ASANAS (24 Core Asanas across 4 Posture Sub-Categories)
   // =========================================================================
 
-  // Standing Asana
+  // --- SUB-CATEGORY 3.1: STANDING ASANAS (8 Asanas) ---
+
+  // 1. Tadasana
   {
     id: 'tadasana',
     category: 'asanas',
     postureType: 'standing',
-    name: {
-      en: 'Tadasana (Mountain Pose)',
-      te: 'తాడాసనం (పర్వత ఆసనం)',
-      hi: 'ताड़ासन (पर्वत आसन)',
-    },
+    name: en('Tadasana (Mountain Pose)'),
     sanskritName: 'ताडासन',
-    difficulty: { en: 'Beginner · Foundational', te: 'ప్రారంభ స్థాయి · ప్రాథమికం', hi: 'शुरुआती स्तर · आधारभूत' },
+    difficulty: en('Beginner · Foundational'),
     imageKey: 'standing-tadasana',
-    alignmentCue: {
-      en: 'Root evenly through all four corners of each foot, lift the kneecaps softly, keep the pelvis neutral, draw shoulders back and down, and lengthen the crown upward.',
-      te: 'పాదాల నాలుగు మూలలా సమంగా బరువు ఉంచి, కటిని స్థిరంగా ఉంచి, భుజాలను వెనక్కి-కిందికి వదులు చేసి తల శిఖరాన్ని పైకి సాగదీయండి.',
-      hi: 'दोनों पैरों पर समान भार रखें, श्रोणि को तटस्थ रखें, कंधे पीछे व नीचे शिथिल करें और सिर का शीर्ष ऊपर की ओर लंबा करें।',
-    },
-    what: {
-      en: 'Tadasana is the blueprint for all standing yoga postures — an active, grounded vertical alignment that awakens proprioception, spinal length, and quiet poise.',
-      te: 'తాడాసనం నిలబడి చేసే అన్ని యోగాసనాలకు మూల భంగిమ. ఇది శరీర అవగాహన, వెన్నెముక పొడవు మరియు నిశ్చల సమతుల్యతను మేల్కొలుపుతుంది.',
-      hi: 'ताड़ासन सभी खड़े योगासनों का आधारभूत स्वरूप है — जो शारीरिक संतुलन, रीढ़ की लंबाई और स्थिर जागरूकता को जाग्रत करता है।',
-    },
-    whySummary: {
-      en: 'Corrects slouching, strengthens arches and postural stabilizers, enhances balance, and creates effortless vertical space for deeper breathing.',
-      te: 'వంగిన భంగిమను సరిచేసి, పాదాల ఆర్చ్‌లు మరియు భంగిమ కండరాలను బలపరిచి, సమతుల్యతను మరియు లోతైన శ్వాస సామర్థ్యాన్ని పెంచుతుంది.',
-      hi: 'झुकी हुई मुद्रा सुधारता है, पैरों और मुख्य मुद्रा मांसपेशियों को मज़बूत करता है, संतुलन बढ़ाता है और गहरी श्वास हेतु स्थान बनाता है।',
-    },
-    benefits: {
-      en: [
-        'Builds awareness of healthy upright posture for desk workers and students.',
-        'Engages thighs, core, and upper back subtly without joint strain.',
-        'Improves balance, grounding, and steadiness of gaze (Drishti).',
-        'Serves as a calm centering reset between dynamic standing flows.',
-      ],
-      te: [
-        'డెస్క్ ఉద్యోగులు మరియు విద్యార్థులకు ఆరోగ్యకరమైన నిటారు భంగిమపై అవగాహన పెంచుతుంది.',
-        'కీళ్లపై ఒత్తిడి లేకుండా తొడలు, కోర్ మరియు పై వీపు కండరాలను చురుకుగా ఉంచుతుంది.',
-        'సమతుల్యత, స్థిరత్వం మరియు దృష్టి ఏకాగ్రతను (దృష్టి) మెరుగుపరుస్తుంది.',
-        'గతిశీల ఆసనాల మధ్య ప్రశాంతమైన విరామ భంగిమగా ఉపయోగపడుతుంది.',
-      ],
-      hi: [
-        'डेस्क कार्य करने वालों और विद्यार्थियों में सही सीधी मुद्रा की समझ बढ़ाता है।',
-        'जोड़ों पर बिना तनाव डाले जांघों, कोर और ऊपरी पीठ को सक्रिय करता है।',
-        'संतुलन, स्थिरता और दृष्टि एकाग्रता को बेहतर बनाता है।',
-        'गतिशील खड़े आसनों के बीच शांत विश्राम व संतुलन मुद्रा के रूप में कार्य करता है।',
-      ],
-    },
-    howSteps: {
-      en: [
-        'Stand tall on a yoga mat with big toes touching and heels slightly apart (or feet hip-width apart for extra stability).',
-        'Lift and spread all ten toes, then lower them softly to distribute weight evenly across heels and balls of the feet.',
-        'Gently firm the thighs, lengthen the tailbone slightly toward the floor, and draw the lower belly softly inward.',
-        'Broaden the collarbones, relax shoulders down away from the ears, and let arms hang naturally beside the thighs.',
-        'Keep chin parallel to the floor, gaze softly forward, and hold for 5–10 steady, deep nasal breaths.',
-      ],
-      te: [
-        'యోగ మ్యాట్‌పై కాలి బొటనవేళ్లు తాకేలా, మడమలు కొద్దిగా దూరంగా (లేదా స్థిరత్వం కోసం నడుము వెడల్పున) నిటారుగా నిలబడండి.',
-        'పది కాలి వేళ్లను పైకి ఎత్తి విస్తరించి, తర్వాత మడమలు మరియు పాదాల ముందు భాగంపై సమంగా బరువు పడేలా నేలపై ఉంచండి.',
-        'తొడలను సున్నితంగా దృఢంగా ఉంచి, వెన్నెముక చివరి భాగాన్ని కొద్దిగా కిందికి మరియు దిగువ పొట్టను మెల్లగా లోపలికి లాగండి.',
-        'భుజాలను చెవుల నుండి దూరంగా కిందికి వదులు చేసి, చేతులను తొడల పక్కన సహజంగా ఉంచండి.',
-        'గడ్డాన్ని నేలకు సమాంతరంగా ఉంచి, ముందుకు ప్రశాంతంగా చూస్తూ 5–10 లోతైన నాసికా శ్వాసలు నిలపండి.',
-      ],
-      hi: [
-        'योग मैट पर पैरों के अंगूठे मिलाकर व एड़ियाँ हल्की अलग कर (या स्थिरता हेतु कूल्हे जितनी दूरी पर) सीधे खड़े हों।',
-        'दसों उंगलियों को हल्का उठाकर फैलाएँ और फिर समान भार देते हुए मैट पर सहज टिकाएँ।',
-        'जांघों को हल्का सक्रिय करें, टेलबोन नीचे की ओर लंबी रखें और निचले पेट को सहज अंदर सँभालें।',
-        'कंधों को कानों से दूर नीचे व पीछे शिथिल रखें तथा भुजाओं को जांघों के बगल में प्राकृतिक लटकने दें।',
-        'ठोड़ी को ज़मीन के समानांतर रखकर सामने स्थिर दृष्टि से 5–10 गहरी नासिक श्वास तक रुकें।',
-      ],
-    },
-    targetBodyArea: {
-      en: 'Feet, ankles, thighs, core stabilizers, spine, shoulders.',
-      te: 'పాదాలు, చీలమండలు, తొడలు, కోర్ కండరాలు, వెన్నెముక, భుజాలు.',
-      hi: 'पैर, टखने, जांघें, कोर मांसपेशियाँ, रीढ़, कंधे।',
-    },
-    bestTimeAndDuration: {
-      en: 'Anytime during morning warm-up, between standing postures, or as a 2-minute midday posture reset. Hold 30–60 seconds (5–10 slow breaths).',
-      te: 'ఉదయపు వార్మ్-అప్‌లో, ఆసనాల మధ్య లేదా మధ్యాహ్నం 2 నిమిషాల భంగిమ విరామంగా ఎప్పుడైనా. 30–60 సెకన్లు (5–10 నెమ్మదైన శ్వాసలు) నిలపండి.',
-      hi: 'सुबह के वार्म-अप, आसनों के बीच या दोपहर में 2 मिनट की मुद्रा-सुधार विराम के रूप में कभी भी। 30–60 सेकंड (5–10 धीमी श्वास) रुकें।',
-    },
-    whoShouldDo: {
-      en: 'Safe for nearly everyone, including beginners, students, desk workers, and seniors.',
-      te: 'ప్రారంభకులు, విద్యార్థులు, డెస్క్ ఉద్యోగులు మరియు వృద్ధులతో సహా దాదాపు అందరికీ అనుకూలం.',
-      hi: 'शुरुआती लोगों, विद्यार्थियों, डेस्क कर्मियों और वरिष्ठों सहित लगभग सभी के लिए उपयुक्त।',
-    },
-    precautions: {
-      en: 'Widen feet to hip-width or stand near a wall if you experience dizziness, vertigo, or low blood pressure; avoid locking knees backward.',
-      te: 'తలతిరగడం, వర్టిగో లేదా తక్కువ రక్తపోటు ఉంటే పాదాలను వెడల్పుగా ఉంచి లేదా గోడ దగ్గర నిలబడండి; మోకాళ్లను వెనక్కి లాక్ చేయకండి.',
-      hi: 'चक्कर, वर्टिगो या निम्न रक्तचाप होने पर पैर चौड़े रखें या दीवार के पास खड़े हों; घुटनों को पीछे की ओर लॉक न करें।',
-    },
+    alignmentCue: en(
+      'Root evenly through heels and balls of feet, gently engage thighs, lengthen spine upward, roll shoulders back and down, and keep chin level.'
+    ),
+    what: en(
+      'Foundational upright standing posture aligning the body symmetrically like a steady mountain.'
+    ),
+    whySummary: en(
+      'Improves overall posture, strengthens thighs, ankles, and core, relieves mild back tension, and develops physical grounding.'
+    ),
+    benefits: enList([
+      'Improves overall symmetrical standing posture.',
+      'Strengthens thighs, ankles, and core stabilizers.',
+      'Relieves mild lower-back tension from slouching.',
+      'Develops calm physical grounding and body awareness.',
+    ]),
+    howSteps: enList([
+      'Stand tall with feet together or hip-width apart.',
+      'Distribute body weight evenly across heels and balls of both feet.',
+      'Engage thighs gently and lengthen the spine upward.',
+      'Roll shoulders back and down, relax arms beside thighs, and gaze straight ahead.',
+    ]),
+    targetBodyArea: en('Spine, ankles, knees, thighs, core stabilizers.'),
+    bestTimeAndDuration: en(
+      'Morning or as the starting base for standing sequences (30–60 seconds, 2–3 rounds).'
+    ),
+    whoShouldDo: en('Everyone, including beginners, students, desk workers, and seniors.'),
+    precautions: en(
+      'Keep feet slightly wider apart or stand near a wall if experiencing dizziness or balance instability.'
+    ),
   },
 
-  // Sitting Asana
+  // 2. Vrikshasana
+  {
+    id: 'vrikshasana',
+    category: 'asanas',
+    postureType: 'standing',
+    name: en('Vrikshasana (Tree Pose)'),
+    sanskritName: 'वृक्षासन',
+    difficulty: en('Beginner · Balance'),
+    imageKey: 'standing-vrikshasana',
+    alignmentCue: en(
+      'Rest the lifted foot sole firmly against the inner calf or inner thigh (never on the knee joint), keep hips level, and fix a soft steady gaze forward.'
+    ),
+    what: en('Single-leg standing balance posture resembling a rooted, steady tree.'),
+    whySummary: en(
+      'Enhances physical balance, neuromuscular coordination, and single-pointed mental concentration while strengthening legs and hips.'
+    ),
+    benefits: enList([
+      'Enhances physical balance and neuromuscular coordination.',
+      'Builds single-pointed mental concentration and calm focus.',
+      'Strengthens standing leg muscles, ankles, and hip stabilizers.',
+    ]),
+    howSteps: enList([
+      'Shift your weight smoothly onto the left standing foot.',
+      'Place the right sole against the inner left calf or inner thigh (never directly on the knee joint).',
+      'Bring palms together at the chest (Anjali Mudra) or raise arms steadily overhead.',
+      'Fix your gaze (Drishti) on a steady point ahead and breathe evenly.',
+    ]),
+    targetBodyArea: en('Ankles, calves, thighs, hip abductors, core, nervous focus.'),
+    bestTimeAndDuration: en('Morning or before study/focus tasks (20–45 seconds per side).'),
+    whoShouldDo: en(
+      'Students, children, adults, and anyone seeking better balance and focus.'
+    ),
+    precautions: en(
+      'Avoid placing the foot on the knee joint; stand beside a wall or chair for support if prone to vertigo or ankle weakness.'
+    ),
+  },
+
+  // 3. Trikonasana
+  {
+    id: 'trikonasana',
+    category: 'asanas',
+    postureType: 'standing',
+    name: en('Trikonasana (Triangle Pose)'),
+    sanskritName: 'त्रिकोणासन',
+    difficulty: en('Beginner–Intermediate · Lateral Stretch'),
+    imageKey: 'standing-trikonasana',
+    alignmentCue: en(
+      'Stack shoulders vertically without collapsing forward, hinge cleanly at the hip crease, and keep both legs long and active.'
+    ),
+    what: en(
+      'Wide-legged lateral side-bending standing posture forming geometric triangles with the limbs.'
+    ),
+    whySummary: en(
+      'Stretches hamstrings, groins, hips, and lateral spine; stimulates digestion and opens the chest and shoulders.'
+    ),
+    benefits: enList([
+      'Stretches hamstrings, groins, hips, and lateral spine deeply.',
+      'Stimulates gentle abdominal digestion and waist mobility.',
+      'Opens the chest wall and aligns both shoulders.',
+    ]),
+    howSteps: enList([
+      'Step feet 3.5–4 feet apart on the mat.',
+      'Turn the right foot out 90 degrees and the left foot slightly inward.',
+      'Extend both arms out at shoulder height.',
+      'Hinge at the right hip, resting the right hand on the shin, ankle, or block while extending the left arm straight toward the ceiling.',
+    ]),
+    targetBodyArea: en('Obliques, hamstrings, hips, spine, chest, shoulders.'),
+    bestTimeAndDuration: en('Morning or evening on an empty stomach (20–30 seconds per side).'),
+    whoShouldDo: en(
+      'Beginners to intermediate practitioners seeking lateral spinal mobility and digestive tone.'
+    ),
+    precautions: en(
+      'Look straight ahead rather than upward if you have cervical spondylitis; avoid deep bending with severe low BP or acute lower-back injury.'
+    ),
+  },
+
+  // 4. Utkatasana
+  {
+    id: 'utkatasana',
+    category: 'asanas',
+    postureType: 'standing',
+    name: en('Utkatasana (Chair Pose / Fierce Pose)'),
+    sanskritName: 'उत्कटासन',
+    difficulty: en('Beginner–Intermediate · Strength'),
+    imageKey: 'standing-utkatasana',
+    alignmentCue: en(
+      'Keep knees tracking behind or directly over toes, draw weight back into the heels, lengthen the lower back, and lift the chest steadily.'
+    ),
+    what: en('Dynamic standing squat posture resembling sitting on an invisible chair.'),
+    whySummary: en(
+      'Builds powerful quadriceps, glute, and calf endurance; strengthens ankles and engages core stability.'
+    ),
+    benefits: enList([
+      'Builds powerful quadriceps, glute, and calf endurance.',
+      'Strengthens ankles and engages deep core stability.',
+      'Generates steady warming energy across the lower body.',
+    ]),
+    howSteps: enList([
+      'Stand upright with feet hip-width apart.',
+      'Inhale and raise both arms overhead alongside the ears.',
+      'Exhale, bend the knees, and sink hips back as if sitting into a chair.',
+      'Keep the chest lifted and knees aligned smoothly over the ankles.',
+    ]),
+    targetBodyArea: en('Quadriceps, glutes, calves, ankles, lower back, shoulders.'),
+    bestTimeAndDuration: en('Morning or active strength sequences (15–30 seconds, 2–3 rounds).'),
+    whoShouldDo: en(
+      'Fitness seekers, adults, and individuals building lower-body stamina.'
+    ),
+    precautions: en(
+      'Avoid deep knee flexion if you have acute knee arthritis, meniscus injury, or uncontrolled high BP (keep hands at heart center instead of overhead if BP is elevated).'
+    ),
+  },
+
+  // 5. Virabhadrasana
+  {
+    id: 'virabhadrasana',
+    category: 'asanas',
+    postureType: 'standing',
+    name: en('Virabhadrasana (Warrior Pose — Warrior I & II)'),
+    sanskritName: 'वीरभद्रासन',
+    difficulty: en('Beginner · Strength & Stamina'),
+    imageKey: 'standing-virabhadrasana',
+    alignmentCue: en(
+      'Bend the front knee directly above the ankle (never past toes), anchor the outer edge of the back foot, and keep torso upright and centered.'
+    ),
+    what: en(
+      'Grounded lunging standing posture cultivating strength, stability, and open-hearted stamina.'
+    ),
+    whySummary: en(
+      'Strengthens legs, hips, and shoulders; expands lung capacity and relieves stiffness from prolonged sitting.'
+    ),
+    benefits: enList([
+      'Strengthens legs, hips, glutes, and shoulders steadily.',
+      'Expands chest openness and healthy lung capacity.',
+      'Relieves lower-body stiffness caused by prolonged sitting.',
+    ]),
+    howSteps: enList([
+      'Step feet wide apart lengthwise along the mat.',
+      'Bend the front knee to 90 degrees directly over the ankle while keeping the back leg straight and strong.',
+      'Raise arms overhead (Warrior I) or extend parallel to the floor (Warrior II).',
+      'Hold with steady gaze over front fingertips and calm nasal breathing.',
+    ]),
+    targetBodyArea: en('Thighs, hip flexors, glutes, ankles, chest, shoulders.'),
+    bestTimeAndDuration: en('Morning or active yoga practice (20–30 seconds per side).'),
+    whoShouldDo: en('Healthy beginners, adults, and athletes building endurance.'),
+    precautions: en(
+      'Shorten stance or keep hands on hips if you have knee discomfort, shoulder injury, or high blood pressure.'
+    ),
+  },
+
+  // 6. Ardha Chakrasana
+  {
+    id: 'ardha-chakrasana',
+    category: 'asanas',
+    postureType: 'standing',
+    name: en('Ardha Chakrasana (Half Wheel / Standing Backbend Pose)'),
+    sanskritName: 'अर्ध चक्रासन',
+    difficulty: en('Beginner · Gentle Backbend'),
+    imageKey: 'standing-ardha-chakrasana',
+    alignmentCue: en(
+      'Press palms firmly against the sacrum, draw elbows closer behind the back, lift upward through the sternum, and keep the neck comfortably supported.'
+    ),
+    what: en(
+      'Controlled standing backward spinal extension supported by hands on the lower back.'
+    ),
+    whySummary: en(
+      'Counteracts forward-slouching posture, improves spinal flexibility, opens the anterior chest, and stimulates abdominal organs.'
+    ),
+    benefits: enList([
+      'Counteracts forward-slouching desk and screen posture.',
+      'Improves thoracic and lumbar spinal flexibility.',
+      'Opens the anterior chest wall and gently stimulates abdominal organs.',
+    ]),
+    howSteps: enList([
+      'Stand tall with feet hip-width apart.',
+      'Place palms firmly on the lower back/sacrum with fingers pointing downward.',
+      'Inhale, lift the chest upward toward the ceiling.',
+      'Gently arch backward from the upper spine without dropping the head excessively.',
+    ]),
+    targetBodyArea: en('Thoracic and lumbar spine, chest, front neck, abdomen.'),
+    bestTimeAndDuration: en(
+      'Morning or during desk-work stretch breaks (15–20 seconds, 2–3 rounds).'
+    ),
+    whoShouldDo: en('Desk workers, students, and beginners needing gentle spinal extension.'),
+    precautions: en(
+      'Avoid with vertigo, severe hypertension, hernia, peptic ulcer, or pregnancy.'
+    ),
+  },
+
+  // 7. Parsvakonasana
+  {
+    id: 'parsvakonasana',
+    category: 'asanas',
+    postureType: 'standing',
+    name: en('Parsvakonasana (Extended Side Angle Pose)'),
+    sanskritName: 'पार्श्वकोणासन',
+    difficulty: en('Beginner–Intermediate · Side Stretch'),
+    imageKey: 'standing-parsvakonasana',
+    alignmentCue: en(
+      'Form one continuous diagonal line from the anchored back heel through the torso to the extended top fingertips without collapsing the bottom shoulder.'
+    ),
+    what: en(
+      'Deep lunging lateral stretch creating one long diagonal line from back heel to extended fingertips.'
+    ),
+    whySummary: en(
+      'Strengthens legs and ankles, stretches the entire side body and groin, and stimulates abdominal circulation.'
+    ),
+    benefits: enList([
+      'Strengthens legs, knees, and ankles in a deep lunge.',
+      'Stretches the entire side waist, lats, ribs, and groin.',
+      'Stimulates abdominal circulation and energetic stamina.',
+    ]),
+    howSteps: enList([
+      'Begin in a wide Warrior II lunge with the right knee bent over the ankle.',
+      'Rest the right forearm lightly on the right thigh (or fingertips on a block/floor).',
+      'Extend the left arm diagonally over the left ear.',
+      'Keep the chest rotated softly open and hold with steady breaths.',
+    ]),
+    targetBodyArea: en('Quadriceps, groin, obliques, lats, shoulders, spine.'),
+    bestTimeAndDuration: en('Morning or evening on an empty stomach (20–30 seconds per side).'),
+    whoShouldDo: en(
+      'Beginners to intermediate practitioners building full-body strength and lateral stretch.'
+    ),
+    precautions: en(
+      'Rest forearm on thigh instead of reaching to the floor if hamstrings or hips are tight; avoid with acute knee injury or vertigo.'
+    ),
+  },
+
+  // 8. Natarajasana
+  {
+    id: 'natarajasana',
+    category: 'asanas',
+    postureType: 'standing',
+    name: en('Natarajasana (Lord of the Dance Pose)'),
+    sanskritName: 'नटराजासन',
+    difficulty: en('Intermediate · Balance & Backbend'),
+    imageKey: 'standing-natarajasana',
+    alignmentCue: en(
+      'Keep standing hip squared gently forward, press the lifted ankle actively back into the hand to open the chest, and maintain a calm steady Drishti.'
+    ),
+    what: en('Graceful single-leg standing backbend and balance posture.'),
+    whySummary: en(
+      'Develops deep focus, postural poise, shoulder/chest opening, and leg strength.'
+    ),
+    benefits: enList([
+      'Develops deep concentration, grace, and postural poise.',
+      'Opens tight shoulders, chest, and front hip flexors.',
+      'Strengthens ankles, calves, and standing leg stabilizers.',
+    ]),
+    howSteps: enList([
+      'Stand tall and root evenly through the left foot.',
+      'Bend the right knee behind you and hold the inner right ankle with the right hand.',
+      'Extend the left arm smoothly forward and slightly upward.',
+      'Press the right foot backward into the hand while hinging the torso slightly forward with steady gaze.',
+    ]),
+    targetBodyArea: en('Ankles, thighs, hip flexors, chest, shoulders, thoracic spine.'),
+    bestTimeAndDuration: en(
+      'Morning practice after warming up the spine and hips (15–30 seconds per side).'
+    ),
+    whoShouldDo: en(
+      'Intermediate practitioners seeking balance, grace, and back flexibility.'
+    ),
+    precautions: en(
+      'Practice near a wall or use a yoga strap around the foot if balance or shoulder reach is limited; avoid with ankle injury or low BP dizziness.'
+    ),
+  },
+
+  // --- SUB-CATEGORY 3.2: SITTING ASANAS (8 Asanas) ---
+
+  // 1. Padmasana
   {
     id: 'padmasana',
     category: 'asanas',
     postureType: 'sitting',
-    name: {
-      en: 'Ardha Padmasana / Padmasana (Half-Lotus / Lotus Pose)',
-      te: 'అర్ధ పద్మాసనం / పద్మాసనం',
-      hi: 'अर्ध पद्मासन / पद्मासन',
-    },
+    name: en('Padmasana (Lotus Pose)'),
     sanskritName: 'पद्मासन',
-    difficulty: { en: 'Beginner–Intermediate', te: 'ప్రారంభ–మధ్యస్థ స్థాయి', hi: 'शुरुआती–मध्यम स्तर' },
+    difficulty: en('Intermediate · Meditative'),
     imageKey: 'sitting-padmasana',
-    alignmentCue: {
-      en: 'Elevate sitting bones on a folded blanket so hips sit slightly higher than knees; lengthen evenly through both sides of the waist with relaxed shoulders.',
-      te: 'తుంటి మోకాళ్ల కంటే కొద్దిగా ఎత్తుగా ఉండేలా మడతపెట్టిన దుప్పటిపై కూర్చుని, భుజాలను వదులు చేస్తూ వెన్నెముకను నిటారుగా ఉంచండి.',
-      hi: 'कूल्हों को घुटनों से हल्का ऊँचा रखने हेतु मुड़े कंबल पर बैठें; दोनों पार्श्वों को समान लंबा करते हुए कंधे शिथिल रखें।',
-    },
-    what: {
-      en: 'Padmasana (and its accessible counterpart Ardha Padmasana) is the classical seated meditation posture anchoring the pelvis firmly to support effortless upright stillness during pranayama and dhyana.',
-      te: 'పద్మాసనం (మరియు సులభరూపమైన అర్ధ పద్మాసనం) ప్రాణాయామం మరియు ధ్యాన సమయంలో కటిని స్థిరపరచి నిశ్చల నిటారు స్థితిని ఇచ్చే సంప్రదాయ ధ్యాన ఆసనం.',
-      hi: 'पद्मासन (तथा इसका सहज रूप अर्ध पद्मासन) प्राणायाम और ध्यान के दौरान श्रोणि को स्थिर कर सहज निश्चलता देने वाला शास्त्रीय ध्यान आसन है।',
-    },
-    whySummary: {
-      en: 'Creates a wide, stable triangle base that minimizes lower-back fatigue, gently opens external hip rotation, and anchors inward concentration.',
-      te: 'నడుము అలసటను తగ్గించే స్థిరమైన ఆధారాన్ని ఏర్పరచి, తుంటి కీళ్లను సున్నితంగా తెరిచి అంతర్గత ఏకాగ్రతను స్థిరపరుస్తుంది.',
-      hi: 'कमर की थकान कम करने वाला स्थिर आधार बनाता है, कूल्हों का बाह्य घुमाव सौम्य रूप से खोलता है और आंतरिक एकाग्रता गहरा करता है।',
-    },
-    benefits: {
-      en: [
-        'Stabilizes the spine effortlessly for extended pranayama and meditation.',
-        'Encourages external hip mobility and gentle ankle/foot awareness.',
-        'Redirects circulation gently toward the abdominal and pelvic regions.',
-        'Fosters emotional calm, steadiness, and grounded stillness.',
-      ],
-      te: [
-        'దీర్ఘ ప్రాణాయామం మరియు ధ్యానం కోసం వెన్నెముకను సులభంగా స్థిరపరుస్తుంది.',
-        'తుంటి కీళ్ల చలనాన్ని మరియు చీలమండల సౌమ్య సాగుబాటును పెంపొందిస్తుంది.',
-        'ఉదర మరియు కటి భాగాలకు రక్త ప్రసరణను సమతుల్యం చేస్తుంది.',
-        'భావోద్వేగ ప్రశాంతత, స్థిరత్వం మరియు నిశ్చలతను కలిగిస్తుంది.',
-      ],
-      hi: [
-        'लंबे प्राणायाम और ध्यान हेतु रीढ़ को सहज रूप से स्थिर रखता है।',
-        'कूल्हों की गतिशीलता और टखनों की सौम्य लचक को बढ़ावा देता है।',
-        'उदर व श्रोणि क्षेत्र में रक्त संचार को संतुलित करता है।',
-        'भावनात्मक शांति, स्थिरता और गहरी निश्चलता जगाता है।',
-      ],
-    },
-    howSteps: {
-      en: [
-        'Sit on a folded cotton blanket or firm cushion with both legs extended forward in Dandasana.',
-        'Bend the right knee and draw the right heel close to the pelvis, placing the outer edge of the foot softly onto the left upper thigh crease (or tuck beneath the left shin for Sukhasana).',
-        'For Ardha Padmasana, tuck the left foot comfortably beneath the right thigh. For full Padmasana (only if knees stay pain-free), lift the left foot onto the right thigh.',
-        'Ground both sitting bones evenly, stack ears over shoulders and shoulders over hips, and rest hands softly on knees in Gyan Mudra.',
-        'Breathe smoothly through the nose and alternate which leg is on top in the next session.',
-      ],
-      te: [
-        'మడతపెట్టిన దుప్పటి లేదా కుషన్‌పై దండాసనంలో కాళ్లను ముందుకు చాచి కూర్చోండి.',
-        'కుడి మోకాలిని వంచి మడమను కటి దగ్గరకు తెచ్చి, పాదం అంచును ఎడమ తొడపై సున్నితంగా ఉంచండి.',
-        'అర్ధ పద్మాసనంలో ఎడమ పాదాన్ని కుడి తొడ కింద ఉంచండి. మోకాళ్లలో నొప్పి లేకుంటేనే పూర్తి పద్మాసనంలో ఎడమ పాదాన్ని కుడి తొడపై ఉంచండి.',
-        'రెండు పిరుదుల ఎముకలను సమంగా నేలపై ఆనించి, భుజాలను వదులు చేసి చేతులను జ్ఞాన ముద్రలో మోకాళ్లపై ఉంచండి.',
-        'ముక్కు ద్వారా మృదువుగా శ్వాసిస్తూ తదుపరి సాధనలో పైన ఉంచే కాలును మార్చండి.',
-      ],
-      hi: [
-        'मुड़े हुए कंबल या कुशन पर दंडासन में दोनों पैर आगे फैलाकर बैठें।',
-        'दायाँ घुटना मोड़कर एड़ी को श्रोणि के पास लाएँ और दायाँ पैर बाईं जांघ के ऊपरी हिस्से पर हल्के से रखें।',
-        'अर्ध पद्मासन में बायाँ पैर दाईं जांघ के नीचे रखें। घुटनों में कोई दर्द न हो तभी पूर्ण पद्मासन में बायाँ पैर दाईं जांघ पर रखें।',
-        'दोनों सीटिंग बोन्स को समान टिकाएँ, रीढ़ सीधी रखें और हाथ ज्ञान मुद्रा में घुटनों पर विश्राम दें।',
-        'नाक से शांत श्वास लें और अगले अभ्यास में ऊपर वाले पैर को बदलें।',
-      ],
-    },
-    targetBodyArea: {
-      en: 'Hips, pelvis, knees, ankles, upright spine.',
-      te: 'తుంటి, కటి భాగం, మోకాళ్లు, చీలమండలు, నిటారు వెన్నెముక.',
-      hi: 'कूल्हे, श्रोणि, घुटने, टखने, सीधी रीढ़।',
-    },
-    bestTimeAndDuration: {
-      en: 'Early morning or quiet evening before/during pranayama and meditation. Hold 2–15 minutes comfortably (start with Sukhasana if hips feel tight).',
-      te: 'ఉదయం లేదా సాయంత్రం ప్రాణాయామం మరియు ధ్యానానికి ముందు/సమయంలో. 2–15 నిమిషాలు హాయిగా నిలపండి (తుంటి బిగుతుగా ఉంటే సుఖాసనంతో ప్రారంభించండి).',
-      hi: 'प्रातः या शांत संध्या में प्राणायाम व ध्यान के समय। आराम से 2–15 मिनट रुकें (कूल्हे जकड़े हों तो सुखासन से शुरुआत करें)।',
-    },
-    whoShouldDo: {
-      en: 'Healthy hip and knee mobility practitioners, meditators, and pranayama learners.',
-      te: 'ఆరోగ్యకరమైన తుంటి మరియు మోకాళ్లు ఉన్నవారు, ధ్యాన మరియు ప్రాణాయామ సాధకులు.',
-      hi: 'स्वस्थ कूल्हों व घुटनों वाले साधक, ध्यानी और प्राणायाम अभ्यासी।',
-    },
-    precautions: {
-      en: 'Never force a knee toward the floor — stop immediately if you feel knee twisting or sharp pain; choose Sukhasana or chair sitting with knee injuries, severe sciatica, or advanced arthritis.',
-      te: 'మోకాలిని బలవంతంగా నేలపైకి నెట్టకండి — నొప్పి అనిపిస్తే వెంటనే ఆపండి; మోకాలి గాయాలు, తీవ్ర సయాటికా లేదా ఆర్థరైటిస్ ఉంటే సుఖాసనం లేదా కుర్చీని ఉపయోగించండి.',
-      hi: 'घुटने को ज़मीन की ओर ज़बरदस्ती न दबाएँ — खिंचाव या दर्द होने पर तुरंत रुकें; घुटने की चोट, गंभीर साइटिका या आर्थराइटिस में सुखासन या कुर्सी चुनें।',
-    },
+    alignmentCue: en(
+      'Place feet high onto the opposite thigh creases only if rotation comes cleanly from the hips — keep knees pain-free and spine effortlessly tall.'
+    ),
+    what: en(
+      'Classical cross-legged meditative posture with each foot resting on the opposite thigh.'
+    ),
+    whySummary: en(
+      'Creates an exceptionally stable base for meditation and pranayama, keeps the spine effortlessly upright, and calms the nervous system.'
+    ),
+    benefits: enList([
+      'Creates an exceptionally stable triangle base for meditation and pranayama.',
+      'Keeps the spine effortlessly upright for extended calm sitting.',
+      'Encourages nervous system settling and external hip mobility.',
+    ]),
+    howSteps: enList([
+      'Sit tall with legs extended straight forward.',
+      'Bend the right knee and place the right foot high onto the left upper thigh.',
+      'Bend the left knee and place the left foot gently onto the right upper thigh.',
+      'Rest hands on knees in Gyan/Chin Mudra with spine tall and eyes softly closed.',
+    ]),
+    targetBodyArea: en('Hips, ankles, knees, lumbar spine, nervous focus.'),
+    bestTimeAndDuration: en(
+      'Morning or evening meditation/pranayama (5–20 minutes as comfortable).'
+    ),
+    whoShouldDo: en(
+      'Intermediate and experienced practitioners with flexible hips and knees.'
+    ),
+    precautions: en(
+      'Never force the knees into Lotus; strictly avoid if you have knee injury, sciatica, or ankle pain (substitute Sukhasana instead).'
+    ),
   },
 
-  // Supine Asana
+  // 2. Sukhasana
+  {
+    id: 'sukhasana',
+    category: 'asanas',
+    postureType: 'sitting',
+    name: en('Sukhasana (Easy Cross-Legged Pose)'),
+    sanskritName: 'सुखासन',
+    difficulty: en('Beginner · All Ages'),
+    imageKey: 'sitting-sukhasana',
+    alignmentCue: en(
+      'Sit on a folded blanket so hips rest slightly higher than knees, relax shoulders away from ears, and let outer knees drop softly.'
+    ),
+    what: en(
+      'Comfortable, accessible cross-legged seated posture for pranayama and meditation.'
+    ),
+    whySummary: en(
+      'Promotes mental relaxation, gently opens outer hips, and supports upright spinal alignment without joint strain.'
+    ),
+    benefits: enList([
+      'Promotes calm mental relaxation and steady breathing.',
+      'Gently opens outer hips and ankles without knee strain.',
+      'Supports comfortable upright spinal alignment for daily practice.',
+    ]),
+    howSteps: enList([
+      'Sit comfortably on a folded blanket or cushion.',
+      'Cross the shins comfortably with each foot resting beneath the opposite knee.',
+      'Lengthen the spine smoothly upward from the sitting bones.',
+      'Rest hands softly on knees with relaxed shoulders.',
+    ]),
+    targetBodyArea: en('Hips, knees, spine, pelvic floor.'),
+    bestTimeAndDuration: en('Anytime for breathing, meditation, or calm sitting (10–30 minutes).'),
+    whoShouldDo: en('Everyone, especially beginners, students, and older adults.'),
+    precautions: en(
+      'Elevate hips on a thicker cushion if the lower back rounds backward or knees feel tight.'
+    ),
+  },
+
+  // 3. Vajrasana
+  {
+    id: 'vajrasana',
+    category: 'asanas',
+    postureType: 'sitting',
+    name: en('Vajrasana (Thunderbolt / Diamond Pose)'),
+    sanskritName: 'वज्रासन',
+    difficulty: en('Beginner · Digestive'),
+    imageKey: 'sitting-vajrasana',
+    alignmentCue: en(
+      'Keep big toes touching, heels parted comfortably beneath the sitting bones, spine straight and vertical, and palms softly resting on thighs.'
+    ),
+    what: en(
+      'Upright kneeling posture sitting back onto the heels—the only yoga pose recommended right after meals.'
+    ),
+    whySummary: en(
+      'Directs blood flow to the digestive tract to relieve acidity and gas, strengthens pelvic floor muscles, and stabilizes the spine.'
+    ),
+    benefits: enList([
+      'Directs circulation gently toward the digestive tract after meals.',
+      'Helps relieve mild acidity, gas, and heavy stomach discomfort.',
+      'Strengthens pelvic floor awareness and stabilizes upright posture.',
+    ]),
+    howSteps: enList([
+      'Kneel on a soft mat with big toes touching and heels slightly apart.',
+      'Sit comfortably back into the cradle of the heels.',
+      'Keep the spine straight and head balanced directly over the pelvis.',
+      'Rest palms gently on the thighs and breathe calmly.',
+    ]),
+    targetBodyArea: en('Stomach, digestive organs, ankles, shins, pelvic floor.'),
+    bestTimeAndDuration: en(
+      'Immediately after lunch or dinner (5–10 minutes) or during pranayama.'
+    ),
+    whoShouldDo: en(
+      'People with indigestion, acidity, gas, and meditation practitioners.'
+    ),
+    precautions: en(
+      'Strictly avoid if you have knee osteoarthritis, meniscus tear, ankle injury, or active bleeding piles (unless cushioned properly).'
+    ),
+  },
+
+  // 4. Baddha Konasana
+  {
+    id: 'baddha-konasana',
+    category: 'asanas',
+    postureType: 'sitting',
+    name: en('Baddha Konasana (Bound Angle / Butterfly Pose)'),
+    sanskritName: 'बद्ध कोणासन',
+    difficulty: en('Beginner · Hip Opener'),
+    imageKey: 'sitting-baddha-konasana',
+    alignmentCue: en(
+      'Press soles together lightly, lift through the crown of the head without rounding the lower back, and allow knees to relax downward naturally.'
+    ),
+    what: en(
+      'Seated hip-opening posture bringing the soles of the feet together like butterfly wings.'
+    ),
+    whySummary: en(
+      'Stretches inner thighs and groins, relieves pelvic congestion, supports menstrual/PCOD wellness, and eases hip stiffness.'
+    ),
+    benefits: enList([
+      'Stretches tight inner thighs (adductors) and groins comfortably.',
+      'Relieves mild pelvic congestion and hip stiffness from sitting.',
+      'Supports menstrual, PCOD, and supported prenatal wellness.',
+    ]),
+    howSteps: enList([
+      'Sit upright with spine tall on a mat or folded blanket.',
+      'Bend knees and bring the soles of both feet together in front of you.',
+      'Hold ankles or feet gently with both hands.',
+      'Allow knees to relax downward (or flutter lightly) without forcing.',
+    ]),
+    targetBodyArea: en('Inner thighs (adductors), groins, hips, pelvic floor.'),
+    bestTimeAndDuration: en('Morning or evening (1–2 minutes).'),
+    whoShouldDo: en(
+      'Beginners, women (including PCOD & supported prenatal practice), and desk workers.'
+    ),
+    precautions: en(
+      'Place folded blankets or cushions under the outer knees if groins feel tight or if you have knee strain.'
+    ),
+  },
+
+  // 5. Ardha Matsyendrasana
+  {
+    id: 'ardha-matsyendrasana',
+    category: 'asanas',
+    postureType: 'sitting',
+    name: en('Ardha Matsyendrasana (Half Lord of the Fishes / Seated Spinal Twist)'),
+    sanskritName: 'अर्ध मत्स्येन्द्रासन',
+    difficulty: en('Intermediate · Spinal Twist'),
+    imageKey: 'sitting-ardha-matsyendrasana',
+    alignmentCue: en(
+      'Ground both sitting bones evenly before rotating; lengthen the spine upward on each inhale and twist smoothly from mid-back rather than forcing the neck.'
+    ),
+    what: en(
+      'Seated rotational spinal twist compressing and releasing the abdominal cavity.'
+    ),
+    whySummary: en(
+      'Improves spinal rotational mobility, massages liver, pancreas, and kidneys, and relieves lower-back stiffness.'
+    ),
+    benefits: enList([
+      'Improves healthy rotational mobility across thoracic and lumbar spine.',
+      'Gently massages liver, pancreas, and kidneys through abdominal twisting.',
+      'Relieves mild lower-back and hip stiffness.',
+    ]),
+    howSteps: enList([
+      'Sit upright with legs extended straight forward.',
+      'Bend right knee and step right foot outside the left thigh.',
+      'Bend left knee bringing left heel near right hip (or keep left leg straight).',
+      'Inhale to lengthen the spine; exhale and twist right using the left arm against the outer right thigh.',
+    ]),
+    targetBodyArea: en('Thoracic and lumbar spine, obliques, pancreas, liver, hips.'),
+    bestTimeAndDuration: en('Morning on an empty stomach (20–30 seconds per side).'),
+    whoShouldDo: en(
+      'People with sluggish digestion, diabetes support, or mid-back stiffness.'
+    ),
+    precautions: en(
+      'Avoid deep closed twists during pregnancy, menstruation, peptic ulcer, hernia, or acute slip disc.'
+    ),
+  },
+
+  // 6. Gomukhasana
+  {
+    id: 'gomukhasana',
+    category: 'asanas',
+    postureType: 'sitting',
+    name: en('Gomukhasana (Cow Face Pose)'),
+    sanskritName: 'गोमुखासन',
+    difficulty: en('Beginner–Intermediate · Shoulder & Hip Opener'),
+    imageKey: 'sitting-gomukhasana',
+    alignmentCue: en(
+      'Keep the head centered rather than pushed forward by the top arm, lengthen evenly through both sides of the waist, and use a strap if hands do not meet.'
+    ),
+    what: en(
+      'Seated hip and shoulder posture aligning knees vertically and clasping hands behind the back.'
+    ),
+    whySummary: en(
+      'Deeply opens tight shoulders, chest, and upper back while stretching outer hips and ankles.'
+    ),
+    benefits: enList([
+      'Deeply opens tight shoulders, triceps, chest, and upper back.',
+      'Helps correct rounded upper-back posture from computer work.',
+      'Stretches outer hips, glutes, and ankles symmetrically.',
+    ]),
+    howSteps: enList([
+      'Stack the right knee directly over the left knee (or sit in Sukhasana for arm-only variation).',
+      'Reach the right arm overhead and bend the elbow down the upper back.',
+      'Reach the left arm behind the lower back to clasp fingers (or hold a yoga strap).',
+      'Hold tall for steady breaths, then switch sides evenly.',
+    ]),
+    targetBodyArea: en('Rotator cuff, triceps, chest, upper back, outer hips.'),
+    bestTimeAndDuration: en('Morning or evening after desk work (20–30 seconds per side).'),
+    whoShouldDo: en(
+      'Desk workers, students, and anyone with rounded shoulders or upper-back tightness.'
+    ),
+    precautions: en(
+      'Use a strap or towel between hands rather than forcing shoulders; sit on a cushion if hips or knees feel strained.'
+    ),
+  },
+
+  // 7. Paschimottanasana
+  {
+    id: 'paschimottanasana',
+    category: 'asanas',
+    postureType: 'sitting',
+    name: en('Paschimottanasana (Seated Forward Bend)'),
+    sanskritName: 'पश्चिमोत्तानासन',
+    difficulty: en('Beginner–Intermediate · Forward Fold'),
+    imageKey: 'sitting-paschimottanasana',
+    alignmentCue: en(
+      'Hinge forward strictly from the hip creases keeping chest open and lower back long; soften knees slightly if hamstrings feel tight.'
+    ),
+    what: en('Intense posterior-chain seated forward fold stretching from heels to crown.'),
+    whySummary: en(
+      'Stretches hamstrings and entire back line, calms nervous agitation, and stimulates abdominal organs.'
+    ),
+    benefits: enList([
+      'Stretches hamstrings, calves, and the entire spinal back line.',
+      'Calms nervous agitation, stress, and racing evening thoughts.',
+      'Gently compresses and stimulates abdominal digestive organs.',
+    ]),
+    howSteps: enList([
+      'Sit tall with both legs extended straight forward together.',
+      'Inhale and lengthen both arms overhead.',
+      'Exhale and hinge forward from the hip creases rather than rounding the waist.',
+      'Hold shins, ankles, or big toes comfortably while relaxing the neck.',
+    ]),
+    targetBodyArea: en('Hamstrings, calves, lumbar/thoracic spine, abdominal organs.'),
+    bestTimeAndDuration: en('Morning on an empty stomach (30–60 seconds).'),
+    whoShouldDo: en(
+      'Beginners to advanced practitioners seeking flexibility and mental calm.'
+    ),
+    precautions: en(
+      'Bend knees slightly if hamstrings are tight; strictly avoid with acute slip disc, sciatica flare-up, hernia, or pregnancy.'
+    ),
+  },
+
+  // 8. Dandasana
+  {
+    id: 'dandasana',
+    category: 'asanas',
+    postureType: 'sitting',
+    name: en('Dandasana (Staff Pose)'),
+    sanskritName: 'दण्डासन',
+    difficulty: en('Beginner · Foundational'),
+    imageKey: 'sitting-dandasana',
+    alignmentCue: en(
+      'Create a crisp 90-degree angle between torso and extended legs, flex toes actively toward shins, and draw shoulders down away from the ears.'
+    ),
+    what: en(
+      'Foundational seated posture forming a 90-degree L-shape with torso and extended legs.'
+    ),
+    whySummary: en(
+      'Strengthens back postural muscles, aligns the pelvis, and prepares the body safely for all seated forward bends and twists.'
+    ),
+    benefits: enList([
+      'Strengthens deep spinal erector muscles for seated endurance.',
+      'Aligns the pelvis upright and opens mild hamstring tightness.',
+      'Prepares the body cleanly for forward bends and twists.',
+    ]),
+    howSteps: enList([
+      'Sit with both legs extended straight forward on the mat.',
+      'Flex the ankles gently so toes point straight upward.',
+      'Press palms lightly beside the hips to lift and lengthen the spine tall.',
+      'Relax shoulders downward and gaze steadily ahead.',
+    ]),
+    targetBodyArea: en('Erector spinae (back muscles), hamstrings, core, shoulders.'),
+    bestTimeAndDuration: en('Before seated yoga sequences (30–60 seconds).'),
+    whoShouldDo: en(
+      'Everyone, especially beginners learning proper seated alignment.'
+    ),
+    precautions: en(
+      'Sit on a folded blanket if tight hamstrings pull the lower back into a slump.'
+    ),
+  },
+
+  // --- SUB-CATEGORY 3.3: SUPINE ASANAS — LYING ON BACK (5 Asanas) ---
+
+  // 1. Shavasana
+  {
+    id: 'shavasana',
+    category: 'asanas',
+    postureType: 'supine',
+    name: en('Shavasana (Corpse Pose — Deep Conscious Relaxation)'),
+    sanskritName: 'शवासन',
+    difficulty: en('Beginner · Essential Relaxation'),
+    imageKey: 'supine-shavasana',
+    alignmentCue: en(
+      'Center the spine straight on the mat, allow feet to fall naturally outward, rest arms slightly away from sides palms upward, and soften jaw and brow.'
+    ),
+    what: en(
+      'Essential supine restorative posture allowing complete physical, mental, and nervous-system assimilation.'
+    ),
+    whySummary: en(
+      'Lowers blood pressure and cortisol, relieves fatigue and insomnia, and integrates benefits of the entire yoga session.'
+    ),
+    benefits: enList([
+      'Helps lower elevated blood pressure and stress cortisol levels.',
+      'Relieves deep muscular fatigue and eases insomnia.',
+      'Integrates physical and nervous-system benefits of the full yoga session.',
+    ]),
+    howSteps: enList([
+      'Lie flat on your back with legs comfortably apart and feet falling outward.',
+      'Rest arms slightly away from the torso with palms facing upward.',
+      'Close the eyes gently and mentally release tension from every muscle group.',
+      'Observe your natural, unforced breath in quiet stillness.',
+    ]),
+    targetBodyArea: en('Entire musculoskeletal and autonomic nervous system.'),
+    bestTimeAndDuration: en(
+      'Mandatory at the end of every yoga practice or before sleep (8–15 minutes).'
+    ),
+    whoShouldDo: en('Everyone.'),
+    precautions: en(
+      'Place a bolster under knees if lower back feels strained; pregnant women (2nd/3rd trimester) should rest in a supported left-side-lying posture.'
+    ),
+  },
+
+  // 2. Setu Bandhasana
   {
     id: 'setu-bandhasana',
     category: 'asanas',
     postureType: 'supine',
-    name: {
-      en: 'Setu Bandhasana (Bridge Pose)',
-      te: 'సేతు బంధాసనం (వంతెన ఆసనం)',
-      hi: 'सेतु बंधासन (ब्रिज पोज़)',
-    },
+    name: en('Setu Bandhasana (Bridge Pose)'),
     sanskritName: 'सेतु बंधासन',
-    difficulty: { en: 'Beginner · Gentle Backbend', te: 'ప్రారంభ స్థాయి · సౌమ్య వెనుక వంపు', hi: 'शुरुआती स्तर · सौम्य बैकबेंड' },
+    difficulty: en('Beginner · Gentle Backbend'),
     imageKey: 'supine-setu-bandha',
-    alignmentCue: {
-      en: 'Keep knees aligned directly over ankles (hip-width apart), press evenly through heels, keep thighs parallel, and maintain natural space between chin and chest without turning the head.',
-      te: 'మోకాళ్లను చీలమండలపై సరిగ్గా ఉంచి (తుంటి వెడల్పున), మడమలను నేలపై సమంగా నొక్కుతూ తల తిప్పకుండా మెడకు సహజ దూరం ఉంచండి.',
-      hi: 'घुटनों को ठीक टखनों के ऊपर (कूल्हे जितनी दूरी पर) रखें, एड़ियों से समान दबाव दें और बिना सिर घुमाए गर्दन में स्वाभाविक स्थान बनाए रखें।',
-    },
-    what: {
-      en: 'Setu Bandhasana is an accessible supine backbend that strengthens the glutes, hamstrings, and spinal extensors while opening the chest, shoulders, and hip flexors.',
-      te: 'సేతు బంధాసనం వెల్లకిలా పడుకుని చేసే సులభమైన వెనుక వంపు ఆసనం. ఇది పిరుదులు, తొడల వెనుక భాగం మరియు వెన్నెముకను బలపరుస్తూ ఛాతీ మరియు భుజాలను తెరుస్తుంది.',
-      hi: 'सेतु बंधासन पीठ के बल किया जाने वाला एक सहज बैकबेंड है जो ग्लूट्स, हैमस्ट्रिंग और रीढ़ को मजबूत करते हुए छाती, कंधों व हिप-फ्लेक्सर्स को खोलता है।',
-    },
-    whySummary: {
-      en: 'Counteracts prolonged sitting posture, strengthens lower-back support muscles, stimulates gentle thyroid circulation, and eases mild stress and fatigue.',
-      te: 'ఎక్కువసేపు కూర్చునే భంగిమ ప్రభావాన్ని తగ్గించి, నడుము మద్దతు కండరాలను బలపరిచి, ఒత్తిడి మరియు అలసటను తగ్గిస్తుంది.',
-      hi: 'लंबे समय तक बैठने के प्रभाव को संतुलित करता है, कमर के सहायक अंगों को मजबूत बनाता है तथा हल्के तनाव व थकान से राहत देता है।',
-    },
-    benefits: {
-      en: [
-        'Strengthens glutes, hamstrings, and spinal stabilizers to support lower-back health.',
-        'Opens tight hip flexors, chest wall, and rounded front shoulders.',
-        'Gently encourages calmer breathing and reduces mild evening anxiety.',
-        'Easily modified into a restorative pose by placing a yoga block beneath the sacrum.',
-      ],
-      te: [
-        'నడుము ఆరోగ్యం కోసం పిరుదులు, తొడల వెనుక భాగం మరియు వెన్నెముక కండరాలను బలపరుస్తుంది.',
-        'బిగుసుకున్న తుంటి ముందు భాగం, ఛాతీ మరియు వంగిన భుజాలను తెరుస్తుంది.',
-        'శ్వాసను ప్రశాంతపరిచి సాయంత్రం వేళ కలిగే తేలికపాటి ఆందోళనను తగ్గిస్తుంది.',
-        'నడుము కింద యోగ బ్లాక్ ఉంచి విశ్రాంతి భంగిమగా కూడా సులభంగా మార్చుకోవచ్చు.',
-      ],
-      hi: [
-        'कमर स्वास्थ्य के लिए ग्लूट्स, हैमस्ट्रिंग और रीढ़ की सहायक मांसपेशियों को मजबूत करता है।',
-        'जकड़े हिप-फ्लेक्सर्स, छाती और झुके हुए कंधों को खोलता है।',
-        'श्वास को शांत कर शाम की हल्की बेचैनी घटाता है।',
-        'सैक्रम के नीचे योग ब्लॉक रखकर इसे आरामदायक रेस्टोरेटिव आसन भी बनाया जा सकता है।',
-      ],
-    },
-    howSteps: {
-      en: [
-        'Lie flat on your back (supine) on a yoga mat with knees bent and feet placed flat, hip-width apart near your sitting bones.',
-        'Extend both arms along the sides of your torso with palms facing downward and shoulders grounded softly.',
-        'Inhale deeply; pressing evenly through both heels and inner feet, smoothly lift your tailbone, hips, and lower/mid spine upward.',
-        'Keep thighs parallel (imagine lightly holding a soft cushion between them) and avoid flaring knees outward.',
-        'Hold gently for 5–8 slow breaths, keeping your gaze strictly upward; exhale slowly to roll the spine down vertebra by vertebra.',
-      ],
-      te: [
-        'యోగ మ్యాట్‌పై వెల్లకిలా పడుకుని మోకాళ్లను వంచి, పాదాలను పిరుదుల దగ్గర తుంటి వెడల్పున నేలపై స్థిరంగా ఉంచండి.',
-        'రెండు చేతులను శరీరానికి పక్కన అరచేతులు కిందికి ఉండేలా ఉంచి భుజాలను నేలపై విశ్రాంతినివ్వండి.',
-        'లోతుగా శ్వాస తీసుకుంటూ, మడమలను నేలపై సమంగా నొక్కి కటిని మరియు వెన్నెముకను మెల్లగా పైకి ఎత్తండి.',
-        'తొడలను సమాంతరంగా ఉంచండి; మోకాళ్లు బయటకు వెళ్లకుండా చూసుకోండి.',
-        'తల తిప్పకుండా పైకి చూస్తూ 5–8 నెమ్మదైన శ్వాసలు నిలపండి; నిచ్ఛ్వాసతో వెన్నెముకను ఒక్కో పూసలా మెల్లగా కిందికి దించండి.',
-      ],
-      hi: [
-        'योग मैट पर पीठ के बल लेटें, घुटने मोड़ें और पैर नितंबों के पास कूल्हे जितनी दूरी पर सीधे टिकाएँ।',
-        'दोनों भुजाओं को शरीर के बगल में हथेलियाँ नीचे करके रखें और कंधे ज़मीन पर टिकाएँ।',
-        'गहरी श्वास लेते हुए एड़ियों से समान दबाव डालकर कूल्हों और पीठ को धीरे-धीरे ऊपर उठाएँ।',
-        'जांघों को समानांतर रखें और घुटनों को बाहर की ओर न फैलने दें।',
-        'सिर घुमाए बिना ऊपर देखते हुए 5–8 धीमी श्वास रुकें; फिर रेचन के साथ रीढ़ को धीरे-धीरे नीचे उतारें।',
-      ],
-    },
-    targetBodyArea: {
-      en: 'Glutes, hamstrings, lower back, chest wall, hip flexors, thyroid region.',
-      te: 'పిరుదులు, తొడల వెనుక భాగం, నడుము, ఛాతీ, తుంటి ముందు భాగం, థైరాయిడ్ ప్రాంతం.',
-      hi: 'ग्लूट्स, हैमस्ट्रिंग, कमर, छाती, हिप-फ्लेक्सर्स, थायरॉइड क्षेत्र।',
-    },
-    bestTimeAndDuration: {
-      en: 'Morning or evening on an empty stomach, ideally toward the end of your asana flow before Shavasana. Hold 20–40 seconds, 2–3 gentle rounds.',
-      te: 'ఉదయం లేదా సాయంత్రం ఖాళీ కడుపుతో, శవాసనానికి ముందు. ఒక్కో రౌండ్ 20–40 సెకన్లు చొప్పున 2–3 సౌమ్య రౌండ్లు చేయండి.',
-      hi: 'सुबह या शाम खाली पेट, शवासन से पहले के भाग में। प्रत्येक चक्र 20–40 सेकंड के 2–3 सौम्य चक्र करें।',
-    },
-    whoShouldDo: {
-      en: 'Helpful for desk workers, gentle postnatal recovery (with clearance), and mild fatigue.',
-      te: 'డెస్క్ ఉద్యోగులు, ప్రసవానంతర సౌమ్య పునరుద్ధరణ (వైద్య అనుమతితో) మరియు తేలికపాటి అలసట ఉన్నవారికి ఉపయోగకరం.',
-      hi: 'डेस्क कर्मियों, प्रसवोत्तर सौम्य पुनर्वास (सलाह सहित) और हल्की थकान वालों के लिए लाभकारी।',
-    },
-    precautions: {
-      en: 'Never turn your head sideways while hips are lifted. Avoid high lifts with acute neck injury, severe lumbar disc herniation, or supine positioning after the first trimester of pregnancy.',
-      te: 'కటి పైకి ఎత్తినప్పుడు తలను ఎప్పుడూ పక్కకు తిప్పకండి. తీవ్ర మెడ గాయం, తీవ్ర డిస్క్ సమస్య లేదా గర్భధారణ మొదటి త్రైమాసికం తర్వాత వెల్లకిలా ఎత్తే భంగిమలను నివారించండి.',
-      hi: 'कूल्हे उठे होने पर सिर कभी दाएँ-बाएँ न घुमाएँ। गंभीर गर्दन की चोट, तीव्र स्लिप डिस्क या पहली तिमाही के बाद गर्भावस्था में ऊँचे उठाव से बचें।',
-    },
+    alignmentCue: en(
+      'Keep knees directly over ankles (hip-width apart), thighs parallel, heels grounded evenly, and gaze strictly upward without turning the head.'
+    ),
+    what: en('Supine backbend and gentle inversion lifting the pelvis into a bridge shape.'),
+    whySummary: en(
+      'Strengthens glutes, hamstrings, and lower back; opens chest and shoulders; gently stimulates thyroid circulation.'
+    ),
+    benefits: enList([
+      'Strengthens glutes, hamstrings, and lower-back support muscles.',
+      'Opens tight hip flexors, chest wall, and front shoulders.',
+      'Gently stimulates thyroid region circulation.',
+    ]),
+    howSteps: enList([
+      'Lie flat on your back with knees bent and feet hip-width apart close to the hips.',
+      'Press evenly through both feet and arms alongside the torso.',
+      'Inhale and lift hips upward smoothly while keeping thighs parallel.',
+      'Maintain natural space between chin and chest without turning the head.',
+    ]),
+    targetBodyArea: en('Glutes, hamstrings, lumbar spine, chest, thyroid region.'),
+    bestTimeAndDuration: en('Morning or evening practice (20–30 seconds, 2–3 rounds).'),
+    whoShouldDo: en(
+      'Beginners, desk workers, and individuals seeking back and pelvic strength.'
+    ),
+    precautions: en(
+      'Avoid turning the head sideways while hips are lifted; avoid with acute neck injury or late pregnancy.'
+    ),
   },
 
-  // Prone Asana
+  // 3. Pavanamuktasana
+  {
+    id: 'pavanamuktasana',
+    category: 'asanas',
+    postureType: 'supine',
+    name: en('Pavanamuktasana (Wind-Relieving Pose)'),
+    sanskritName: 'पवनमुक्तासन',
+    difficulty: en('Beginner · Digestive Release'),
+    imageKey: 'supine-pavanamuktasana',
+    alignmentCue: en(
+      'Keep shoulders and back of head resting calmly on the mat while drawing the knee smoothly toward the chest without tensing the neck.'
+    ),
+    what: en(
+      'Supine knee-to-chest compression posture designed to release trapped digestive gas.'
+    ),
+    whySummary: en(
+      'Relieves bloating, gas, and constipation; massages ascending and descending colon; gently stretches lower back.'
+    ),
+    benefits: enList([
+      'Relieves bloating, trapped gas, and sluggish bowel movement.',
+      'Gently massages ascending and descending colon.',
+      'Releases mild lower-back tightness comfortably.',
+    ]),
+    howSteps: enList([
+      'Lie flat on your back on the mat.',
+      'Inhale, bend the right knee, and hug it gently into the chest with interlocked fingers while keeping the left leg straight.',
+      'Hold smoothly, switch sides to repeat on the left leg.',
+      'Finish by hugging both knees comfortably together toward the chest.',
+    ]),
+    targetBodyArea: en('Colon, abdomen, hip flexors, lower lumbar spine.'),
+    bestTimeAndDuration: en(
+      'Early morning before getting out of bed or during yoga warm-up (20–30 seconds per side).'
+    ),
+    whoShouldDo: en(
+      'People with gas, bloating, sluggish digestion, or mild lower-back stiffness.'
+    ),
+    precautions: en(
+      'Keep head resting flat on the mat if you have neck spondylitis; avoid with hernia, recent abdominal surgery, or pregnancy.'
+    ),
+  },
+
+  // 4. Naukasana
+  {
+    id: 'naukasana',
+    category: 'asanas',
+    postureType: 'supine',
+    name: en('Naukasana (Boat Pose)'),
+    sanskritName: 'नौकासन',
+    difficulty: en('Beginner–Intermediate · Core Strength'),
+    imageKey: 'supine-naukasana',
+    alignmentCue: en(
+      'Balance cleanly on the sitting bones (not rounding the lower back), lift the breastbone forward, and keep neck long in line with the spine.'
+    ),
+    what: en('V-shaped core-balancing posture resting on the sitting bones/sacrum.'),
+    whySummary: en(
+      'Builds deep abdominal and hip-flexor strength, stimulates digestion, and enhances balance and willpower.'
+    ),
+    benefits: enList([
+      'Builds deep abdominal and hip-flexor endurance.',
+      'Stimulates gentle abdominal circulation and digestion.',
+      'Sharpens physical balance, poise, and steady willpower.',
+    ]),
+    howSteps: enList([
+      'Sit upright with knees bent and feet flat on the mat.',
+      'Lean the torso back slightly while keeping the chest lifted and straight.',
+      'Lift feet off the floor until shins are parallel (or legs extended at 45 degrees).',
+      'Reach both arms forward parallel to the floor beside the knees.',
+    ]),
+    targetBodyArea: en('Rectus abdominis, transverse abdominis, hip flexors, quadriceps.'),
+    bestTimeAndDuration: en(
+      'Morning fitness or core-toning sessions (15–25 seconds, 2–3 rounds).'
+    ),
+    whoShouldDo: en(
+      'Beginners (with bent knees) to intermediate practitioners building core strength.'
+    ),
+    precautions: en(
+      'Avoid during pregnancy, menstruation, hernia, or acute lower-back pain.'
+    ),
+  },
+
+  // 5. Matsyasana
+  {
+    id: 'matsyasana',
+    category: 'asanas',
+    postureType: 'supine',
+    name: en('Matsyasana (Fish Pose)'),
+    sanskritName: 'मत्स्यासन',
+    difficulty: en('Intermediate · Chest & Throat Opener'),
+    imageKey: 'supine-matsyasana',
+    alignmentCue: en(
+      'Support weight firmly through elbows and forearms so the crown of the head merely kisses the mat with zero neck compression.'
+    ),
+    what: en(
+      'Supine chest- and throat-opening backbend counterbalancing forward folds and shoulder stands.'
+    ),
+    whySummary: en(
+      'Expands upper lung capacity, relieves upper-back/neck tension, and stimulates thyroid and parathyroid glands.'
+    ),
+    benefits: enList([
+      'Expands upper lung capacity and ribcage mobility.',
+      'Relieves mild upper-back and front-shoulder tightness.',
+      'Gently stimulates the throat, thyroid, and parathyroid glands.',
+    ]),
+    howSteps: enList([
+      'Lie flat on your back with legs extended together and hands tucked palms-down beneath the hips.',
+      'Press forearms and elbows firmly into the mat to arch the upper back and lift the chest.',
+      'Rest the crown of the head lightly on the mat (or support upper back on a folded blanket for Supported Fish).',
+      'Breathe deeply into the open upper chest before gently lowering.',
+    ]),
+    targetBodyArea: en('Chest, throat, thyroid, intercostal muscles, thoracic spine.'),
+    bestTimeAndDuration: en(
+      'Morning or evening after back/shoulder work (20–40 seconds).'
+    ),
+    whoShouldDo: en(
+      'Desk workers, individuals with shallow breathing, and intermediate practitioners.'
+    ),
+    precautions: en(
+      'Keep weight on elbows/forearms rather than compressing the neck; avoid with severe cervical spondylitis, vertigo, or uncontrolled high BP.'
+    ),
+  },
+
+  // --- SUB-CATEGORY 3.4: PRONE ASANAS — LYING ON STOMACH (3 Asanas) ---
+
+  // 1. Bhujangasana
   {
     id: 'bhujangasana',
     category: 'asanas',
     postureType: 'prone',
-    name: {
-      en: 'Bhujangasana (Cobra Pose)',
-      te: 'భుజంగాసనం (నాగ ఆసనం)',
-      hi: 'भुजंगासन (कोबरा पोज़)',
-    },
+    name: en('Bhujangasana (Cobra Pose)'),
     sanskritName: 'भुजंगासन',
-    difficulty: { en: 'Beginner · Foundational Backbend', te: 'ప్రారంభ స్థాయి · ప్రాథమిక వెనుక వంపు', hi: 'शुरुआती स्तर · आधारभूत बैकबेंड' },
+    difficulty: en('Beginner · Foundational Backbend'),
     imageKey: 'prone-bhujangasana',
-    alignmentCue: {
-      en: 'Ground tops of feet and pubic bone gently into the mat, keep elbows tucked near ribs with a soft bend, draw shoulders down away from ears, and lengthen the back of the neck.',
-      te: 'పాదాల పైభాగాన్ని మరియు కటి ముందు భాగాన్ని మ్యాట్‌పై ఆనించి, మోచేతులను పక్కటెముకలకు దగ్గరగా ఉంచి, భుజాలను చెవుల నుండి దూరంగా కిందికి ఉంచండి.',
-      hi: 'पैरों के ऊपरी हिस्से और पेल्विस को मैट पर टिकाएँ, कोहनियाँ पसलियों के पास हल्की मुड़ी रखें, कंधे कानों से दूर नीचे रखें और गर्दन लंबी बनाए रखें।',
-    },
-    what: {
-      en: 'Bhujangasana is a classical prone heart-opening backbend that builds spinal extension strength, opens the anterior chest wall, and gently invigorates abdominal organs.',
-      te: 'భుజంగాసనం బోర్లా పడుకుని చేసే సంప్రదాయ ఛాతీ తెరిచే వెనుక వంపు ఆసనం. ఇది వెన్నెముక బలాన్ని పెంచి ఉదర అవయవాలను చైతన్యపరుస్తుంది.',
-      hi: 'भुजंगासन पेट के बल किया जाने वाला शास्त्रीय हृदय-विस्तारक बैकबेंड है जो रीढ़ की शक्ति बढ़ाता है और उदर अंगों को ऊर्जावान बनाता है।',
-    },
-    whySummary: {
-      en: 'Strengthens deep back muscles, counteracts forward-hunching desk posture, expands lung capacity, and boosts gentle daytime vitality.',
-      te: 'లోతైన వీపు కండరాలను బలపరిచి, ముందుకు వంగే భంగిమను సరిచేసి, ఊపిరితిత్తుల సామర్థ్యాన్ని మరియు దైనందిన ఉత్సాహాన్ని పెంచుతుంది.',
-      hi: 'पीठ की गहरी मांसपेशियों को मजबूत करता है, झुकी हुई मुद्रा को सुधारता है, फेफड़ों की क्षमता और दैनिक स्फूर्ति बढ़ाता है।',
-    },
-    benefits: {
-      en: [
-        'Tones the erector spinae muscles along the full length of the spine.',
-        'Opens the chest and shoulders to encourage fuller thoracic breathing.',
-        'Gently stretches abdominal muscles and massages digestive organs.',
-        'Helps relieve mild upper-back stiffness and midday sluggishness.',
-      ],
-      te: [
-        'వెన్నెముక పొడవునా ఉండే మద్దతు కండరాలను బలపరుస్తుంది.',
-        'పూర్తి స్థాయి శ్వాస కోసం ఛాతీ మరియు భుజాలను విస్తరిస్తుంది.',
-        'ఉదర కండరాలను సున్నితంగా సాగదీసి జీర్ణ అవయవాలకు మసాజ్ ఇస్తుంది.',
-        'పై వీపు బిగుతు మరియు మధ్యాహ్నపు అలసటను తగ్గించడంలో సహాయపడుతుంది.',
-      ],
-      hi: [
-        'रीढ़ की संपूर्ण लंबाई की सहायक मांसपेशियों को मजबूत करता है।',
-        'गहरी श्वास के लिए छाती और कंधों को खोलता है।',
-        'पेट की मांसपेशियों को हल्का खींचता है और पाचन अंगों को सक्रिय करता है।',
-        'ऊपरी पीठ की हल्की जकड़न और सुस्ती दूर करने में सहायक है।',
-      ],
-    },
-    howSteps: {
-      en: [
-        'Lie flat on your belly (prone) with legs extended straight back, hip-width apart, and tops of the feet pressing softly down.',
-        'Place palms flat on the mat beneath your shoulders with fingers pointing forward and elbows tucked gently against your ribs.',
-        'Press the pubic bone lightly into the floor to protect the lower back and softly engage your thighs and glutes.',
-        'Inhale smoothly and peel your forehead, chin, and upper chest forward and up using back strength rather than pushing hard into your hands.',
-        'Keep elbows slightly bent, draw shoulders back away from ears, gaze gently forward, and hold for 3–5 slow breaths before lowering smoothly on an exhale.',
-      ],
-      te: [
-        'బోర్లా పడుకుని కాళ్లను వెనక్కి నిటారుగా చాచి, పాదాల పైభాగాన్ని మ్యాట్‌పై సున్నితంగా ఆనించండి.',
-        'అరచేతులను భుజాల కింద నేలపై ఉంచి, మోచేతులను పక్కటెముకలకు దగ్గరగా ఉంచండి.',
-        'నడుము రక్షణ కోసం కటి ముందు భాగాన్ని నేలకు మృదువుగా నొక్కి, తొడలను సున్నితంగా దృఢంగా ఉంచండి.',
-        'చేతులపై ఎక్కువ బరువు పెట్టకుండా వీపు బలంతోనే శ్వాస తీసుకుంటూ తల మరియు ఛాతీని మెల్లగా ముందుకు, పైకి ఎత్తండి.',
-        'మోచేతులను కొద్దిగా వంచి భుజాలను చెవుల నుండి దూరంగా ఉంచి 3–5 నెమ్మదైన శ్వాసలు నిలపండి; నిచ్ఛ్వాసతో మెల్లగా కిందికి రండి.',
-      ],
-      hi: [
-        'पेट के बल सीधे लेटें, पैर पीछे फैलाएँ और पंजों का ऊपरी भाग मैट पर हल्के टिकाएँ।',
-        'हथेलियाँ कंधों के ठीक नीचे रखें और कोहनियाँ पसलियों के पास समेटकर रखें।',
-        'कमर की सुरक्षा हेतु पेल्विस को हल्के से फर्श की ओर टिकाएँ व जांघें सक्रिय करें।',
-        'हाथों पर ज़ोर देने के बजाय पीठ की शक्ति से श्वास लेते हुए सिर व छाती धीरे-धीरे आगे व ऊपर उठाएँ।',
-        'कोहनियाँ हल्की मुड़ी रखें, कंधे कानों से दूर खींचें और 3–5 धीमी श्वास रुककर रेचन के साथ नीचे लौटें।',
-      ],
-    },
-    targetBodyArea: {
-      en: 'Spine extensors, upper/lower back, chest, shoulders, abdominal muscles.',
-      te: 'వెన్నెముక కండరాలు, పై/దిగువ వీపు, ఛాతీ, భుజాలు, ఉదర కండరాలు.',
-      hi: 'रीढ़ की मांसपेशियाँ, ऊपरी/निचली पीठ, छाती, कंधे, पेट की मांसपेशियाँ।',
-    },
-    bestTimeAndDuration: {
-      en: 'Early morning on an empty stomach (also step 7 of Surya Namaskara). Hold 15–30 seconds per round for 2–3 smooth rounds, followed by Balasana.',
-      te: 'ఉదయం ఖాళీ కడుపుతో (సూర్య నమస్కారంలో 7వ దశ). ఒక్కో రౌండ్ 15–30 సెకన్లు చొప్పున 2–3 రౌండ్లు చేసి తర్వాత బాలాసనం చేయండి.',
-      hi: 'प्रातः खाली पेट (सूर्य नमस्कार का 7वाँ चरण)। प्रत्येक चक्र 15–30 सेकंड के 2–3 सहज चक्र करें, तत्पश्चात बालासन करें।',
-    },
-    whoShouldDo: {
-      en: 'Beneficial for mild back stiffness, sedentary posture, and gentle daytime vitality.',
-      te: 'తేలికపాటి వీపు బిగుతు, కూర్చునే పని చేసేవారు మరియు తేలికపాటి అలసట ఉన్నవారికి లాభకరం.',
-      hi: 'हल्की पीठ जकड़न, डेस्क मुद्रा और सौम्य दैनिक स्फूर्ति चाहने वालों के लिए लाभकारी।',
-    },
-    precautions: {
-      en: 'Lift only to a low, pain-free Baby Cobra if your lower back feels compressed. Strictly avoid deep prone backbends during pregnancy, recent abdominal surgery, hernia, or acute lumbar disc injury.',
-      te: 'నడుములో ఒత్తిడి అనిపిస్తే చిన్న బేబీ కోబ్రా వరకే ఎత్తండి. గర్భధారణ, ఇటీవలి ఉదర శస్త్రచికిత్స, హెర్నియా లేదా తీవ్ర డిస్క్ గాయంలో బోర్లా వెనుక వంపులను నివారించండి.',
-      hi: 'कमर में दबाव लगे तो केवल लो कोबरा तक ही उठें। गर्भावस्था, हाल की पेट की सर्जरी, हर्निया या तीव्र स्लिप डिस्क में पेट के बल गहरे बैकबेंड न करें।',
-    },
+    alignmentCue: en(
+      'Keep elbows softly bent hugging the ribs, draw shoulders down away from the ears, press pelvis softly grounded, and lift primarily with back muscles.'
+    ),
+    what: en(
+      'Classical prone backbend lifting the chest like a cobra raising its hood.'
+    ),
+    whySummary: en(
+      'Strengthens spinal extensor muscles, opens lungs and heart center, tones abdominal organs, and relieves mild back stiffness.'
+    ),
+    benefits: enList([
+      'Strengthens spinal extensor muscles evenly along the back.',
+      'Opens lungs and heart center for fuller breathing.',
+      'Tones abdominal organs and eases mild back stiffness.',
+    ]),
+    howSteps: enList([
+      'Lie prone with legs extended straight back and tops of the feet pressing softly into the mat.',
+      'Place palms beside the lower ribs with elbows hugging close to the body.',
+      'Inhale and peel the chest forward and upward using back strength while keeping the pelvis grounded.',
+      'Hold gently with shoulders down away from the ears before lowering smoothly.',
+    ]),
+    targetBodyArea: en('Thoracic and lumbar spine, chest, shoulders, abdominal organs.'),
+    bestTimeAndDuration: en(
+      'Morning or evening on an empty stomach (15–25 seconds, 2–3 rounds).'
+    ),
+    whoShouldDo: en(
+      'Beginners, desk workers, and individuals seeking spinal strength and respiratory opening.'
+    ),
+    precautions: en(
+      'Keep elbows slightly bent and shoulders away from ears; avoid with pregnancy, hernia, peptic ulcer, or acute slip disc.'
+    ),
+  },
+
+  // 2. Salabhasana
+  {
+    id: 'salabhasana',
+    category: 'asanas',
+    postureType: 'prone',
+    name: en('Salabhasana (Locust Pose)'),
+    sanskritName: 'शलभासन',
+    difficulty: en('Beginner–Intermediate · Posterior Strength'),
+    imageKey: 'prone-salabhasana',
+    alignmentCue: en(
+      'Lengthen forward through the crown and backward through the toes without cranking the neck upward; engage glutes evenly.'
+    ),
+    what: en(
+      'Prone posterior-chain strengthening posture lifting chest, arms, and legs simultaneously.'
+    ),
+    whySummary: en(
+      'Builds strong lower-back, glute, and hamstring endurance; counteracts slouching and improves pelvic circulation.'
+    ),
+    benefits: enList([
+      'Builds strong lower-back, glute, and hamstring endurance.',
+      'Counteracts forward slouching and strengthens posture.',
+      'Improves healthy circulation across the pelvic and back regions.',
+    ]),
+    howSteps: enList([
+      'Lie prone with forehead resting on the mat and arms alongside the body.',
+      'Engage glutes and deep back muscles firmly.',
+      'Inhale and lift head, chest, arms, and straight legs off the floor simultaneously.',
+      'Lengthen evenly backward through the toes while breathing smoothly.',
+    ]),
+    targetBodyArea: en('Erector spinae, glutes, hamstrings, posterior shoulders.'),
+    bestTimeAndDuration: en('Morning strength sequences (15–20 seconds, 2–3 rounds).'),
+    whoShouldDo: en(
+      'Individuals building lower-back resilience and postural strength.'
+    ),
+    precautions: en(
+      'Lift legs one at a time (Ardha Salabhasana) if lower back is sensitive; avoid with pregnancy, hernia, or uncontrolled high BP.'
+    ),
+  },
+
+  // 3. Dhanurasana
+  {
+    id: 'dhanurasana',
+    category: 'asanas',
+    postureType: 'prone',
+    name: en('Dhanurasana (Bow Pose)'),
+    sanskritName: 'धनुरासन',
+    difficulty: en('Intermediate · Deep Backbend'),
+    imageKey: 'prone-dhanurasana',
+    alignmentCue: en(
+      'Keep knees no wider than hip-width, kick ankles gently back into hands rather than pulling hard with shoulders, and breathe smoothly on the belly.'
+    ),
+    what: en(
+      "Deep prone backbend where hands hold the ankles, shaping the body like an archer's bow."
+    ),
+    whySummary: en(
+      'Stretches the entire front body (chest, shoulders, hip flexors), massages abdominal digestive organs, and builds spinal flexibility.'
+    ),
+    benefits: enList([
+      'Stretches the entire front body: chest, shoulders, thighs, and hip flexors.',
+      'Massages abdominal digestive organs gently with each breath.',
+      'Builds holistic spinal extension flexibility and vitality.',
+    ]),
+    howSteps: enList([
+      'Lie flat on the stomach (prone) with arms beside the torso.',
+      'Bend both knees and hold the outer ankles firmly with your hands.',
+      'Inhale and press ankles backward into your hands to lift chest and thighs off the mat.',
+      'Balance smoothly on the soft center of the abdomen while gazing calmly forward.',
+    ]),
+    targetBodyArea: en(
+      'Abdomen, digestive organs, chest, shoulders, hip flexors, entire spine.'
+    ),
+    bestTimeAndDuration: en('Morning on an empty stomach (15–20 seconds, 2 rounds).'),
+    whoShouldDo: en(
+      'Intermediate practitioners seeking deep chest opening and digestive stimulation.'
+    ),
+    precautions: en(
+      'Strictly avoid with pregnancy, hernia, high BP, heart disease, recent abdominal surgery, or acute lower-back/knee injury.'
+    ),
   },
 ];
 
