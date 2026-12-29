@@ -10,18 +10,12 @@ export interface LifeStagePractice {
   caution: string;
 }
 
-export interface LifeStageOverviewStep {
+export interface LifeStageStep {
   heading: string;
   whyForThisStage: string;
   howToStart: string;
-  keyPoints: string[];
+  safeModifications: string[];
   cautions: string[];
-}
-
-export interface LifeStagePracticeStep {
-  heading: string;
-  whyForThisStage: string;
-  howToStart: string;
   practices: LifeStagePractice[];
 }
 
@@ -29,15 +23,18 @@ export interface LifeStageCmsEntry {
   id: string;
   gender: LifeStageGender;
   ageGroup: string;
+  titleEn: string;
   titleTe: string;
-  heroHook: string;
+  heroHookEn: string;
+  heroHookTe: string;
   dailyDurationMin: number;
+  disclaimer: string;
   steps: {
-    overview: LifeStageOverviewStep;
-    pranayama: LifeStagePracticeStep;
-    mudras: LifeStagePracticeStep;
-    asanas: LifeStagePracticeStep;
-    relaxation: LifeStagePracticeStep;
+    overview: LifeStageStep;
+    pranayama: LifeStageStep;
+    mudras: LifeStageStep;
+    asanas: LifeStageStep;
+    relaxation: LifeStageStep;
   };
 }
 

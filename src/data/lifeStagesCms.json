@@ -5,138 +5,164 @@
       "id": "male-kids-5-15",
       "gender": "male",
       "ageGroup": "Kids (Ages 5–15)",
+      "titleEn": "Boys & Kids Yoga (Ages 5–15)",
       "titleTe": "బాలుర యోగ (5–15 ఏళ్ల వయస్సు)",
-      "heroHook": "Playful movement, steady study focus, healthy spinal growth, and calm breathing for growing boys.",
+      "heroHookEn": "Playful movement, healthy spine growth, sharp concentration, and screen-fatigue relief in 10–15 calm minutes.",
+      "heroHookTe": "ఆటపాటలతో కూడిన కదలికలు, ఆరోగ్యకరమైన వెన్నెముక ఎదుగుదల, ఏకాగ్రత మరియు స్క్రీన్ అలసట నుండి ఉపశమనం (10–15 నిమిషాలు).",
       "dailyDurationMin": 15,
+      "disclaimer": "Educational guide only; consult a physician or certified yoga teacher for medical conditions.",
       "steps": {
         "overview": {
           "heading": "1. Overview & Understanding",
-          "whyForThisStage": "Between ages 5 and 15, boys go through rapid bone lengthening, fluctuating coordination, heavy school-bag posture strain, and rising screen-time restlessness. Gentle daily yoga builds body awareness, emotional patience, and natural lung habits without athletic pressure.",
-          "howToStart": "Start on Day 1 with just 10–15 minutes before homework or breakfast using a flat mat and storytelling names for poses (tree, cobra, mountain). Keep it cheerful and stop anytime a child feels bored or tired.",
-          "keyPoints": [
-            "Daily target: 15 minutes (4–6 days per week) with a light stomach or 2 hours after snacks.",
-            "Core goals: upright spine growth, eye and neck comfort after screens, balance, exam calm, and sound sleep.",
-            "ఎదుగుతున్న బాలురలో ఆరోగ్యకరమైన వెన్నెముక, ఏకాగ్రత, సహనం మరియు మంచి నిద్ర కోసం ఆటపాటల రూపంలో రోజువారీ 15 నిమిషాల సాధన."
+          "whyForThisStage": "Ages 5–15 involve rapid spine growth, heavy school backpacks, growing restlessness, and screen fatigue. Gentle, playful yoga supports upright alignment, steady concentration, and healthy emotional balance without competitive pressure.",
+          "howToStart": "Set aside 10–15 minutes before study or breakfast with playful animal/nature framing and zero rigid rules. Encourage curiosity and stop anytime the child feels tired.",
+          "safeModifications": [
+            "Keep sessions light, story-led, and shorter (10 minutes) for younger children ages 5–8.",
+            "Use soft mats, wall proximity, and folded cushions for comfortable sitting height."
           ],
           "cautions": [
-            "No forceful breath retention (kumbhaka), rapid hyperventilation, extreme backbends, or unsupported inversions like headstand.",
-            "Never force flexibility or compare one child with another; growing growth plates need gentle alignment only.",
-            "Pause practice during fever, ear infection, or acute sports injuries."
+            "NO kumbhaka (breath retention) during growth years.",
+            "NO extreme backbends or unsupported inversions (headstand/shoulderstand).",
+            "Pause practice during fever, ear infection, or acute sports injury."
+          ],
+          "practices": [
+            {
+              "name": "Playful Warm-Up & Eye Rest",
+              "sanskritOrTelugu": "సూక్ష్మ వ్యాయామం & కళ్ల విశ్రాంతి",
+              "duration": "2–3 minutes",
+              "benefit": "Relieves classroom stiffness and refreshes eyes fatigued by tablets and boards.",
+              "modification": "Rub palms warm and cup gently over closed eyes (palming) while smiling.",
+              "caution": "Never press palms hard onto eyeballs."
+            }
           ]
         },
         "pranayama": {
           "heading": "2. Pranayama (Breathwork)",
-          "whyForThisStage": "Simple nasal and humming breaths calm excess restlessness, improve classroom attention span, and gently expand developing lung capacity without straining the nervous system or diaphragm.",
-          "howToStart": "Sit cross-legged like a turtle with a tall back. Let your child place one palm on the belly and watch it rise softly like a balloon on each quiet nose inhale.",
+          "whyForThisStage": "Gentle nasal breathing calms excess fidgetiness, clears tired school minds, and teaches natural diaphragmatic breath habits early in life.",
+          "howToStart": "Sit comfortably cross-legged with a tall back and pretend to smell a calm flower quietly through the nose.",
+          "safeModifications": [
+            "Keep counts soft and flexible; let children stop early whenever ready.",
+            "Allow a light pointer finger outside the nostril if traditional mudra feels awkward."
+          ],
+          "cautions": [
+            "Strictly NO breath holding (kumbhaka) or rapid forceful exhalations.",
+            "Skip nostril closure during active cold or ear infection."
+          ],
           "practices": [
             {
-              "name": "Belly Balloon Breathing (Simple Dirgha)",
-              "sanskritOrTelugu": "ఉదర శ్వాస (Dirgha Base)",
-              "duration": "3 minutes · 6–8 slow breaths",
-              "benefit": "Relieves restlessness before study time and teaches healthy diaphragmatic breathing instead of shallow mouth breathing.",
-              "modification": "Practice lying flat with a soft toy on the belly so the child can watch it rise and fall gently.",
-              "caution": "No breath holding; keep every inhale and exhale silent and effortless."
+              "name": "Nadi Shodhana (Gentle Alternate Nostril)",
+              "sanskritOrTelugu": "నాడీ శోధన ప్రాణాయామం (సులభ విధానం)",
+              "duration": "3–5 minutes",
+              "benefit": "Balances scattered energy, improves classroom focus, and calms nervous restlessness.",
+              "modification": "Use natural slow rhythm with zero breath retention (no hold).",
+              "caution": "Never pinch nostrils forcefully or strain during nasal blockage."
             },
             {
               "name": "Bhramari (Humming Bee Breath)",
               "sanskritOrTelugu": "భ్రామరీ ప్రాణాయామం",
-              "duration": "2 minutes · 5 soft rounds",
-              "benefit": "Quiets exam anxiety, reduces irritation, and relaxes tired eyes after school and tablet use.",
-              "modification": "Rest fingertips lightly beside cheeks or ears instead of pressing firmly over closed eyes.",
-              "caution": "Skip during active ear infection or severe nasal blockage; keep the hum playful and soft."
-            },
-            {
-              "name": "Simple Alternate Nostril Flow (No Hold)",
-              "sanskritOrTelugu": "అనులోమ విలోమ (సులభ విధానం)",
-              "duration": "3 minutes · 5 slow cycles",
-              "benefit": "Balances fidgety energy and sharpens memory before reading or homework.",
-              "modification": "Use a gentle pointer finger to lightly rest at the side of each nostril instead of complex hand locks.",
-              "caution": "Strictly no kumbhaka (retention); breathe freely if a nostril feels congested from a cold."
+              "duration": "2–3 minutes",
+              "benefit": "Quiets exam anxiety, reduces screen irritation, and relaxes facial tension.",
+              "modification": "Rest hands softly beside cheeks instead of firmly sealing ears.",
+              "caution": "Avoid during active ear infection; keep hum soft and playful."
             }
           ]
         },
         "mudras": {
           "heading": "3. Mudras",
-          "whyForThisStage": "Easy hand gestures give energetic boys a tactile anchor that keeps wandering hands calm during reading, listening, or quiet breathing.",
-          "howToStart": "Show both hands making a soft 'OK' circle resting lightly on the knees while taking three quiet smiles and breaths.",
+          "whyForThisStage": "Easy hand gestures anchor wandering attention playfully during reading, listening, or quiet breathing.",
+          "howToStart": "Demonstrate soft fingertip contact on both knees while taking three calm nasal breaths together.",
+          "safeModifications": [
+            "Keep elbows loose and hands resting comfortably on knees or lap pillows.",
+            "Practice briefly during story time or before homework."
+          ],
+          "cautions": [
+            "Never squeeze fingertips hard or force stiff wrists."
+          ],
           "practices": [
             {
-              "name": "Gyan Mudra (Focus Circle)",
-              "sanskritOrTelugu": "జ్ఞాన ముద్ర (Gyan Mudra)",
-              "duration": "3–5 minutes during breathing or listening",
-              "benefit": "Supports concentration, calm sitting posture, and steady study memory.",
-              "modification": "Keep the thumb and index finger touching very lightly like holding a delicate leaf.",
-              "caution": "Do not press nails hard together or force stiff elbows."
+              "name": "Jnana / Chin Mudra",
+              "sanskritOrTelugu": "జ్ఞాన / చిన్ముద్ర",
+              "duration": "3–5 minutes",
+              "benefit": "Supports focus, memory recall, and calm sitting poise.",
+              "modification": "Palms down (Jnana) for grounding or palms up (Chin) for alert focus.",
+              "caution": "Touch thumb and index tips feather-lightly."
             },
             {
-              "name": "Anjali Mudra (Heart Palms)",
-              "sanskritOrTelugu": "అంజలి ముద్ర (నమస్కారం)",
-              "duration": "1 minute at start and close of session",
-              "benefit": "Centers scattered attention, widens tight rounded shoulders from school desks, and builds gratitude.",
-              "modification": "Rest thumbs softly against the chest bone with relaxed elbows.",
-              "caution": "Keep wrists comfortable with zero forceful pushing."
+              "name": "Prana Mudra",
+              "sanskritOrTelugu": "ప్రాణ ముద్ర",
+              "duration": "3–5 minutes",
+              "benefit": "Boosts gentle natural energy and relieves tired eyes after screens.",
+              "modification": "Practice during afternoon study breaks seated squarely on a chair.",
+              "caution": "Avoid right before bedtime if it feels overly energizing."
             }
           ]
         },
         "asanas": {
           "heading": "4. Asanas",
-          "whyForThisStage": "Playful animal and nature postures build functional leg strength, open rounded shoulders from heavy backpacks, and train balance during growth spurts.",
-          "howToStart": "Move through each pose smoothly like a short story for 3–5 steady breaths, resting briefly on the mat between games.",
+          "whyForThisStage": "Simple playful postures lengthen a growing spine, build steady leg balance, and open shoulders rounded by heavy backpacks.",
+          "howToStart": "Turn the 4 poses into a joyful short story held for 15–30 seconds each with soft nasal breathing.",
+          "safeModifications": [
+            "Use a wall behind the back or fingertips lightly touching for Tree Pose.",
+            "Keep knees resting on a folded blanket if joints feel tender."
+          ],
+          "cautions": [
+            "NO extreme backbends, heavy neck inversions, or forced splits.",
+            "Stop immediately if any sharp pinching or dizziness occurs."
+          ],
           "practices": [
             {
               "name": "Tadasana (Mountain Pose)",
-              "sanskritOrTelugu": "తాడాసనం (Mountain Pose)",
+              "sanskritOrTelugu": "తాడాసనం",
               "duration": "20–30 seconds · 2 rounds",
-              "benefit": "Corrects slouching from school desks and builds tall, confident standing alignment.",
-              "modification": "Stand with heels 2 inches apart near a wall to feel a tall straight spine.",
-              "caution": "Avoid locking knees backward or holding the breath while reaching arms upward."
+              "benefit": "Encourages tall spinal growth posture and steady physical grounding.",
+              "modification": "Feet hip-width apart near a wall to sense upright alignment.",
+              "caution": "Avoid locking knees harshly or holding breath."
             },
             {
               "name": "Vrikshasana (Tree Pose)",
-              "sanskritOrTelugu": "వృక్షాసనం (Tree Pose)",
+              "sanskritOrTelugu": "వృక్షాసనం",
               "duration": "15–25 seconds per leg",
-              "benefit": "Improves balance, ankle stability, and playful single-pointed focus.",
-              "modification": "Keep the lifted toes lightly resting on the mat (kickstand) against the ankle or use fingertip wall support.",
-              "caution": "Never press the foot directly against the side of the knee joint."
+              "benefit": "Develops playful balance, ankle stability, and steady concentration.",
+              "modification": "Place toes gently on the mat as a kickstand beside the ankle.",
+              "caution": "Never press the foot directly against the knee joint."
             },
             {
-              "name": "Bhujangasana (Baby Cobra Pose)",
-              "sanskritOrTelugu": "భుజంగాసనం (మృదు కోబ్రా)",
+              "name": "Gentle Bhujangasana (Baby Cobra)",
+              "sanskritOrTelugu": "మృదు భుజంగాసనం",
               "duration": "10–15 seconds · 2 rounds",
-              "benefit": "Counteracts forward rounding of the upper back and strengthens gentle spinal extensors.",
-              "modification": "Keep elbows bent and low (Sphinx style) with forehead gently lifted only a few inches.",
-              "caution": "Avoid cranking the head far back or forcing a deep lumbar arch during rapid growth spurts."
-            },
-            {
-              "name": "Baddha Konasana (Butterfly Pose)",
-              "sanskritOrTelugu": "బద్ధ కోణాసనం (సీతాకోకచిలుక)",
-              "duration": "30–45 seconds",
-              "benefit": "Loosens stiff hips from classroom sitting and sports running.",
-              "modification": "Sit on a folded blanket so the lower back stays tall instead of rounding.",
-              "caution": "Gentle flutter only; never push knees downward with hands or force bounce."
+              "benefit": "Opens rounded desk/backpack shoulders and gently strengthens back muscles.",
+              "modification": "Stay low on forearms (Sphinx) with elbows tucked comfortably.",
+              "caution": "No cranking the neck back or forcing deep lumbar arches."
             },
             {
               "name": "Balasana (Child's Pose)",
-              "sanskritOrTelugu": "బాలాసనం (విశ్రాంతి ఆసనం)",
+              "sanskritOrTelugu": "బాలాసనం",
               "duration": "30–60 seconds",
-              "benefit": "Calms overstimulation after play or exams and lengthens tired back muscles safely.",
-              "modification": "Place a pillow between hips and heels if ankles or knees feel stiff.",
-              "caution": "Keep head turned gently sideways if breathing feels crowded against the mat."
+              "benefit": "Releases restless energy and rests the growing spine softly.",
+              "modification": "Slide a pillow under chest or between hips and heels.",
+              "caution": "Keep head turned sideways if breathing feels crowded."
             }
           ]
         },
         "relaxation": {
           "heading": "5. Relaxation",
-          "whyForThisStage": "A short quiet close resets an active child's nervous system, consolidates learning memory, and prepares the body for deeper, screen-free sleep.",
-          "howToStart": "Lie quietly on the back like a starfish and silently relax toes, knees, tummy, shoulders, and eyes while listening to three slow breaths.",
+          "whyForThisStage": "A short story-led quiet close settles active nervous energy, helps consolidate study memory, and supports peaceful screen-free sleep.",
+          "howToStart": "Lie flat comfortably like a resting cloud and softly notice the belly rise and fall for 5 calm minutes.",
+          "safeModifications": [
+            "Bend knees softly or place a cushion under calves if lying flat feels fidgety.",
+            "Narrate gentle nature imagery (forest breeze, quiet lake)."
+          ],
+          "cautions": [
+            "Keep tone cheerful and reassuring; avoid intimidating silence."
+          ],
           "practices": [
             {
-              "name": "Starfish Shavasana (Guided Body Scan)",
-              "sanskritOrTelugu": "శవాసనం (చిన్న విశ్రాంతి)",
-              "duration": "3–4 minutes",
-              "benefit": "Calms sympathetic adrenaline after school/sports and supports emotional steadiness and restful sleep.",
-              "modification": "Bend knees softly with feet flat or rest calves on a cushion if lying flat feels fidgety.",
-              "caution": "Keep guided imagery calm and brief (no intimidating silence or dark visualization)."
+              "name": "5-Minute Story-Based Breath Awareness",
+              "sanskritOrTelugu": "కథా ఆధారిత శ్వాస విశ్రాంతి",
+              "duration": "5 minutes",
+              "benefit": "Calms sympathetic excitement after school/play and improves sleep quality.",
+              "modification": "Rest a soft plush toy on the belly to visualize gentle wave breathing.",
+              "caution": "Keep screens away during and right after relaxation."
             }
           ]
         }
@@ -146,138 +172,171 @@
       "id": "male-youth-16-25",
       "gender": "male",
       "ageGroup": "Youth (Ages 16–25)",
+      "titleEn": "Young Men Yoga (Ages 16–25)",
       "titleTe": "యువకుల యోగ (16–25 ఏళ్ల వయస్సు)",
-      "heroHook": "Build functional strength, stamina, sharp exam/career focus, and calm emotional discipline.",
+      "heroHookEn": "Channel stamina, calm study/career stress, steady anger and anxiety, and rebuild sleep discipline (20–25 min).",
+      "heroHookTe": "చదువు/ఉద్యోగ ఒత్తిడి, కోపం/ఆందోళన నియంత్రణ, స్టామినా మరియు క్రమశిక్షణతో కూడిన నిద్ర కోసం (20–25 నిమిషాలు).",
       "dailyDurationMin": 25,
+      "disclaimer": "Educational guide only; consult a physician or certified yoga teacher for medical conditions.",
       "steps": {
         "overview": {
           "heading": "1. Overview & Understanding",
-          "whyForThisStage": "Young men ages 16–25 juggle peak testosterone energy, competitive exams or early careers, late-night screens, and heavy gym/sports loads. Classical yoga channels physical drive into durable mobility, autonomic calm, and sustained concentration rather than burnout.",
-          "howToStart": "Begin on Day 1 with 5 minutes of joint rotations (Sukshma Vyayama), 3 slow rounds of Surya Namaskara, and 5 minutes of evening breathwork. Consistency beats intense once-a-week sessions.",
-          "keyPoints": [
-            "Daily target: 25 minutes (morning for stamina or early evening for study/stress reset).",
-            "Core goals: core & hip mobility, neck/shoulder posture fix, emotional steadiness, and healthy sleep rhythm.",
-            "యువకులలో శారీరక బలం, ఏకాగ్రత, భావోద్వేగ క్రమశిక్షణ మరియు ఒత్తిడి నియంత్రణకు రోజువారీ 25 నిమిషాల యోగ."
+          "whyForThisStage": "Young men ages 16–25 face competitive study/career pressure, irregular sleep, screen overload, and high energy that easily turns into anger or anxiety. Pairing steady breath with functional stability builds durable strength and calm focus.",
+          "howToStart": "Dedicate 20–25 minutes daily—morning for stamina or early evening to clear study stress—always warming up joints first instead of jumping into aggressive workouts.",
+          "safeModifications": [
+            "Scale Surya Namaskar pace down to match steady nasal breathing.",
+            "Swap intense evening workouts for cooling breaths and slow stretches."
           ],
           "cautions": [
-            "Do not treat yoga like competitive stretching; always warm up wrists, shoulders, and hamstrings before dynamic flows.",
-            "Avoid practicing vigorous breathwork immediately after heavy meals or late at night before sleep.",
-            "Stop immediately if you feel sharp joint pinching, chest discomfort, or dizziness."
+            "Avoid overtraining or forcing through sharp joint pain or hamstring pulls.",
+            "Do not practice vigorous breathing immediately after meals or right before bed."
+          ],
+          "practices": [
+            {
+              "name": "Joint Mobility Prep (Sukshma Vyayama)",
+              "sanskritOrTelugu": "సూక్ష్మ వ్యాయామం",
+              "duration": "3 minutes",
+              "benefit": "Warms wrists, shoulders, hips, and ankles to prevent strain before flows.",
+              "modification": "Perform standing or seated with smooth unhurried circles.",
+              "caution": "Move strictly within comfortable range without cracking joints."
+            }
           ]
         },
         "pranayama": {
           "heading": "2. Pranayama (Breathwork)",
-          "whyForThisStage": "Targeted breathwork converts restless adrenaline into steady laser focus for exams, coding, athletics, and emotional self-regulation.",
-          "howToStart": "Sit tall with relaxed shoulders away from your ears. Keep your jaw unclenched and breathe purely through the nose.",
+          "whyForThisStage": "Balanced breathing steadies restless adrenaline, sharpens study endurance, and cools stress-driven anger or irritability.",
+          "howToStart": "Sit tall with unclenched jaw and relaxed shoulders away from the ears before beginning counts.",
+          "safeModifications": [
+            "Use even 4:4 counts in Anulom Vilom if longer exhales feel tight.",
+            "Limit Bhastrika strictly to 1–2 moderate rounds on mornings with normal BP."
+          ],
+          "cautions": [
+            "Stop Bhastrika immediately on dizziness, headache, or elevated BP.",
+            "Avoid Sheetali in cold weather, sinus congestion, or low BP."
+          ],
           "practices": [
             {
-              "name": "Nadi Shodhana (Alternate Nostril Breathing)",
-              "sanskritOrTelugu": "నాడీ శోధన ప్రాణాయామం",
-              "duration": "5 minutes · 4-in / 6-out ratio",
-              "benefit": "Reduces performance anxiety, balances mental fatigue, and steadies heart rate variability.",
-              "modification": "Use a comfortable 4:4 count with no retention if longer exhales feel breathless.",
-              "caution": "Avoid forceful breath holding if prone to lightheadedness or high stress dizziness."
-            },
-            {
-              "name": "Sama Vritti (Box Breathing — Equal Ratio)",
-              "sanskritOrTelugu": "సమవృత్తి ప్రాణాయామం",
-              "duration": "3 minutes · 4-4-4-4 (gentle pauses)",
-              "benefit": "Sharpens executive attention before exams, interviews, or intense focus blocks.",
-              "modification": "Skip the empty pause and simply breathe 4 counts in and 4 counts out smoothly.",
-              "caution": "Drop counts immediately if chest feels tight or anxious."
+              "name": "Anulom Vilom (Alternate Nostril)",
+              "sanskritOrTelugu": "అనులోమ విలోమ ప్రాణాయామం",
+              "duration": "5 minutes",
+              "benefit": "Regulates anxiety, balances mental fatigue, and deepens calm focus.",
+              "modification": "No breath hold; keep airflow quiet and continuous.",
+              "caution": "Avoid forcing airflow through congested nostrils."
             },
             {
               "name": "Bhastrika (Moderate Morning Bellows)",
               "sanskritOrTelugu": "భస్త్రిక (మధ్యమ వేగం)",
-              "duration": "2 minutes · 15 breaths × 2 rounds",
-              "benefit": "Clears morning sluggishness and wakes up thoracic lung capacity before workouts.",
-              "modification": "Practice at a slower, controlled pace resting palms on the ribcage to feel steady expansion.",
-              "caution": "Strictly avoid with elevated BP, vertigo, heart conditions, or late evening."
+              "duration": "1–2 moderate rounds (15–20 breaths)",
+              "benefit": "Builds thoracic stamina and clears morning lethargy cleanly.",
+              "modification": "Keep pace controlled rather than aggressive rapid pumping.",
+              "caution": "Strictly avoid with high BP, vertigo, heart issues, or late evening."
+            },
+            {
+              "name": "Sheetali (Cooling Breath — Heat/Stress)",
+              "sanskritOrTelugu": "శీతలీ ప్రాణాయామం",
+              "duration": "2–3 minutes when heated or angry",
+              "benefit": "Cools anger, emotional heat, and study burnout quickly.",
+              "modification": "Use Sheetkari (soft parted teeth) if tongue cannot curl easily.",
+              "caution": "Skip in cold climate, cold/cough, asthma, or low BP."
             }
           ]
         },
         "mudras": {
           "heading": "3. Mudras",
-          "whyForThisStage": "Mudras reinforce disciplined posture and sensory grounding during long hours of sitting at desks or transitioning into meditation.",
-          "howToStart": "Pair your chosen mudra with 3–5 minutes of quiet breathing before opening laptops or study notes.",
+          "whyForThisStage": "Simple hand seals boost memory retention during exams, build mental grit, and restore daytime stamina cleanly.",
+          "howToStart": "Hold quietly for 5–10 minutes during morning breathwork or study transitions.",
+          "safeModifications": [
+            "Practice comfortably seated in a desk chair with feet grounded flat.",
+            "Keep finger contact light with relaxed wrists."
+          ],
+          "cautions": [
+            "Avoid Prana Mudra late at night if it makes you overly alert."
+          ],
           "practices": [
             {
-              "name": "Chin Mudra (Receptive Awareness)",
-              "sanskritOrTelugu": "చిన్ముద్ర (Chin Mudra)",
-              "duration": "5 minutes during morning pranayama",
-              "benefit": "Cultivates alert mental clarity and reduces impulsive distraction.",
-              "modification": "Rest backs of hands softly on thighs with palms facing upward and shoulders dropped.",
-              "caution": "Keep finger contact feather-light without wrist tension."
+              "name": "Hakini Mudra (Memory & Focus)",
+              "sanskritOrTelugu": "హాకినీ ముద్ర (జ్ఞాపకశక్తి & ఏకాగ్రత)",
+              "duration": "5–10 minutes",
+              "benefit": "Synchronizes left-right attention, sharpens exam memory, and slows scattered thinking.",
+              "modification": "Lightly touch matching fingertips of both hands together at chest or lap level.",
+              "caution": "Keep palms soft and open without squeezing fingertips."
             },
             {
-              "name": "Prana Mudra (Vital Energy Seal)",
-              "sanskritOrTelugu": "ప్రాణ ముద్ర (Prana Mudra)",
-              "duration": "5 minutes on low-energy afternoons",
-              "benefit": "Relieves eye fatigue from prolonged screens and combats afternoon drowsiness naturally.",
-              "modification": "Sit upright in a chair with feet grounded while gently joining ring and pinky tips to thumb tip.",
-              "caution": "Avoid right before bedtime if it leaves you feeling overly alert."
+              "name": "Prana Mudra (Stamina & Eye Relief)",
+              "sanskritOrTelugu": "ప్రాణ ముద్ర",
+              "duration": "5–10 minutes",
+              "benefit": "Supports physical stamina, relieves screen eye strain, and reduces fatigue.",
+              "modification": "Touch ring and little fingertips gently to thumb tip.",
+              "caution": "Relax shoulders down while holding."
             }
           ]
         },
         "asanas": {
           "heading": "4. Asanas",
-          "whyForThisStage": "Functional standing, lunging, and posterior-chain postures build balanced strength alongside weight training or running while fixing rounded computer shoulders.",
-          "howToStart": "Move with smooth nasal breaths, prioritizing steady knee and spine alignment over depth or speed.",
+          "whyForThisStage": "Grounded strength, backbends, and hamstring stretches stabilize core power alongside gym/sports while undoing rounded study posture.",
+          "howToStart": "Pair every lift with an inhale and every fold with a calm exhale, prioritizing stability over speed.",
+          "safeModifications": [
+            "Use knees-down plank in Surya Namaskar if wrists or core tire.",
+            "Bend knees slightly in Paschimottanasana using a towel strap."
+          ],
+          "cautions": [
+            "Avoid bouncing or forcing flexibility beyond comfortable range.",
+            "Skip deep forward folds during acute lower-back strain or sciatica."
+          ],
           "practices": [
             {
-              "name": "Surya Namaskara (Slow Sun Salutation)",
-              "sanskritOrTelugu": "సూర్య నమస్కారాలు (నెమ్మదిగా)",
-              "duration": "4–6 mindful rounds",
-              "benefit": "Warms every major muscle group, improves cardiovascular mobility, and energizes morning discipline.",
-              "modification": "Drop knees to the mat during plank/lunge transitions if wrists or lower back feel tight.",
-              "caution": "Skip fast jumping transitions; avoid acute wrist or shoulder strain."
+              "name": "Surya Namaskar (Sun Salutation)",
+              "sanskritOrTelugu": "సూర్య నమస్కారాలు",
+              "duration": "2–4 mindful rounds",
+              "benefit": "Builds whole-body stamina, joint mobility, and morning discipline.",
+              "modification": "Step smoothly instead of jumping between postures.",
+              "caution": "Avoid fast jerky transitions with wrist or shoulder pain."
             },
             {
-              "name": "Virabhadrasana II (Warrior II)",
-              "sanskritOrTelugu": "వీరభద్రాసనం II",
-              "duration": "30 seconds per side · 2 rounds",
-              "benefit": "Strengthens quads, hips, and ankles while opening tight hip flexors from desk study.",
-              "modification": "Shorten the stance and rest hands on hips if shoulders feel fatigued.",
-              "caution": "Keep front knee aligned directly above ankle — never collapsing inward."
+              "name": "Virabhadrasana (Warrior Pose)",
+              "sanskritOrTelugu": "వీరభద్రాసనం",
+              "duration": "25–30 seconds per side",
+              "benefit": "Strengthens legs, glutes, and ankles while boosting grounded confidence.",
+              "modification": "Shorten stance or keep palms at chest center if shoulders tire.",
+              "caution": "Keep front knee stacked directly above the ankle."
             },
             {
-              "name": "Utkatasana (Chair Pose)",
-              "sanskritOrTelugu": "ఉత్కటాసనం (కుర్చీ ఆసనం)",
-              "duration": "25–30 seconds · 2 rounds",
-              "benefit": "Builds lower-body endurance, glute activation, and mental grit under calm breath.",
-              "modification": "Bring palms to heart center instead of overhead if shoulders are stiff.",
-              "caution": "Keep weight firmly in heels; avoid deep flexion with acute knee meniscus pain."
-            },
-            {
-              "name": "Naukasana (Boat Pose)",
-              "sanskritOrTelugu": "నౌకాసనం (పడవ ఆసనం)",
-              "duration": "20 seconds · 2 rounds",
-              "benefit": "Strengthens deep core stabilizers protecting the lower back during lifting or running.",
-              "modification": "Keep knees bent with shins parallel to the floor and chest lifted tall.",
-              "caution": "Avoid rounding the lumbar spine; skip during acute lower-back strain or hernia."
+              "name": "Bhujangasana (Cobra Pose)",
+              "sanskritOrTelugu": "భుజంగాసనం",
+              "duration": "15–20 seconds · 2 rounds",
+              "benefit": "Opens tight chest/shoulders from desk work and strengthens the spine.",
+              "modification": "Keep elbows softly bent and shoulders down away from ears.",
+              "caution": "Avoid with acute slip disc, hernia, or severe lower-back pinch."
             },
             {
               "name": "Paschimottanasana (Seated Forward Fold)",
               "sanskritOrTelugu": "పశ్చిమోత్తానాసనం",
               "duration": "30–45 seconds",
-              "benefit": "Releases tight hamstrings and calms overstimulated nerves after intense study or sport.",
-              "modification": "Bend knees generously and loop a towel around feet to keep the back long.",
-              "caution": "Strictly avoid pulling sharply forward if experiencing disc bulge or sciatica pain."
+              "benefit": "Stretches tight hamstrings and calms overstimulated nerves before rest.",
+              "modification": "Bend knees softly and hold shins or ankles with a long spine.",
+              "caution": "Strictly avoid pulling sharply forward with disc bulge or sciatica."
             }
           ]
         },
         "relaxation": {
           "heading": "5. Relaxation",
-          "whyForThisStage": "True strength and memory consolidation happen during recovery. Deliberate nervous-system down-regulation offsets late caffeine, screen glare, and mental overdrive.",
-          "howToStart": "Lie flat after your final pose, drop your jaw away from your upper teeth, and lengthen exhalations quietly for 5 minutes.",
+          "whyForThisStage": "Quality nervous-system recovery restores sleep discipline, steadies mood hormones, and locks in physical stamina gains.",
+          "howToStart": "Lie flat immediately after your final pose, close your eyes, and let exhalations lengthen effortlessly.",
+          "safeModifications": [
+            "Place a thin cushion beneath the head or knees for lower-back ease.",
+            "Use a guided audio Yoga Nidra track if the mind races."
+          ],
+          "cautions": [
+            "Silence notifications so recovery remains genuinely uninterrupted."
+          ],
           "practices": [
             {
-              "name": "Shavasana with 4-Count In / 6-Count Out",
-              "sanskritOrTelugu": "శవాసనం (విశ్రాంతి శ్వాస)",
-              "duration": "5 minutes",
-              "benefit": "Lowers post-workout cortisol, improves sleep onset, and restores steady mental clarity.",
-              "modification": "Slide a folded towel beneath the neck or bolster behind knees for lower-back comfort.",
-              "caution": "Place phones out of arm's reach so recovery stays genuinely uninterrupted."
+              "name": "Savasana or Guided Yoga Nidra",
+              "sanskritOrTelugu": "శవాసనం లేదా యోగ నిద్ర",
+              "duration": "8–10 minutes",
+              "benefit": "Resets cortisol, repairs nervous fatigue, and deepens restorative sleep.",
+              "modification": "Cover eyes with a soft cotton cloth in dim lighting.",
+              "caution": "Roll softly onto your side before sitting up calmly."
             }
           ]
         }
@@ -287,138 +346,169 @@
       "id": "male-adults-26-45",
       "gender": "male",
       "ageGroup": "Adults (Ages 26–45)",
+      "titleEn": "Adult Men Yoga (Ages 26–45)",
       "titleTe": "పురుషుల యోగ (26–45 ఏళ్ల వయస్సు)",
-      "heroHook": "Protect your spine, balance metabolism and blood pressure, and recover from desk stress and burnout.",
+      "heroHookEn": "Reset desk/travel posture, prevent burnout, and support healthy BP, sugar, and cholesterol balance (25–30 min).",
+      "heroHookTe": "డెస్క్/ప్రయాణ భంగిమ, బర్నౌట్ నివారణ మరియు బీపీ, షుగర్, కొలెస్ట్రాల్ సమతుల్యత కోసం (25–30 నిమిషాలు).",
       "dailyDurationMin": 30,
+      "disclaimer": "Educational guide only; consult a physician or certified yoga teacher for medical conditions.",
       "steps": {
         "overview": {
           "heading": "1. Overview & Understanding",
-          "whyForThisStage": "Ages 26–45 often bring prolonged desk or commute sitting, career pressure, irregular meals, rising waistlines, and early blood-pressure or lumbar disc warnings. Practical daily yoga resets posture, stimulates healthy insulin/metabolic function, and clears mental burnout before it compounds.",
-          "howToStart": "Claim 20–30 minutes first thing in the morning before checking emails. Pair gentle spine mobilization with calming breathwork rather than pushing exhaustion.",
-          "keyPoints": [
-            "Daily target: 30 minutes weekday morning + optional 3-minute afternoon desk shoulder/breath reset.",
-            "Core goals: lumbar & cervical decompression, metabolic/abdominal tone, blood pressure protection, and deeper sleep.",
-            "ఉద్యోగ ఒత్తిడి, డెస్క్ భంగిమ, జీవక్రియ మరియు రక్తపోటు సమతుల్యత కోసం పురుషులకు రోజువారీ 30 నిమిషాల సాధన."
+          "whyForThisStage": "Working men ages 26–45 face long desk/commute sitting, chronic burnout, neck/back stiffness, and growing risks of hypertension, blood sugar imbalance, and high cholesterol. A fixed daily slot builds metabolic resilience and calm recovery.",
+          "howToStart": "Protect one fixed 25–30 minute daily slot (ideally morning before work emails) focusing on neck, shoulders, lower back release, and calm nasal breathing.",
+          "safeModifications": [
+            "Practice seated in a sturdy chair during travel days or tight mornings.",
+            "Split into 20 minutes morning movement + 10 minutes evening Yoga Nidra if busy."
           ],
           "cautions": [
-            "Screen blood pressure regularly; skip rapid Kapalabhati, Bhastrika, and intense breath holds if BP is elevated or cardiac fatigue is present.",
-            "Avoid rounding the spine abruptly in morning forward folds when discs are stiff after sleep.",
-            "This practice supports medical care and never replaces physician-prescribed evaluation or medication."
+            "If high BP or cardiac issues are present, strictly AVOID Kapalabhati and strong breath holds.",
+            "Screen blood pressure, glucose, and spine health regularly with your physician."
+          ],
+          "practices": [
+            {
+              "name": "Neck, Shoulder & Back Release",
+              "sanskritOrTelugu": "మెడ, భుజాలు & నడుము సడలింపు",
+              "duration": "3–4 minutes",
+              "benefit": "Relieves accumulated laptop and driving tension before main poses.",
+              "modification": "Perform gently upright at the start of practice or mid-workday.",
+              "caution": "Move slowly without rolling the neck sharply backward."
+            }
           ]
         },
         "pranayama": {
           "heading": "2. Pranayama (Breathwork)",
-          "whyForThisStage": "Controlled lengthened exhalations act as a direct biological brake on work-related cortisol spikes, elevated heart rate, and tight shallow chest breathing.",
-          "howToStart": "Sit squarely on your sitting bones in a chair or on a cushion, relax the abdomen, and take three slow exhales twice as long as your inhales.",
+          "whyForThisStage": "Slow rhythmic breathing lowers cortisol spikes, eases cardiovascular strain, and clears afternoon mental exhaustion.",
+          "howToStart": "Sit tall with relaxed belly and jaw, exhaling smoothly longer than each inhale.",
+          "safeModifications": [
+            "Use chair support with feet flat if floor sitting tightens hips.",
+            "Replace Kapalabhati completely with gentle Dirgha breathing when BP is elevated."
+          ],
+          "cautions": [
+            "NO Kapalabhati and NO forceful breath holds with high BP, heart issues, hernia, or ulcer.",
+            "Practice Kapalabhati only with medical guidance and caution."
+          ],
           "practices": [
             {
               "name": "Nadi Shodhana (Alternate Nostril, No Hold)",
-              "sanskritOrTelugu": "నాడీ శోధన (కుంభకం లేకుండా)",
-              "duration": "6 minutes · 4-in / 6–8-out",
-              "benefit": "Lowers sympathetic stress tone, steadies arterial tension, and improves executive calm.",
-              "modification": "Use a comfortable chair with feet flat on the floor if seated floor postures tighten knees.",
-              "caution": "Omit breath holds completely if managing high BP or chronic anxiety."
+              "sanskritOrTelugu": "నాడీ శోధన ప్రాణాయామం",
+              "duration": "5–7 minutes",
+              "benefit": "Balances autonomic tone, lowers stress reactivity, and steadies BP.",
+              "modification": "Use calm 4-in / 6-out without breath retention.",
+              "caution": "Keep breath completely silent and unstrained."
             },
             {
-              "name": "Ujjayi Pranayama (Soft Ocean Breath)",
+              "name": "Ujjayi (Soft Ocean Breath)",
               "sanskritOrTelugu": "ఉజ్జాయీ ప్రాణాయామం",
-              "duration": "4 minutes",
-              "benefit": "Slows rapid workday thinking and deepens full ribcage ventilation.",
-              "modification": "Practice whispering silently with lips closed, releasing throat effort immediately if dry.",
-              "caution": "Avoid harsh scraping throat tension or acute throat inflammation."
+              "duration": "3–5 minutes",
+              "benefit": "Slows racing work thoughts and encourages steady ribcage breathing.",
+              "modification": "Keep throat whisper barely audible with relaxed neck.",
+              "caution": "Avoid harsh throat constriction or acute throat infection."
             },
             {
-              "name": "Kapalabhati (Optional — Healthy BP Only)",
-              "sanskritOrTelugu": "కపాలభాతి (బీపీ సాధారణంగా ఉన్నవారికి మాత్రమే)",
-              "duration": "2 minutes · 30 gentle strokes × 2 rounds",
-              "benefit": "Stimulates sluggish morning abdominal metabolism and clears frontal sinus heaviness.",
-              "modification": "Replace completely with calm Dirgha three-part breathing if BP, reflux, or back pain is present.",
-              "caution": "Strictly avoid with high BP, heart disease, hernia, ulcer, or acute slip disc."
+              "name": "Kapalabhati (Caution — Medical Guidance Only)",
+              "sanskritOrTelugu": "కపాలభాతి (వైద్య సలహా/జాగ్రత్తతో మాత్రమే)",
+              "duration": "1–2 light rounds (if medically cleared)",
+              "benefit": "Supports abdominal metabolism and sluggish digestion in healthy adults.",
+              "modification": "Skip entirely in favor of Dirgha breathing if any doubt exists.",
+              "caution": "Strictly AVOID with high BP, heart disease, hernia, ulcer, or acute slip disc."
             }
           ]
         },
         "mudras": {
           "heading": "3. Mudras",
-          "whyForThisStage": "Simple desk-friendly hand seals calm autonomic tension during commutes, meetings, or post-meal digestive slumps.",
-          "howToStart": "Practice quietly for 5–10 minutes during morning breathwork or evening wind-down.",
+          "whyForThisStage": "Practical hand seals support heart calm, gas/acidity relief, and sluggish metabolic awareness during demanding workdays.",
+          "howToStart": "Hold calmly for 8–10 minutes during morning breathwork or evening wind-down.",
+          "safeModifications": [
+            "Rest wrists softly on lap cushions or chair armrests during pauses."
+          ],
+          "cautions": [
+            "Use Linga / Surya Mudra with caution—avoid in fever, high BP, ulcers, acidity, or extreme heat."
+          ],
           "practices": [
             {
-              "name": "Apana Vayu Mudra (Heart-Calming Seal)",
-              "sanskritOrTelugu": "అపాన వాయు ముద్ర (హృదయ ముద్ర)",
-              "duration": "10 minutes · morning or high-stress evenings",
-              "benefit": "Supports calm autonomic rhythm, eases chest tension, and complements blood-pressure wellness habits.",
-              "modification": "Fold index finger gently toward thumb base; rest middle and ring fingertips lightly on thumb tip.",
-              "caution": "Gentle contact only; never substitute for emergency medical care during acute chest pain."
+              "name": "Apana Vayu Mudra (Heart & Gas Relief)",
+              "sanskritOrTelugu": "అపాన వాయు / హృదయ ముద్ర",
+              "duration": "10 minutes",
+              "benefit": "Calms chest tension, supports heart wellness, and relieves gas/acidity discomfort.",
+              "modification": "Fold index finger to thumb base; touch middle and ring tips gently to thumb tip.",
+              "caution": "Never substitute for urgent medical evaluation during acute chest pain."
             },
             {
-              "name": "Apana Mudra (Digestive Support Seal)",
-              "sanskritOrTelugu": "అపాన ముద్ర",
-              "duration": "10 minutes post-meal (seated)",
-              "benefit": "Supports sluggish digestion, bloating, and metabolic regularity after sedentary desk hours.",
-              "modification": "Sit upright in Vajrasana or an ergonomic chair with palms turned upward.",
-              "caution": "Skip during acute loose motions or diarrhea."
+              "name": "Linga / Surya Mudra (Metabolism — With Caution)",
+              "sanskritOrTelugu": "లింగ / సూర్య ముద్ర (జాగ్రత్తతో)",
+              "duration": "5–8 minutes morning only",
+              "benefit": "Supports metabolic warmth and sluggish digestion when paired with active habits.",
+              "modification": "Prefer gentle Surya Mudra for shorter intervals rather than intense heat buildup.",
+              "caution": "Use with caution; AVOID with high BP, heart disease, fever, hyperacidity, or hot weather."
             }
           ]
         },
         "asanas": {
           "heading": "4. Asanas",
-          "whyForThisStage": "Desk and commute hours shorten hip flexors and weaken upper-back extensors while slowing abdominal circulation. These postures rebuild durable spine symmetry and metabolic vigor.",
-          "howToStart": "Warm up neck, shoulders, and ankles slowly for 3 minutes before entering holds. Breathe steadily without clenching teeth.",
+          "whyForThisStage": "Targeted spinal waves, gentle backbends, and twists restore lumbar mobility, open tight shoulders, and massage metabolic organs.",
+          "howToStart": "Move slowly with exhale-led transitions, keeping knees and spine protected.",
+          "safeModifications": [
+            "Pad knees with a folded blanket in Marjaryasana-Bitilasana.",
+            "Support sacrum with a cushion or yoga block in Setu Bandhasana."
+          ],
+          "cautions": [
+            "Avoid deep forceful twists with acute slip disc, sciatica, or hernia.",
+            "Never turn the head sideways while lifted in Bridge Pose."
+          ],
           "practices": [
             {
-              "name": "Trikonasana (Triangle Pose)",
-              "sanskritOrTelugu": "త్రికోణాసనం",
-              "duration": "25–30 seconds per side",
-              "benefit": "Opens tight side waist, hips, and hamstrings while gently stimulating abdominal digestion.",
-              "modification": "Rest the lower hand high on the shin or a block instead of reaching toward the floor.",
-              "caution": "Look straight ahead rather than up if experiencing neck stiffness or dizziness."
+              "name": "Marjaryasana-Bitilasana (Cat-Cow)",
+              "sanskritOrTelugu": "మార్జాలాసనం (క్యాట్-కౌ)",
+              "duration": "6–8 slow breath rounds",
+              "benefit": "Decompresses stiff desk spine and warms neck, shoulders, and lower back.",
+              "modification": "Perform seated in a chair with hands on knees if wrists hurt.",
+              "caution": "Keep range pain-free without collapsing lower back sharply."
             },
             {
-              "name": "Ardha Chakrasana (Supported Standing Backbend)",
-              "sanskritOrTelugu": "అర్ధ చక్రాసనం",
+              "name": "Bhujangasana (Cobra Pose)",
+              "sanskritOrTelugu": "భుజంగాసనం",
               "duration": "15–20 seconds · 2 rounds",
-              "benefit": "Directly reverses rounded desk and driving posture while expanding lung space.",
-              "modification": "Press palms securely into the lower back, lifting the chest softly without dropping the head far back.",
-              "caution": "Avoid with vertigo, severe hypertension, hernia, or acute lower-back flare."
+              "benefit": "Opens rounded driving/laptop posture and strengthens back extensors.",
+              "modification": "Use low Sphinx forearms variation if lumbar spine is tight.",
+              "caution": "Avoid with uncontrolled high BP, hernia, peptic ulcer, or acute slip disc."
             },
             {
               "name": "Ardha Matsyendrasana (Seated Spinal Twist)",
               "sanskritOrTelugu": "అర్ధ మత్స్యేంద్రాసనం",
               "duration": "25 seconds per side",
-              "benefit": "Improves mid-back mobility and massages liver, pancreas, and digestive tract.",
-              "modification": "Keep the bottom leg extended straight forward (half-twist) and rotate strictly from the mid-spine.",
-              "caution": "Avoid deep forceful twisting with acute slip disc, sciatica, or abdominal hernia."
+              "benefit": "Massages liver, pancreas, and colon while unlocking mid-back stiffness.",
+              "modification": "Keep bottom leg straight forward for an easier half-twist.",
+              "caution": "Skip deep closed twists with slip disc, hernia, or acute sciatica."
             },
             {
               "name": "Setu Bandhasana (Bridge Pose)",
               "sanskritOrTelugu": "సేతు బంధాసనం",
               "duration": "20–30 seconds · 2 rounds",
-              "benefit": "Wakes up inhibited glutes and lower-back stabilizers after hours of sitting.",
-              "modification": "Slide a firm cushion or yoga block under the sacrum for a restorative supported bridge.",
-              "caution": "Keep gaze straight upward — never turn the head sideways while hips are lifted."
-            },
-            {
-              "name": "Vajrasana (After-Meal Kneeling)",
-              "sanskritOrTelugu": "వజ్రాసనం",
-              "duration": "5 minutes after lunch or dinner",
-              "benefit": "Improves post-meal digestive ease, acidity control, and calm upright spinal habits.",
-              "modification": "Place a folded blanket between calves and thighs or sit on a firm bolster.",
-              "caution": "Avoid if experiencing knee osteoarthritis pain, meniscus tear, or ankle injury."
+              "benefit": "Wakes up glutes and spinal support after prolonged sitting.",
+              "modification": "Slide a firm cushion beneath the sacrum for supported restoration.",
+              "caution": "Keep gaze straight upward; avoid lifting excessively with neck injury."
             }
           ]
         },
         "relaxation": {
           "heading": "5. Relaxation",
-          "whyForThisStage": "Chronic mental load keeps cortisol elevated long after work ends. Structured relaxation restores parasympathetic recovery, blood pressure balance, and deeper night sleep.",
-          "howToStart": "Dim room lights, place a pillow beneath your knees to flatten lower-back tension, and systematically relax body parts from feet to forehead.",
+          "whyForThisStage": "Deliberate nervous-system decompression interrupts burnout, lowers evening blood pressure, and improves overnight metabolic recovery.",
+          "howToStart": "Lie flat with knees gently bolstered, soften jaw and abdomen, and follow a calm 10-minute body scan.",
+          "safeModifications": [
+            "Slide a firm pillow under calves/knees to flatten lower-back tension completely."
+          ],
+          "cautions": [
+            "Roll gently to the side before standing slowly to avoid dizziness."
+          ],
           "practices": [
             {
-              "name": "Short Yoga Nidra (Guided Conscious Rest)",
-              "sanskritOrTelugu": "యోగ నిద్ర (చిన్న విశ్రాంతి)",
-              "duration": "8–10 minutes",
-              "benefit": "Counteracts burnout exhaustion, reduces evening BP spikes, and improves deep restorative sleep.",
-              "modification": "Listen calmly on the back with eyes gently covered by a soft cloth.",
-              "caution": "Do not confuse with slumped sofa scrolling; keep spine neutral and supported."
+              "name": "Yoga Nidra + Progressive Body Scan",
+              "sanskritOrTelugu": "యోగ నిద్ర & శరీర స్కాన్",
+              "duration": "10 minutes",
+              "benefit": "Deeply restores overworked nervous reserves, eases cortisol, and deepens sleep.",
+              "modification": "Listen calmly with eyes covered by a soft cloth in dim lighting.",
+              "caution": "Keep phones silenced outside reach."
             }
           ]
         }
@@ -428,138 +518,170 @@
       "id": "male-middle-age-46-60",
       "gender": "male",
       "ageGroup": "Middle Age (Ages 46–60)",
+      "titleEn": "Middle-Age Men Yoga (Ages 46–60)",
       "titleTe": "మధ్య వయస్సు పురుషుల యోగ (46–60 ఏళ్లు)",
-      "heroHook": "Preserve joint mobility, protect heart health and blood pressure, and cultivate deep restorative sleep.",
+      "heroHookEn": "Ease joint stiffness, support slowing metabolism, deepen sleep, and nurture cardio-metabolic balance (20–30 min).",
+      "heroHookTe": "కీళ్ల బిగుతు తగ్గింపు, జీవక్రియ సమతుల్యత, గాఢ నిద్ర మరియు హృదయ-ఆరోగ్య సంరక్షణ కోసం (20–30 నిమిషాలు).",
       "dailyDurationMin": 25,
+      "disclaimer": "Educational guide only; consult a physician or certified yoga teacher for medical conditions.",
       "steps": {
         "overview": {
           "heading": "1. Overview & Understanding",
-          "whyForThisStage": "Between 46 and 60, natural joint lubrication slows, metabolic resilience shifts, and cardiovascular, prostate, blood-pressure, and sleep priorities rise sharply. Sustainable, unhurried yoga protects joints and heart efficiency without high-impact wear.",
-          "howToStart": "Practice 25 gentle minutes each morning after waking and warm water. Favor smoothness, steady breathing, and prop support over intensity.",
-          "keyPoints": [
-            "Daily target: 25 minutes unhurried morning flow + optional 5 minutes quiet breathing before sleep.",
-            "Core goals: heart & BP steadiness, joint/spine longevity, digestive/prostate regularity, and restful sleep.",
-            "కీళ్ల సంరక్షణ, హృదయ ఆరోగ్యం, బీపీ నియంత్రణ మరియు గాఢ నిద్ర కోసం మధ్య వయస్సు పురుషులకు సురక్షిత సాధన."
+          "whyForThisStage": "Ages 46–60 bring natural joint stiffness, slowing metabolism, sleep shifts, and heightened cardio-metabolic focus. Prioritizing joint safety and calm recovery over extreme flexibility keeps the body resilient and mobile long term.",
+          "howToStart": "Practice 20–30 unhurried minutes daily using cushions, walls, and chairs freely for support—smoothness matters far more than depth.",
+          "safeModifications": [
+            "Keep folded blankets, blocks, and a wall within easy reach for knee, back, or BP support.",
+            "Move slowly between floor and standing positions."
           ],
           "cautions": [
-            "Consult your physician before changing routines if managing hypertension, diabetes, cardiac stents, or blood-thinning medications.",
-            "Avoid rapid head drops below the heart, breath holds, and jerky forceful kriyas (Bhastrika/Kapalabhati).",
-            "Rise slowly from floor poses to prevent momentary dizziness."
+            "Use cushion/wall support for knee, back, or BP issues.",
+            "Avoid rapid heating breaths, forceful retentions, and sudden head drops below heart level.",
+            "Consult your physician regarding BP, diabetes, or cardiac medications."
+          ],
+          "practices": [
+            {
+              "name": "Gentle Joint Lubrication Sequence",
+              "sanskritOrTelugu": "మృదు కీళ్ల కదలికలు",
+              "duration": "3–4 minutes",
+              "benefit": "Warms ankles, knees, hips, and shoulders gently before standing poses.",
+              "modification": "Perform completely seated in a firm chair.",
+              "caution": "Never push through sharp or clicking joint pain."
+            }
           ]
         },
         "pranayama": {
           "heading": "2. Pranayama (Breathwork)",
-          "whyForThisStage": "Slow, unforced nasal breaths lower arterial stiffness, steady blood pressure, ease evening tension, and maintain elastic lung tissue.",
-          "howToStart": "Sit comfortably upright in a firm chair or on a thick cushion. Never force the volume of air—softness brings better cardiac calm.",
+          "whyForThisStage": "Unhurried, expansive nasal breaths support elastic lung tissue, lower arterial stress, and prepare restorative sleep.",
+          "howToStart": "Sit well-supported on a chair or thick folded blanket keeping shoulders heavy and soft.",
+          "safeModifications": [
+            "Practice Dirgha lying supine with bent knees if seated posture tires the back.",
+            "Keep hands resting gently on thighs during Bhramari if shoulders feel stiff."
+          ],
+          "cautions": [
+            "Zero forceful breath holding (kumbhaka); stop immediately on lightheadedness.",
+            "Skip Bhramari during acute ear infection."
+          ],
           "practices": [
             {
-              "name": "Dirgha Pranayama (Three-Part Gentle Breath)",
-              "sanskritOrTelugu": "దీर्घ ప్రాణాయామం (పూర్ణ శ్వాస)",
-              "duration": "4 minutes",
-              "benefit": "Expands full diaphragmatic and side-rib lung volume while soothing stress hormones.",
-              "modification": "Practice lying supine with bent knees if sitting upright tires the back.",
-              "caution": "Keep shoulders heavy and relaxed; never shrug upward on inhalation."
+              "name": "Dirgha Pranayama (Three-Part Breath)",
+              "sanskritOrTelugu": "దీర్ఘ ప్రాణాయామం",
+              "duration": "4–5 minutes",
+              "benefit": "Expands full diaphragmatic and ribcage lung volume and calms stress hormones.",
+              "modification": "Rest hands softly on belly and ribs to guide smooth expansion.",
+              "caution": "Keep shoulders relaxed away from ears."
             },
             {
-              "name": "Chandra Bhedana (Cooling Left-Nostril Breath)",
-              "sanskritOrTelugu": "చంద్ర భేదన ప్రాణాయామం",
-              "duration": "4 minutes · 8 gentle rounds",
-              "benefit": "Promotes parasympathetic heart calm, cools evening restlessness, and helps lower elevated BP gently.",
-              "modification": "Skip nostril pinching and simply visualize cool quiet exhalations if sinus passages feel tight.",
-              "caution": "Avoid during cold, damp congestion, low BP dizziness, or severe morning lethargy."
+              "name": "Nadi Shodhana (Alternate Nostril, No Hold)",
+              "sanskritOrTelugu": "నాడీ శోధన ప్రాణాయామం",
+              "duration": "5–8 minutes",
+              "benefit": "Supports heart rate steadiness, BP calm, and mental clarity.",
+              "modification": "Rest elbow on a lap pillow to avoid shoulder fatigue.",
+              "caution": "No breath holds; breathe gently through both nostrils if congested."
             },
             {
-              "name": "Bhramari (Soft Humming Breath)",
+              "name": "Bhramari (Humming Bee Breath)",
               "sanskritOrTelugu": "భ్రామరీ ప్రాణాయామం",
-              "duration": "3 minutes · 6 calm rounds",
-              "benefit": "Directly relieves mental tension, eases bedtime restlessness, and stimulates calming vagal tone.",
-              "modification": "Keep hands comfortably resting on thighs without closing ears if shoulder comfort is limited.",
-              "caution": "Keep the hum light and soothing without straining the throat; skip during acute ear infection."
+              "duration": "3–5 minutes",
+              "benefit": "Eases bedtime restlessness, cools mental tension, and calms vagal tone.",
+              "modification": "Keep humming gentle and whisper-soft.",
+              "caution": "Never press firmly on eyeballs or ears."
             }
           ]
         },
         "mudras": {
           "heading": "3. Mudras",
-          "whyForThisStage": "Effortless finger gestures pair seamlessly with evening reading or seated pranayama to calm cardiac stress and support digestive comfort.",
-          "howToStart": "Hold softly on both hands while seated squarely with an unhurried breath rhythm.",
+          "whyForThisStage": "Effortless finger gestures aid digestion, ease joint stiffness, and invite calm mindfulness during quiet breathing or evening rest.",
+          "howToStart": "Hold softly on both hands for 10 minutes with arms comfortably supported.",
+          "safeModifications": [
+            "Rest forearms on pillows across the lap if elbows tire."
+          ],
+          "cautions": [
+            "Keep joints soft without squeezing arthritic fingers tightly."
+          ],
           "practices": [
             {
-              "name": "Apana Vayu Mudra (Hridaya Mudra)",
-              "sanskritOrTelugu": "అపాన వాయు / హృదయ ముద్ర",
-              "duration": "10–15 minutes daily",
-              "benefit": "Supports heart relaxation, eases stress-driven palpitations, and nurtures blood-pressure balance.",
-              "modification": "Rest backs of hands comfortably on soft pillows placed across the lap.",
-              "caution": "Never use as a replacement for prescribed heart medication or urgent medical evaluation."
+              "name": "Apana Mudra (Digestion & Detox)",
+              "sanskritOrTelugu": "అపాన ముద్ర",
+              "duration": "10 minutes",
+              "benefit": "Supports sluggish digestion, relieves bloating, and aids gentle elimination.",
+              "modification": "Practice after meals seated comfortably upright in a chair.",
+              "caution": "Avoid during acute diarrhea or loose motions."
             },
             {
-              "name": "Gyan Mudra (Stillness Seal)",
-              "sanskritOrTelugu": "జ్ఞాన ముద్ర",
-              "duration": "5 minutes before bedtime reflection",
-              "benefit": "Steadies racing thoughts, supports cognitive clarity, and eases mental transition into sleep.",
-              "modification": "Keep index and thumb tips softly kissing with palms resting downward on knees.",
-              "caution": "Relax wrists and forearms completely without gripping."
+              "name": "Vayu Mudra (Joint Stiffness Relief)",
+              "sanskritOrTelugu": "వాయు ముద్ర",
+              "duration": "10 minutes",
+              "benefit": "Classically used for Vata-related joint stiffness, gas, and muscular tightness.",
+              "modification": "Lightly tuck index fingertip to thumb base resting thumb gently across it.",
+              "caution": "Gentle contact only; stop if knuckles feel tender."
             }
           ]
         },
         "asanas": {
           "heading": "4. Asanas",
-          "whyForThisStage": "Preserving joint cartilage, upright posture, pelvic circulation, and gentle leg strength reduces injury risk and supports healthy aging for decades ahead.",
-          "howToStart": "Start every session with slow ankle circles, wrist rolls, and gentle shoulder shrugs before holding postures.",
+          "whyForThisStage": "Supported postures maintain digestive ease, upright spine length, hip mobility, and gentle venous leg circulation without joint wear.",
+          "howToStart": "Use wall and chair assistance confidently on every standing posture.",
+          "safeModifications": [
+            "Place a folded blanket between thighs/calves in Vajrasana or substitute upright chair sitting.",
+            "Keep a bolster/wall behind hips in light Viparita Karani."
+          ],
+          "cautions": [
+            "Avoid Vajrasana with severe knee osteoarthritis or meniscus tear.",
+            "Skip Viparita Karani (even light) with uncontrolled high BP, glaucoma, or severe reflux."
+          ],
           "practices": [
             {
-              "name": "Tadasana (Supported Mountain Alignment)",
-              "sanskritOrTelugu": "తాడాసనం (నిటారు సమతుల్యత)",
+              "name": "Vajrasana (After Meals)",
+              "sanskritOrTelugu": "వజ్రాసనం (భోజనం తర్వాత)",
+              "duration": "5–8 minutes post-meal",
+              "benefit": "Supports digestion, acidity relief, and calm upright spinal posture.",
+              "modification": "Pad ankles/calves generously with folded blankets or cushion.",
+              "caution": "Skip immediately if knee or ankle pain appears."
+            },
+            {
+              "name": "Tadasana (Mountain Alignment)",
+              "sanskritOrTelugu": "తాడాసనం",
               "duration": "30 seconds · 2 rounds",
-              "benefit": "Keeps ankles, knees, and spine aligned vertically while expanding compressed ribcage space.",
-              "modification": "Keep feet hip-width apart with backs of heels gently referencing a wall.",
-              "caution": "Avoid rising onto tiptoes if balance feels unsteady or blood pressure fluctuates."
+              "benefit": "Preserves vertical spine poise and opens compressed chest volume.",
+              "modification": "Stand with heels slightly apart referencing a wall behind you.",
+              "caution": "Avoid rising onto tiptoes if balance or BP fluctuates."
             },
             {
-              "name": "Vrikshasana (Wall-Supported Tree Pose)",
-              "sanskritOrTelugu": "వృక్షాసనం (గోడ సహాయంతో)",
+              "name": "Chair / Wall-Supported Trikonasana",
+              "sanskritOrTelugu": "కుర్చీ/గోడ సహాయ త్రికోణాసనం",
               "duration": "20 seconds per side",
-              "benefit": "Preserves hip-stabilizer strength and prevents gradual balance decline.",
-              "modification": "Keep one fingertip on a wall or chair back and rest lifted sole lightly at the inner ankle/calf.",
-              "caution": "Never place the foot directly on the knee joint; skip if experiencing vertigo."
+              "benefit": "Maintains gentle lateral waist and hip mobility without straining knees or back.",
+              "modification": "Brace back against a wall and place lower hand onto a chair seat.",
+              "caution": "Look straight ahead rather than up with cervical stiffness or vertigo."
             },
             {
-              "name": "Dandasana (Staff Pose)",
-              "sanskritOrTelugu": "దండాసనం",
-              "duration": "30 seconds",
-              "benefit": "Strengthens postural back extensors and relieves gradual spinal rounding.",
-              "modification": "Sit elevated on a folded blanket or perform seated upright on a firm chair with legs extended gently.",
-              "caution": "Avoid locking knees harshly if hamstrings feel tight."
-            },
-            {
-              "name": "Pavanamuktasana (Single-Leg Wind Release)",
-              "sanskritOrTelugu": "పవనముక్తాసనం (ఏకపాద)",
-              "duration": "25 seconds per leg",
-              "benefit": "Relieves lower-back stiffness, gas, and abdominal bloating while gently lubricating hip joints.",
-              "modification": "Hold behind the thigh (not over the kneecap) and keep the opposite knee bent if lower back pulls.",
-              "caution": "Keep head flat on the mat if cervical spondylitis is present; avoid with hernia."
-            },
-            {
-              "name": "Bhujangasana (Gentle Sphinx / Low Cobra)",
-              "sanskritOrTelugu": "భుజంగాసనం (మృదు భంగిమ)",
-              "duration": "15 seconds · 2 rounds",
-              "benefit": "Strengthens upper-back posture and supports respiratory openness without straining the lower spine.",
-              "modification": "Rest forearms flat in Sphinx Pose instead of pushing up on palms.",
-              "caution": "Avoid with uncontrolled high BP, hernia, acute slip disc, or peptic ulcer."
+              "name": "Light Viparita Karani (Legs Up Wall)",
+              "sanskritOrTelugu": "సులభ విపరీత కరణి",
+              "duration": "3–5 minutes",
+              "benefit": "Relieves tired legs, gently calms heart rate, and aids evening unwinding.",
+              "modification": "Keep hips further from the wall (gentle angle) with calves resting on a sturdy chair seat.",
+              "caution": "Avoid with uncontrolled high BP, glaucoma, or acute lower-back flare."
             }
           ]
         },
         "relaxation": {
           "heading": "5. Relaxation",
-          "whyForThisStage": "Restorative sleep and calm arterial recovery become primary longevity pillars in midlife.",
-          "howToStart": "Lie flat with knees softly bolstered and mentally soften jaw, neck, chest, and hips one quiet breath at a time.",
+          "whyForThisStage": "Restorative deep rest directly improves sleep depth, lowers overnight BP spikes, and soothes midlife joint aches.",
+          "howToStart": "Lie flat with a supportive bolster or pillow tucked firmly under both knees to release lumbar tension.",
+          "safeModifications": [
+            "Add a light towel beneath the neck curve and a soft eye cover."
+          ],
+          "cautions": [
+            "Roll slowly onto one side and pause 30 seconds seated before standing up."
+          ],
           "practices": [
             {
-              "name": "Supported Shavasana (Evening Downshift)",
-              "sanskritOrTelugu": "శవాసనం (మద్దతుతో విశ్రాంతి)",
-              "duration": "8–10 minutes",
-              "benefit": "Lowers cortisol, calms blood pressure, eases muscular stiffness, and prepares deep uninterrupted sleep.",
-              "modification": "Use a firm bolster beneath both knees and a thin pillow under the head.",
-              "caution": "Roll softly onto your side before sitting up slowly to avoid sudden dizziness."
+              "name": "Bolstered Savasana",
+              "sanskritOrTelugu": "మద్దతు శవాసనం (మోకాళ్ల కింద దిండు)",
+              "duration": "10–15 minutes",
+              "benefit": "Lowers cortisol, supports cardiac recovery, and deepens night sleep.",
+              "modification": "Rest calves elevated on a low bolster/chair seat for extra lumbar relief.",
+              "caution": "Rise gradually to prevent momentary dizziness."
             }
           ]
         }
@@ -569,138 +691,177 @@
       "id": "male-seniors-60-plus",
       "gender": "male",
       "ageGroup": "Seniors (Ages 60+)",
+      "titleEn": "Senior Men Yoga (Ages 60+)",
       "titleTe": "వయోవృద్ధ పురుషుల యోగ (60+ ఏళ్ల వయస్సు)",
-      "heroHook": "Chair- and wall-supported mobility, confident balance, clear lungs, and peaceful daily vitality.",
+      "heroHookEn": "Chair-yoga-first routines for confident balance, fall prevention, digestion, and calm joy (15–20 min).",
+      "heroHookTe": "కుర్చీ-యోగ ద్వారా పడిపోకుండా సమతుల్యత, మలబద్ధకం నివారణ మరియు మానసిక ప్రశాంతత (15–20 నిమిషాలు).",
       "dailyDurationMin": 20,
+      "disclaimer": "Educational guide only; consult a physician or certified yoga teacher for medical conditions.",
       "steps": {
         "overview": {
           "heading": "1. Overview & Understanding",
-          "whyForThisStage": "After 60, preserving confident walking balance, joint range of motion, strong lung ventilation, cognitive sharpness, and peaceful joy takes center stage. Gentle chair- and wall-supported yoga prevents falls and stiffness safely without floor strain.",
-          "howToStart": "Choose a sturdy armless chair on a non-slip floor beside a wall. Start with 15–20 calm minutes mid-morning when joints feel warmer and medications have settled.",
-          "keyPoints": [
-            "Daily target: 20 minutes gentle seated/chair pacing with rest pauses whenever needed.",
-            "Core goals: fall prevention, joint lubrication, respiratory resilience, memory engagement, and emotional calm.",
-            "కుర్చీ మరియు గోడ సహాయంతో పడిపోకుండా సమతుల్యత, ఊపిరితిత్తుల బలం మరియు మనశ్శాంతి కోసం 20 నిమిషాల సురక్షిత సాధన."
+          "whyForThisStage": "After 60, priorities center on balance, fall prevention, easing constipation, and reducing loneliness or anxiety. A chair-yoga-first approach protects fragile joints and ensures safe daily independence.",
+          "howToStart": "Place a sturdy armless chair on a non-slip surface beside a wall. Move gently for 15–20 mid-morning minutes with rest pauses whenever needed.",
+          "safeModifications": [
+            "Stay comfortably seated for the entire session whenever energy feels low.",
+            "Keep water and a supportive wall within immediate arm's reach."
           ],
           "cautions": [
-            "NO inversions, deep forward bends, rapid standing transitions, or breath retention (kumbhaka).",
-            "Always keep a sturdy chair or wall within immediate reach; stop at the first sign of dizziness or chest discomfort.",
-            "Consult your physician first regarding glaucoma, recent surgery, severe osteoporosis, or heart conditions."
+            "STOP IMMEDIATELY on dizziness, chest pain, or breathlessness.",
+            "NO fast breathing, NO breath holds, NO inversions, and NO deep unsupported forward bends."
+          ],
+          "practices": [
+            {
+              "name": "Seated Posture Check & Warm Sighs",
+              "sanskritOrTelugu": "కుర్చీలో నిటారు భంగిమ & మృదు శ్వాస",
+              "duration": "2 minutes",
+              "benefit": "Grounds confidence, warms ribcage softly, and sets an unhurried safe pace.",
+              "modification": "Rest a folded towel against the lower back curve for extra chair comfort.",
+              "caution": "Move slowly and breathe naturally."
+            }
           ]
         },
         "pranayama": {
           "heading": "2. Pranayama (Breathwork)",
-          "whyForThisStage": "Gentle unhurried nasal breathing preserves healthy lung elasticity, improves blood oxygenation for cognitive alertness, and calms loneliness or sleep interruptions.",
-          "howToStart": "Sit well-supported against the back of a sturdy chair with both feet flat on the floor. Rest hands comfortably on thighs.",
+          "whyForThisStage": "Gentle, slow nasal breathing nourishes lung elasticity, supports calm mood, and eases sleeplessness or anxiety without straining the heart.",
+          "howToStart": "Sit comfortably against the chair back with feet resting flat and hands soft on thighs.",
+          "safeModifications": [
+            "Keep hands resting in the lap during Bhramari instead of lifting shoulders.",
+            "Shorten any exercise to 2–3 minutes if tiring."
+          ],
+          "cautions": [
+            "NO fast breathing (Kapalabhati/Bhastrika) and NO kumbhaka.",
+            "Pause immediately if lightheaded or breathless."
+          ],
           "practices": [
             {
-              "name": "Gentle Dirgha (Seated Three-Part Breath)",
-              "sanskritOrTelugu": "మృదు దీర్ఘ శ్వాస (కుర్చీలో)",
-              "duration": "4 minutes",
-              "benefit": "Maintains gentle diaphragmatic lung capacity and encourages calm arterial circulation.",
-              "modification": "Simply focus on soft belly rise and fall if side-rib expansion feels tiring.",
-              "caution": "Zero breath holding; breathe at a natural, unhurried rhythm."
+              "name": "Slow Natural Inhale-Exhale",
+              "sanskritOrTelugu": "మృదు సహజ శ్వాస",
+              "duration": "5 minutes",
+              "benefit": "Steadies heart rate, improves oxygenation, and calms nervous anxiety.",
+              "modification": "Count calmly 3-in / 4-out without forcing deep volume.",
+              "caution": "Zero breath holding."
             },
             {
-              "name": "Anulom Vilom (Slow Alternate Breath, No Hold)",
-              "sanskritOrTelugu": "అనులోమ విలోమ (నెమ్మదిగా)",
-              "duration": "4 minutes · 6–8 easy rounds",
-              "benefit": "Supports mental clarity, reduces anxiety, and balances everyday nervous steadiness.",
-              "modification": "Rest the elbow on a cushion or table while raising fingers lightly to nostrils.",
-              "caution": "Skip nostril closure and breathe calmly through both nostrils if nasal congestion occurs."
+              "name": "Gentle Ujjayi",
+              "sanskritOrTelugu": "మృదు ఉజ్జాయీ ప్రాణాయామం",
+              "duration": "2–3 minutes",
+              "benefit": "Slows breath rhythm smoothly and focuses calm attention.",
+              "modification": "Keep sound whisper-soft with zero throat squeezing.",
+              "caution": "Skip during throat soreness or dry cough."
             },
             {
-              "name": "Soft Bhramari (Humming Peace Breath)",
+              "name": "Bhramari (Soft Humming Breath)",
               "sanskritOrTelugu": "మృదు భ్రామరీ",
-              "duration": "2 minutes · 4–5 rounds",
-              "benefit": "Soothes bedtime restlessness, supports calm mood, and eases tension headaches softly.",
-              "modification": "Keep palms rested gently on the lap (no need to lift arms toward face).",
-              "caution": "Keep volume very gentle; avoid during acute ear infection."
+              "duration": "2–3 minutes",
+              "benefit": "Soothes loneliness, anxiety, and bedtime restlessness gently.",
+              "modification": "Keep hands comfortably resting on thighs.",
+              "caution": "Avoid during acute ear infection; keep hum gentle."
             }
           ]
         },
         "mudras": {
           "heading": "3. Mudras",
-          "whyForThisStage": "Hand seals stimulate fine finger mobility, reduce mild stiffness, and pair naturally with peaceful mantra listening or morning sunlight.",
-          "howToStart": "Rest warm hands calmly on thighs with fingers soft and never strained.",
+          "whyForThisStage": "Easy hand gestures maintain gentle finger mobility, support digestion/constipation relief, and calm the mind quietly.",
+          "howToStart": "Warm hands softly together first, then hold lightly resting on thighs.",
+          "safeModifications": [
+            "If finger arthritis makes touching tips tender, simply keep open palms resting upward."
+          ],
+          "cautions": [
+            "Never squeeze stiff joints tightly."
+          ],
           "practices": [
             {
-              "name": "Chin Mudra (Alert Tranquility)",
-              "sanskritOrTelugu": "చిన్ముద్ర",
-              "duration": "5–8 minutes",
-              "benefit": "Encourages calm memory focus and gentle daily emotional grounding.",
-              "modification": "Relax elbows on chair armrests or a folded pillow across the lap.",
-              "caution": "Adjust lightly if finger arthritis causes discomfort—open palms work equally well."
+              "name": "Prana Mudra",
+              "sanskritOrTelugu": "ప్రాణ ముద్ర",
+              "duration": "5–10 minutes (morning)",
+              "benefit": "Supports daytime energy and refreshes tired eyes softly.",
+              "modification": "Rest elbows on chair armrests or a lap pillow.",
+              "caution": "Skip late at night if feeling alert/restless."
             },
             {
-              "name": "Prana Mudra (Gentle Vitality Seal)",
-              "sanskritOrTelugu": "ప్రాణ ముద్ర",
-              "duration": "5 minutes in the morning",
-              "benefit": "Supports steady daytime alertness and relieves tired eyes softly.",
-              "modification": "Use light touch only; stop if any finger cramping appears.",
-              "caution": "Avoid close to bedtime if feeling restless."
+              "name": "Jnana Mudra",
+              "sanskritOrTelugu": "జ్ఞాన ముద్ర",
+              "duration": "5–10 minutes",
+              "benefit": "Encourages calm memory engagement and peaceful grounding.",
+              "modification": "Feather-light contact only with relaxed wrists.",
+              "caution": "Release anytime fingers cramp."
+            },
+            {
+              "name": "Apana Mudra",
+              "sanskritOrTelugu": "అపాన ముద్ర",
+              "duration": "5–10 minutes",
+              "benefit": "Supports gentle bowel movement and relieves constipation discomfort.",
+              "modification": "Practice quietly after warm water or meals seated comfortably.",
+              "caution": "Avoid during acute loose motions."
             }
           ]
         },
         "asanas": {
           "heading": "4. Asanas",
-          "whyForThisStage": "Safe chair- and wall-based postures keep ankles, hips, knees, and shoulders supple—directly lowering fall risk and maintaining everyday independence.",
-          "howToStart": "Move very slowly with smooth exhales. Never rush between sitting and standing.",
+          "whyForThisStage": "Chair-first gentle spinal waves, joint circles, and supported twists protect walking confidence, ease stiffness, and stimulate digestion safely.",
+          "howToStart": "Stay seated squarely on your chair with feet flat and breathe continuously through every movement.",
+          "safeModifications": [
+            "Pad the chair back or seat with a folded towel for hip and lumbar comfort.",
+            "Rest elbows on a table/cushion for Modified Balasana."
+          ],
+          "cautions": [
+            "NO unassisted standing balance or floor drops if fall risk exists.",
+            "Avoid forceful twists with severe spinal osteoporosis."
+          ],
           "practices": [
             {
-              "name": "Chair Tadasana (Seated Spine Lift)",
-              "sanskritOrTelugu": "కుర్చీ తాడాసనం",
-              "duration": "30 seconds · 2 rounds",
-              "benefit": "Strengthens upright postural muscles and opens breathing room across the chest.",
-              "modification": "Keep feet flat and shoulder-width apart with spine tall against a supportive chair.",
-              "caution": "Avoid leaning too far forward off the chair seat."
+              "name": "Seated Marjari (Chair Cat-Cow)",
+              "sanskritOrTelugu": "కుర్చీ మార్జాలాసనం",
+              "duration": "5–6 slow breath rounds",
+              "benefit": "Gently eases spinal stiffness and massages digestive organs.",
+              "modification": "Rest palms lightly on knees with small smooth spinal waves.",
+              "caution": "Move strictly within comfortable pain-free range."
             },
             {
-              "name": "Seated Ankle & Knee Mobility",
-              "sanskritOrTelugu": "మృదు కీళ్ల కదలికలు",
-              "duration": "2 minutes (5 circles per side)",
-              "benefit": "Maintains ankle circulation, eases morning stiffness, and supports confident walking stride.",
-              "modification": "Lift one straight heel only a few inches above the floor while gripping chair sides.",
-              "caution": "Avoid forcing arthritic joints through painful clicking ranges."
+              "name": "Ankle & Wrist Rotations",
+              "sanskritOrTelugu": "చీలమండ & మణికట్టు భ్రమణాలు",
+              "duration": "2 minutes (5 circles each way)",
+              "benefit": "Boosts lower-leg circulation, reduces stiffness, and supports steady walking.",
+              "modification": "Support thigh gently under knee while lifting one heel slightly.",
+              "caution": "Stop if clicking or sharp pain occurs."
             },
             {
-              "name": "Wall-Supported Heel Raises & Balance",
-              "sanskritOrTelugu": "గోడ సహాయ సమతుల్యత సాధన",
-              "duration": "15 seconds × 3 slow sets",
-              "benefit": "Builds calf and ankle reflex strength crucial for fall prevention.",
-              "modification": "Stand holding both hands lightly on the wall or heavy chair back; lift heels only slightly.",
-              "caution": "Never practice freestanding without immediate support if balance is uncertain."
-            },
-            {
-              "name": "Gentle Seated Twist (Chair Matsyendrasana)",
+              "name": "Gentle Seated Twist",
               "sanskritOrTelugu": "కుర్చీలో మృదు ట్విస్ట్",
               "duration": "15 seconds per side",
-              "benefit": "Preserves gentle waist and neck turning range for comfortable daily movement.",
-              "modification": "Turn gently holding the side armrest without twisting hard past comfortable tension.",
-              "caution": "Avoid forceful rotation with severe spinal osteoporosis or acute back pain."
+              "benefit": "Maintains gentle waist/neck mobility and eases constipation sluggishness.",
+              "modification": "Hold the side edge of the chair lightly and turn from chest, not neck.",
+              "caution": "Keep twist very mild with osteoporosis or lower-back pain."
             },
             {
-              "name": "Seated Chest Opener (Supported Back Extension)",
-              "sanskritOrTelugu": "మృదు ఛాతీ విస్తరణ",
-              "duration": "20 seconds · 2 rounds",
-              "benefit": "Relieves hunched shoulders and creates easier deeper breathing capacity.",
-              "modification": "Hold the back edges of the chair softly, lifting the breastbone gently forward.",
-              "caution": "Keep chin softly level—do not tip the head sharply backward."
+              "name": "Modified Balasana (Table/Chair Rest)",
+              "sanskritOrTelugu": "సరళ బాలాసనం (కుర్చీ మద్దతుతో)",
+              "duration": "30–60 seconds",
+              "benefit": "Calms the nervous system and lengthens tired back muscles safely.",
+              "modification": "Rest forearms and forehead onto stacked cushions on a table in front of you.",
+              "caution": "Avoid dropping head below heart if dizzy or managing high BP."
             }
           ]
         },
         "relaxation": {
           "heading": "5. Relaxation",
-          "whyForThisStage": "Deliberate calm reflection nourishes emotional well-being, reduces blood-pressure surges, and restores restful sleep quality.",
-          "howToStart": "Recline comfortably against a cushioned chair back or lie supported on the bed, softening eyes and listening to your quiet breath.",
+          "whyForThisStage": "Calm sound and breath relaxation reduces loneliness, lowers evening stress tension, and nurtures peaceful sleep.",
+          "howToStart": "Recline softly in a cushioned chair or supported bed while playing gentle calm ambient sound (432 Hz / peaceful instrumental).",
+          "safeModifications": [
+            "Place a light shawl over shoulders and firm cushion under knees/calves."
+          ],
+          "cautions": [
+            "Sit upright quietly for 30 seconds before standing slowly to avoid dizziness."
+          ],
           "practices": [
             {
-              "name": "Reclined Chair/Bed Shavasana with Gratitude",
-              "sanskritOrTelugu": "సుఖ విశ్రాంతి శవాసనం",
-              "duration": "6–8 minutes",
-              "benefit": "Deeply relaxes nervous tension, steadies heart rhythm, and supports peaceful evening mood.",
-              "modification": "Support calves with a firm pillow on the bed or rest feet gently on a low ottoman.",
-              "caution": "Stand up in slow stages (sit first for 30 seconds) to prevent orthostatic dizziness."
+              "name": "Sound & Breath Relaxation (432 Hz / Calm Setting)",
+              "sanskritOrTelugu": "శాంతి ధ్వని & శ్వాస విశ్రాంతి (432 Hz)",
+              "duration": "10–15 minutes",
+              "benefit": "Eases anxiety and loneliness, steadies heart rhythm, and supports deep rest.",
+              "modification": "Practice quietly listening with eyes closed in dim, warm lighting.",
+              "caution": "Keep audio volume gentle and soothing."
             }
           ]
         }
@@ -710,138 +871,157 @@
       "id": "female-kids-5-15",
       "gender": "female",
       "ageGroup": "Kids (Ages 5–15)",
+      "titleEn": "Girls & Kids Yoga (Ages 5–15)",
       "titleTe": "బాలికల యోగ (5–15 ఏళ్ల వయస్సు)",
-      "heroHook": "Graceful movement, confident posture, study calm, and gentle support during early adolescence.",
+      "heroHookEn": "Build posture, confidence, study focus, and gentle early hormonal transition readiness (10–15 min).",
+      "heroHookTe": "మంచి భంగిమ, ఆత్మవిశ్వాసం, ఏకాగ్రత మరియు తొలి హార్మోన్ మార్పులకు సిద్ధత కోసం (10–15 నిమిషాలు).",
       "dailyDurationMin": 15,
+      "disclaimer": "Educational guide only; consult a physician or certified yoga teacher for medical conditions.",
       "steps": {
         "overview": {
           "heading": "1. Overview & Understanding",
-          "whyForThisStage": "Girls between 5 and 15 experience rapid physical growth, early hormonal transitions and first menstrual cycles, social self-consciousness, and heavy academic screen loads. Encouraging, non-competitive yoga builds body confidence, posture poise, emotional calm, and comfortable pelvic habits.",
-          "howToStart": "Invite 15 playful minutes in loose comfortable clothes before school or evening study. Focus on how poses feel rather than how they look.",
-          "keyPoints": [
-            "Daily target: 15 minutes (4–6 days per week), gently adjusted to lower intensity on early period days.",
-            "Core goals: confident posture, exam calm, healthy pelvic/menstrual comfort, and joyful body awareness.",
-            "బాలికలలో ఆత్మవిశ్వాసం, మంచి భంగిమ, చదువుపై ఏకాగ్రత మరియు తొలి రుతుచక్ర సౌకర్యం కోసం మృదు యోగ."
+          "whyForThisStage": "Girls ages 5–15 navigate rapid growth, posture/confidence shifts, heavy academics, and early adolescent hormonal transitions. Playful, encouraging yoga supports self-assurance, calm focus, and gentle pelvic comfort.",
+          "howToStart": "Begin with 10–15 cheerful minutes of playful stretching and balance games in loose comfortable clothing, celebrating effort rather than perfection.",
+          "safeModifications": [
+            "Use shorter playful games (10 min) for younger girls ages 5–8.",
+            "Lower intensity softly to seated calm poses on early menstrual days."
           ],
           "cautions": [
-            "No forceful breath retention (kumbhaka), harsh extreme backbends, or unsupported inversions.",
-            "During menstruation, skip inversions and strenuous abdominal crunching; substitute seated comfort and rest.",
-            "Never encourage diet-comparison or appearance pressure—celebrate strength, calm, and curiosity."
+            "NO forced flexibility, NO heavy inversions, and NO breath retention (kumbhaka).",
+            "Never encourage body-comparison or rigid perfectionism."
+          ],
+          "practices": [
+            {
+              "name": "Playful Posture & Balance Warm-Up",
+              "sanskritOrTelugu": "ఆటపాటలతో సూక్ష్మ వ్యాయామం",
+              "duration": "2–3 minutes",
+              "benefit": "Wakes up shoulders and spine gently while boosting body confidence.",
+              "modification": "Do simple shoulder circles and sky reaches beside friends or parents.",
+              "caution": "Move smoothly without bouncing into tight stretches."
+            }
           ]
         },
         "pranayama": {
           "heading": "2. Pranayama (Breathwork)",
-          "whyForThisStage": "Soothing nasal breath helps manage pre-exam nerves, hormonal mood swings, and bedtime overthinking safely and naturally.",
-          "howToStart": "Sit tall on a folded cushion with relaxed shoulders. Breathe quietly through the nose like smelling a soft flower.",
+          "whyForThisStage": "Soft humming and alternate breathing calm school anxiety, relieve eye strain, and ease mild adolescent emotional waves.",
+          "howToStart": "Sit comfortably tall on a folded cushion and inhale silently through the nose like smelling a soft flower.",
+          "safeModifications": [
+            "Keep hands softly on cheeks during Bhramari instead of sealing ears tightly."
+          ],
+          "cautions": [
+            "NO breath holding (kumbhaka); pause during active cold or ear infection."
+          ],
           "practices": [
             {
-              "name": "Flower & Feather Breath (Soft Dirgha)",
-              "sanskritOrTelugu": "మృదు దీర్ఘ శ్వాస",
-              "duration": "3 minutes · 6 calm breaths",
-              "benefit": "Relieves tight anxious chest breathing and settles restless thoughts before sleep or school.",
-              "modification": "Place hands lightly over lower ribs and belly to feel gentle expansion.",
-              "caution": "Zero breath holding; never force deep gulps of air."
-            },
-            {
-              "name": "Bhramari (Soft Humming Bee)",
+              "name": "Bhramari (Humming Bee Breath)",
               "sanskritOrTelugu": "భ్రామరీ ప్రాణాయామం",
-              "duration": "2 minutes · 5 gentle rounds",
-              "benefit": "Calms emotional overwhelm, relieves eye fatigue from studying, and quiets mild pre-menstrual irritability.",
-              "modification": "Rest fingertips softly beside cheeks instead of pressing over eyes.",
-              "caution": "Avoid during active ear infection; keep hum airy and relaxed."
+              "duration": "2–3 minutes · 5 soft rounds",
+              "benefit": "Quiets pre-exam nerves, relaxes tired eyes, and eases irritability.",
+              "modification": "Hum playfully at a gentle low volume.",
+              "caution": "Skip during active ear infection."
             },
             {
-              "name": "Anulom Vilom (Gentle Alternate Nostril)",
-              "sanskritOrTelugu": "అనులోమ విలోమ (కుంభకం లేకుండా)",
-              "duration": "3 minutes · 5 slow cycles",
-              "benefit": "Supports memory, calm attention span, and emotional steadiness through adolescence.",
-              "modification": "Simply pause finger lightly outside each nostril without pinching tightly.",
-              "caution": "Never practice kumbhaka; pause if blocked with a cold."
+              "name": "Gentle Nadi Shodhana",
+              "sanskritOrTelugu": "మృదు నాడీ శోధన",
+              "duration": "3–4 minutes (no hold)",
+              "benefit": "Balances emotional mood shifts and sharpens calm concentration.",
+              "modification": "Lightly rest finger outside nostrils without pressing tightly.",
+              "caution": "Zero breath retention; stop if nostrils are blocked."
             }
           ]
         },
         "mudras": {
           "heading": "3. Mudras",
-          "whyForThisStage": "Gentle hand gestures help anchor attention during reading, reduce fidgeting, and encourage calm self-reflection.",
-          "howToStart": "Hold both hands softly on the knees while sitting upright with a relaxed smile.",
+          "whyForThisStage": "Gentle hand gestures encourage focused reading, quiet emotional balance, and calm heart openness.",
+          "howToStart": "Hold softly on knees or over the heart center while taking three calm smiles and breaths.",
+          "safeModifications": [
+            "Practice comfortably seated on a chair or bed edge before homework."
+          ],
+          "cautions": [
+            "Keep fingers light and relaxed with zero wrist strain."
+          ],
           "practices": [
             {
-              "name": "Gyan Mudra (Wisdom Circle)",
+              "name": "Jnana Mudra",
               "sanskritOrTelugu": "జ్ఞాన ముద్ర",
-              "duration": "3–5 minutes during quiet breathing",
-              "benefit": "Supports steady focus, calm memory recall, and settled nervous energy.",
-              "modification": "Lightly touch index fingertip to thumb tip with the other three fingers soft.",
-              "caution": "No forceful pressing; keep shoulders loose."
+              "duration": "3–5 minutes",
+              "benefit": "Supports memory focus and quiet classroom poise.",
+              "modification": "Palms resting lightly downward on knees.",
+              "caution": "Touch index tip softly to thumb tip."
             },
             {
-              "name": "Chin Mudra (Open Confidence Seal)",
-              "sanskritOrTelugu": "చిన్ముద్ర",
-              "duration": "3 minutes before study or rest",
-              "benefit": "Opens relaxed chest posture and supports emotional ease and self-assurance.",
-              "modification": "Palms face upward resting lightly on thighs.",
-              "caution": "Release anytime wrists feel tight."
+              "name": "Gentle Padma / Hridaya Mudra",
+              "sanskritOrTelugu": "మృదు పద్మ / హృదయ ముద్ర",
+              "duration": "3–4 minutes",
+              "benefit": "Cultivates warmth, emotional self-kindness, and calm confidence.",
+              "modification": "Form a blooming lotus lightly with palms touching at base (Padma) or rest palms over heart.",
+              "caution": "Keep shoulders dropped softly away from ears."
             }
           ]
         },
         "asanas": {
           "heading": "4. Asanas",
-          "whyForThisStage": "Graceful balancing and gentle hip-opening poses nurture posture poise, counteract backpack slouch, and ease mild menstrual discomfort naturally.",
-          "howToStart": "Flow smoothly through each pose holding for 3–5 quiet breaths with zero competition or forcing.",
+          "whyForThisStage": "Graceful balancing, hip-opening, and gentle resting postures support posture confidence and ease early cycle discomfort naturally.",
+          "howToStart": "Flow unhurriedly through each pose for 3–5 quiet breaths with zero forcing.",
+          "safeModifications": [
+            "Place small pillows beneath knees in Baddha Konasana and under forehead in Balasana."
+          ],
+          "cautions": [
+            "NO forced splits, heavy inversions, or straining during menstruation."
+          ],
           "practices": [
             {
               "name": "Vrikshasana (Tree Pose)",
               "sanskritOrTelugu": "వృక్షాసనం",
               "duration": "15–25 seconds per side",
-              "benefit": "Builds physical grace, balance confidence, and steady classroom concentration.",
-              "modification": "Rest toes softly on the floor against the ankle or touch one fingertip to a wall.",
-              "caution": "Never place the lifted foot directly against the knee joint."
+              "benefit": "Nurtures graceful balance, posture poise, and study concentration.",
+              "modification": "Keep lifted toes lightly grounded beside the ankle or use wall touch.",
+              "caution": "Never press the foot directly against the knee joint."
             },
             {
-              "name": "Baddha Konasana (Butterfly Pose)",
-              "sanskritOrTelugu": "బద్ధ కోణాసనం (సీతాకోకచిలుక)",
-              "duration": "45 seconds",
-              "benefit": "Gently eases pelvic stiffness, promotes comfortable circulation, and soothes mild adolescent period cramps.",
-              "modification": "Place small cushions underneath outer knees so inner thighs relax without pulling.",
-              "caution": "Never bounce knees aggressively or press knees downward with hands."
+              "name": "Gentle Baddha Konasana (Butterfly)",
+              "sanskritOrTelugu": "మృదు బద్ధ కోణాసనం",
+              "duration": "40–60 seconds",
+              "benefit": "Opens hips comfortably and supports early hormonal/pelvic ease.",
+              "modification": "Sit on a folded blanket with cushions supporting outer knees.",
+              "caution": "No forceful bouncing or pressing knees down with hands."
             },
             {
-              "name": "Tadasana (Tall Mountain Pose)",
-              "sanskritOrTelugu": "తాడాసనం",
-              "duration": "20–30 seconds · 2 rounds",
-              "benefit": "Counters screen-slouching and cultivates confident, balanced upright carriage.",
-              "modification": "Stand with feet slightly hip-width apart for relaxed stability.",
-              "caution": "Keep knees soft rather than hyperextended backward."
+              "name": "Bhujangasana (Gentle Cobra)",
+              "sanskritOrTelugu": "మృదు భుజంగాసనం",
+              "duration": "10–15 seconds · 2 rounds",
+              "benefit": "Lifts rounded desk/screen posture and opens easy breathing.",
+              "modification": "Stay low on forearms (Sphinx) comfortably.",
+              "caution": "Avoid cranking the neck backward or arching painfully."
             },
             {
-              "name": "Supta / Seated Cat-Cow Stretch",
-              "sanskritOrTelugu": "మార్జాలాసనం (మృదు కదలిక)",
-              "duration": "6 slow breath rounds",
-              "benefit": "Releases tired back muscles after school sitting and softens menstrual lower-back aches.",
-              "modification": "Perform seated in a chair with hands on knees if wrists feel tender.",
-              "caution": "Move slowly within a comfortable spinal range without forcing deep arches."
-            },
-            {
-              "name": "Balasana (Supported Child's Pose)",
+              "name": "Balasana (Child's Pose)",
               "sanskritOrTelugu": "బాలాసనం",
-              "duration": "45–60 seconds",
-              "benefit": "Calms sensitive nerves, eases cramps gently, and brings comforting stillness after long days.",
-              "modification": "Hug a soft pillow lengthwise underneath the chest and forehead.",
-              "caution": "Keep knees wide enough to breathe comfortably without belly crowding."
+              "duration": "30–60 seconds",
+              "benefit": "Calms sensitive nerves, eases mild cramps, and invites comforting stillness.",
+              "modification": "Hug a soft pillow underneath the chest and belly.",
+              "caution": "Spread knees wide enough for effortless breathing."
             }
           ]
         },
         "relaxation": {
           "heading": "5. Relaxation",
-          "whyForThisStage": "Quiet rest helps developing teenage bodies process emotional shifts, academic pressure, and hormonal transitions peacefully.",
-          "howToStart": "Lie flat with knees gently supported and take three quiet sighs to melt shoulder and jaw tension.",
+          "whyForThisStage": "Guided rest softens adolescent stress, emotional overwhelm, and prepares deep, restorative sleep.",
+          "howToStart": "Lie flat comfortably with knees softly bent or bolstered and listen gently to slow breath counts.",
+          "safeModifications": [
+            "Drape a warm light blanket over the abdomen during tender cycle days."
+          ],
+          "cautions": [
+            "Keep room softly lit and screen-free."
+          ],
           "practices": [
             {
-              "name": "Gentle Shavasana (Calm Starfish Rest)",
-              "sanskritOrTelugu": "శవాసనం (ప్రశాంత విశ్రాంతి)",
-              "duration": "4 minutes",
-              "benefit": "Soothes adolescent stress, encourages deeper sleep, and nurtures self-kindness.",
-              "modification": "Place a warm folded blanket over the tummy during period days for gentle comfort.",
-              "caution": "Keep lighting soft and avoid checking screens right after relaxation."
+              "name": "Guided Breath Relaxation",
+              "sanskritOrTelugu": "మార్గదర్శక శ్వాస విశ్రాంతి",
+              "duration": "5–8 minutes",
+              "benefit": "Steadies emotional shifts, relieves school fatigue, and deepens sleep.",
+              "modification": "Place one palm softly on the heart and one on the belly.",
+              "caution": "Rise gently through the side after closing."
             }
           ]
         }
@@ -851,138 +1031,176 @@
       "id": "female-youth-16-25",
       "gender": "female",
       "ageGroup": "Youth (Ages 16–25)",
+      "titleEn": "Young Women Yoga (Ages 16–25)",
       "titleTe": "యువతుల యోగ (16–25 ఏళ్ల వయస్సు)",
-      "heroHook": "Support hormonal and menstrual harmony, PCOD wellness, sharp focus, stamina, and emotional calm.",
+      "heroHookEn": "Support cycle regularity, PCOS/PMS ease, study/career stress relief, and iron/energy balance (20–25 min).",
+      "heroHookTe": "రుతుచక్ర సమతుల్యత, PCOS/PMS ఉపశమనం, చదువు/ఉద్యోగ ఒత్తిడి తగ్గింపు మరియు శక్తి సమతుల్యత (20–25 నిమిషాలు).",
       "dailyDurationMin": 25,
+      "disclaimer": "Educational guide only; consult a physician or certified yoga teacher for medical conditions.",
       "steps": {
         "overview": {
           "heading": "1. Overview & Understanding",
-          "whyForThisStage": "Young women ages 16–25 balance university or early career stress, irregular sleep, hormonal shifts, and rising PCOD/PCOS and iron-fatigue concerns. Cycle-aware yoga builds durable strength and pelvic circulation while calming cortisol spikes that disrupt endocrine balance.",
-          "howToStart": "Sync practice with energy: dynamic mornings during stronger days, softer hip-opening and breathwork during heavy menstrual days. Begin with 20–25 consistent minutes.",
-          "keyPoints": [
-            "Daily target: 25 minutes balanced flow, shifting to gentle restorative poses on days 1–3 of menstruation.",
-            "Core goals: hormonal/cycle rhythm, PCOD-friendly pelvic mobility, stress/anxiety resilience, and natural stamina.",
-            "హార్మోన్ మరియు రుతుచక్ర సమతుల్యత, PCOD రక్షణ, విద్య/ఉద్యోగ ఒత్తిడి తగ్గింపు కోసం యువతులకు 25 నిమిషాల సాధన."
+          "whyForThisStage": "Young women ages 16–25 balance university/career stress, sleep disruption, iron/energy fatigue, and PCOS/PMS challenges. Cycle-aware yoga supports endocrine balance and pelvic circulation gently.",
+          "howToStart": "Practice 20–25 consistent minutes daily, reducing intense twists and inversions during menstruation and prioritizing gentle restorative support.",
+          "safeModifications": [
+            "Use bolsters and folded blankets generously during menstrual days.",
+            "Choose shorter gentle sessions whenever iron/energy feels low."
           ],
           "cautions": [
-            "During heavy menstrual days, avoid inversions, forceful Kapalabhati/Bhastrika, and deep jumping flows.",
-            "Listen carefully to fatigue, cramps, or iron-deficiency dizziness; never push through exhaustion.",
-            "Pair lifestyle yoga with routine medical care for irregular periods or severe PCOD symptoms."
+            "Shift strictly to restorative poses during severe pain or heavy bleeding.",
+            "Avoid inversions and forceful core contractions during menstruation."
+          ],
+          "practices": [
+            {
+              "name": "Cycle-Aware Energy Check & Gentle Stretch",
+              "sanskritOrTelugu": "రుతుచక్ర అనుకూల సడలింపు",
+              "duration": "2–3 minutes",
+              "benefit": "Aligns daily practice intensity safely with natural hormonal energy.",
+              "modification": "Perform seated or reclining on tender days.",
+              "caution": "Never push through cramping or dizzy fatigue."
+            }
           ]
         },
         "pranayama": {
           "heading": "2. Pranayama (Breathwork)",
-          "whyForThisStage": "Autonomic calming directly moderates cortisol and insulin fluctuations that influence menstrual regularity, skin health, mood, and academic focus.",
-          "howToStart": "Sit comfortably tall with open collarbones and soft belly movement. Practice on an empty stomach for calm clarity.",
+          "whyForThisStage": "Cooling, balanced breathwork moderates cortisol and insulin fluctuations that directly influence PMS mood, cramps, and PCOS regularity.",
+          "howToStart": "Sit tall with open chest and relaxed lower abdomen, keeping airflow soft and silent.",
+          "safeModifications": [
+            "Use Sheetkari (gentle parted teeth) if tongue does not curl easily in Sheetali."
+          ],
+          "cautions": [
+            "Skip breath holding during menstruation or anxiety flares.",
+            "Avoid Sheetali in cold weather, asthma, or low BP."
+          ],
           "practices": [
             {
-              "name": "Nadi Shodhana (Hormone-Balancing Breath)",
+              "name": "Sheetali / Sheetkari (Cooling Breath)",
+              "sanskritOrTelugu": "శీతలీ / శీత్కారీ ప్రాణాయామం",
+              "duration": "2–3 minutes",
+              "benefit": "Cools PMS irritability, stress heat, and emotional overwhelm.",
+              "modification": "Practice quietly in warm afternoons or tense evenings.",
+              "caution": "Avoid during sinus congestion or winter cold."
+            },
+            {
+              "name": "Nadi Shodhana (Alternate Nostril, No Hold)",
               "sanskritOrTelugu": "నాడీ శోధన ప్రాణాయామం",
-              "duration": "6 minutes · 4-in / 6-out (no hold)",
-              "benefit": "Balances nervous-endocrine signaling, reduces PMS irritability, and calms exam/career anxiety.",
-              "modification": "Use equal 4:4 counts if feeling tired during the luteal phase.",
-              "caution": "Avoid breath holds during menstruation, anxiety flares, or dizziness."
+              "duration": "5–6 minutes",
+              "benefit": "Steadies endocrine-nervous rhythm and calms study/career anxiety.",
+              "modification": "Use relaxed 4:4 count if feeling tired.",
+              "caution": "Zero breath holding."
             },
             {
-              "name": "Bhramari (Soothing Bee Breath)",
+              "name": "Bhramari (Humming Bee Breath)",
               "sanskritOrTelugu": "భ్రామరీ ప్రాణాయామం",
-              "duration": "3 minutes · 6–7 rounds",
-              "benefit": "Eases tension headaches, calms evening overthinking, and promotes deeper sleep.",
-              "modification": "Keep palms lightly covering ears with soft resting elbows.",
-              "caution": "Skip during active ear infection; never press eyelids tightly."
-            },
-            {
-              "name": "Sheetali / Cooling Breath",
-              "sanskritOrTelugu": "శీతలీ ప్రాణాయామం",
-              "duration": "2 minutes · 6 soft rounds",
-              "benefit": "Cools excess stress heat, irritability, and late-day fatigue during warmer days.",
-              "modification": "If tongue does not curl easily, use lightly parted teeth (Sheetkari) instead.",
-              "caution": "Avoid in cold weather, sinus congestion, asthma, or low BP."
+              "duration": "3 minutes · 6 rounds",
+              "benefit": "Eases tension headaches, cramps agitation, and bedtime overthinking.",
+              "modification": "Rest elbows comfortably on knees or lap cushions.",
+              "caution": "Skip during acute ear infection."
             }
           ]
         },
         "mudras": {
           "heading": "3. Mudras",
-          "whyForThisStage": "Subtle mudras cultivate receptive focus during study and support calm vitality across fluctuating monthly energy phases.",
-          "howToStart": "Pair with 5 minutes of quiet breathing in Sukhasana or seated comfortably on a chair.",
+          "whyForThisStage": "Restorative mudras support pelvic ease, calm concentration, and steady emotional balance across monthly cycle shifts.",
+          "howToStart": "Hold quietly for 5–8 minutes during seated breathwork or evening rest.",
+          "safeModifications": [
+            "Keep wrists loose and shoulders relaxed down."
+          ],
+          "cautions": [
+            "Avoid forceful fingertip pressing; adjust comfortably."
+          ],
           "practices": [
             {
-              "name": "Chin Mudra (Balanced Awareness)",
-              "sanskritOrTelugu": "చిన్ముద్ర",
-              "duration": "5–8 minutes",
-              "benefit": "Grounds restless thoughts and supports emotional steadiness before sleep or study.",
-              "modification": "Rest backs of hands softly on thighs, palms up, neck long.",
-              "caution": "Keep fingers soft without cramping."
+              "name": "Yoni Mudra (Restorative Pelvic Seal)",
+              "sanskritOrTelugu": "యోని ముద్ర (విశ్రాంతి ముద్ర)",
+              "duration": "5 minutes during quiet rest",
+              "benefit": "Invites deep inward calm, hormonal grounding, and sensory withdrawal.",
+              "modification": "Rest thumbs/index fingers softly forming a downward triangle near the lap.",
+              "caution": "Keep shoulders relaxed with zero arm tension."
             },
             {
-              "name": "Prana Mudra (Vitality & Eye Care)",
-              "sanskritOrTelugu": "ప్రాణ ముద్ర",
-              "duration": "5 minutes during daytime fatigue",
-              "benefit": "Helps counter screen eye strain and low afternoon stamina gently.",
-              "modification": "Hold gently during short study breaks seated upright.",
-              "caution": "Avoid late at night if it energizes you before sleep."
+              "name": "Apana Mudra",
+              "sanskritOrTelugu": "అపాన ముద్ర",
+              "duration": "5–10 minutes",
+              "benefit": "Supports abdominal bloating relief, digestive regularity, and natural cycle comfort.",
+              "modification": "Sit upright or reclined softly during PMS days.",
+              "caution": "Avoid during acute loose motions."
+            },
+            {
+              "name": "Jnana Mudra",
+              "sanskritOrTelugu": "జ్ఞాన ముద్ర",
+              "duration": "5 minutes",
+              "benefit": "Sharpens study/career concentration and calm mental clarity.",
+              "modification": "Rest palms lightly on knees during morning pranayama.",
+              "caution": "Feather-light contact only."
             }
           ]
         },
         "asanas": {
           "heading": "4. Asanas",
-          "whyForThisStage": "Cycle-friendly strength, pelvic-opening, and spinal-mobility poses enhance healthy pelvic blood flow for PCOD/menstrual support while protecting neck and shoulders from laptop work.",
-          "howToStart": "Begin with 3 minutes of gentle hip circles and shoulder rolls. Adjust intensity freely according to your monthly cycle.",
+          "whyForThisStage": "Pelvic-opening, restorative, and gently strengthening postures enhance healthy circulation for PCOS/PMS comfort and relieve lower-back ache.",
+          "howToStart": "Use blankets, pillows, and blocks generously so hips release effortlessly without gripping.",
+          "safeModifications": [
+            "Support outer knees on cushions in Supta Baddha Konasana.",
+            "Sit on stacked blankets or blocks in Malasana."
+          ],
+          "cautions": [
+            "Skip Setu Bandhasana lift on heavy bleeding days if uncomfortable (use resting bolster instead).",
+            "Avoid deep twists and strong inversions during menstruation."
+          ],
           "practices": [
             {
-              "name": "Baddha Konasana (Bound Angle / Butterfly)",
-              "sanskritOrTelugu": "బద్ధ కోణాసనం",
-              "duration": "1–2 minutes",
-              "benefit": "Supports pelvic circulation, eases lower-back tension, and benefits PCOD and cycle regularity.",
-              "modification": "Support outer knees with folded blankets and sit on a thin cushion for tall posture.",
-              "caution": "Never force knees downward or hinge forward aggressively with tight lower back."
+              "name": "Supta Baddha Konasana (Reclining Bound Angle)",
+              "sanskritOrTelugu": "సుప్త బద్ధ కోణాసనం",
+              "duration": "2–3 minutes",
+              "benefit": "Deeply opens the pelvic basin, soothes PMS cramps, and calms nervous fatigue.",
+              "modification": "Place bolsters under both knees and a supportive pillow lengthwise under the spine.",
+              "caution": "Never let inner thighs strain sharply without prop support."
             },
             {
-              "name": "Virabhadrasana II (Warrior II)",
-              "sanskritOrTelugu": "వీరభద్రాసనం II",
-              "duration": "25–30 seconds per side",
-              "benefit": "Builds leg strength, metabolic stamina, and confident open-chest posture.",
-              "modification": "Shorten stance or pause on heavy menstrual days in favor of restorative sitting.",
-              "caution": "Keep front knee tracking straight over the ankle without collapsing inward."
+              "name": "Malasana (Supported Garland Squat)",
+              "sanskritOrTelugu": "మాలాసనం (మద్దతుతో)",
+              "duration": "30–45 seconds",
+              "benefit": "Stimulates healthy pelvic blood flow and eases sluggish digestion/PCOS tension.",
+              "modification": "Slide folded blankets beneath heels or sit squarely onto a firm yoga block.",
+              "caution": "Skip with acute knee pain or heavy menstrual bleeding fatigue."
             },
             {
               "name": "Setu Bandhasana (Bridge Pose)",
               "sanskritOrTelugu": "సేతు బంధాసనం",
               "duration": "20–30 seconds · 2 rounds",
-              "benefit": "Gently activates glutes, opens tight chest/shoulders, and supports thyroid region circulation.",
-              "modification": "Place a firm pillow or block beneath the sacrum for a calm supported restorative option.",
-              "caution": "Skip on heavy menstrual days if inverted lift feels uncomfortable; never turn head sideways."
+              "benefit": "Strengthens glutes/lower back and gently supports thyroid/chest openness.",
+              "modification": "Rest sacrum softly onto a pillow/block for restorative support.",
+              "caution": "Keep neck straight looking up; skip on heavy flow days."
             },
             {
-              "name": "Bhujangasana (Gentle Cobra Pose)",
-              "sanskritOrTelugu": "భుజంగాసనం",
-              "duration": "15–20 seconds · 2 rounds",
-              "benefit": "Counteracts forward desk slouching and tones back and gentle abdominal organs.",
-              "modification": "Stay low on forearms (Sphinx) when energy is lower or during tender cycle days.",
-              "caution": "Avoid high compression during severe menstrual cramping or lower-back flare."
-            },
-            {
-              "name": "Dandasana to Gentle Forward Reach",
-              "sanskritOrTelugu": "దండాసనం / మృదు ముందుకు వంగడం",
-              "duration": "30–40 seconds",
-              "benefit": "Relieves hamstring and back tightness while quieting busy college/career nerves.",
-              "modification": "Keep knees softly bent and hinge from hips holding shins or a strap.",
-              "caution": "Avoid pulling harshly on the spine if tired or experiencing acute back pain."
+              "name": "Balasana (Child's Pose)",
+              "sanskritOrTelugu": "బాలాసనం",
+              "duration": "1 minute",
+              "benefit": "Relieves lower-back cramping and calms emotional overwhelm instantly.",
+              "modification": "Embrace a soft bolster lengthwise under chest and head.",
+              "caution": "Keep knees wide for easy relaxed breathing."
             }
           ]
         },
         "relaxation": {
           "heading": "5. Relaxation",
-          "whyForThisStage": "Restorative calm stabilizes the HPA (stress-hormone) axis directly supporting hormonal balance, glowing skin vitality, and restful sleep.",
-          "howToStart": "Lie flat with knees gently bolstered, place one palm softly on the belly, and relax your jaw and eyelids completely.",
+          "whyForThisStage": "Pelvic-focused Yoga Nidra lowers cortisol surges, eases lower-back cramping, and restores deep hormonal sleep balance.",
+          "howToStart": "Lie flat with knees gently bolstered and let lower back and pelvic floor drop softly into stillness.",
+          "safeModifications": [
+            "Rest comfortably on your left side hugging a pillow during heavy cramps."
+          ],
+          "cautions": [
+            "Transition up gently through the side."
+          ],
           "practices": [
             {
-              "name": "Restorative Shavasana (Cycle-Friendly Rest)",
-              "sanskritOrTelugu": "శవాసనం (పూర్ణ విశ్రాంతి)",
-              "duration": "6–8 minutes",
-              "benefit": "Drops evening cortisol, eases pelvic tension, and restores calm emotional clarity.",
-              "modification": "Use a bolster beneath bent knees or rest comfortably on your left side during cramps.",
-              "caution": "Transition up slowly through your side rather than jerking straight up."
+              "name": "Yoga Nidra (Pelvic & Lower-Back Release)",
+              "sanskritOrTelugu": "యోగ నిద్ర (నడుము & పెల్విక్ విశ్రాంతి)",
+              "duration": "10 minutes",
+              "benefit": "Eases menstrual/PMS tension, drops anxiety, and restores steady energy.",
+              "modification": "Drape a warm folded shawl lightly across the lower belly.",
+              "caution": "Keep surroundings quiet and dim."
             }
           ]
         }
@@ -992,138 +1210,174 @@
       "id": "female-adults-26-45",
       "gender": "female",
       "ageGroup": "Adults (Ages 26–45)",
+      "titleEn": "Adult Women Yoga (Ages 26–45)",
       "titleTe": "మహిళల యోగ (26–45 ఏళ్ల వయస్సు)",
-      "heroHook": "Sustain thyroid and metabolic balance, bone strength, pelvic stability, and deep recovery from daily load.",
+      "heroHookEn": "Balance work-life demands, thyroid/hormone care, neck & back pain, and restorative sleep (25–30 min).",
+      "heroHookTe": "కుటుంబ-ఉద్యోగ సమతుల్యత, థైరాయిడ్/హార్మోన్ సంరక్షణ, మెడ & నడుము నొప్పి మరియు గాఢ నిద్ర కోసం (25–30 నిమిషాలు).",
       "dailyDurationMin": 30,
+      "disclaimer": "Educational guide only; consult a physician or certified yoga teacher for medical conditions.",
       "steps": {
         "overview": {
           "heading": "1. Overview & Understanding",
-          "whyForThisStage": "Adult women ages 26–45 frequently carry dual career and caregiving loads alongside metabolic shifts, thyroid/adrenal fatigue, lower-back tension, and early bone-density conservation needs. Steady, sustainable yoga builds real strength and nervous resilience without adding exhaustion.",
-          "howToStart": "Protect a realistic 25–30 minute window before household demands accelerate—or split into 15 minutes morning movement and 10 minutes evening unwinding.",
-          "keyPoints": [
-            "Daily target: 30 minutes consistent routine (honoring lower energy during early menstrual days).",
-            "Core goals: thyroid/metabolic harmony, weight-bearing bone health, pelvic & lumbar support, and burnout recovery.",
-            "థైరాయిడ్, జీవక్రియ, ఎముకల దృఢత్వం మరియు కుటుంబ-ఉద్యోగ ఒత్తిడి సమతుల్యత కోసం మహిళలకు 30 నిమిషాల సాధన."
+          "whyForThisStage": "Adult women ages 26–45 juggle dual career/family demands alongside thyroid/hormone sensitivity, back and neck fatigue, and sleep disruption. Steady consistency (4–5 days/week) outperforms exhausting workouts.",
+          "howToStart": "Commit to 25–30 balanced minutes 4–5 days per week—favoring calm neck/back release and steady breath over high intensity.",
+          "safeModifications": [
+            "Split into 15 min morning postures + 10 min evening relaxation on busy days.",
+            "Respect monthly cycle dips with softer props and rest."
           ],
           "cautions": [
-            "Avoid pushing intense hot or high-fatigue sequences on depleted sleep days—gentle consistency outperforms burnout.",
-            "Skip deep abdominal twists, Kapalabhati, and inversions during heavy menstrual days or suspected pregnancy.",
-            "Coordinate thyroid, iron, or blood-pressure concerns with routine medical follow-up."
+            "Exercise caution with Ujjayi and breath holds if hyperthyroid or managing high BP.",
+            "Avoid heavy inversions/ab compression during menstruation or suspected pregnancy."
+          ],
+          "practices": [
+            {
+              "name": "Neck & Shoulder Unwind",
+              "sanskritOrTelugu": "మెడ & భుజాల సడలింపు",
+              "duration": "3 minutes",
+              "benefit": "Releases stubborn carrying, phone, and laptop tension.",
+              "modification": "Practice slowly seated upright in a comfortable chair.",
+              "caution": "Move smoothly without sharp head tilting."
+            }
           ]
         },
         "pranayama": {
           "heading": "2. Pranayama (Breathwork)",
-          "whyForThisStage": "Lengthened, soothing breathwork calms chronic caregiving/work stress hormones that disrupt thyroid signaling, sleep, and emotional energy.",
-          "howToStart": "Sit tall with a cushion beneath the hips or squarely on a chair; soften forehead, jaw, and shoulders.",
+          "whyForThisStage": "Calming pranayama softens chronic adrenal fatigue, supports thyroid awareness, and restores deep restful sleep.",
+          "howToStart": "Sit squarely on sitting bones with soft jaw and shoulders relaxed away from ears.",
+          "safeModifications": [
+            "Omit Ujjayi constriction completely if hyperthyroid or throat feels irritated."
+          ],
+          "cautions": [
+            "Caution with Ujjayi/holds if hyperthyroid or high BP; avoid forceful kumbhaka."
+          ],
           "practices": [
-            {
-              "name": "Ujjayi Pranayama (Throat-Soothing Ocean Breath)",
-              "sanskritOrTelugu": "ఉజ్జాయీ ప్రాణాయామం",
-              "duration": "4 minutes",
-              "benefit": "Encourages calm heart rhythm, deeper oxygen flow, and gentle throat/thyroid region awareness.",
-              "modification": "Keep sound barely audible—a gentle whisper inside the throat without tension.",
-              "caution": "Avoid during acute throat infection or if it causes neck tightness."
-            },
             {
               "name": "Nadi Shodhana (Alternate Nostril, No Hold)",
               "sanskritOrTelugu": "నాడీ శోధన ప్రాణాయామం",
-              "duration": "6 minutes · 4-in / 6-out",
-              "benefit": "Resets chronic adrenal overdrive, eases decision fatigue, and steadies blood pressure.",
-              "modification": "Drop finger counts if feeling dizzy; breathe gently through alternating sides with comfort.",
-              "caution": "Avoid breath holds if managing high BP, anxiety, or menstruation."
+              "duration": "5–7 minutes",
+              "benefit": "Steadies hormonal stress load, lowers work anxiety, and balances BP.",
+              "modification": "Keep smooth 4-in / 6-out without retention.",
+              "caution": "No breath holds if high BP or hyperthyroid."
             },
             {
-              "name": "Dirgha Pranayama (Three-Part Energy Breath)",
-              "sanskritOrTelugu": "దీర్ఘ ప్రాణాయామం",
-              "duration": "4 minutes",
-              "benefit": "Relieves shallow stress breathing and supports calmer energy during busy afternoons.",
-              "modification": "Practice lying down with bent knees during evening recovery.",
-              "caution": "Never force upper shoulders toward ears while inhaling."
+              "name": "Ujjayi (Thyroid Support — With Guidance)",
+              "sanskritOrTelugu": "ఉజ్జాయీ ప్రాణాయామం (మార్గదర్శనంలో)",
+              "duration": "3–4 minutes",
+              "benefit": "Encourages calm throat/thyroid awareness and steady parasympathetic rhythm.",
+              "modification": "Use whisper-soft sound or substitute gentle Dirgha breathing.",
+              "caution": "Caution/avoid if hyperthyroid, high BP, or acute throat irritation."
+            },
+            {
+              "name": "Bhramari (Humming Bee Breath)",
+              "sanskritOrTelugu": "భ్రామరీ ప్రాణాయామం",
+              "duration": "3–4 minutes",
+              "benefit": "Relieves evening overwhelm, headaches, and promotes deeper sleep.",
+              "modification": "Keep elbows softly supported on cushions.",
+              "caution": "Skip during active ear infection."
             }
           ]
         },
         "mudras": {
           "heading": "3. Mudras",
-          "whyForThisStage": "Quick, restorative hand seals nourish calm focus and support cardiac and digestive ease amidst demanding daily schedules.",
-          "howToStart": "Hold effortlessly during quiet morning breathing or seated afternoon breaks.",
+          "whyForThisStage": "Simple daily mudras restore energy resilience, calm digestive bloating, and anchor mental focus effortlessly.",
+          "howToStart": "Hold quietly during morning breathwork or calm afternoon tea breaks.",
+          "safeModifications": [
+            "Rest palms softly on lap pillows to prevent shoulder tension."
+          ],
+          "cautions": [
+            "Keep fingertip contact feather-light."
+          ],
           "practices": [
             {
-              "name": "Apana Vayu Mudra (Calm Heart & Stress Seal)",
-              "sanskritOrTelugu": "అపాన వాయు ముద్ర",
-              "duration": "10 minutes daily",
-              "benefit": "Eases stress-related chest tightness and helps restore steady parasympathetic calm.",
-              "modification": "Sit supported with elbows softly rested on armrests or lap cushions.",
-              "caution": "Keep touch gentle; seek medical evaluation promptly for any acute chest symptoms."
+              "name": "Prana Mudra",
+              "sanskritOrTelugu": "ప్రాణ ముద్ర",
+              "duration": "5–10 minutes (daytime)",
+              "benefit": "Supports vitality, reduces fatigue, and refreshes tired eyes.",
+              "modification": "Practice seated upright during mid-day dips.",
+              "caution": "Avoid right before bedtime if feeling overly energized."
             },
             {
-              "name": "Varuna Mudra (Hydration & Calm Skin Seal)",
-              "sanskritOrTelugu": "వరుణ ముద్ర",
-              "duration": "10 minutes during quiet rest",
-              "benefit": "Supports hydration awareness, eases dry tension fatigue, and promotes restful stillness.",
-              "modification": "Lightly kiss pinky tip to thumb tip with remaining fingers straight and soft.",
-              "caution": "Avoid prolonged use if experiencing noticeable water retention or edema."
+              "name": "Apana Mudra",
+              "sanskritOrTelugu": "అపాన ముద్ర",
+              "duration": "10 minutes",
+              "benefit": "Eases bloating, digestive sluggishness, and gentle pelvic tension.",
+              "modification": "Hold comfortably after meals seated upright.",
+              "caution": "Skip during acute diarrhea."
+            },
+            {
+              "name": "Jnana Mudra",
+              "sanskritOrTelugu": "జ్ఞాన ముద్ర",
+              "duration": "5 minutes",
+              "benefit": "Quiets mental overload and nurtures calm concentration.",
+              "modification": "Palms down on knees for grounding calm.",
+              "caution": "Relax wrists softly."
             }
           ]
         },
         "asanas": {
           "heading": "4. Asanas",
-          "whyForThisStage": "Thoughtful weight-bearing standing poses help safeguard bone density ahead of midlife, while hip openers and gentle backbends relieve carrying and desk fatigue.",
-          "howToStart": "Begin with 3 minutes of joint mobility and steady exhales. Choose stability and smooth breathing over deep extreme shapes.",
+          "whyForThisStage": "Gentle spine waves, heart openers, and leg elevation restore neck/back alignment, support endocrine flow, and ease tired legs.",
+          "howToStart": "Move steadily alongside smooth exhales using cushions and wall support freely.",
+          "safeModifications": [
+            "Pad knees in Marjaryasana and light Ustrasana; support calves on a chair for Viparita Karani."
+          ],
+          "cautions": [
+            "Avoid Viparita Karani during menstruation, glaucoma, or uncontrolled high BP.",
+            "Keep light Ustrasana gentle with hands braced firmly on the lower back."
+          ],
           "practices": [
             {
-              "name": "Utkatasana (Chair Pose — Bone & Leg Strength)",
-              "sanskritOrTelugu": "ఉత్కటాసనం",
-              "duration": "20–25 seconds · 2 rounds",
-              "benefit": "Builds hip, thigh, and spinal weight-bearing strength vital for long-term bone health.",
-              "modification": "Practice with your back softly braced against a wall (shallow squat) and palms at the heart.",
-              "caution": "Avoid deep knee bend with acute knee arthritis or meniscus discomfort."
+              "name": "Marjaryasana (Cat-Cow Flow)",
+              "sanskritOrTelugu": "మార్జాలాసనం",
+              "duration": "6 slow breath rounds",
+              "benefit": "Eases back and neck stiffness from work/household tasks.",
+              "modification": "Perform seated in a chair if wrists or knees ache.",
+              "caution": "Avoid sharp lumbar dipping."
             },
             {
-              "name": "Virabhadrasana II (Warrior II)",
-              "sanskritOrTelugu": "వీరభద్రాసనం II",
-              "duration": "25–30 seconds per side",
-              "benefit": "Strengthens lower body and pelvic stabilizers while boosting confident posture.",
-              "modification": "Shorten the stance to keep hips balanced and relaxed.",
-              "caution": "Keep front knee tracking over the ankle; pause during vertigo flares."
+              "name": "Light Ustrasana (Supported Camel)",
+              "sanskritOrTelugu": "సులభ ఉష్ట్రాసనం (మద్దతుతో)",
+              "duration": "15 seconds · 2 rounds",
+              "benefit": "Opens rounded chest, awakens energy, and gently supports throat/thyroid region.",
+              "modification": "Keep palms firmly on the lower back/sacrum instead of reaching heels.",
+              "caution": "Keep chin softly tucked with neck issues; avoid with vertigo or high BP."
             },
             {
-              "name": "Setu Bandhasana (Bridge Pose)",
-              "sanskritOrTelugu": "సేతు బంధాసనం",
-              "duration": "25–30 seconds · 2 rounds",
-              "benefit": "Strengthens glutes and lumbar support while gently opening chest and thyroid area.",
-              "modification": "Place a yoga block or folded blanket underneath the sacrum for effortless restoration.",
-              "caution": "Keep neck neutral looking straight up; avoid on heavy menstrual days if uncomfortable."
+              "name": "Bhujangasana (Cobra Pose)",
+              "sanskritOrTelugu": "భుజంగాసనం",
+              "duration": "15–20 seconds · 2 rounds",
+              "benefit": "Strengthens upper/lower back posture and opens breathing capacity.",
+              "modification": "Rest low on forearms (Sphinx) when back feels tender.",
+              "caution": "Avoid with hernia, peptic ulcer, acute slip disc, or pregnancy."
             },
             {
-              "name": "Gomukhasana (Arms Only or Full Shoulder Opener)",
-              "sanskritOrTelugu": "గోముఖాసనం (భుజాల విశ్రాంతి)",
-              "duration": "25 seconds per side",
-              "benefit": "Releases stubborn neck, shoulder, and upper-back tension from desk work or caregiving.",
-              "modification": "Sit comfortably in Sukhasana or a chair and hold a towel/strap behind your back between hands.",
-              "caution": "Never yank shoulders forcibly; stop if rotator-cuff pinching occurs."
-            },
-            {
-              "name": "Baddha Konasana (Bound Angle Pose)",
-              "sanskritOrTelugu": "బద్ధ కోణాసనం",
-              "duration": "60–90 seconds",
-              "benefit": "Promotes pelvic floor ease, inner-thigh flexibility, and menstrual comfort.",
-              "modification": "Support outer knees on bolsters so groin muscles release peacefully.",
-              "caution": "Avoid pressing knees downward with force."
+              "name": "Viparita Karani (Legs Up Wall)",
+              "sanskritOrTelugu": "విపరీత కరణి",
+              "duration": "4–6 minutes",
+              "benefit": "Drains tired legs, calms nervous exhaustion, and improves night sleep.",
+              "modification": "Rest calves across a sturdy chair seat for gentle lumbar comfort.",
+              "caution": "Skip during menstruation, glaucoma, or uncontrolled high BP."
             }
           ]
         },
         "relaxation": {
           "heading": "5. Relaxation",
-          "whyForThisStage": "Uninterrupted nervous-system recovery restores emotional patience, endocrine resilience, and restorative sleep quality.",
-          "howToStart": "Lie flat with knees elevated over a cushion, soften eyes and tongue, and allow every muscle to drop heavily into the floor.",
+          "whyForThisStage": "Deliberate deep rest replenishes depleted adrenal reserves and improves overnight hormonal repair and sleep depth.",
+          "howToStart": "Lie flat with knees gently bolstered, drop your shoulders and jaw, and move calmly through a head-to-toe body scan.",
+          "safeModifications": [
+            "Cover eyes softly with a folded cotton cloth in a quiet dim room."
+          ],
+          "cautions": [
+            "Roll sideways and pause briefly before standing up."
+          ],
           "practices": [
             {
-              "name": "Guided Yoga Nidra / Deep Shavasana",
-              "sanskritOrTelugu": "యోగ నిద్ర / శవాసనం",
-              "duration": "8–12 minutes",
-              "benefit": "Replenishes deep energy reserves after busy work/family days and calms racing night thoughts.",
-              "modification": "Cover eyes with a soft cloth and keep a light shawl over shoulders to stay cozy.",
-              "caution": "Roll softly onto your side before standing up calmly."
+              "name": "Savasana / Progressive Body Scan",
+              "sanskritOrTelugu": "శవాసనం & శరీర స్కాన్",
+              "duration": "10–15 minutes",
+              "benefit": "Relieves daily burnout, steadies mood, and prepares deep uninterrupted sleep.",
+              "modification": "Slide a pillow under calves/knees for full lower-back relaxation.",
+              "caution": "Keep lights dim and phones away."
             }
           ]
         }
@@ -1133,138 +1387,176 @@
       "id": "female-pregnancy-postnatal",
       "gender": "female",
       "ageGroup": "Pregnancy & Postnatal Yoga",
+      "titleEn": "Pregnancy & Postnatal Yoga",
       "titleTe": "గర్భిణీ & ప్రసవానంతర యోగ",
-      "heroHook": "OB-GYN–cleared, trimester-safe comfort, soothing labor breathwork, and gentle postnatal recovery.",
+      "heroHookEn": "Doctor-approved trimester-safe comfort, calm labor breathwork, and gentle postnatal recovery (15–20 min).",
+      "heroHookTe": "వైద్యుల అనుమతితో సురక్షిత గర్భిణీ సాధన, ప్రసవ శ్వాస మరియు ప్రసవానంతర కోమల పునరుద్ధరణ (15–20 నిమిషాలు).",
       "dailyDurationMin": 20,
+      "disclaimer": "Educational guide only; consult a physician or certified yoga teacher for medical conditions.",
       "steps": {
         "overview": {
           "heading": "1. Overview & Understanding",
-          "whyForThisStage": "Pregnancy reshapes center of gravity, loosens pelvic ligaments (via relaxin), raises blood volume, and demands calm breath endurance for labor—while postnatal healing prioritizes gentle pelvic-floor recovery, neck/upper-back relief from nursing, and emotional restoration.",
-          "howToStart": "MANDATORY FIRST STEP: Obtain explicit OB-GYN or midwife clearance before beginning prenatal or postnatal yoga. Keep water, cushions, and wall support nearby, and move at half your usual intensity.",
-          "keyPoints": [
-            "Daily target: 15–20 minutes gentle, unhurried movement with frequent seated rest pauses.",
-            "Core goals: lower-back/hip relief, ankle swelling comfort, labor-ready calm breath, and gradual postnatal core/pelvic healing.",
-            "వైద్యుల అనుమతితో ప్రతి త్రైమాసికానికి సురక్షిత కదలికలు, ప్రశాంత శ్వాస మరియు ప్రసవానంతర కోమల పునరుద్ధరణ."
+          "whyForThisStage": "Pregnancy requires calm emotional steadiness, lower-back/hip relief, and rhythmic breath endurance for labor. Postnatal care emphasizes gradual, cleared core and pelvic-floor recovery alongside nursing posture comfort.",
+          "howToStart": "MANDATORY: Obtain OB-GYN approval before starting and separate prenatal (trimester-aware) vs. postnatal (post-clearance) practice clearly (15–20 gentle minutes).",
+          "safeModifications": [
+            "Use pillows, bolsters, walls, and sturdy chairs generously; keep hydration beside the mat.",
+            "Postnatal mothers start gentle pelvic awareness only after 6-week (vaginal) or 8–12 week (C-section) doctor clearance."
           ],
           "cautions": [
-            "STRICTLY NO Kapalabhati, NO Bhastrika, NO forceful breath retentions (kumbhaka), NO deep belly compression, NO deep closed twists, NO prone belly-down poses, and NO hot yoga.",
-            "In 2nd and 3rd trimesters, avoid lying flat on the back (supine) for extended periods—use propped incline or left-side-lying support instead.",
-            "Stop immediately and contact your doctor for bleeding, dizziness, shortness of breath, calf pain, amniotic leakage, or unusual cramping."
+            "STRICTLY NO Kapalabhati, NO Bhastrika, NO kumbhaka (breath retention).",
+            "STRICTLY NO abdominal compression, NO deep twists, NO prone belly-down poses, and NO hot yoga.",
+            "Stop immediately for bleeding, dizziness, leaking fluid, calf pain, or unusual cramping."
+          ],
+          "practices": [
+            {
+              "name": "Gentle Seated Centering & Hydration Check",
+              "sanskritOrTelugu": "ప్రశాంత ఆసనం & శ్వాస అవగాహన",
+              "duration": "2 minutes",
+              "benefit": "Checks daily comfort safely before any gentle movement.",
+              "modification": "Sit elevated on cushions or a firm chair with ample belly space.",
+              "caution": "Move at half usual effort; pregnancy relaxin softens joints."
+            }
           ]
         },
         "pranayama": {
           "heading": "2. Pranayama (Breathwork)",
-          "whyForThisStage": "Calm, unforced nasal and humming breathwork increases peaceful oxygen flow, lowers maternal stress cortisol, and trains rhythmic breath steadiness for labor and postpartum nights.",
-          "howToStart": "Sit comfortably propped on cushions or a firm chair with open space for the belly. Breathe softly with zero strain or breath holds.",
+          "whyForThisStage": "Slow, unforced breathing supports calm maternal oxygen flow, reduces labor apprehension, and restores peaceful postpartum sleep.",
+          "howToStart": "Sit comfortably propped upright on pillows or a chair keeping ribs open and belly completely unrestricted.",
+          "safeModifications": [
+            "Keep ratios natural and effortless (e.g., 3-in / 4-out); drop nostril pinch if congested."
+          ],
+          "cautions": [
+            "STRICTLY NO Kapalabhati, NO Bhastrika, and NO kumbhaka (breath holding).",
+            "Skip Sheetali in cold weather, asthma, or low BP."
+          ],
           "practices": [
             {
-              "name": "Gentle Dirgha (Soft Side-Rib Breathing)",
-              "sanskritOrTelugu": "మృదు దీర్ఘ శ్వాస (కుంభకం లేకుండా)",
-              "duration": "4 minutes",
-              "benefit": "Relieves shortness of breath gently, widens side ribs comfortably, and steadies anxiety.",
-              "modification": "Rest hands gently across the sides of the lower ribs rather than pressing into the belly.",
-              "caution": "STRICTLY NO breath holding (kumbhaka); exhale softly without forceful abdominal contraction."
+              "name": "Slow Abdominal / Soft Rib Breathing",
+              "sanskritOrTelugu": "మృదు ఉదర & పక్కటెముకల శ్వాస",
+              "duration": "4–5 minutes",
+              "benefit": "Eases shortness of breath and trains steady calming breath for labor.",
+              "modification": "Rest hands softly at sides of lower ribs without pressing the belly.",
+              "caution": "Zero breath holding; exhale softly without bracing."
             },
             {
-              "name": "Nadi Shodhana (Alternate Nostril — No Hold)",
-              "sanskritOrTelugu": "నాడీ శోధన (మృదు విధానం)",
-              "duration": "5 minutes · effortless even rhythm",
-              "benefit": "Soothes prenatal mood waves, eases blood-pressure fluctuations, and promotes calm sleep.",
-              "modification": "Keep ratio soft and natural (e.g., 3-in / 4-out); switch to gentle both-nostril breathing if stuffed up.",
-              "caution": "STRICTLY NO kumbhaka, NO Kapalabhati, and NO Bhastrika."
+              "name": "Nadi Shodhana (No Retention)",
+              "sanskritOrTelugu": "నాడీ శోధన (కుంభకం లేకుండా)",
+              "duration": "5 minutes",
+              "benefit": "Steadies emotional swings, anxiety, and healthy BP balance.",
+              "modification": "Gentle alternate flow with zero pause/hold.",
+              "caution": "Stop immediately if dizzy or short of breath."
             },
             {
-              "name": "Bhramari (Calming Humming Breath)",
-              "sanskritOrTelugu": "భ్రామరీ ప్రాణాయామం",
-              "duration": "3 minutes · 5–6 soft rounds",
-              "benefit": "Quiets labor apprehension, eases headaches, and gently relaxes pelvic and jaw tension together.",
-              "modification": "Sit upright holding hands gently around the heart/lap if closing ears feels awkward.",
-              "caution": "Keep hum soft and natural; avoid during ear infection or dizziness."
+              "name": "Sheetali (Cooling Breath — Mild)",
+              "sanskritOrTelugu": "మృదు శీతలీ",
+              "duration": "2 minutes when feeling warm",
+              "benefit": "Cools pregnancy warmth, mild heartburn tension, and restlessness.",
+              "modification": "Use gentle Sheetkari if tongue does not curl comfortably.",
+              "caution": "Avoid in cold climate, sinus cold, asthma, or low BP."
             }
           ]
         },
         "mudras": {
           "heading": "3. Mudras",
-          "whyForThisStage": "Effortless hand gestures give expectant and new mothers an instant grounding anchor during rest, breastfeeding, or moments of overwhelm.",
-          "howToStart": "Rest hands softly on lap cushions or knees during quiet sitting.",
+          "whyForThisStage": "Safe, gentle hand gestures anchor calm focus during prenatal rest, labor prep, or postnatal nursing pauses.",
+          "howToStart": "Hold lightly on lap cushions keeping wrists relaxed and free from swelling strain.",
+          "safeModifications": [
+            "Practice comfortably propped in bed or nursing armchair."
+          ],
+          "cautions": [
+            "Use safe mudras only (Prana & Jnana); avoid pressure if pregnancy carpal-tunnel wrist swelling is present."
+          ],
           "practices": [
             {
-              "name": "Chin Mudra (Calm Receptivity)",
-              "sanskritOrTelugu": "చిన్ముద్ర",
-              "duration": "5–8 minutes",
-              "benefit": "Supports steady maternal calm, emotional ease, and peaceful connection with breath.",
-              "modification": "Practice reclined on propped pillows or seated comfortably while nursing (postnatal).",
-              "caution": "Keep wrists completely soft and free of pressure."
+              "name": "Prana Mudra (Safe Gentle Vitality)",
+              "sanskritOrTelugu": "ప్రాణ ముద్ర",
+              "duration": "5 minutes",
+              "benefit": "Supports gentle calm energy and eases tired eyes during pregnancy/postpartum nights.",
+              "modification": "Feather-light ring and little finger contact with thumb tip.",
+              "caution": "Skip late at night if feeling overly alert."
             },
             {
-              "name": "Anjali Mudra (Heart Center Grounding)",
-              "sanskritOrTelugu": "అంజలి ముద్ర",
-              "duration": "2 minutes at start and close",
-              "benefit": "Eases upper-back tension gently and invites quiet reassurance and gratitude.",
-              "modification": "Rest thumbs softly near the breastbone with elbows dropped comfortably.",
-              "caution": "Avoid squeezing palms hard if experiencing pregnancy wrist swelling (carpal tunnel)."
+              "name": "Jnana Mudra (Calm Grounding)",
+              "sanskritOrTelugu": "జ్ఞాన ముద్ర",
+              "duration": "5–8 minutes",
+              "benefit": "Cultivates tranquil maternal confidence and steady calm breath.",
+              "modification": "Rest backs of hands softly on thighs or pillows.",
+              "caution": "Release immediately if fingers cramp or swell."
             }
           ]
         },
         "asanas": {
           "heading": "4. Asanas",
-          "whyForThisStage": "Carefully chosen wide, open, supported postures ease lower-back pressure, encourage pelvic comfort without deep compression, and gradually rebuild gentle posture strength after childbirth clearance.",
-          "howToStart": "Use pillows, bolsters, chairs, and wall support generously. Never stretch deeply to maximum range because pregnancy relaxin softens joints.",
+          "whyForThisStage": "Carefully separated prenatal and postnatal postures protect the belly and joints while easing back weight, hip tightness, and gradual pelvic healing.",
+          "howToStart": "Follow your stage (Pregnancy vs. Postnatal clearance) using abundant bolsters, cushions, and sturdy wall support.",
+          "safeModifications": [
+            "Pad knees thickly for Cat-Cow; perform hands on a wall if wrists or belly feel crowded.",
+            "Keep wide stance and stacked cushions/blocks under hips in Supported Malasana."
+          ],
+          "cautions": [
+            "NO abdominal compression, NO deep twists, NO prone belly poses, and NO intense planks/crunches until diastasis recti is cleared."
+          ],
           "practices": [
             {
-              "name": "Modified Baddha Konasana (Supported Butterfly)",
-              "sanskritOrTelugu": "మద్దతు బద్ధ కోణాసనం",
-              "duration": "45–60 seconds",
-              "benefit": "Opens hips softly without abdominal crowding and eases pelvic pressure comfortably.",
-              "modification": "Sit elevated on a folded blanket with generous cushions wedged firmly under both outer knees.",
-              "caution": "Never bounce knees or fold tightly forward over the belly; avoid extreme stretch with symphysis pubis pain."
-            },
-            {
-              "name": "Gentle Cat-Cow (Marjariasana — Neutral Belly)",
-              "sanskritOrTelugu": "మృదు మార్జాలాసనం",
+              "name": "Pregnancy: Gentle Cat-Cow (Neutral Belly)",
+              "sanskritOrTelugu": "గర్భిణీ: మృదు మార్జాలాసనం",
               "duration": "5–6 slow breath rounds",
-              "benefit": "Relieves lower-back weight and encourages comforting pelvic mobility safely.",
-              "modification": "Keep spine gently flat-to-rounded without letting the belly sag deeply; pad knees generously or perform hands on a sturdy wall.",
-              "caution": "Skip deep spinal dips; cease immediately if wrists or lower back twinge."
+              "benefit": "Eases lower-back pressure and encourages comfortable pelvic space.",
+              "modification": "Keep spine gently flat-to-rounded without letting belly sag deeply.",
+              "caution": "Stop if wrists, knees, or pubic bone ache."
             },
             {
-              "name": "Wide-Knee Supported Child's Pose (Balasana)",
-              "sanskritOrTelugu": "విశాల బాలాసనం (కుషన్ మద్దతుతో)",
-              "duration": "45–60 seconds",
-              "benefit": "Relieves lower-back ache and gently rests tired feet and hips with ample belly space.",
-              "modification": "Spread knees wide apart and rest torso elevated onto stacked bolsters or pillows (zero belly compression).",
-              "caution": "Avoid dropping head lower than heart if reflux or late-pregnancy dizziness occurs."
-            },
-            {
-              "name": "Wall-Supported Tadasana (Wide Stance)",
-              "sanskritOrTelugu": "గోడ సహాయ తాడాసనం",
+              "name": "Pregnancy: Supported Malasana (Wide Squat)",
+              "sanskritOrTelugu": "గర్భిణీ: మద్దతు మాలాసనం",
               "duration": "20–30 seconds",
-              "benefit": "Eases postural fatigue and gently relieves upper-back rounding from baby weight or nursing.",
-              "modification": "Stand with feet wider than hip-width and gentle micro-bend in knees with back near a wall.",
-              "caution": "Keep balance steady and step down immediately if ankles swell or dizzy feelings arise."
+              "benefit": "Gently prepares pelvic openness and relieves lower-back weight.",
+              "modification": "Sit squarely on stacked yoga blocks/cushions with back near a wall.",
+              "caution": "Avoid with placenta previa, preterm-labor risk, or pelvic instability pain."
             },
             {
-              "name": "Postnatal Gentle Shoulder & Pelvic Awareness (Post-Clearance)",
-              "sanskritOrTelugu": "ప్రసవానంతర మృదు భుజాల & పెల్విక్ సాధన",
+              "name": "Pregnancy: Side-Lying Gentle Rest Pose",
+              "sanskritOrTelugu": "గర్భిణీ: ఎడమ వైపు విశ్రాంతి భంగిమ",
               "duration": "2–3 minutes",
-              "benefit": "Relieves nursing neck/shoulder tightness and gently reconnects pelvic-floor breath coordination.",
-              "modification": "Only begin after 6-week (vaginal) or 8–12 week (C-section) physician clearance; exhale gently lifting pelvic floor softly upward without straining.",
-              "caution": "NO intense crunches, planks, or forceful abdominal bracing until diastasis recti is evaluated by a doctor/physio."
+              "benefit": "Relieves hip/back weight comfortably with zero belly pressure.",
+              "modification": "Tuck firm pillow between knees and soft bolster under upper chest.",
+              "caution": "Avoid flat supine lying in 2nd/3rd trimesters."
+            },
+            {
+              "name": "Postnatal: Gentle Pelvic Tilts (With Clearance)",
+              "sanskritOrTelugu": "ప్రసవానంతర: మృదు పెల్విక్ టిల్ట్స్",
+              "duration": "6–8 slow exhale tilts",
+              "benefit": "Safely reconnects deep pelvic-floor and gentle lower-back stability.",
+              "modification": "Begin only after OB-GYN postnatal clearance; tiny smooth motion only.",
+              "caution": "NO forceful abdominal crunching or breath holding."
+            },
+            {
+              "name": "Postnatal: Gentle Supported Bridge (With Clearance)",
+              "sanskritOrTelugu": "ప్రసవానంతర: మృదు సేతు బంధాసనం",
+              "duration": "15–20 seconds · 2 rounds",
+              "benefit": "Wakes up glutes and supports gentle postnatal pelvic recovery.",
+              "modification": "Rest sacrum softly over a low bolster/cushion.",
+              "caution": "Only after physician clearance; avoid turning head sideways."
             }
           ]
         },
         "relaxation": {
           "heading": "5. Relaxation",
-          "whyForThisStage": "Deep side-lying rest relieves vena-cava pressure in late pregnancy, eases swollen feet, lowers maternal cortisol, and restores vital energy during postpartum recovery.",
-          "howToStart": "Lie calmly on your left side with a firm pillow tucked between both knees and a soft bolster hugging your upper arm and chest.",
+          "whyForThisStage": "Left-lateral relaxation promotes healthy circulation for mother and baby, relieves lower-back load, and nurtures deep emotional calm.",
+          "howToStart": "Lie calmly on your left side hugging a soft bolster with a firm pillow tucked between both bent knees.",
+          "safeModifications": [
+            "Postnatal mothers may rest semi-reclined on cushions if comfortable."
+          ],
+          "cautions": [
+            "Avoid flat supine lying during 2nd/3rd trimesters; rise sideways slowly using arm support."
+          ],
           "practices": [
             {
-              "name": "Left-Side-Lying Supported Shavasana",
-              "sanskritOrTelugu": "ఎడమ వైపు మద్దతు శవాసనం",
-              "duration": "8–12 minutes",
-              "benefit": "Optimizes comfortable blood circulation, eases back weight, and restores tranquil calm for mother and baby.",
-              "modification": "Postnatal mothers may rest semi-reclined on cushions or flat supine once comfortable after clearance.",
-              "caution": "Avoid flat supine lying during the 2nd and 3rd trimesters; rise sideways slowly with arm support."
+              "name": "Left-Lateral (Side-Lying) Relaxation",
+              "sanskritOrTelugu": "ఎడమ వైపు మద్దతు విశ్రాంతి",
+              "duration": "10–15 minutes",
+              "benefit": "Optimizes comfort, circulation, and deep restorative nervous calm.",
+              "modification": "Tuck a thin pillow beneath the head and waist curve for alignment.",
+              "caution": "Keep room cool and well-ventilated."
             }
           ]
         }
@@ -1274,138 +1566,168 @@
       "id": "female-middle-age-menopause-46-60",
       "gender": "female",
       "ageGroup": "Middle Age & Menopause (Ages 46–60)",
+      "titleEn": "Middle Age & Menopause Yoga (Ages 46–60)",
       "titleTe": "మధ్య వయస్సు & మెనోపాజ్ యోగ (46–60 ఏళ్లు)",
-      "heroHook": "Cool hot flashes naturally, safeguard bone density and joints, ease sleep, and support steady emotional balance.",
+      "heroHookEn": "Cool hot flashes and night sweats, protect bone density (BMD), stabilize mood, and deepen sleep (20–30 min).",
+      "heroHookTe": "వేడి ఆవిర్లు, రాత్రి చెమటలు/నిద్రలేమి తగ్గింపు, ఎముకల దృఢత్వం (BMD) మరియు మనసు స్థిరత్వం (20–30 నిమిషాలు).",
       "dailyDurationMin": 25,
+      "disclaimer": "Educational guide only; consult a physician or certified yoga teacher for medical conditions.",
       "steps": {
         "overview": {
           "heading": "1. Overview & Understanding",
-          "whyForThisStage": "Perimenopause and menopause bring fluctuating estrogen, hot flashes, night sweats, disrupted sleep, joint aches, blood-pressure shifts, and accelerated bone-density changes. Cooling breathwork combined with gentle weight-bearing stability nurtures steadiness, thermoregulation, and deep rest.",
-          "howToStart": "Practice 25 cool, unhurried minutes in a well-ventilated room wearing breathable cotton. Keep water nearby and swap intense heat-building flows for calm, supportive steadiness.",
-          "keyPoints": [
-            "Daily target: 25 minutes balanced morning mobility + brief cooling breath whenever hot flashes arise.",
-            "Core goals: thermoregulation (cooling), bone/joint/spine protection, sleep restoration, and blood-pressure care.",
-            "వేడి ఆవిర్లను తగ్గించే చల్లని శ్వాస, ఎముకలు & కీళ్ల రక్షణ, ప్రశాంత నిద్ర మరియు బీపీ జాగ్రత్తలతో మెనోపాజ్ యోగ."
+          "whyForThisStage": "Perimenopause and menopause bring hot flashes, night sweats, insomnia, bone mineral density (BMD) decline, and mood swings. Cooling breathwork paired with safe weight-bearing alignment restores calm thermoregulation and skeletal confidence.",
+          "howToStart": "Practice 20–30 calm minutes in a cool, airy room wearing breathable cotton. Keep cool water handy and favor steady support over overheating.",
+          "safeModifications": [
+            "Use wall, chair, and blanket support liberally for bone/joint confidence.",
+            "Keep brief cooling breath available anytime hot flashes arise."
           ],
           "cautions": [
-            "Avoid hot yoga, rapid heating breaths (Surya Bhedana, Bhastrika, forceful Kapalabhati), and deep unsupported backbends.",
-            "Monitor blood pressure regularly; avoid breath holding (kumbhaka) and rising abruptly from floor poses.",
-            "Consult your physician regarding osteoporosis, joint replacements, thyroid changes, or cardiac medications."
+            "Reduce deep forward bends and deep loaded twists if osteoporosis is present.",
+            "Avoid hot yoga, rapid heating breaths, and breath holds (kumbhaka)."
+          ],
+          "practices": [
+            {
+              "name": "Cool Air Centering & Gentle Joint Rolls",
+              "sanskritOrTelugu": "చల్లని శ్వాస & మృదు కీళ్ల సడలింపు",
+              "duration": "3 minutes",
+              "benefit": "Warms hips, knees, and shoulders gently without raising body heat.",
+              "modification": "Perform seated comfortably beside an open window or fan.",
+              "caution": "Move slowly and avoid dizziness."
+            }
           ]
         },
         "pranayama": {
           "heading": "2. Pranayama (Breathwork)",
-          "whyForThisStage": "Cooling, lengthened-exhale pranayama acts gently on the hypothalamus and vagus nerve to settle hot flashes, night sweats, mood swings, and elevated evening blood pressure.",
-          "howToStart": "Sit comfortably near open fresh air with relaxed shoulders and soft jaw.",
+          "whyForThisStage": "Cooling, lengthened-exhale breathwork calms hypothalamic heat surges, night sweats, mood swings, and evening blood pressure.",
+          "howToStart": "Sit comfortably tall with soft eyes, unclenched jaw, and relaxed shoulders.",
+          "safeModifications": [
+            "Use Sheetkari (gentle parted teeth) if tongue curling feels awkward."
+          ],
+          "cautions": [
+            "Avoid Sheetali/Chandra Bhedana during cold winter weather, acute sinus/cold, or low BP.",
+            "Skip Bhramari during active ear infection."
+          ],
           "practices": [
             {
               "name": "Sheetali / Sheetkari (Cooling Breath)",
               "sanskritOrTelugu": "శీతలీ / శీత్కారీ ప్రాణాయామం",
-              "duration": "3 minutes · 6–8 calm rounds",
-              "benefit": "Directly supports thermoregulation, calms sudden hot flashes, eases irritability, and refreshes afternoon heat.",
-              "modification": "Use Sheetkari (gentle inhale across softly parted teeth) if tongue does not roll upward.",
-              "caution": "Avoid in cold winter weather, acute sinus/cold, asthma, or low blood pressure."
+              "duration": "3–4 minutes",
+              "benefit": "Directly cools hot flashes, emotional heat, and afternoon fatigue.",
+              "modification": "Sit calmly near fresh air during sudden warmth.",
+              "caution": "Skip in cold climate, asthma, or sinus cold."
             },
             {
-              "name": "Chandra Bhedana (Cooling Lunar Breath)",
-              "sanskritOrTelugu": "చంద్ర భేదన ప్రాణాయామం",
-              "duration": "4 minutes · 8 gentle rounds",
-              "benefit": "Cools internal restlessness before bed, supports calmer blood pressure, and helps settle night sweats.",
-              "modification": "Omit breath holding completely; keep every inhale left and exhale right silent and smooth.",
-              "caution": "Skip during damp cold congestion or severe morning fatigue."
+              "name": "Light Chandra Bhedana (Lunar Breath)",
+              "sanskritOrTelugu": "మృదు చంద్ర భేదన",
+              "duration": "3–4 minutes (no hold)",
+              "benefit": "Settles evening night-sweat restlessness and supports calmer BP.",
+              "modification": "Gentle left-in / right-out rhythm with zero breath holding.",
+              "caution": "Avoid during damp cold congestion or severe lethargy."
             },
             {
               "name": "Bhramari (Sleep & Mood Soother)",
               "sanskritOrTelugu": "భ్రామరీ ప్రాణాయామం",
-              "duration": "3 minutes · 6 soft rounds",
-              "benefit": "Relieves insomnia, mental fog, and nervous irritability through gentle soothing vibration.",
-              "modification": "Rest hands calmly on thighs if lifting shoulders feels uncomfortable.",
-              "caution": "Keep hum effortless and airy; avoid during active ear infection."
+              "duration": "3–5 minutes",
+              "benefit": "Eases insomnia, brain fog, and irritability through calming vibration.",
+              "modification": "Keep palms softly resting on thighs if shoulders tire.",
+              "caution": "Keep hum whisper-soft."
             }
           ]
         },
         "mudras": {
           "heading": "3. Mudras",
-          "whyForThisStage": "Calming, cooling hand gestures easily accompany afternoon pauses or bedside breathing to ease emotional tension and cardiac fatigue.",
-          "howToStart": "Sit supported with cool, loose shoulders and soft eyes closed.",
+          "whyForThisStage": "Soothing hand seals steady mood swings, cool pelvic heat, and promote serene cardiac calm.",
+          "howToStart": "Hold effortlessly for 5–10 minutes during afternoon breaks or bedtime breathing.",
+          "safeModifications": [
+            "Rest wrists softly on lap pillows to avoid shoulder strain."
+          ],
+          "cautions": [
+            "Gentle contact only; never substitute for prescribed medical care."
+          ],
           "practices": [
             {
-              "name": "Apana Vayu Mudra (Heart & BP Calm)",
-              "sanskritOrTelugu": "అపాన వాయు ముద్ర",
-              "duration": "10 minutes · morning or evening",
-              "benefit": "Supports heart steadiness, eases anxiety palpitations, and complements blood-pressure wellness.",
-              "modification": "Rest wrists lightly on folded towels across the thighs.",
-              "caution": "Gentle touch only; never substitute for prescribed cardiovascular care."
+              "name": "Shakti / Apana Mudra",
+              "sanskritOrTelugu": "శక్తి / అపాన ముద్ర",
+              "duration": "8–10 minutes",
+              "benefit": "Supports pelvic calm, digestion, and soothing emotional steadiness.",
+              "modification": "Prefer gentle Apana Mudra (middle + ring + thumb) for daily ease.",
+              "caution": "Avoid Apana Mudra during acute loose motions."
             },
             {
-              "name": "Varuna Mudra (Cooling Hydration Seal)",
-              "sanskritOrTelugu": "వరుణ ముద్ర",
-              "duration": "10 minutes when feeling dry or warm",
-              "benefit": "Supports internal hydration balance, eases dryness discomfort, and nurtures calm steadiness.",
-              "modification": "Touch pinky tip gently to thumb tip keeping other fingers loose.",
-              "caution": "Pause if experiencing swelling or fluid retention."
+              "name": "Hridaya / Jnana Mudra",
+              "sanskritOrTelugu": "హృదయ / జ్ఞాన ముద్ర",
+              "duration": "8–10 minutes",
+              "benefit": "Eases mood swings, chest tension, and supports tranquil focus.",
+              "modification": "Hold gently with palms softly resting on knees.",
+              "caution": "Release immediately if fingers cramp."
             }
           ]
         },
         "asanas": {
           "heading": "4. Asanas",
-          "whyForThisStage": "Gentle weight-bearing alignment preserves precious bone density in hips and spine, while restorative hip openers ease menopausal pelvic tightness and joint stiffness.",
-          "howToStart": "Warm up wrists, ankles, and hips gently for 3–4 minutes before holding poses. Favor props (walls, blankets, blocks) generously.",
+          "whyForThisStage": "Safe weight-bearing standing poses help safeguard bone mineral density (BMD), while restorative openings cool and soothe joints and hips.",
+          "howToStart": "Keep wall, bolsters, and blankets nearby so every pose feels stable, grounded, and cool.",
+          "safeModifications": [
+            "Keep one hand lightly on a wall in Vrikshasana.",
+            "Support sacrum with a pillow/block in Setu Bandhasana and knees with cushions in Supta Baddha Konasana."
+          ],
+          "cautions": [
+            "Avoid deep forward folds/twists with osteoporosis.",
+            "Do not turn head sideways in Bridge Pose; keep balance supported."
+          ],
           "practices": [
             {
-              "name": "Tadasana (Upright Bone-Loading Alignment)",
-              "sanskritOrTelugu": "తాడాసనం",
-              "duration": "30 seconds · 2 rounds",
-              "benefit": "Encourages safe skeletal alignment, relieves hunched upper back, and builds leg steadiness.",
-              "modification": "Practice near a wall with feet comfortably hip-width apart.",
-              "caution": "Avoid tiptoe balance shifts if dizzy or managing fluctuating BP."
-            },
-            {
-              "name": "Vrikshasana (Wall-Supported Balance)",
-              "sanskritOrTelugu": "వృక్షాసనం (గోడ సహాయంతో)",
+              "name": "Wall-Supported Vrikshasana (Tree Pose)",
+              "sanskritOrTelugu": "గోడ సహాయ వృక్షాసనం",
               "duration": "20 seconds per side",
-              "benefit": "Stimulates hip bone-density strength gently while protecting balance confidence.",
-              "modification": "Keep one hand lightly touching a sturdy wall and lifted foot resting low on the inner ankle.",
-              "caution": "Never press the foot directly on the knee joint."
+              "benefit": "Stimulates hip bone-density strength gently while protecting balance.",
+              "modification": "Rest lifted foot low against ankle with hand on wall.",
+              "caution": "Never press foot directly onto the knee joint."
             },
             {
               "name": "Setu Bandhasana (Supported Bridge)",
               "sanskritOrTelugu": "మద్దతు సేతు బంధాసనం",
-              "duration": "30–45 seconds",
-              "benefit": "Relieves lower-back ache, strengthens glutes/hips gently, and opens the chest without overheating.",
-              "modification": "Rest sacrum securely onto a cushion or yoga block so effort stays gentle and cooling.",
-              "caution": "Do not turn the head sideways; avoid high forceful lifts if BP is elevated."
+              "duration": "30 seconds · 2 rounds",
+              "benefit": "Supports spine/glutes gently and opens the chest without overheating.",
+              "modification": "Slide a cushion/block under sacrum for calming restoration.",
+              "caution": "Keep neck straight looking up; avoid high forceful lifts with high BP."
             },
             {
-              "name": "Baddha Konasana (Cooling Hip Opener)",
-              "sanskritOrTelugu": "బద్ధ కోణాసనం",
-              "duration": "60–90 seconds",
-              "benefit": "Calms pelvic floor congestion, relieves inner-thigh tightness, and settles evening agitation.",
-              "modification": "Place generous blankets beneath outer knees and lean gently against a wall if lumbar tires.",
-              "caution": "Avoid forceful knee pressing or deep rounding of the spine."
+              "name": "Supta Baddha Konasana (Cooling Restorative)",
+              "sanskritOrTelugu": "సుప్త బద్ధ కోణాసనం",
+              "duration": "2 minutes",
+              "benefit": "Cools pelvic tightness, settles hot-flash tension, and calms nerves.",
+              "modification": "Place bolsters firmly under outer knees and along spine.",
+              "caution": "Do not stretch inner thighs sharply without cushions."
             },
             {
-              "name": "Gentle Cat-Cow (Joint & Spine Care)",
-              "sanskritOrTelugu": "మృదు మార్జాలాసనం",
-              "duration": "6 slow breaths",
-              "benefit": "Maintains spinal disc lubrication and relieves waking joint stiffness smoothly.",
-              "modification": "Perform seated in a firm chair holding knees if kneeling hurts the kneecaps.",
-              "caution": "Move strictly within a pain-free range, avoiding sharp lumbar compression."
+              "name": "Tadasana (Bone-Loading Upright Alignment)",
+              "sanskritOrTelugu": "తాడాసనం",
+              "duration": "30 seconds · 2 rounds",
+              "benefit": "Encourages safe skeletal posture alignment against age-related rounding.",
+              "modification": "Stand with feet hip-width apart near a wall.",
+              "caution": "Avoid rising onto tiptoes if dizzy."
             }
           ]
         },
         "relaxation": {
           "heading": "5. Relaxation",
-          "whyForThisStage": "Restorative, cool relaxation helps reset sleep architecture disrupted by night sweats and fluctuating hormones, lowering overnight blood pressure and fatigue.",
-          "howToStart": "Lie in a cool room with light cotton covering, bolstered knees, and slow quiet exhalations.",
+          "whyForThisStage": "Extended cooling Yoga Nidra rebuilds fragmented menopausal sleep architecture and calms night-sweat arousal.",
+          "howToStart": "Lie in a cool room with light cotton covering, bolstered knees, and slow cooling exhalations.",
+          "safeModifications": [
+            "Place a cool folded cloth softly over the forehead."
+          ],
+          "cautions": [
+            "Roll slowly onto your side and pause seated before standing."
+          ],
           "practices": [
             {
-              "name": "Cooling Shavasana / Evening Yoga Nidra",
-              "sanskritOrTelugu": "చల్లని శవాసనం / యోగ నిద్ర",
-              "duration": "10 minutes",
-              "benefit": "Settles hot-flash arousal, restores interrupted sleep quality, and stabilizes emotional balance.",
-              "modification": "Place a cool folded cloth gently over the forehead and support behind knees with a firm pillow.",
-              "caution": "Roll softly onto your side and pause 20–30 seconds seated before standing up."
+              "name": "Yoga Nidra + Cooling Breath",
+              "sanskritOrTelugu": "యోగ నిద్ర & చల్లని శ్వాస",
+              "duration": "15 minutes",
+              "benefit": "Settles hot flashes, restores deep sleep, and balances mood smoothly.",
+              "modification": "Support calves/knees warmly with firm pillows.",
+              "caution": "Keep room quiet, dark, and cool."
             }
           ]
         }
@@ -1415,138 +1737,165 @@
       "id": "female-seniors-60-plus",
       "gender": "female",
       "ageGroup": "Seniors (Ages 60+)",
+      "titleEn": "Senior Women Yoga (Ages 60+)",
       "titleTe": "వయోవృద్ధ మహిళల యోగ (60+ ఏళ్ల వయస్సు)",
-      "heroHook": "Safe chair- and wall-supported mobility, gentle bone & balance care, easy breathing, and joyful calm.",
+      "heroHookEn": "Chair- and wall-supported joint mobility, bone safety, steady balance, and calm peace (15–20 min).",
+      "heroHookTe": "కుర్చీ/గోడ సహాయంతో కీళ్ల చలనం, ఎముకల భద్రత, సమతుల్యత మరియు మనశ్శాంతి (15–20 నిమిషాలు).",
       "dailyDurationMin": 20,
+      "disclaimer": "Educational guide only; consult a physician or certified yoga teacher for medical conditions.",
       "steps": {
         "overview": {
           "heading": "1. Overview & Understanding",
-          "whyForThisStage": "For senior women 60+, gentle regular movement safeguards bone strength, confident fall-prevention balance, pelvic comfort, joint lubrication, respiratory resilience, and uplifting daily serenity—all comfortably supported by a chair or wall.",
-          "howToStart": "Set a sturdy armless chair beside a clean wall on a non-slip floor. Start with 15–20 calm minutes mid-morning when joints feel gently warmed.",
-          "keyPoints": [
-            "Daily target: 20 minutes gentle seated/wall-assisted practice with comfortable pause breaks.",
-            "Core goals: balance & fall prevention, gentle bone/joint care, lung strength, peaceful mood, and sleep ease.",
-            "కుర్చీ మరియు గోడ సహాయంతో పడిపోకుండా సమతుల్యత, ఎముకలు & కీళ్ల సంరక్షణ మరియు ప్రశాంతత కోసం సురక్షిత సాధన."
+          "whyForThisStage": "Senior women ages 60+ thrive with gentle joint mobility, osteoporosis-safe bone care, balance confidence, and calm emotional well-being. Short chair/wall-supported sessions preserve independence safely.",
+          "howToStart": "Set a sturdy armless chair beside a clean wall on a non-slip floor. Enjoy 15–20 calm minutes mid-morning with rests anytime desired.",
+          "safeModifications": [
+            "Favor chair/wall support and shorter comfortable sessions.",
+            "Keep warm shawl and drinking water nearby."
           ],
           "cautions": [
-            "NO inversions, deep forward bends, rapid floor transitions, or forceful breath holds (kumbhaka).",
-            "Protect fragile osteoporotic spines by avoiding deep loaded twists and rounded forward jerks.",
-            "Keep chair/wall support within arm's reach at all times and consult your doctor regarding osteoporosis, glaucoma, or cardiac medications."
+            "NO fall-risk poses, NO deep rounded forward bends, NO inversions, and NO breath holds.",
+            "Stop immediately on dizziness, chest discomfort, or breathlessness."
+          ],
+          "practices": [
+            {
+              "name": "Warm Seated Alignment & Soft Breaths",
+              "sanskritOrTelugu": "కుర్చీలో నిటారు భంగిమ & మృదు శ్వాస",
+              "duration": "2 minutes",
+              "benefit": "Warms gentle attention and grounds safe, unhurried pacing.",
+              "modification": "Pad lower back against chair with a folded towel.",
+              "caution": "Keep breath completely natural."
+            }
           ]
         },
         "pranayama": {
           "heading": "2. Pranayama (Breathwork)",
-          "whyForThisStage": "Soft, rhythmic nasal breathing supports healthy oxygen flow, calms anxiety or loneliness, relieves mild fatigue, and prepares peaceful evening sleep.",
-          "howToStart": "Sit tall against a supportive chair back with both feet resting flat on the floor (or a low footstool) and soft relaxed shoulders.",
+          "whyForThisStage": "Natural expansive breathing supports clear lung ventilation, lowers anxiety, and invites restful sleep safely.",
+          "howToStart": "Sit comfortably back in a sturdy chair with feet flat on the floor or a low footstool.",
+          "safeModifications": [
+            "Rest forearm on a lap pillow during Nadi Shodhana so shoulder stays soft."
+          ],
+          "cautions": [
+            "Keep breath natural—NO breath holds (no hold) and NO fast pumping."
+          ],
           "practices": [
             {
-              "name": "Gentle Dirgha (Seated Comfort Breath)",
+              "name": "Dirgha Breathing (Seated Comfort)",
               "sanskritOrTelugu": "మృదు దీర్ఘ శ్వాస",
-              "duration": "4 minutes",
-              "benefit": "Expands natural lung capacity softly and eases daytime shortness of breath.",
-              "modification": "Rest one palm gently on the chest and one on the belly, breathing effortlessly.",
-              "caution": "Zero breath holding; pause immediately if lightheaded."
+              "duration": "4–5 minutes",
+              "benefit": "Maintains gentle diaphragmatic lung elasticity and calm energy.",
+              "modification": "Focus on easy belly rise and fall with palms resting lightly.",
+              "caution": "Never shrug shoulders upward or strain."
             },
             {
-              "name": "Anulom Vilom (Slow Alternate Breath, No Hold)",
-              "sanskritOrTelugu": "అనులోమ విలోమ (నెమ్మదిగా)",
-              "duration": "4 minutes · 6 easy rounds",
-              "benefit": "Encourages calm memory clarity, emotional steadiness, and gentle nervous balance.",
-              "modification": "Rest forearm on a pillow across the lap so the shoulder stays completely relaxed.",
-              "caution": "Breathe naturally through both nostrils if nasal congestion is present."
+              "name": "Nadi Shodhana (No Hold)",
+              "sanskritOrTelugu": "నాడీ శోధన (కుంభకం లేకుండా)",
+              "duration": "4 minutes",
+              "benefit": "Supports memory clarity, calm mood, and steady balance.",
+              "modification": "Breathe quietly through both nostrils if congested.",
+              "caution": "Zero breath retention."
             },
             {
               "name": "Bhramari (Soft Evening Hum)",
               "sanskritOrTelugu": "మృదు భ్రామరీ",
-              "duration": "2 minutes · 4–5 rounds",
-              "benefit": "Calms bedtime restlessness and gently eases neck and jaw tension.",
-              "modification": "Keep palms softly in the lap—no need to raise arms to the ears.",
-              "caution": "Keep vibration whisper-soft; avoid during acute ear infection."
+              "duration": "2–3 minutes",
+              "benefit": "Calms bedtime restlessness and eases gentle head/jaw tension.",
+              "modification": "Keep palms resting gently in the lap.",
+              "caution": "Skip during acute ear infection."
             }
           ]
         },
         "mudras": {
           "heading": "3. Mudras",
-          "whyForThisStage": "Simple finger seals keep hands supple, ease mild joint stiffness gently, and pair peacefully with daily mantra or quiet reflection.",
-          "howToStart": "Warm hands softly together first, then rest palms gently on a soft lap pillow.",
+          "whyForThisStage": "Easy hand gestures keep fingers supple, ease gentle digestive/joint comfort, and invite peaceful stillness.",
+          "howToStart": "Warm hands softly together first, then rest gently across a soft lap pillow.",
+          "safeModifications": [
+            "If finger arthritis is tender, rest open palms comfortably upward."
+          ],
+          "cautions": [
+            "Never squeeze stiff knuckles tightly."
+          ],
           "practices": [
             {
-              "name": "Chin Mudra (Peaceful Clarity)",
-              "sanskritOrTelugu": "చిన్ముద్ర",
-              "duration": "5–8 minutes",
-              "benefit": "Supports calm focus, cognitive alertness, and serene daily mood.",
-              "modification": "If finger arthritis makes touching tips tender, simply rest open palms upward.",
-              "caution": "Never squeeze stiff knuckles forcefully."
+              "name": "Prana Mudra",
+              "sanskritOrTelugu": "ప్రాణ ముద్ర",
+              "duration": "5–8 minutes (morning)",
+              "benefit": "Supports daytime energy and refreshes tired eyes softly.",
+              "modification": "Rest elbows on chair armrests.",
+              "caution": "Avoid right before sleep if feeling alert."
             },
             {
-              "name": "Varuna Mudra (Hydration & Joint Ease)",
-              "sanskritOrTelugu": "వరుణ ముద్ర",
-              "duration": "5 minutes comfortably seated",
-              "benefit": "Encourages mindful hydration and calming stillness during dry or warm hours.",
-              "modification": "Rest elbows on chair armrests for zero shoulder effort.",
-              "caution": "Skip if experiencing noticeable ankle or hand swelling (edema)."
+              "name": "Apana Mudra",
+              "sanskritOrTelugu": "అపాన ముద్ర",
+              "duration": "5–8 minutes",
+              "benefit": "Encourages gentle digestion and eases constipation sluggishness.",
+              "modification": "Hold comfortably after warm water or meals.",
+              "caution": "Skip during acute loose motions."
+            },
+            {
+              "name": "Jnana Mudra",
+              "sanskritOrTelugu": "జ్ఞాన ముద్ర",
+              "duration": "5–8 minutes",
+              "benefit": "Nurtures calm focus, memory engagement, and serene peace.",
+              "modification": "Feather-light contact only.",
+              "caution": "Release anytime fingers cramp."
             }
           ]
         },
         "asanas": {
           "heading": "4. Asanas",
-          "whyForThisStage": "Supported chair and wall postures maintain joint mobility, hip/ankle balance reflexes, upright posture, and gentle bone support safely without risking falls or spinal strain.",
-          "howToStart": "Perform every movement very slowly alongside a calm breath. Stop anytime a joint aches or dizziness appears.",
+          "whyForThisStage": "Gentle chair-supported stretching preserves joint ease, bone safety, circulation, and comfortable daily mobility with zero fall risk.",
+          "howToStart": "Move very slowly alongside calm nasal breathing, staying firmly seated throughout.",
+          "safeModifications": [
+            "Use folded blankets on the chair seat for hip comfort."
+          ],
+          "cautions": [
+            "NO fall-risk poses, NO deep forward rounding, and keep seated twists very mild with osteoporosis."
+          ],
           "practices": [
             {
-              "name": "Chair Tadasana (Tall Upright Lift)",
-              "sanskritOrTelugu": "కుర్చీ తాడాసనం",
-              "duration": "30 seconds · 2 rounds",
-              "benefit": "Supports tall spinal posture against age-related rounding and opens easy breathing room.",
-              "modification": "Sit well back with a folded towel supporting the lower back curve.",
-              "caution": "Keep shoulders relaxed away from ears and avoid holding the breath."
+              "name": "Seated Stretches (Gentle Side & Sky Reach)",
+              "sanskritOrTelugu": "కుర్చీలో మృదు విస్తరణలు",
+              "duration": "20 seconds per side",
+              "benefit": "Relieves tight waist and ribcage stiffness safely.",
+              "modification": "Hold chair edge with lower hand and lift upper arm gently.",
+              "caution": "Stop immediately if shoulder arthritis pinches."
             },
             {
-              "name": "Seated Ankle, Toe & Wrist Circles",
-              "sanskritOrTelugu": "మృదు కీళ్ల కదలికలు",
-              "duration": "2 minutes (5 gentle circles each way)",
-              "benefit": "Boosts lower-leg circulation, reduces swelling stiffness, and supports confident walking.",
-              "modification": "Lift heels comfortably one at a time keeping both thighs supported on the seat.",
-              "caution": "Move strictly within a smooth, pain-free circle."
+              "name": "Ankle & Shoulder Mobility",
+              "sanskritOrTelugu": "చీలమండ & భుజాల కదలికలు",
+              "duration": "2 minutes (5 gentle circles)",
+              "benefit": "Boosts circulation, eases ankle swelling, and preserves confident posture.",
+              "modification": "Support thigh under knee while circling one ankle softly.",
+              "caution": "Move strictly within a smooth pain-free circle."
             },
             {
-              "name": "Wall-Supported Gentle Balance & Heel Lifts",
-              "sanskritOrTelugu": "గోడ సహాయ సమతుల్యత సాధన",
-              "duration": "15 seconds × 3 slow sets",
-              "benefit": "Strengthens ankle stabilizers and helps prevent everyday tripping or falls.",
-              "modification": "Hold both hands softly on a wall or counter; lift heels only 1 inch off the floor.",
-              "caution": "Never attempt unassisted standing balance without immediate sturdy support nearby."
-            },
-            {
-              "name": "Seated Gentle Side Bend (Chair Reach)",
-              "sanskritOrTelugu": "కుర్చీలో మృదు పార్శ్వ విస్తరణ",
+              "name": "Gentle Seated Twist",
+              "sanskritOrTelugu": "కుర్చీలో మృదు ట్విస్ట్",
               "duration": "15 seconds per side",
-              "benefit": "Relieves tight waist and ribcage stiffness gently without risky spinal twisting.",
-              "modification": "Hold the chair seat edge with the lower hand and glide the top arm lightly overhead or onto the shoulder.",
-              "caution": "Stop if shoulder arthritis pinches; keep both sitting bones anchored squarely on the chair."
-            },
-            {
-              "name": "Gentle Seated Chest Opener",
-              "sanskritOrTelugu": "మృదు ఛాతీ విస్తరణ",
-              "duration": "20 seconds · 2 rounds",
-              "benefit": "Lifts rounded upper-back posture and deepens lung ease gently.",
-              "modification": "Place hands lightly along chair edges and broaden collarbones forward smoothly.",
-              "caution": "Keep chin softly tucked level—do not tip the head sharply backward."
+              "benefit": "Maintains gentle everyday turning range and eases back stiffness.",
+              "modification": "Turn softly from chest holding side of chair armrest.",
+              "caution": "Keep twist minimal if osteoporosis is present."
             }
           ]
         },
         "relaxation": {
           "heading": "5. Relaxation",
-          "whyForThisStage": "Peaceful guided rest lowers tension, calms heart rhythm, nurtures emotional well-being, and invites deeper uninterrupted sleep.",
-          "howToStart": "Rest fully supported in a soft armchair or on the bed with a warm shawl across shoulders and knees elevated gently.",
+          "whyForThisStage": "Peaceful sound and breath rest settles anxious thoughts, lowers evening tension, and supports joyful deep sleep.",
+          "howToStart": "Recline warmly in a cushioned armchair or supported bed with soft ambient sound or gentle humming.",
+          "safeModifications": [
+            "Place a soft cushion beneath knees and light shawl over shoulders."
+          ],
+          "cautions": [
+            "Sit quietly for 30 seconds before standing slowly to avoid dizziness."
+          ],
           "practices": [
             {
-              "name": "Cushioned Chair/Bed Shavasana with Calm Hum",
-              "sanskritOrTelugu": "సుఖ విశ్రాంతి శవాసనం",
-              "duration": "6–8 minutes",
-              "benefit": "Deeply soothes joints, calms evening anxiety, and supports joyful daily peace.",
-              "modification": "Support behind neck and under calves with soft pillows; play calm soft instrumental/mantra sound if desired.",
-              "caution": "Sit quietly for 30 seconds before standing slowly to avoid dizziness."
+              "name": "Sound & Breath Relaxation",
+              "sanskritOrTelugu": "శాంతి ధ్వని & శ్వాస విశ్రాంతి",
+              "duration": "10–15 minutes",
+              "benefit": "Soothes nervous tension, uplifts emotional calm, and deepens rest.",
+              "modification": "Play soft calm instrumental/mantra sound at gentle volume.",
+              "caution": "Keep room comfortably warm and quiet."
             }
           ]
         }

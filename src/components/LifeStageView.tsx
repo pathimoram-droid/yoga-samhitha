@@ -19,7 +19,7 @@ import {
 import {
   LIFE_STAGES_CMS,
   LifeStagePractice,
-  LifeStagePracticeStep,
+  LifeStageStep,
   findLifeStageCms,
 } from '../data/lifeStageGuide';
 
@@ -36,11 +36,12 @@ const STEP_LABELS: Record<
     dailyTarget: string;
     whyHeading: string;
     startHeading: string;
-    keyPointsHeading: string;
+    safeModificationsHeading: string;
     cautionsHeading: string;
     benefitLabel: string;
     modificationLabel: string;
     cautionLabel: string;
+    disclaimerLabel: string;
     contactNote: string;
     stepShort: [string, string, string, string, string];
   }
@@ -49,11 +50,12 @@ const STEP_LABELS: Record<
     dailyTarget: 'Daily target',
     whyHeading: 'Why for this stage',
     startHeading: 'How to start on Day 1',
-    keyPointsHeading: 'Goals & Rhythm',
+    safeModificationsHeading: 'Safe Modifications',
     cautionsHeading: 'Safety Boundaries',
     benefitLabel: 'Benefit',
     modificationLabel: 'Beginner / Support Modification',
     cautionLabel: 'Caution',
+    disclaimerLabel: 'Disclaimer',
     contactNote: 'Curriculum inquiries',
     stepShort: ['Overview', 'Pranayama', 'Mudras', 'Asanas', 'Relaxation'],
   },
@@ -61,11 +63,12 @@ const STEP_LABELS: Record<
     dailyTarget: 'రోజువారీ సమయం',
     whyHeading: 'ఈ దశకు ఎందుకు ముఖ్యం',
     startHeading: 'మొదటి రోజు ఎలా ప్రారంభించాలి',
-    keyPointsHeading: 'ప్రధాన లక్ష్యాలు & సమయ పద్ధతి',
+    safeModificationsHeading: 'సురక్షిత మార్పులు',
     cautionsHeading: 'భద్రతా పరిమితులు',
     benefitLabel: 'ప్రయోజనం',
     modificationLabel: 'సులభ మార్పు / మద్దతు',
     cautionLabel: 'జాగ్రత్త',
+    disclaimerLabel: 'ముఖ్య గమనిక',
     contactNote: 'సంప్రదింపు ఇమెయిల్',
     stepShort: ['అవలోకనం', 'ప్రాణాయామం', 'ముద్రలు', 'ఆసనాలు', 'విశ్రాంతి'],
   },
@@ -73,11 +76,12 @@ const STEP_LABELS: Record<
     dailyTarget: 'दैनिक समय',
     whyHeading: 'इस चरण के लिए क्यों आवश्यक',
     startHeading: 'पहले दिन कैसे शुरू करें',
-    keyPointsHeading: 'मुख्य लक्ष्य एवं क्रम',
+    safeModificationsHeading: 'सुरक्षित रूपांतरण',
     cautionsHeading: 'सुरक्षा सीमाएँ',
     benefitLabel: 'लाभ',
     modificationLabel: 'सरल रूपांतरण / सहारा',
     cautionLabel: 'सावधानी',
+    disclaimerLabel: 'अस्वीकरण',
     contactNote: 'संपर्क ईमेल',
     stepShort: ['परिचय', 'प्राणायाम', 'मुद्राएँ', 'आसन', 'विश्राम'],
   },
@@ -130,14 +134,14 @@ function PracticeCard({
   );
 }
 
-function PracticeStepSection({
+function StepSection({
   id,
   step,
   icon,
   labels,
 }: {
   id: string;
-  step: LifeStagePracticeStep;
+  step: LifeStageStep;
   icon: React.ReactNode;
   labels: (typeof STEP_LABELS)['en'];
 }) {
@@ -161,16 +165,49 @@ function PracticeStepSection({
         </div>
       </div>
 
-      <div className="space-y-3">
-        {step.practices.map((practice, idx) => (
-          <PracticeCard
-            key={`${id}-${practice.name}`}
-            practice={practice}
-            index={idx}
-            labels={labels}
-          />
-        ))}
-      </div>
+      {(step.safeModifications.length > 0 || step.cautions.length > 0) && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+          {step.safeModifications.length > 0 && (
+            <div className="bg-white/60 border border-[#2E7D32]/25 rounded-md p-4 space-y-2">
+              <h4 className="text-sm font-semibold text-[#2E7D32]">
+                {labels.safeModificationsHeading}
+              </h4>
+              <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#2A2018]/85 leading-relaxed list-disc pl-4">
+                {step.safeModifications.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {step.cautions.length > 0 && (
+            <div className="bg-[#FAF8F2] border border-[#3B1E14]/20 rounded-md p-4 space-y-2">
+              <h4 className="text-sm font-semibold text-[#3B1E14] flex items-center gap-1.5">
+                <AlertTriangle className="w-4 h-4 text-[#3B1E14] shrink-0" />
+                <span>{labels.cautionsHeading}</span>
+              </h4>
+              <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#2A2018]/90 leading-relaxed list-disc pl-4">
+                {step.cautions.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+
+      {step.practices.length > 0 && (
+        <div className="space-y-3">
+          {step.practices.map((practice, idx) => (
+            <PracticeCard
+              key={`${id}-${practice.name}-${idx}`}
+              practice={practice}
+              index={idx}
+              labels={labels}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
@@ -225,11 +262,16 @@ export function LifeStageView({
           </p>
 
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
-            {pickText(activeStage.title, language)}
+            {language === 'te' ? activeCms.titleTe : activeCms.titleEn}
           </h2>
-          <p className="text-sm font-medium text-[#3B1E14]/80">{activeCms.titleTe}</p>
+          <p className="text-sm font-medium text-[#3B1E14]/80">
+            {language === 'te' ? activeCms.titleEn : activeCms.titleTe}
+          </p>
           <p className="text-sm sm:text-[15px] text-[#2A2018]/85 max-w-3xl leading-relaxed">
-            {activeCms.heroHook}
+            {language === 'te' ? activeCms.heroHookTe : activeCms.heroHookEn}
+          </p>
+          <p className="text-xs sm:text-sm text-[#3B1E14]/75 max-w-3xl leading-relaxed">
+            {language === 'te' ? activeCms.heroHookEn : activeCms.heroHookTe}
           </p>
 
           {/* 5-Step Quick Jump Nav */}
@@ -254,60 +296,15 @@ export function LifeStageView({
           {/* Main 5-Step Guided Content */}
           <article className="lg:col-span-8 space-y-6">
             {/* Step 1: Overview & Understanding */}
-            <section
+            <StepSection
               id="step-overview"
-              className="glass-card rounded-md p-6 sm:p-7 space-y-5 scroll-mt-24"
-            >
-              <div className="border-b border-[#D4AF37]/30 pb-3">
-                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#14452F] flex items-center gap-2.5">
-                  <CheckCircle2 className="w-6 h-6 text-[#2E7D32] shrink-0" />
-                  <span>{activeCms.steps.overview.heading}</span>
-                </h3>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm leading-relaxed">
-                <div className="bg-white/70 border border-[#D4AF37]/25 rounded-md p-4">
-                  <p className="text-xs font-semibold text-[#14452F] mb-1">{labels.whyHeading}</p>
-                  <p className="text-[#2A2018]/85">
-                    {activeCms.steps.overview.whyForThisStage}
-                  </p>
-                </div>
-                <div className="bg-[#F3EFE4]/80 border border-[#D4AF37]/30 rounded-md p-4">
-                  <p className="text-xs font-semibold text-[#3B1E14] mb-1">
-                    {labels.startHeading}
-                  </p>
-                  <p className="text-[#2A2018]/85">{activeCms.steps.overview.howToStart}</p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
-                <div>
-                  <h4 className="text-sm font-semibold text-[#14452F] mb-2">
-                    {labels.keyPointsHeading}
-                  </h4>
-                  <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-5">
-                    {activeCms.steps.overview.keyPoints.map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="bg-[#FAF8F2] border border-[#3B1E14]/20 rounded-md p-4 space-y-2">
-                  <h4 className="text-sm font-semibold text-[#3B1E14] flex items-center gap-1.5">
-                    <AlertTriangle className="w-4 h-4 text-[#3B1E14] shrink-0" />
-                    <span>{labels.cautionsHeading}</span>
-                  </h4>
-                  <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#2A2018]/90 leading-relaxed list-disc pl-4">
-                    {activeCms.steps.overview.cautions.map((c) => (
-                      <li key={c}>{c}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </section>
+              step={activeCms.steps.overview}
+              icon={<CheckCircle2 className="w-6 h-6 text-[#2E7D32] shrink-0" />}
+              labels={labels}
+            />
 
             {/* Step 2: Pranayama */}
-            <PracticeStepSection
+            <StepSection
               id="step-pranayama"
               step={activeCms.steps.pranayama}
               icon={<Wind className="w-6 h-6 text-[#D4AF37] shrink-0" />}
@@ -315,7 +312,7 @@ export function LifeStageView({
             />
 
             {/* Step 3: Mudras */}
-            <PracticeStepSection
+            <StepSection
               id="step-mudras"
               step={activeCms.steps.mudras}
               icon={<Hand className="w-6 h-6 text-[#2E7D32] shrink-0" />}
@@ -323,7 +320,7 @@ export function LifeStageView({
             />
 
             {/* Step 4: Asanas */}
-            <PracticeStepSection
+            <StepSection
               id="step-asanas"
               step={activeCms.steps.asanas}
               icon={<PersonStanding className="w-6 h-6 text-[#14452F] shrink-0" />}
@@ -331,7 +328,7 @@ export function LifeStageView({
             />
 
             {/* Step 5: Relaxation */}
-            <PracticeStepSection
+            <StepSection
               id="step-relaxation"
               step={activeCms.steps.relaxation}
               icon={<Heart className="w-6 h-6 text-[#D4AF37] shrink-0" />}
@@ -339,7 +336,10 @@ export function LifeStageView({
             />
 
             <div className="bg-[#F3EFE4]/85 border border-dashed border-[#D4AF37] rounded-md px-5 py-4 text-xs sm:text-sm text-[#3B1E14] flex flex-wrap items-center justify-between gap-2">
-              <span>{pickText(activeStage.safetyNote, language)}</span>
+              <span>
+                <strong className="font-semibold text-[#14452F]">{labels.disclaimerLabel}: </strong>
+                {activeCms.disclaimer}
+              </span>
               <a
                 href={`mailto:${LIFE_STAGES_CMS.contactEmail}`}
                 className="inline-flex items-center gap-1.5 font-medium text-[#14452F] hover:text-[#2E7D32] whitespace-nowrap"
