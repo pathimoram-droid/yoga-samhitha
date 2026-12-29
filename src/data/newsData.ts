@@ -129,22 +129,22 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       hi: 'आधिकारिक यूट्यूब हीलिंग साउंडस्केप्स एवं मार्गदर्शित पाठ जुड़े',
     },
     summary: {
-      en: 'Listen to relaxing nature mantras and guided lessons directly on YOGA SAMHITHA from @YogaSamhithaAIStudio (English/Hindi) and @yogasamhita (Telugu).',
-      te: '@yogasamhita (తెలుగు) మరియు @YogaSamhithaAIStudio (ఇంగ్లీష్/హిందీ) అధికారిక ఛానళ్ల వీడియోలను ఇప్పుడు నేరుగా యోగ సంహితలో చూడండి మరియు వినండి.',
-      hi: '@YogaSamhithaAIStudio (अंग्रेज़ी/हिंदी) और @yogasamhita (तेलुगु) के आधिकारिक वीडियो और साउंडस्केप्स सीधे योग संहिता पर सुनें और देखें।',
+      en: 'Listen to relaxing nature mantras and guided lessons directly on YOGA SAMHITHA from the official @YogaSamhithaAIStudio YouTube channel.',
+      te: 'అధికారిక @yogasamhita యూట్యూబ్ ఛానల్ నుండి ప్రశాంత ప్రకృతి మంత్రాలు మరియు మార్గదర్శక పాఠాలను నేరుగా యోగ సంహితలో చూడండి మరియు వినండి.',
+      hi: 'आधिकारिक @YogaSamhithaAIStudio यूट्यूब चैनल से शांत प्रकृति मंत्र एवं मार्गदर्शित पाठ सीधे योग संहिता पर सुनें और देखें।',
     },
     body: {
       en: [
-        'Our Mantras & Soundscapes page now streams real curated tracks and guided lessons straight from the official YOGA SAMHITHA YouTube channels.',
-        'When your selected site language is English or Hindi, playlists load from @YogaSamhithaAIStudio. Switching to Telugu immediately switches both players to @yogasamhita.',
+        'Our Audio & Video and Mantras & Soundscapes sections stream curated tracks and guided lessons straight from the official @YogaSamhithaAIStudio YouTube channel.',
+        'New uploads synced from the feed appear automatically here so learners can watch the latest sessions directly on YouTube.',
       ],
       te: [
-        'మంత్రాలు & నాద తరంగాలు పేజీ ఇప్పుడు అధికారిక యోగ సంహిత యూట్యూబ్ ఛానళ్ల నుండి నేరుగా నిజమైన ట్రాక్‌లు మరియు పాఠాలను ప్రసారం చేస్తుంది.',
-        'ఇంగ్లీష్ లేదా హిందీ ఎంచుకున్నప్పుడు @YogaSamhithaAIStudio, తెలుగు ఎంచుకున్నప్పుడు @yogasamhita ప్లేలిస్ట్‌లు వెంటనే లోడ్ అవుతాయి.',
+        'ఆడియో & వీడియో మరియు మంత్రాలు & నాద తరంగాలు విభాగాలు అధికారిక @yogasamhita యూట్యూబ్ ఛానల్ నుండి నేరుగా ట్రాక్‌లు మరియు పాఠాలను ప్రసారం చేస్తాయి.',
+        'ఫీడ్ నుండి సమకాలీకరించబడిన కొత్త అప్‌లోడ్‌లు ఇక్కడ స్వయంచాలకంగా కనిపిస్తాయి, తద్వారా మీరు తాజా సెషన్‌లను నేరుగా యూట్యూబ్‌లో చూడవచ్చు.',
       ],
       hi: [
-        'मंत्र और साउंडस्केप्स पृष्ठ अब आधिकारिक योग संहिता यूट्यूब चैनलों से सीधे वास्तविक साउंडस्केप्स और मार्गदर्शित पाठ चलाता है।',
-        'अंग्रेज़ी या हिंदी चुनने पर @YogaSamhithaAIStudio और तेलुगु चुनने पर @yogasamhita के प्लेलिस्ट तुरंत खुल जाते हैं।',
+        'हमारे ऑडियो और वीडियो तथा मंत्र एवं साउंडस्केप्स अनुभाग आधिकारिक @YogaSamhithaAIStudio यूट्यूब चैनल से चुनिंदा ट्रैक और मार्गदर्शित पाठ प्रस्तुत करते हैं।',
+        'फ़ीड से सिंक हुए नए वीडियो यहाँ स्वतः दिखाई देते हैं ताकि आप नवीनतम सत्र सीधे यूट्यूब पर देख सकें।',
       ],
     },
   },
