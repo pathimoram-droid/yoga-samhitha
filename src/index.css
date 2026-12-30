@@ -120,3 +120,57 @@ html.translated-rtl body {
   box-shadow: none !important;
 }
 
+/* Open-Learning Content Protection Shield */
+body,
+main,
+article,
+section,
+.glass-card {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+/* Diagonal repeating faint watermark overlay */
+.ys-watermark-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  opacity: 0.04;
+  background-repeat: repeat;
+  background-size: 380px 220px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='220' viewBox='0 0 380 220'%3E%3Ctext x='190' y='110' text-anchor='middle' dominant-baseline='middle' transform='rotate(-26 190 110)' fill='%2314452F' font-family='Georgia, serif' font-size='15' font-weight='700' letter-spacing='1.2'%3E%C2%A9 YOGA SAMHITHA %E2%80%A2 yoga.wantiva.in%3C/text%3E%3C/svg%3E");
+}
+
+/* Screenshot / tab-unfocused blur deterrent on main reading content */
+main {
+  transition: filter 160ms ease;
+}
+
+body[data-shield-blur="true"] main {
+  filter: blur(12px);
+}
+
+/* Block printing and Save-as-PDF exports */
+@media print {
+  body {
+    display: none !important;
+  }
+}

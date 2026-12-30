@@ -108,9 +108,21 @@ export function Footer({ language, onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#FAF8F2]/65">
-          <span>{strings.brandTitle} · {strings.brandSubtitle}</span>
-          <span>© {new Date().getFullYear()} YOGA SAMHITHA · {strings.footerCopyrightSuffix}</span>
+        <div className="pt-6 space-y-2 text-xs text-[#FAF8F2]/75 text-center sm:text-left">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-[#FAF8F2]/65">
+            <span>{strings.brandTitle} · {strings.brandSubtitle}</span>
+            <a
+              href="mailto:pathimoram@gmail.com"
+              className="text-[#D4AF37] hover:underline underline-offset-4"
+            >
+              pathimoram@gmail.com
+            </a>
+          </div>
+          <p className="leading-relaxed text-[#FAF8F2]/80">
+            © 2026 Yoga Samhitha (yoga.wantiva.in). All Rights Reserved. Content is for personal
+            learning only; reproduction or copying without prior permission is prohibited. For
+            permissions: pathimoram@gmail.com
+          </p>
         </div>
       </div>
     </footer>

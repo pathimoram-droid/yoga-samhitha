@@ -28,6 +28,7 @@ import { LifeStageView } from './components/LifeStageView';
 import { PosePracticeGuideView } from './components/PosePracticeGuideView';
 import { NewsView } from './components/NewsView';
 import { GlobalYouTubeSection } from './components/GlobalYouTubeSection';
+import { ContentProtectionShield } from './components/ContentProtectionShield';
 import { LifeStageGender } from './data/lifeStageData';
 import { AsanaPostureType, PoseGuideCategory } from './data/posePracticeGuide';
 import { YogaTypeCategory } from './data/excelYogaTypesData';
@@ -504,6 +505,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col text-[#2A2018]">
+      <ContentProtectionShield />
       <Header
         activeTab={activeTab}
         language={language}
