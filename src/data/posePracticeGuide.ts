@@ -1,7 +1,14 @@
 import { LanguageCode } from './i18n';
 import { LocalizedList, LocalizedText, pickList, pickText } from './lifeStageData';
 
-export type PoseGuideCategory = 'pranayama' | 'mudras' | 'asanas' | 'meditation';
+export type PoseGuideCategory =
+  | 'pranayama'
+  | 'mudras'
+  | 'asanas'
+  | 'meditation'
+  | 'surya'
+  | 'shatkarmas'
+  | 'diet';
 export type AsanaPostureType = 'standing' | 'sitting' | 'supine' | 'prone';
 
 export type PoseImageKey =
@@ -131,6 +138,45 @@ export const POSE_GUIDE_CATEGORIES: PoseGuideCategoryMeta[] = [
       en: '7-step classical Dhyana (Meditation) guide alongside 6 restorative relaxation techniques including Yoga Nidra, PMR, and body scan.',
       te: '7-దశల ధ్యాన మార్గదర్శకం మరియు 6 లోతైన విశ్రాంతి పద్ధతులు.',
       hi: '7-चरणीय ध्यान मार्गदर्शिका और योग निद्रा सहित 6 गहन विश्राम तकनीकें।',
+    },
+  },
+  {
+    id: 'surya',
+    label: {
+      en: 'Surya Namaskar (12 Steps)',
+      te: 'సూర్య నమస్కారం (12 దశలు)',
+      hi: 'सूर्य नमस्कार (12 चरण)',
+    },
+    description: {
+      en: 'Complete 12-pose Sun Salutation sequence with mantras, breath cues, benefits, and safety precautions.',
+      te: 'మంత్రం, శ్వాస సూచనలు, ప్రయోజనాలు మరియు జాగ్రత్తలతో కూడిన 12-దశల సూర్య నమస్కార క్రమం.',
+      hi: 'मंत्र, श्वास संकेत, लाभ और सावधानियों सहित पूर्ण 12-चरणीय सूर्य नमस्कार क्रम।',
+    },
+  },
+  {
+    id: 'shatkarmas',
+    label: {
+      en: 'Shatkarmas (6 Kriyas)',
+      te: 'షట్కర్మలు (6 క్రియలు)',
+      hi: 'षट्कर्म (6 क्रियाएँ)',
+    },
+    description: {
+      en: 'Six classical yogic cleansing kriyas—Neti, Dhauti, Nauli, Basti, Kapalabhati, and Trataka—with purpose, method, benefits, and safety warnings.',
+      te: 'నేతి, ధౌతి, నౌలి, బస్తి, కపాలభాతి మరియు త్రాటకం అనే 6 శాస్త్రీయ యోగ శుద్ధి క్రియలు.',
+      hi: 'नेति, धौति, नौलि, बस्ति, कपालभाति और त्राटक—छह शास्त्रीय योग शुद्धि क्रियाएँ।',
+    },
+  },
+  {
+    id: 'diet',
+    label: {
+      en: 'Yogic Diet & Dinacharya',
+      te: 'యోగిక్ ఆహారం & దినచర్య',
+      hi: 'योगिक आहार एवं दिनचर्या',
+    },
+    description: {
+      en: 'Satvic, Rajasic, and Tamasic food principles paired with the ideal daily yogic routine from Brahma Muhurta to restful sleep.',
+      te: 'సాత్విక, రాజసిక, తామసిక ఆహార సూత్రాలు మరియు బ్రహ్మముహూర్తం నుండి నిద్ర వరకు దినచర్య.',
+      hi: 'सात्विक, राजसिक एवं तामसिक आहार सिद्धांत तथा ब्रह्ममुहूर्त से निद्रा तक की आदर्श योगिक दिनचर्या।',
     },
   },
 ];

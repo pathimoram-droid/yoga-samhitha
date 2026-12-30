@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import { Mail } from 'lucide-react';
 import { LanguageCode, UI_STRINGS } from '../data/i18n';
 import { LOGO_FALLBACK_SRC, LOGO_SRC, NavigationTarget } from './Header';
 import { SafeImage } from './SafeImage';
+import { FooterInfoModal, FooterModalKey } from './FooterInfoModal';
 
 interface FooterProps {
   language: LanguageCode;
@@ -10,6 +12,7 @@ interface FooterProps {
 
 export function Footer({ language, onNavigate }: FooterProps) {
   const strings = UI_STRINGS[language];
+  const [activeModal, setActiveModal] = useState<FooterModalKey | null>(null);
 
   return (
     <footer className="bg-[#14452F] text-[#FAF8F2] border-t-2 border-[#D4AF37] mt-16">
@@ -90,21 +93,58 @@ export function Footer({ language, onNavigate }: FooterProps) {
             </ul>
           </div>
 
-          {/* Editorial Contact */}
-          <div className="md:col-span-4">
-            <h3 className="font-display text-lg font-semibold text-[#D4AF37] mb-3">
-              {strings.footerEditorialHeading}
-            </h3>
-            <a
-              href={`mailto:${strings.footerContact}`}
-              className="inline-flex items-center gap-2 text-sm text-[#D4AF37] hover:underline underline-offset-4"
-            >
-              <Mail className="w-4 h-4" />
-              <span>{strings.footerContactPrefix}: {strings.footerContact}</span>
-            </a>
-            <p className="text-xs text-[#FAF8F2]/65 mt-4 leading-relaxed">
-              {strings.footerReferences}
-            </p>
+          {/* Editorial Contact & Information Pages */}
+          <div className="md:col-span-4 space-y-5">
+            <div>
+              <h3 className="font-display text-lg font-semibold text-[#D4AF37] mb-3">
+                {strings.footerEditorialHeading}
+              </h3>
+              <a
+                href={`mailto:${strings.footerContact}`}
+                className="inline-flex items-center gap-2 text-sm text-[#D4AF37] hover:underline underline-offset-4"
+              >
+                <Mail className="w-4 h-4" />
+                <span>{strings.footerContactPrefix}: {strings.footerContact}</span>
+              </a>
+              <p className="text-xs text-[#FAF8F2]/65 mt-3 leading-relaxed">
+                {strings.footerReferences}
+              </p>
+            </div>
+
+            <div className="pt-4 border-t border-[#FAF8F2]/15">
+              <h4 className="font-display text-base font-semibold text-[#D4AF37] mb-2">
+                Information &amp; Policies
+              </h4>
+              <ul className="space-y-1.5 text-sm text-[#FAF8F2]/85">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setActiveModal('about')}
+                    className="hover:text-[#D4AF37] transition-colors cursor-pointer"
+                  >
+                    About Yoga Samhitha
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setActiveModal('disclaimer')}
+                    className="hover:text-[#D4AF37] transition-colors cursor-pointer"
+                  >
+                    Medical &amp; Educational Disclaimer
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setActiveModal('copyright')}
+                    className="hover:text-[#D4AF37] transition-colors cursor-pointer"
+                  >
+                    Copyright &amp; Permissions
+                  </button>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -125,6 +165,8 @@ export function Footer({ language, onNavigate }: FooterProps) {
           </p>
         </div>
       </div>
+
+      <FooterInfoModal activeKey={activeModal} onClose={() => setActiveModal(null)} />
     </footer>
   );
 }

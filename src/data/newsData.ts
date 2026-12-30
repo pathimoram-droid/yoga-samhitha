@@ -148,4 +148,103 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       ],
     },
   },
+  {
+    id: 'seasonal-yoga-tips-winter-spring',
+    date: '2026-12-28',
+    category: 'wellness',
+    featured: true,
+    title: {
+      en: 'Seasonal Yoga Tips: Warming Flows & Joint Care for Cooler Mornings',
+      te: 'కాలానుగుణ యోగ సూచనలు: చల్లని ఉదయాలకు కీళ్ల సంరక్షణ & వెచ్చని అభ్యాసాలు',
+      hi: 'मौसमी योग सुझाव: ठंडी सुबह हेतु जोड़ों की देखभाल एवं ऊष्म अभ्यास',
+    },
+    summary: {
+      en: 'Adjust your daily routine to cooler mornings with longer Sukshma Vyayama warm-ups, steady Surya Namaskar rounds, warm Satvic soups, and gentle nostril care.',
+      te: 'చల్లని ఉదయాలలో దీర్ఘ సూక్ష్మ వ్యాయామం, నిదానమైన సూర్య నమస్కారాలు, వెచ్చని సాత్విక ఆహారం మరియు జాగ్రత్తతో కూడిన శ్వాస సాధన చేయండి.',
+      hi: 'ठंडी सुबह में लंबे सूक्ष्म व्यायाम, संतुलित सूर्य नमस्कार, गर्म सात्विक आहार और नासिका देखभाल से अपनी दिनचर्या अनुकूलित करें।',
+    },
+    body: {
+      en: [
+        'Colder weather naturally stiffens muscles and slows circulation. Begin practice with 8–10 minutes of Sukshma Vyayama (neck, shoulder, wrist, hip, and ankle rotations) before deeper postures.',
+        'Practice 3–6 steady rounds of Surya Namaskar to awaken warmth evenly without straining cold hamstrings or lumbar joints. Pair morning sessions with warm Nadi Shodhana or gentle Ujjayi breathing.',
+        'Favor freshly cooked warm Satvic meals—khichdi, moong dal soups, ginger-tulsi herbal tea, and mild seasonal vegetables—while reducing iced drinks and late-night heavy dinners.',
+      ],
+      te: [
+        'చల్లని వాతావరణం కండరాలను బిగుతుగా చేసి రక్త ప్రసరణను నెమ్మదిస్తుంది. లోతైన ఆసనాలకు ముందు 8–10 నిమిషాల సూక్ష్మ వ్యాయామం చేయండి.',
+        'వెన్నెముక మరియు కీళ్లకు ఒత్తిడి లేకుండా 3–6 నిదానమైన సూర్య నమస్కార రౌండ్లు చేసి, నాడి శోధన లేదా సున్నిత ఉజ్జాయి ప్రాణాయామం జోడించండి.',
+        'ఐస్ పానీయాలను తగ్గించి, కిచిడీ, పెసరపప్పు సూప్, అల్లం-తులసి టీ మరియు తాజా వేడి సాత్విక ఆహారాన్ని ఎంచుకోండి.',
+      ],
+      hi: [
+        'ठंडे मौसम में मांसपेशियाँ जकड़ने लगती हैं। गहरे आसनों से पहले 8–10 मिनट तक सूक्ष्म व्यायाम (गर्दन, कंधे, कमर और टखनों का घुमाव) अवश्य करें।',
+        'शरीर में समान ऊष्मा जगाने के लिए 3–6 सहज सूर्य नमस्कार करें और सुबह के अभ्यास में नाड़ी शोधन अथवा कोमल उज्जायी प्राणायाम शामिल करें।',
+        'ठंडे पेय पदार्थ कम करके ताज़ी पकी खिचड़ी, मूंग दाल सूप, अदरक-तुलसी हर्बल चाय और हल्के मौसमी सात्विक भोजन को प्राथमिकता दें।',
+      ],
+    },
+  },
+  {
+    id: 'pranayama-research-vagal-tone',
+    date: '2026-12-29',
+    category: 'wellness',
+    featured: true,
+    title: {
+      en: 'Pranayama Research Highlights: Slow Exhalations & Humming Breath for Heart-Rate Balance',
+      te: 'ప్రాణాయామ పరిశోధనా ముఖ్యాంశాలు: నెమ్మదైన ఉచ్ఛ్వాస-నిశ్వాసాలు & భ్రామరీ నాదం',
+      hi: 'प्राणायाम शोध सारांश: धीमा रेचक एवं भ्रामरी श्वास से हृदय गति संतुलन',
+    },
+    summary: {
+      en: 'Modern clinical observations increasingly confirm that slow 1:2 breathing ratios and gentle Bhramari humming calm stress hormones and support parasympathetic recovery.',
+      te: 'నెమ్మదైన 1:2 శ్వాస నిష్పత్తి మరియు మృదువైన భ్రామరీ నాదం ఒత్తిడి హార్మోన్లను తగ్గించి నాడీ వ్యవస్థ విశ్రాంతిని పెంచుతాయని ఆధునిక అధ్యయనాలు సూచిస్తున్నాయి.',
+      hi: 'आधुनिक नैदानिक अध्ययन बताते हैं कि धीमा 1:2 श्वास अनुपात और कोमल भ्रामरी गुंजन तनाव हार्मोन कम कर पैरासिम्पेथेटिक संतुलन बढ़ाते हैं।',
+    },
+    body: {
+      en: [
+        'Extending the exhalation slightly longer than inhalation (such as inhaling softly for 4 counts and exhaling for 6–8 counts) stimulates the vagus nerve, gently slowing pulse rate and easing nervous tension.',
+        'Studies on humming bee breath (Bhramari) note meaningful increases in nasal nitric oxide production alongside calmer autonomic markers and improved subjective sleep quality.',
+        'For safe daily learning, avoid forceful breath holding (Kumbhaka) if managing high blood pressure, cardiac conditions, or pregnancy, and always consult a qualified physician for medical care.',
+      ],
+      te: [
+        'ఉచ్ఛ్వాసం కంటే నిశ్వాసాన్ని కొద్దిగా పొడిగించడం (ఉదాహరణకు 4 కౌంట్లు పీల్చి, 6–8 కౌంట్లు వదలడం) వేగస్ నాడిని శాంతింపజేసి హృదయ స్పందనను స్థిరపరుస్తుంది.',
+        'భ్రామరీ ప్రాణాయామం వల్ల నాసికా నైట్రిక్ ఆక్సైడ్ ఉత్పత్తి పెరిగి, మానసిక ప్రశాంతత మరియు మెరుగైన నిద్ర నాణ్యత కలుగుతాయని పరిశోధనలు తెలుపుతున్నాయి.',
+        'అధిక రక్తపోటు, గుండె సమస్యలు లేదా గర్భధారణ ఉన్నవారు బలవంతపు కుంభకాన్ని నివారించి, వైద్యుల సలహాతో సున్నిత శ్వాస సాధన చేయాలి.',
+      ],
+      hi: [
+        'अंतःश्वास से थोड़ा लंबा रेचक (जैसे 4 गिनती में श्वास लेना और 6–8 में छोड़ना) वेगस तंत्रिका को सक्रिय कर हृदय गति और तनाव को सहज रूप से शांत करता है।',
+        'भ्रामरी प्राणायाम पर हुए शोध नासिका में नाइट्रिक ऑक्साइड के बढ़ने, बेहतर नींद की गुणवत्ता और शांत तंत्रिका प्रतिक्रिया की पुष्टि करते हैं।',
+        'उच्च रक्तचाप, हृदय रोग या गर्भावस्था में कुंभक (श्वास रोकने) से बचें और चिकित्सकीय स्थिति हेतु सदैव योग्य चिकित्सक से परामर्श लें।',
+      ],
+    },
+  },
+  {
+    id: 'yoga-samhitha-platform-expansion-dec-2026',
+    date: '2026-12-30',
+    category: 'announcement',
+    featured: true,
+    title: {
+      en: 'Yoga Samhitha Update: Surya Namaskar, Shatkarmas, Yogic Diet & 2-Column Mantras Directory',
+      te: 'యోగ సంహిత అప్‌డేట్: సూర్య నమస్కారం, షట్కర్మలు, యోగిక్ ఆహారం & మంత్రాల డైరెక్టరీ',
+      hi: 'योग संहिता अपडेट: सूर्य नमस्कार, षट्कर्म, योगिक आहार एवं मंत्र निर्देशिका',
+    },
+    summary: {
+      en: 'Explore three new Pose & Practice Guide tabs (12-Step Surya Namaskar, 6 Shatkarmas, Satvic Diet & Dinacharya) alongside the upgraded Mantras & Soundscapes Master Directory.',
+      te: 'పోజ్ & ప్రాక్టీస్ గైడ్‌లో కొత్తగా 12-దశల సూర్య నమస్కారం, 6 షట్కర్మలు, సాత్విక ఆహారం & దినచర్య ట్యాబ్‌లు మరియు అప్‌గ్రేడ్ చేసిన మంత్రాల డైరెక్టరీ ఇప్పుడు అందుబాటులో ఉన్నాయి.',
+      hi: 'पोज़ एंड प्रैक्टिस गाइड में 12-चरणीय सूर्य नमस्कार, 6 षट्कर्म और सात्विक आहार-दिनचर्या के नए टैब तथा उन्नत मंत्र एवं साउंडस्केप्स निर्देशिका अब लाइव हैं।',
+    },
+    body: {
+      en: [
+        'Pose & Practice Guide now brings together seven comprehensive tabs: Asanas (24), Pranayama (16), Mudras (21), Meditation & Relaxation, Surya Namaskar (12 steps), Shatkarmas (6 cleansing kriyas), and Yogic Diet & Dinacharya.',
+        'Mantras & Soundscapes has been redesigned into a clean Master Directory + Single Detail View with category filtering, step-by-step chanting guidance, an interactive 108 Japa counter, and future audio embed slots.',
+        'All guides remain open for free personal reading and learning on yoga.wantiva.in with global multi-language translation and instant search across every topic.',
+      ],
+      te: [
+        'పోజ్ & ప్రాక్టీస్ గైడ్‌లో ఇప్పుడు 7 సమగ్ర ట్యాబ్‌లు ఉన్నాయి: ఆసనాలు (24), ప్రాణాయామం (16), ముద్రలు (21), ధ్యానం & విశ్రాంతి, సూర్య నమస్కారం (12 దశలు), షట్కర్మలు (6 క్రియలు), మరియు యోగిక్ ఆహారం & దినచర్య.',
+        'మంత్రాలు & సౌండ్‌స్కేప్స్ విభాగం మాస్టర్ డైరెక్టరీ + డీటెయిల్ వ్యూ, 108 జప కౌంటర్ మరియు భవిష్యత్ ఆడియో ప్లేయర్ స్లాట్‌లతో సులభతరంగా మార్చబడింది.',
+        'yoga.wantiva.in పై అన్ని మార్గదర్శకాలు ఉచిత వ్యక్తిగత అధ్యయనానికి బహుభాషా అనువాదం మరియు తక్షణ శోధనతో అందుబాటులో ఉన్నాయి.',
+      ],
+      hi: [
+        'पोज़ एंड प्रैक्टिस गाइड में अब 7 विस्तृत टैब हैं: आसन (24), प्राणायाम (16), मुद्राएँ (21), ध्यान व विश्राम, सूर्य नमस्कार (12 चरण), षट्कर्म (6 शुद्धि क्रियाएँ), तथा योगिक आहार एवं दिनचर्या।',
+        'मंत्र एवं साउंडस्केप्स अनुभाग को मास्टर डायरेक्टरी + एकल विवरण दृश्य, 108 जप काउंटर और भावी ऑडियो स्लॉट के साथ व्यवस्थित किया गया है।',
+        'yoga.wantiva.in पर समस्त ज्ञान सामग्री निःशुल्क व्यक्तिगत अध्ययन, बहुभाषी अनुवाद और त्वरित खोज सुविधा के साथ उपलब्ध है।',
+      ],
+    },
+  },
 ];

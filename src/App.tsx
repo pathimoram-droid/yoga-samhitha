@@ -59,6 +59,9 @@ const VALID_POSE_CATEGORIES: PoseGuideCategory[] = [
   'mudras',
   'asanas',
   'meditation',
+  'surya',
+  'shatkarmas',
+  'diet',
 ];
 const VALID_ASANA_POSTURE_TYPES: AsanaPostureType[] = [
   'standing',

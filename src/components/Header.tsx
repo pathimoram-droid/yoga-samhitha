@@ -36,6 +36,10 @@ import {
   CATALOG_MUDRAS_21,
   CATALOG_PRANAYAMAS_16,
   CATALOG_RELAXATIONS_6,
+  DINACHARYA_SCHEDULE,
+  SHATKARMAS_DETAIL_6,
+  SURYA_NAMASKAR_12,
+  YOGIC_DIET_GUNAS,
 } from '../data/poseGuideCatalog';
 import {
   SHATKARMAS_6,
@@ -317,6 +321,67 @@ export function Header({
           tab: 'pose-guide',
           poseCategory: 'meditation',
           poseItemId: rel.id,
+        },
+      });
+    });
+
+    // 6b. Pose & Practice Guide — Surya Namaskar (12), Shatkarmas (6), Diet & Dinacharya
+    SURYA_NAMASKAR_12.forEach((step) => {
+      items.push({
+        id: `guide-surya-${step.id}`,
+        title: `Surya Namaskar Step ${step.step}: ${step.pose}`,
+        domain: 'Surya Namaskar · Pose & Practice Guide',
+        excerpt: `${step.mantra} · Breath: ${step.breath} — ${step.benefits}`,
+        keywords: [step.instruction, step.precautions].join(' '),
+        target: {
+          tab: 'pose-guide',
+          poseCategory: 'surya',
+          poseItemId: step.id,
+        },
+      });
+    });
+
+    SHATKARMAS_DETAIL_6.forEach((kriya) => {
+      items.push({
+        id: `guide-shatkarma-${kriya.id}`,
+        title: kriya.name,
+        domain: 'Shatkarmas · Pose & Practice Guide',
+        excerpt: kriya.purpose,
+        keywords: [kriya.subtypes, kriya.method, kriya.benefits, kriya.safetyWarnings].join(' '),
+        target: {
+          tab: 'pose-guide',
+          poseCategory: 'shatkarmas',
+          poseItemId: kriya.id,
+        },
+      });
+    });
+
+    YOGIC_DIET_GUNAS.forEach((guna) => {
+      items.push({
+        id: `guide-diet-${guna.id}`,
+        title: guna.name,
+        domain: 'Yogic Diet & Dinacharya · Pose & Practice Guide',
+        excerpt: guna.tagline,
+        keywords: [guna.characteristics, guna.examples, guna.effects, guna.guidance].join(' '),
+        target: {
+          tab: 'pose-guide',
+          poseCategory: 'diet',
+          poseItemId: guna.id,
+        },
+      });
+    });
+
+    DINACHARYA_SCHEDULE.forEach((slot) => {
+      items.push({
+        id: `guide-dina-${slot.id}`,
+        title: `Dinacharya: ${slot.phase} (${slot.time})`,
+        domain: 'Yogic Diet & Dinacharya · Pose & Practice Guide',
+        excerpt: slot.routine,
+        keywords: slot.tip,
+        target: {
+          tab: 'pose-guide',
+          poseCategory: 'diet',
+          poseItemId: slot.id,
         },
       });
     });
@@ -1262,6 +1327,74 @@ export function Header({
                                           </button>
                                         </li>
                                       ))}
+                                    </>
+                                  ) : cat.id === 'surya' ? (
+                                    <li>
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          go({
+                                            tab: 'pose-guide',
+                                            poseCategory: 'surya',
+                                          })
+                                        }
+                                        className="w-full text-left text-[13px] text-[#14452F] hover:text-[#2E7D32] hover:bg-[#FAF8F2] px-2 py-1 rounded transition-colors cursor-pointer"
+                                      >
+                                        All 12 Sun Salutation Poses &amp; Mantras
+                                      </button>
+                                    </li>
+                                  ) : cat.id === 'shatkarmas' ? (
+                                    SHATKARMAS_DETAIL_6.map((kriya) => (
+                                      <li key={kriya.id}>
+                                        <button
+                                          type="button"
+                                          onClick={() =>
+                                            go({
+                                              tab: 'pose-guide',
+                                              poseCategory: 'shatkarmas',
+                                              poseItemId: kriya.id,
+                                            })
+                                          }
+                                          className="w-full text-left text-[13px] text-[#14452F] hover:text-[#2E7D32] hover:bg-[#FAF8F2] px-2 py-1 rounded transition-colors cursor-pointer"
+                                        >
+                                          {kriya.name}
+                                        </button>
+                                      </li>
+                                    ))
+                                  ) : cat.id === 'diet' ? (
+                                    <>
+                                      {YOGIC_DIET_GUNAS.map((guna) => (
+                                        <li key={guna.id}>
+                                          <button
+                                            type="button"
+                                            onClick={() =>
+                                              go({
+                                                tab: 'pose-guide',
+                                                poseCategory: 'diet',
+                                                poseItemId: guna.id,
+                                              })
+                                            }
+                                            className="w-full text-left text-[13px] text-[#14452F] hover:text-[#2E7D32] hover:bg-[#FAF8F2] px-2 py-1 rounded transition-colors cursor-pointer"
+                                          >
+                                            {guna.name}
+                                          </button>
+                                        </li>
+                                      ))}
+                                      <li>
+                                        <button
+                                          type="button"
+                                          onClick={() =>
+                                            go({
+                                              tab: 'pose-guide',
+                                              poseCategory: 'diet',
+                                              poseItemId: 'dina-brahma',
+                                            })
+                                          }
+                                          className="w-full text-left text-[13px] text-[#14452F] hover:text-[#2E7D32] hover:bg-[#FAF8F2] px-2 py-1 rounded transition-colors cursor-pointer"
+                                        >
+                                          Ideal Daily Routine (Dinacharya)
+                                        </button>
+                                      </li>
                                     </>
                                   ) : (
                                     catItems.map((it) => (

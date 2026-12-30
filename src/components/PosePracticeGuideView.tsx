@@ -5,12 +5,15 @@ import {
   ArrowRight,
   CheckCircle2,
   Clock,
+  Droplets,
   Eye,
   Heart,
   Info,
+  Leaf,
   ListChecks,
   Search,
   Sparkles,
+  Sun,
   Target,
   Wind,
 } from 'lucide-react';
@@ -33,7 +36,11 @@ import {
   CATALOG_MUDRAS_21,
   CATALOG_PRANAYAMAS_16,
   CATALOG_RELAXATIONS_6,
+  DINACHARYA_SCHEDULE,
   PoseGuideMainTab,
+  SHATKARMAS_DETAIL_6,
+  SURYA_NAMASKAR_12,
+  YOGIC_DIET_GUNAS,
 } from '../data/poseGuideCatalog';
 import { reapplyGoogleTranslate } from '../utils/googleTranslate';
 import { PoseDiagramCard } from './PoseDiagramCard';
@@ -52,15 +59,21 @@ interface PosePracticeGuideViewProps {
 
 const GUIDE_TABS: { id: PoseGuideMainTab; label: string; countLabel: string }[] = [
   { id: 'asanas', label: 'Asanas Library', countLabel: '24' },
-  { id: 'pranayama', label: 'Pranayama Techniques', countLabel: '16' },
-  { id: 'mudras', label: 'Mudras Encyclopedia', countLabel: '21' },
-  { id: 'meditation', label: 'Meditation & Relaxation', countLabel: '7 + 6' },
+  { id: 'pranayama', label: 'Pranayama', countLabel: '16' },
+  { id: 'mudras', label: 'Mudras', countLabel: '21' },
+  { id: 'meditation', label: 'Meditation & Relaxation', countLabel: '7+6' },
+  { id: 'surya', label: 'Surya Namaskar', countLabel: '12' },
+  { id: 'shatkarmas', label: 'Shatkarmas', countLabel: '6' },
+  { id: 'diet', label: 'Diet & Dinacharya', countLabel: '3+9' },
 ];
 
 function resolveInitialTab(category?: PoseGuideCategory): PoseGuideMainTab {
   if (category === 'pranayama') return 'pranayama';
   if (category === 'mudras') return 'mudras';
   if (category === 'meditation') return 'meditation';
+  if (category === 'surya') return 'surya';
+  if (category === 'shatkarmas') return 'shatkarmas';
+  if (category === 'diet') return 'diet';
   return 'asanas';
 }
 
@@ -114,6 +127,15 @@ export function PosePracticeGuideView({
       CATALOG_RELAXATIONS_6.some((r) => r.id === itemId)
     ) {
       setActiveTab('meditation');
+    } else if (SURYA_NAMASKAR_12.some((s) => s.id === itemId)) {
+      setActiveTab('surya');
+    } else if (SHATKARMAS_DETAIL_6.some((k) => k.id === itemId)) {
+      setActiveTab('shatkarmas');
+    } else if (
+      YOGIC_DIET_GUNAS.some((d) => d.id === itemId) ||
+      DINACHARYA_SCHEDULE.some((d) => d.id === itemId)
+    ) {
+      setActiveTab('diet');
     }
     setSearchTerm('');
 
@@ -205,6 +227,41 @@ export function PosePracticeGuideView({
       (item) =>
         item.name.toLowerCase().includes(q) ||
         item.detail.toLowerCase().includes(q)
+    );
+  }, [q]);
+
+  const filteredSurya = useMemo(() => {
+    if (!q) return SURYA_NAMASKAR_12;
+    return SURYA_NAMASKAR_12.filter(
+      (item) =>
+        item.pose.toLowerCase().includes(q) ||
+        item.mantra.toLowerCase().includes(q) ||
+        item.breath.toLowerCase().includes(q) ||
+        item.benefits.toLowerCase().includes(q) ||
+        item.instruction.toLowerCase().includes(q)
+    );
+  }, [q]);
+
+  const filteredShatkarmas = useMemo(() => {
+    if (!q) return SHATKARMAS_DETAIL_6;
+    return SHATKARMAS_DETAIL_6.filter(
+      (item) =>
+        item.name.toLowerCase().includes(q) ||
+        item.subtypes.toLowerCase().includes(q) ||
+        item.purpose.toLowerCase().includes(q) ||
+        item.method.toLowerCase().includes(q) ||
+        item.benefits.toLowerCase().includes(q)
+    );
+  }, [q]);
+
+  const filteredDinacharya = useMemo(() => {
+    if (!q) return DINACHARYA_SCHEDULE;
+    return DINACHARYA_SCHEDULE.filter(
+      (item) =>
+        item.time.toLowerCase().includes(q) ||
+        item.phase.toLowerCase().includes(q) ||
+        item.routine.toLowerCase().includes(q) ||
+        item.tip.toLowerCase().includes(q)
     );
   }, [q]);
 
@@ -423,7 +480,13 @@ export function PosePracticeGuideView({
               ? 'Pranayama Techniques (16 Breath Practices)'
               : activeTab === 'mudras'
                 ? 'Mudras Encyclopedia (21 Hand Gestures)'
-                : 'Meditation & Relaxation Guide'}
+                : activeTab === 'meditation'
+                  ? 'Meditation & Relaxation Guide'
+                  : activeTab === 'surya'
+                    ? 'Surya Namaskar (12-Step Sequence)'
+                    : activeTab === 'shatkarmas'
+                      ? 'Shatkarmas (6 Yogic Cleansing Kriyas)'
+                      : 'Yogic Diet & Dinacharya (Satvic Lifestyle)'}
         </h2>
         <p className="text-sm sm:text-[15px] text-[#2A2018]/80 max-w-3xl leading-relaxed">
           {activeTab === 'asanas'
@@ -432,7 +495,13 @@ export function PosePracticeGuideView({
               ? 'All 16 classical breath practices from Bhramari to Rechaka–Kumbhaka with meaning, purpose, benefits, technique, target area, suitability, contraindications, and best timing.'
               : activeTab === 'mudras'
                 ? 'Encyclopedia of 21 healing Hasta Mudras detailing hand position, meaning, key benefits, target area, and safety precautions.'
-                : 'Seven-step classical Dhyana (Meditation) foundation alongside six guided relaxation techniques for daily stress relief and restorative sleep.'}
+                : activeTab === 'meditation'
+                  ? 'Seven-step classical Dhyana (Meditation) foundation alongside six guided relaxation techniques for daily stress relief and restorative sleep.'
+                  : activeTab === 'surya'
+                    ? 'Complete 12-pose Sun Salutation breakdown from Pranamasana to Pranamasana with solar mantras, breathing cues, benefits, and safety precautions.'
+                    : activeTab === 'shatkarmas'
+                      ? 'Six classical yogic cleansing kriyas—Neti, Dhauti, Nauli, Basti, Kapalabhati, and Trataka—covering purpose, method, benefits, and strict safety warnings.'
+                      : 'Classical Satvic, Rajasic, and Tamasic dietary principles alongside the ideal daily yogic routine (Dinacharya) from Brahma Muhurta to restful sleep.'}
         </p>
       </div>
 
@@ -479,7 +548,13 @@ export function PosePracticeGuideView({
                     ? 'pranayamas...'
                     : activeTab === 'mudras'
                       ? 'mudras...'
-                      : 'relaxations...'
+                      : activeTab === 'meditation'
+                        ? 'relaxations...'
+                        : activeTab === 'surya'
+                          ? 'steps or mantras...'
+                          : activeTab === 'shatkarmas'
+                            ? 'shatkarmas...'
+                            : 'daily schedule...'
               }`}
               className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-white border border-[#D4AF37]/45 rounded-md text-[#2A2018] placeholder:text-[#3B1E14]/50 focus:outline-none focus:ring-2 focus:ring-[#14452F]/35"
             />
@@ -891,6 +966,271 @@ export function PosePracticeGuideView({
                         {rel.name}
                       </h4>
                       <p className="text-sm text-[#2A2018]/85 leading-relaxed">{rel.detail}</p>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        </div>
+      )}
+
+      {/* TAB 5: Surya Namaskar (12-Step Sequence) */}
+      {activeTab === 'surya' && (
+        <section className="space-y-6">
+          {filteredSurya.length === 0 ? (
+            <div className="glass-card rounded-lg p-10 text-center space-y-2">
+              <p className="text-sm font-medium text-[#14452F]">
+                No Surya Namaskar steps matched your filter.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSearchTerm('')}
+                className="text-xs font-semibold text-[#2E7D32] hover:underline cursor-pointer"
+              >
+                Reset filter
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {filteredSurya.map((step) => {
+                const isHighlighted = itemId === step.id;
+                return (
+                  <article
+                    key={step.id}
+                    id={`pose-guide-card-${step.id}`}
+                    className={`glass-card rounded-lg p-5 sm:p-6 space-y-4 transition-colors ${
+                      isHighlighted
+                        ? 'border-[#14452F] ring-2 ring-[#D4AF37]/60'
+                        : 'hover:border-[#14452F]/45'
+                    }`}
+                  >
+                    <div className="border-b border-[#D4AF37]/30 pb-3 space-y-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-[#3B1E14]/70">
+                        <span className="font-mono font-semibold text-[#14452F] flex items-center gap-1.5">
+                          <Sun className="w-3.5 h-3.5 text-[#D4AF37]" />
+                          Step {String(step.step).padStart(2, '0')} of 12
+                        </span>
+                        <span className="text-[#2E7D32] font-semibold">
+                          Breath: {step.breath}
+                        </span>
+                      </div>
+                      <h3 className="font-display text-2xl font-semibold text-[#14452F] leading-snug">
+                        {step.pose}
+                      </h3>
+                      <p className="text-xs text-[#3B1E14]/70">
+                        {step.sanskrit} · <span className="italic font-medium text-[#14452F]">{step.mantra}</span>
+                      </p>
+                    </div>
+
+                    <dl className="space-y-2.5 text-sm">
+                      <div className="bg-[#FAF8F2]/80 border border-[#D4AF37]/25 rounded-md p-3">
+                        <dt className="text-xs font-semibold text-[#14452F]">Alignment &amp; Cue</dt>
+                        <dd className="text-[#2A2018]/90 mt-0.5 leading-relaxed">{step.instruction}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs font-semibold text-[#2E7D32]">Benefits</dt>
+                        <dd className="text-[#2A2018]/85 mt-0.5 leading-relaxed">{step.benefits}</dd>
+                      </div>
+                      <div className="bg-[#FAF8F2]/60 border border-[#3B1E14]/20 rounded-md p-3">
+                        <dt className="text-xs font-semibold text-[#3B1E14] flex items-center gap-1.5">
+                          <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                          <span>Precautions</span>
+                        </dt>
+                        <dd className="text-[#2A2018]/85 mt-0.5 leading-relaxed">{step.precautions}</dd>
+                      </div>
+                    </dl>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* TAB 6: Shatkarmas (6 Yogic Cleansing Kriyas) */}
+      {activeTab === 'shatkarmas' && (
+        <section className="space-y-6">
+          {filteredShatkarmas.length === 0 ? (
+            <div className="glass-card rounded-lg p-10 text-center space-y-2">
+              <p className="text-sm font-medium text-[#14452F]">
+                No Shatkarma kriyas matched your filter.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSearchTerm('')}
+                className="text-xs font-semibold text-[#2E7D32] hover:underline cursor-pointer"
+              >
+                Reset filter
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              {filteredShatkarmas.map((kriya) => {
+                const isHighlighted = itemId === kriya.id;
+                return (
+                  <article
+                    key={kriya.id}
+                    id={`pose-guide-card-${kriya.id}`}
+                    className={`glass-card rounded-lg p-5 sm:p-6 space-y-4 transition-colors ${
+                      isHighlighted
+                        ? 'border-[#14452F] ring-2 ring-[#D4AF37]/60'
+                        : 'hover:border-[#14452F]/45'
+                    }`}
+                  >
+                    <div className="border-b border-[#D4AF37]/30 pb-3 space-y-1">
+                      <p className="font-mono text-[11px] text-[#3B1E14]/65 flex items-center gap-1.5">
+                        <Droplets className="w-3.5 h-3.5 text-[#2E7D32]" />
+                        <span>Kriya {String(kriya.index).padStart(2, '0')} of 06 · {kriya.sanskrit}</span>
+                      </p>
+                      <h3 className="font-display text-2xl font-semibold text-[#14452F] leading-snug">
+                        {kriya.name}
+                      </h3>
+                      <p className="text-xs text-[#3B1E14]/75">{kriya.subtypes}</p>
+                    </div>
+
+                    <dl className="space-y-3 text-sm">
+                      <div className="bg-[#FAF8F2]/65 border border-[#D4AF37]/25 rounded-md p-3">
+                        <dt className="text-xs font-semibold text-[#14452F]">Purpose</dt>
+                        <dd className="text-[#2A2018]/85 mt-0.5 leading-relaxed">{kriya.purpose}</dd>
+                      </div>
+                      <div className="bg-[#FAF8F2]/85 border border-[#D4AF37]/30 rounded-md p-3">
+                        <dt className="text-xs font-semibold text-[#14452F]">Method</dt>
+                        <dd className="text-[#2A2018]/90 mt-0.5 leading-relaxed">{kriya.method}</dd>
+                      </div>
+                      <div className="bg-[#FAF8F2]/65 border border-[#2E7D32]/25 rounded-md p-3">
+                        <dt className="text-xs font-semibold text-[#2E7D32]">Key Benefits</dt>
+                        <dd className="text-[#2A2018]/85 mt-0.5 leading-relaxed">{kriya.benefits}</dd>
+                      </div>
+                      <div className="bg-[#FAF8F2]/75 border border-[#3B1E14]/25 rounded-md p-3">
+                        <dt className="text-xs font-semibold text-[#3B1E14] flex items-center gap-1.5">
+                          <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                          <span>Safety Warnings</span>
+                        </dt>
+                        <dd className="text-[#2A2018]/90 mt-0.5 leading-relaxed">
+                          {kriya.safetyWarnings}
+                        </dd>
+                      </div>
+                    </dl>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* TAB 7: Yogic Diet & Dinacharya (Satvic Lifestyle) */}
+      {activeTab === 'diet' && (
+        <div className="space-y-8">
+          {/* 3 Gunas Food Principles */}
+          <section className="space-y-4">
+            <div className="border-b border-[#D4AF37]/35 pb-2.5">
+              <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#14452F] flex items-center gap-2">
+                <Leaf className="w-6 h-6 text-[#2E7D32] shrink-0" />
+                <span>Satvic, Rajasic &amp; Tamasic Food Principles</span>
+              </h3>
+              <p className="text-sm text-[#2A2018]/80 mt-1">
+                Classical Ahara classification explaining how everyday food shapes vitality, digestion, mood, and meditation steadiness.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+              {YOGIC_DIET_GUNAS.map((guna) => {
+                const isHighlighted = itemId === guna.id;
+                return (
+                  <article
+                    key={guna.id}
+                    id={`pose-guide-card-${guna.id}`}
+                    className={`glass-card rounded-lg p-5 sm:p-6 space-y-3.5 transition-colors ${
+                      isHighlighted
+                        ? 'border-[#14452F] ring-2 ring-[#D4AF37]/60'
+                        : 'hover:border-[#14452F]/45'
+                    }`}
+                  >
+                    <div className="border-b border-[#D4AF37]/30 pb-2.5">
+                      <h4 className="font-display text-2xl font-semibold text-[#14452F] leading-snug">
+                        {guna.name}
+                      </h4>
+                      <p className="text-xs text-[#3B1E14]/75 mt-0.5">{guna.tagline}</p>
+                    </div>
+
+                    <dl className="space-y-2.5 text-sm">
+                      <div>
+                        <dt className="text-xs font-semibold text-[#14452F]">Characteristics</dt>
+                        <dd className="text-[#2A2018]/85 mt-0.5 leading-relaxed">{guna.characteristics}</dd>
+                      </div>
+                      <div className="bg-[#FAF8F2]/80 border border-[#D4AF37]/25 rounded-md p-3">
+                        <dt className="text-xs font-semibold text-[#14452F]">Typical Examples</dt>
+                        <dd className="text-[#2A2018]/90 mt-0.5 leading-relaxed">{guna.examples}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs font-semibold text-[#2E7D32]">Effect on Body &amp; Mind</dt>
+                        <dd className="text-[#2A2018]/85 mt-0.5 leading-relaxed">{guna.effects}</dd>
+                      </div>
+                      <div className="bg-[#FAF8F2]/65 border border-[#D4AF37]/25 rounded-md p-3">
+                        <dt className="text-xs font-semibold text-[#3B1E14]">Daily Guidance</dt>
+                        <dd className="text-[#2A2018]/85 mt-0.5 leading-relaxed">{guna.guidance}</dd>
+                      </div>
+                    </dl>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Daily Yogic Routine (Dinacharya) */}
+          <section className="space-y-4">
+            <div className="border-b border-[#D4AF37]/35 pb-2.5">
+              <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#14452F] flex items-center gap-2">
+                <Clock className="w-6 h-6 text-[#D4AF37] shrink-0" />
+                <span>Ideal Daily Yogic Routine (Dinacharya)</span>
+              </h3>
+              <p className="text-sm text-[#2A2018]/80 mt-1">
+                Balanced circadian rhythm from Brahma Muhurta awakening through peaceful restorative sleep.
+              </p>
+            </div>
+
+            {filteredDinacharya.length === 0 ? (
+              <div className="glass-card rounded-lg p-8 text-center space-y-2">
+                <p className="text-sm font-medium text-[#14452F]">
+                  No schedule items matched your filter.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSearchTerm('')}
+                  className="text-xs font-semibold text-[#2E7D32] hover:underline cursor-pointer"
+                >
+                  Reset filter
+                </button>
+              </div>
+            ) : (
+              <div className="glass-card rounded-lg divide-y divide-[#D4AF37]/25 overflow-hidden">
+                {filteredDinacharya.map((slot) => {
+                  const isHighlighted = itemId === slot.id;
+                  return (
+                    <article
+                      key={slot.id}
+                      id={`pose-guide-card-${slot.id}`}
+                      className={`p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-3 transition-colors ${
+                        isHighlighted ? 'bg-[#FAF8F2] ring-2 ring-inset ring-[#D4AF37]/60' : 'hover:bg-[#FAF8F2]/60'
+                      }`}
+                    >
+                      <div className="md:col-span-3 space-y-0.5">
+                        <p className="font-mono text-xs font-semibold text-[#14452F] tabular-nums">
+                          {slot.time}
+                        </p>
+                        <h4 className="font-display text-xl font-semibold text-[#14452F] leading-snug">
+                          {slot.phase}
+                        </h4>
+                      </div>
+                      <div className="md:col-span-6 text-sm text-[#2A2018]/90 leading-relaxed">
+                        {slot.routine}
+                      </div>
+                      <div className="md:col-span-3 text-xs text-[#3B1E14]/80 bg-[#FAF8F2]/80 border border-[#D4AF37]/25 rounded-md p-3 leading-relaxed">
+                        <span className="font-semibold text-[#2E7D32]">Tip: </span>
+                        {slot.tip}
+                      </div>
                     </article>
                   );
                 })}

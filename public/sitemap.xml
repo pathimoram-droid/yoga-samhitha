@@ -1159,6 +1159,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://yoga.wantiva.in/pose-guide/surya</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yoga.wantiva.in/pose-guide/shatkarmas</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yoga.wantiva.in/pose-guide/diet</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yoga.wantiva.in/pose-guide/asanas/standing</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -1490,6 +1508,24 @@
   </url>
   <url>
     <loc>https://yoga.wantiva.in/news/official-youtube-soundscapes-live</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yoga.wantiva.in/news/seasonal-yoga-tips-winter-spring</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yoga.wantiva.in/news/pranayama-research-vagal-tone</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yoga.wantiva.in/news/yoga-samhitha-platform-expansion-dec-2026</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
