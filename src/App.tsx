@@ -49,7 +49,12 @@ const VALID_TYPE_CATEGORIES: YogaTypeCategory[] = [
 ];
 
 const VALID_LIFE_STAGE_GENDERS: LifeStageGender[] = ['male', 'female'];
-const VALID_POSE_CATEGORIES: PoseGuideCategory[] = ['pranayama', 'mudras', 'asanas'];
+const VALID_POSE_CATEGORIES: PoseGuideCategory[] = [
+  'pranayama',
+  'mudras',
+  'asanas',
+  'meditation',
+];
 const VALID_ASANA_POSTURE_TYPES: AsanaPostureType[] = [
   'standing',
   'sitting',

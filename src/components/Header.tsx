@@ -25,8 +25,15 @@ import {
   YOGA_TYPES_DATA,
   YogaTypeCategory,
 } from '../data/excelYogaTypesData';
+import { MANTRAS_MASTER_10 } from '../data/mantrasMaster10';
 import {
-  SACRED_MANTRAS_10,
+  CATALOG_ASANAS_24,
+  CATALOG_MEDITATION_GUIDE,
+  CATALOG_MUDRAS_21,
+  CATALOG_PRANAYAMAS_16,
+  CATALOG_RELAXATIONS_6,
+} from '../data/poseGuideCatalog';
+import {
   SHATKARMAS_6,
 } from '../data/mudrasMantrasData';
 import {
@@ -40,12 +47,10 @@ import {
   POSE_GUIDE_CATEGORIES,
   POSE_GUIDE_ITEMS,
   PoseGuideCategory,
-  getAsanaPostureTypeMeta,
   getPoseGuideCategoryMeta,
 } from '../data/posePracticeGuide';
 import {
   FUTURE_COURSE_TRANSLATIONS,
-  MANTRA_TRANSLATIONS,
   SECTION_TRANSLATIONS,
   UNIT_TRANSLATIONS,
   YOGA_TYPE_NAME_TRANSLATIONS,
@@ -99,6 +104,7 @@ interface SearchHit {
   title: string;
   domain: string;
   excerpt: string;
+  keywords?: string;
   target: NavigationTarget;
 }
 
@@ -180,7 +186,41 @@ export function Header({
   const searchIndex = useMemo<SearchHit[]>(() => {
     const items: SearchHit[] = [];
 
+    // 1. Types & Paths (20 entries)
+    YOGA_TYPES_DATA.forEach((t) => {
+      items.push({
+        id: `type-${t.id}`,
+        title: pickBi(YOGA_TYPE_NAME_TRANSLATIONS[t.id], t.name, language),
+        domain: 'Types & Paths',
+        excerpt: t.tagline,
+        keywords: [t.name, t.meaning, t.coreTechniques, t.what].filter(Boolean).join(' '),
+        target: { tab: 'types', typeCategory: t.category, typeId: t.id },
+      });
+    });
+
+    // 2. Diseases & Yoga Therapy (All 15 Health Conditions)
+    const conditionIds = new Set<string>();
+    HEALTH_CONDITIONS_15.forEach((cond) => {
+      conditionIds.add(cond.id);
+      const catMeta = HEALTH_CONDITION_CATEGORIES.find((c) => c.id === cond.category);
+      items.push({
+        id: `condition-${cond.id}`,
+        title: cond.name,
+        domain: catMeta ? `${catMeta.label} · Diseases & Therapy` : 'Diseases & Yoga Therapy',
+        excerpt: cond.therapeuticGoal,
+        keywords: [
+          cond.usefulAsanas,
+          cond.recommendedPranayama,
+          cond.keyBenefits,
+          cond.safetyPrecautions,
+        ].join(' '),
+        target: { tab: 'diseases', diseaseId: cond.id },
+      });
+    });
+
+    // Keep any extra legacy THERAPY_TOPICS not covered by the 15 conditions
     THERAPY_TOPICS.forEach((topic) => {
+      if (conditionIds.has(topic.id)) return;
       const tabMeta = THERAPY_TABS.find((t) => t.id === topic.tab);
       items.push({
         id: `disease-${topic.id}`,
@@ -188,6 +228,111 @@ export function Header({
         domain: tabMeta ? pickText(tabMeta.label, language) : strings.navDiseases,
         excerpt: pickText(topic.shortDesc, language),
         target: { tab: 'diseases', diseaseId: topic.id },
+      });
+    });
+
+    // 3. Pose & Practice Guide — 24 Asanas
+    CATALOG_ASANAS_24.forEach((asana) => {
+      const groupLabel =
+        asana.groupId === 'standing'
+          ? 'Standing'
+          : asana.groupId === 'sitting'
+            ? 'Sitting'
+            : 'Lying / Sleeping';
+      items.push({
+        id: `guide-asana-${asana.id}`,
+        title: asana.name,
+        domain: `${groupLabel} Asana · Pose & Practice Guide`,
+        excerpt: asana.summary,
+        keywords: [asana.benefits, asana.steps, asana.precautions].join(' '),
+        target: {
+          tab: 'pose-guide',
+          poseCategory: 'asanas',
+          posePostureType: asana.postureType,
+          poseItemId: asana.id,
+        },
+      });
+    });
+
+    // 4. Pose & Practice Guide — 16 Pranayamas
+    CATALOG_PRANAYAMAS_16.forEach((pr) => {
+      items.push({
+        id: `guide-pranayama-${pr.id}`,
+        title: pr.name,
+        domain: 'Pranayama · Pose & Practice Guide',
+        excerpt: pr.purpose,
+        keywords: [pr.meaning, pr.benefits, pr.technique, pr.target, pr.suitable].join(' '),
+        target: {
+          tab: 'pose-guide',
+          poseCategory: 'pranayama',
+          poseItemId: pr.id,
+        },
+      });
+    });
+
+    // 5. Pose & Practice Guide — 21 Mudras
+    CATALOG_MUDRAS_21.forEach((mudra) => {
+      items.push({
+        id: `guide-mudra-${mudra.id}`,
+        title: mudra.name,
+        domain: 'Mudras · Pose & Practice Guide',
+        excerpt: `${mudra.meaning} — ${mudra.benefits}`,
+        keywords: [mudra.handPosition, mudra.targetArea, mudra.precautions].join(' '),
+        target: {
+          tab: 'pose-guide',
+          poseCategory: 'mudras',
+          poseItemId: mudra.id,
+        },
+      });
+    });
+
+    // 6. Pose & Practice Guide — Meditation (Dhyana) & 6 Relaxations
+    items.push({
+      id: 'guide-meditation-dhyana',
+      title: 'Meditation (Dhyana) — 7-Step Guide',
+      domain: 'Meditation & Relaxation · Pose & Practice Guide',
+      excerpt: CATALOG_MEDITATION_GUIDE.definition,
+      keywords: CATALOG_MEDITATION_GUIDE.steps.join(' '),
+      target: {
+        tab: 'pose-guide',
+        poseCategory: 'meditation',
+        poseItemId: 'dhyana-meditation',
+      },
+    });
+    CATALOG_RELAXATIONS_6.forEach((rel) => {
+      items.push({
+        id: `guide-relaxation-${rel.id}`,
+        title: rel.name,
+        domain: 'Relaxation · Pose & Practice Guide',
+        excerpt: rel.detail,
+        target: {
+          tab: 'pose-guide',
+          poseCategory: 'meditation',
+          poseItemId: rel.id,
+        },
+      });
+    });
+
+    // 7. Mantras & Soundscapes — 10 Sacred Mantras
+    MANTRAS_MASTER_10.forEach((mn) => {
+      items.push({
+        id: `mantra-${mn.id}`,
+        title: mn.title,
+        domain: 'Mantras & Soundscapes',
+        excerpt: mn.purpose,
+        keywords: [mn.transliteration, mn.howToChant, mn.recommendedCountDuration, mn.practiceTips].join(' '),
+        target: { tab: 'mantras', mantraId: mn.id },
+      });
+    });
+
+    // 8. Shatkarmas & Syllabus
+    SHATKARMAS_6.forEach((s) => {
+      items.push({
+        id: `shatkarma-${s.id}`,
+        title: `${s.name} (${s.sanskrit})`,
+        domain: strings.subTabShatkarmas,
+        excerpt: s.purpose,
+        target: { tab: 'practices', practiceSubTab: 'shatkarmas' },
       });
     });
 
@@ -201,62 +346,17 @@ export function Header({
                 title: localizeTopicTitle(topic.title, language),
                 domain: `${course.level} · ${strings.navSyllabus}`,
                 excerpt: `${pickBi(SECTION_TRANSLATIONS[sec.id]?.title, sec.title, language)} · ${localizeChapterTitle(chap.title, language)}`,
-                target: { tab: 'syllabus', courseId: course.id, unitId: unit.id, chapterSlug: chap.slug || chap.id, topicId: topic.id },
+                target: {
+                  tab: 'syllabus',
+                  courseId: course.id,
+                  unitId: unit.id,
+                  chapterSlug: chap.slug || chap.id,
+                  topicId: topic.id,
+                },
               });
             });
           });
         });
-      });
-    });
-
-    YOGA_TYPES_DATA.forEach((t) => {
-      items.push({
-        id: `type-${t.id}`,
-        title: pickBi(YOGA_TYPE_NAME_TRANSLATIONS[t.id], t.name, language),
-        domain: strings.navTypes,
-        excerpt: t.tagline,
-        target: { tab: 'types', typeCategory: t.category, typeId: t.id },
-      });
-    });
-
-    SHATKARMAS_6.forEach((s) => {
-      items.push({
-        id: `shatkarma-${s.id}`,
-        title: `${s.name} (${s.sanskrit})`,
-        domain: strings.subTabShatkarmas,
-        excerpt: s.purpose,
-        target: { tab: 'practices', practiceSubTab: 'shatkarmas' },
-      });
-    });
-
-    SACRED_MANTRAS_10.forEach((mn) => {
-      items.push({
-        id: `mantra-${mn.id}`,
-        title: pickBi(MANTRA_TRANSLATIONS[mn.id]?.name, mn.name, language),
-        domain: strings.mantraWord,
-        excerpt: pickBi(MANTRA_TRANSLATIONS[mn.id]?.purpose, mn.purpose, language),
-        target: { tab: 'mantras', mantraId: mn.id },
-      });
-    });
-
-    POSE_GUIDE_ITEMS.forEach((entry) => {
-      const catMeta = getPoseGuideCategoryMeta(entry.category);
-      const postureMeta = entry.postureType
-        ? getAsanaPostureTypeMeta(entry.postureType)
-        : undefined;
-      items.push({
-        id: `pose-guide-${entry.id}`,
-        title: `${pickText(entry.name, language)} (${entry.sanskritName})`,
-        domain: postureMeta
-          ? `${pickText(postureMeta.label, language)} · ${strings.navPoseGuide}`
-          : `${pickText(catMeta.label, language)} · ${strings.navPoseGuide}`,
-        excerpt: pickText(entry.what, language),
-        target: {
-          tab: 'pose-guide',
-          poseCategory: entry.category,
-          posePostureType: entry.postureType,
-          poseItemId: entry.id,
-        },
       });
     });
 
@@ -266,14 +366,29 @@ export function Header({
   const searchResults = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
     if (!trimmed) return [];
-    return searchIndex
-      .filter(
-        (item) =>
-          item.title.toLowerCase().includes(trimmed) ||
-          item.domain.toLowerCase().includes(trimmed) ||
-          item.excerpt.toLowerCase().includes(trimmed)
-      )
-      .slice(0, 10);
+
+    const scored: { item: SearchHit; score: number }[] = [];
+    for (const item of searchIndex) {
+      const titleL = item.title.toLowerCase();
+      const domainL = item.domain.toLowerCase();
+      const excerptL = item.excerpt.toLowerCase();
+      const kwL = (item.keywords || '').toLowerCase();
+
+      let score = 0;
+      if (titleL === trimmed) score = 100;
+      else if (titleL.startsWith(trimmed)) score = 80;
+      else if (titleL.includes(trimmed)) score = 60;
+      else if (domainL.includes(trimmed)) score = 30;
+      else if (excerptL.includes(trimmed)) score = 20;
+      else if (kwL.includes(trimmed)) score = 10;
+
+      if (score > 0) {
+        scored.push({ item, score });
+      }
+    }
+
+    scored.sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title));
+    return scored.slice(0, 12).map((s) => s.item);
   }, [query, searchIndex]);
 
   useEffect(() => {
@@ -997,25 +1112,62 @@ export function Header({
                                 <span>{pickText(cat.label, language)}</span>
                                 <ChevronRight className="w-3.5 h-3.5 text-[#D4AF37]" />
                               </button>
-                              <ul className="space-y-0.5 pl-1 mt-0.5">
-                                {catItems.map((it) => (
-                                  <li key={it.id}>
-                                    <button
-                                      type="button"
-                                      onClick={() =>
-                                        go({
-                                          tab: 'pose-guide',
-                                          poseCategory: it.category,
-                                          poseItemId: it.id,
-                                        })
-                                      }
-                                      className="w-full text-left text-[13px] text-[#14452F] hover:text-[#2E7D32] hover:bg-[#FAF8F2] px-2 py-1 rounded transition-colors cursor-pointer"
-                                    >
-                                      {pickText(it.name, language)}
-                                    </button>
-                                  </li>
-                                ))}
-                              </ul>
+                                <ul className="space-y-0.5 pl-1 mt-0.5">
+                                  {cat.id === 'meditation' ? (
+                                    <>
+                                      <li>
+                                        <button
+                                          type="button"
+                                          onClick={() =>
+                                            go({
+                                              tab: 'pose-guide',
+                                              poseCategory: 'meditation',
+                                              poseItemId: 'dhyana-meditation',
+                                            })
+                                          }
+                                          className="w-full text-left text-[13px] text-[#14452F] hover:text-[#2E7D32] hover:bg-[#FAF8F2] px-2 py-1 rounded transition-colors cursor-pointer"
+                                        >
+                                          7-Step Meditation (Dhyana)
+                                        </button>
+                                      </li>
+                                      {CATALOG_RELAXATIONS_6.slice(0, 3).map((rel) => (
+                                        <li key={rel.id}>
+                                          <button
+                                            type="button"
+                                            onClick={() =>
+                                              go({
+                                                tab: 'pose-guide',
+                                                poseCategory: 'meditation',
+                                                poseItemId: rel.id,
+                                              })
+                                            }
+                                            className="w-full text-left text-[13px] text-[#14452F] hover:text-[#2E7D32] hover:bg-[#FAF8F2] px-2 py-1 rounded transition-colors cursor-pointer"
+                                          >
+                                            {rel.name}
+                                          </button>
+                                        </li>
+                                      ))}
+                                    </>
+                                  ) : (
+                                    catItems.map((it) => (
+                                      <li key={it.id}>
+                                        <button
+                                          type="button"
+                                          onClick={() =>
+                                            go({
+                                              tab: 'pose-guide',
+                                              poseCategory: it.category,
+                                              poseItemId: it.id,
+                                            })
+                                          }
+                                          className="w-full text-left text-[13px] text-[#14452F] hover:text-[#2E7D32] hover:bg-[#FAF8F2] px-2 py-1 rounded transition-colors cursor-pointer"
+                                        >
+                                          {pickText(it.name, language)}
+                                        </button>
+                                      </li>
+                                    ))
+                                  )}
+                                </ul>
                             </div>
                           );
                         })}

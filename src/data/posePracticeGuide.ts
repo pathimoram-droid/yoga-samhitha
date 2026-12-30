@@ -1,7 +1,7 @@
 import { LanguageCode } from './i18n';
 import { LocalizedList, LocalizedText, pickList, pickText } from './lifeStageData';
 
-export type PoseGuideCategory = 'pranayama' | 'mudras' | 'asanas';
+export type PoseGuideCategory = 'pranayama' | 'mudras' | 'asanas' | 'meditation';
 export type AsanaPostureType = 'standing' | 'sitting' | 'supine' | 'prone';
 
 export type PoseImageKey =
@@ -115,9 +115,22 @@ export const POSE_GUIDE_CATEGORIES: PoseGuideCategoryMeta[] = [
       hi: 'आसन',
     },
     description: {
-      en: 'Visual posture library organized across Standing, Sitting, Supine, and Prone alignments for safe practice.',
+      en: '24 core classical postures organized into Standing (8), Sitting (8), and Lying / Sleeping (8) groups with benefits, steps, and safety precautions.',
       te: 'నిలబడి, కూర్చుని, వెల్లకిలా మరియు బోర్లా పడుకుని చేసే 4 వర్గాలలో సురక్షిత ఆసనాల దృశ్య మార్గదర్శి.',
       hi: 'खड़े, बैठे, पीठ के बल तथा पेट के बल किए जाने वाले 4 स्पष्ट वर्गों में सुरक्षित आसन मार्गदर्शिका।',
+    },
+  },
+  {
+    id: 'meditation',
+    label: {
+      en: 'Meditation & Relaxation',
+      te: 'ధ్యానం & విశ్రాంతి',
+      hi: 'ध्यान एवं विश्राम',
+    },
+    description: {
+      en: '7-step classical Dhyana (Meditation) guide alongside 6 restorative relaxation techniques including Yoga Nidra, PMR, and body scan.',
+      te: '7-దశల ధ్యాన మార్గదర్శకం మరియు 6 లోతైన విశ్రాంతి పద్ధతులు.',
+      hi: '7-चरणीय ध्यान मार्गदर्शिका और योग निद्रा सहित 6 गहन विश्राम तकनीकें।',
     },
   },
 ];
