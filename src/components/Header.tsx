@@ -25,7 +25,11 @@ import {
   YOGA_TYPES_DATA,
   YogaTypeCategory,
 } from '../data/excelYogaTypesData';
-import { MANTRAS_MASTER_10 } from '../data/mantrasMaster10';
+import {
+  MANTRAS_CATEGORIES,
+  MANTRAS_DATA,
+  MantraCategoryId,
+} from '../data/mantrasData';
 import {
   CATALOG_ASANAS_24,
   CATALOG_MEDITATION_GUIDE,
@@ -91,6 +95,8 @@ export interface NavigationTarget {
   practiceSubTab?: PracticeSubTab;
   mudraId?: string;
   mantraId?: string;
+  mantraCategory?: MantraCategoryId | 'all';
+  mantraViewMode?: 'detail' | 'list';
   lifeStageGender?: LifeStageGender;
   lifeStageId?: string;
   poseCategory?: PoseGuideCategory;
@@ -141,6 +147,8 @@ export function Header({
     SYLLABUS_COURSES[0].sections[0].units[0].id
   );
   const [hoveredTypeCat, setHoveredTypeCat] = useState<YogaTypeCategory>('paths');
+  const [hoveredMantraCat, setHoveredMantraCat] =
+    useState<MantraCategoryId>('sacred-mantras');
 
   // Mobile drawer accordion state
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -313,15 +321,26 @@ export function Header({
       });
     });
 
-    // 7. Mantras & Soundscapes — 10 Sacred Mantras
-    MANTRAS_MASTER_10.forEach((mn) => {
+    // 7. Mantras & Soundscapes — All 10 Sacred Mantras + 3 Soundscapes
+    MANTRAS_DATA.forEach((mn) => {
       items.push({
         id: `mantra-${mn.id}`,
         title: mn.title,
-        domain: 'Mantras & Soundscapes',
+        domain: `${mn.categoryLabel} · Mantras & Soundscapes`,
         excerpt: mn.purpose,
-        keywords: [mn.transliteration, mn.howToChant, mn.recommendedCountDuration, mn.practiceTips].join(' '),
-        target: { tab: 'mantras', mantraId: mn.id },
+        keywords: [
+          mn.transliteration || '',
+          mn.subtitle,
+          mn.steps.join(' '),
+          mn.countAndDuration,
+          mn.bestTimingAndTips,
+        ].join(' '),
+        target: {
+          tab: 'mantras',
+          mantraCategory: mn.category,
+          mantraId: mn.id,
+          mantraViewMode: 'detail',
+        },
       });
     });
 
@@ -952,21 +971,117 @@ export function Header({
                 )}
               </div>
 
-              {/* 5. Mantras & Soundscapes */}
-              <button
-                type="button"
-                onMouseEnter={() => {
-                  cancelClose();
-                  setOpenMenu(null);
-                }}
-                onClick={() => go({ tab: 'mantras' })}
-                className={navTriggerClass('mantras')}
+              {/* 5. Mantras & Soundscapes (2-Column Dropdown matching Types & Paths) */}
+              <div
+                className="relative"
+                onMouseEnter={() => handleOpenMenu('mantras')}
+                onMouseLeave={scheduleClose}
               >
-                {strings.navMantras}
-                {activeTab === 'mantras' && (
-                  <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
+                <button
+                  type="button"
+                  onClick={() => go({ tab: 'mantras', mantraViewMode: 'detail' })}
+                  className={navTriggerClass('mantras')}
+                  aria-expanded={openMenu === 'mantras'}
+                >
+                  <span>{strings.navMantras}</span>
+                  <ChevronDown className="w-3 h-3 opacity-80" />
+                  {activeTab === 'mantras' && (
+                    <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
+                  )}
+                </button>
+
+                {openMenu === 'mantras' && (
+                  <div
+                    onMouseEnter={cancelClose}
+                    className="absolute left-0 top-full w-[580px] max-w-[90vw] bg-white text-[#2A2018] border border-[#D4AF37]/70 rounded-b-md shadow-2xl grid grid-cols-12 overflow-hidden z-50"
+                  >
+                    {/* Left Column: Categories + View All */}
+                    <div className="col-span-6 bg-[#FAF8F2] border-r border-[#D4AF37]/30 py-2 flex flex-col justify-between">
+                      <div>
+                        {MANTRAS_CATEGORIES.map((cat) => {
+                          const active = hoveredMantraCat === cat.id;
+                          return (
+                            <button
+                              key={cat.id}
+                              type="button"
+                              onMouseEnter={() => setHoveredMantraCat(cat.id)}
+                              onClick={() =>
+                                go({
+                                  tab: 'mantras',
+                                  mantraCategory: cat.id,
+                                  mantraViewMode: 'detail',
+                                })
+                              }
+                              className={`w-full text-left px-4 py-3 flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                                active
+                                  ? 'bg-[#14452F] text-[#FAF8F2]'
+                                  : 'text-[#14452F] hover:bg-[#F3EFE4]'
+                              }`}
+                            >
+                              <div className="text-sm font-semibold leading-snug">
+                                {cat.index}. {cat.label}
+                                {cat.id === 'sacred-mantras' ? ` (${cat.count})` : ''}
+                              </div>
+                              <ChevronRight className="w-4 h-4 shrink-0 opacity-75" />
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="border-t border-[#D4AF37]/30 mt-2 pt-2 px-2 pb-1">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            go({
+                              tab: 'mantras',
+                              mantraCategory: 'all',
+                              mantraViewMode: 'list',
+                            })
+                          }
+                          className="w-full text-left px-2.5 py-2 rounded text-xs font-semibold text-[#14452F] hover:bg-[#F3EFE4] hover:text-[#2E7D32] flex items-center justify-between gap-2 transition-colors cursor-pointer"
+                        >
+                          <span>View All Mantras &amp; Sounds List</span>
+                          <ArrowRight className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Right Column: Select Entry */}
+                    <div className="col-span-6 py-2 px-3 bg-white max-h-[340px] overflow-y-auto">
+                      <div className="px-2 py-1 text-[11px] font-semibold text-[#3B1E14]/65">
+                        {strings.selectEntryLabel}
+                      </div>
+                      <ul className="space-y-0.5">
+                        {MANTRAS_DATA.filter((m) => m.category === hoveredMantraCat).map(
+                          (entry) => (
+                            <li key={entry.id}>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  go({
+                                    tab: 'mantras',
+                                    mantraCategory: entry.category,
+                                    mantraId: entry.id,
+                                    mantraViewMode: 'detail',
+                                  })
+                                }
+                                className="w-full text-left px-2.5 py-2 rounded text-[13px] text-[#14452F] hover:bg-[#FAF8F2] hover:text-[#2E7D32] transition-colors cursor-pointer"
+                              >
+                                <div className="font-medium leading-snug">
+                                  {String(entry.index).padStart(2, '0')}. {entry.title}
+                                </div>
+                                <div className="text-[11px] text-[#3B1E14]/65 truncate mt-0.5">
+                                  {entry.subtitle}
+                                </div>
+                              </button>
+                            </li>
+                          )
+                        )}
+                      </ul>
+                    </div>
+                  </div>
                 )}
-              </button>
+              </div>
 
               {/* 7. Yoga by Life Stage Dropdown (Male & Female) */}
               <div
@@ -1376,14 +1491,57 @@ export function Header({
               )}
             </div>
 
-            {/* Mobile Mantras */}
-            <button
-              type="button"
-              onClick={() => go({ tab: 'mantras' })}
-              className="w-full text-left py-2.5 px-2 text-[#FAF8F2] font-medium border-b border-[#FAF8F2]/10"
-            >
-              {strings.navMantras}
-            </button>
+            {/* Mobile Mantras & Soundscapes */}
+            <div className="border-b border-[#FAF8F2]/10">
+              <button
+                type="button"
+                onClick={() =>
+                  setMobileExpanded(mobileExpanded === 'mantras' ? null : 'mantras')
+                }
+                className="w-full flex items-center justify-between py-2.5 px-2 text-[#FAF8F2] font-medium"
+              >
+                <span>{strings.navMantras}</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#D4AF37] transition-transform ${
+                    mobileExpanded === 'mantras' ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {mobileExpanded === 'mantras' && (
+                <div className="pl-4 pb-3 space-y-1.5 text-xs">
+                  {MANTRAS_CATEGORIES.map((cat) => (
+                    <button
+                      key={`mob-m-${cat.id}`}
+                      type="button"
+                      onClick={() =>
+                        go({
+                          tab: 'mantras',
+                          mantraCategory: cat.id,
+                          mantraViewMode: 'detail',
+                        })
+                      }
+                      className="block w-full text-left py-1 text-[#FAF8F2]/85"
+                    >
+                      {cat.index}. {cat.label}
+                      {cat.id === 'sacred-mantras' ? ` (${cat.count})` : ''}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      go({
+                        tab: 'mantras',
+                        mantraCategory: 'all',
+                        mantraViewMode: 'list',
+                      })
+                    }
+                    className="block w-full text-left py-1 font-semibold text-[#D4AF37]"
+                  >
+                    View All Mantras &amp; Sounds List →
+                  </button>
+                </div>
+              )}
+            </div>
 
             {/* Mobile Yoga by Life Stage */}
             <div className="border-b border-[#FAF8F2]/10">

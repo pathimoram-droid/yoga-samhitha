@@ -23,12 +23,16 @@ import {
   AsanasShatkarmasMudrasView,
   PracticeSubTab,
 } from './components/AsanasShatkarmasMudrasView';
-import { MantrasMediaView } from './components/MantrasMediaView';
+import {
+  MantrasMediaView,
+  MantraViewMode,
+} from './components/MantrasMediaView';
 import { LifeStageView } from './components/LifeStageView';
 import { PosePracticeGuideView } from './components/PosePracticeGuideView';
 import { NewsView } from './components/NewsView';
 import { GlobalYouTubeSection } from './components/GlobalYouTubeSection';
 import { ContentProtectionShield } from './components/ContentProtectionShield';
+import { MantraCategoryId } from './data/mantrasData';
 import { LifeStageGender } from './data/lifeStageData';
 import { AsanaPostureType, PoseGuideCategory } from './data/posePracticeGuide';
 import { YogaTypeCategory } from './data/excelYogaTypesData';
@@ -114,7 +118,16 @@ function parseInitialPath(): ParsedRoute {
     };
   }
   if (parts[0] === 'mantras') {
-    return { tab: 'mantras', mantraId: parts[1] };
+    if (parts[1] === 'all') {
+      return { tab: 'mantras', mantraCategory: 'all', mantraViewMode: 'list' };
+    }
+    if (
+      parts[1] === 'category' &&
+      (parts[2] === 'sacred-mantras' || parts[2] === 'soundscapes')
+    ) {
+      return { tab: 'mantras', mantraCategory: parts[2], mantraViewMode: 'detail' };
+    }
+    return { tab: 'mantras', mantraId: parts[1], mantraViewMode: 'detail' };
   }
   if (parts[0] === 'life-stage') {
     const g = parts[1] as LifeStageGender | undefined;
@@ -177,7 +190,12 @@ function buildRoutePath(target: ParsedRoute): string {
       return `/practices/${target.practiceSubTab}`;
     }
     case 'mantras':
-      return target.mantraId ? `/mantras/${target.mantraId}` : '/mantras';
+      if (target.mantraViewMode === 'list') return '/mantras/all';
+      if (target.mantraId) return `/mantras/${target.mantraId}`;
+      if (target.mantraCategory && target.mantraCategory !== 'all') {
+        return `/mantras/category/${target.mantraCategory}`;
+      }
+      return '/mantras';
     case 'life-stage':
       if (target.lifeStageGender && target.lifeStageId) {
         return `/life-stage/${target.lifeStageGender}/${target.lifeStageId}`;
@@ -234,6 +252,12 @@ export default function App() {
   );
   const [mudraId, setMudraId] = useState<string | undefined>(initial.mudraId);
   const [mantraId, setMantraId] = useState<string | undefined>(initial.mantraId);
+  const [mantraCategory, setMantraCategory] = useState<MantraCategoryId | 'all' | undefined>(
+    initial.mantraCategory
+  );
+  const [mantraViewMode, setMantraViewMode] = useState<MantraViewMode | undefined>(
+    initial.mantraViewMode
+  );
   const [lifeStageGender, setLifeStageGender] = useState<LifeStageGender | undefined>(
     initial.lifeStageGender
   );
@@ -385,8 +409,10 @@ export default function App() {
     if (target.mudraId !== undefined || target.tab === 'practices') {
       setMudraId(target.mudraId);
     }
-    if (target.mantraId !== undefined || target.tab === 'mantras') {
+    if (target.tab === 'mantras') {
       setMantraId(target.mantraId);
+      setMantraCategory(target.mantraCategory);
+      setMantraViewMode(target.mantraViewMode || 'detail');
     }
     if (target.tab === 'life-stage') {
       setLifeStageGender(target.lifeStageGender);
@@ -442,8 +468,10 @@ export default function App() {
     }
   };
 
-  const handleSelectMantra = (nextMantraId: string) => {
+  const handleSelectMantra = (nextMantraId: string, nextCategory?: MantraCategoryId) => {
     setMantraId(nextMantraId);
+    setMantraCategory(nextCategory);
+    setMantraViewMode('detail');
     const nextPath = buildRoutePath({ tab: 'mantras', mantraId: nextMantraId });
     if (window.location.pathname !== nextPath) {
       window.history.replaceState({}, '', nextPath);
@@ -561,6 +589,8 @@ export default function App() {
           <MantrasMediaView
             language={language}
             initialMantraId={mantraId}
+            initialCategory={mantraCategory}
+            initialViewMode={mantraViewMode}
             onSelectMantra={handleSelectMantra}
           />
         )}
