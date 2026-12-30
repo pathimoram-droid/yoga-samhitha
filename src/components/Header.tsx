@@ -15,7 +15,10 @@ import {
   getTranslateOption,
 } from '../utils/googleTranslate';
 import { FUTURE_COURSES, SYLLABUS_COURSES } from '../data/syllabusData';
-import { DISEASES_DATA, DiseaseCategory } from '../data/diseasesData';
+import {
+  HEALTH_CONDITION_CATEGORIES,
+  HEALTH_CONDITIONS_15,
+} from '../data/healthConditions15';
 import { THERAPY_TABS, THERAPY_TOPICS } from '../data/therapyTopics';
 import {
   YOGA_TYPE_TABS,
@@ -41,8 +44,6 @@ import {
   getPoseGuideCategoryMeta,
 } from '../data/posePracticeGuide';
 import {
-  DISEASE_CATEGORY_TRANSLATIONS,
-  DISEASE_TRANSLATIONS,
   FUTURE_COURSE_TRANSLATIONS,
   MANTRA_TRANSLATIONS,
   SECTION_TRANSLATIONS,
@@ -110,12 +111,9 @@ interface HeaderProps {
   onNavigate: (target: NavigationTarget) => void;
 }
 
-const DISEASE_GROUP_IDS: DiseaseCategory[] = [
-  'metabolic',
-  'cardiorespiratory',
-  'musculoskeletal',
-  'digestiveMental',
-];
+const CONDITION_GROUP_CATEGORIES = HEALTH_CONDITION_CATEGORIES.filter(
+  (c) => c.id !== 'all'
+);
 
 export function Header({
   activeTab,
@@ -716,7 +714,7 @@ export function Header({
                             {strings.diseasesMegaHeading}
                           </span>
                           <span className="text-xs text-[#3B1E14]/65 ml-3">
-                            {DISEASES_DATA.length} {strings.activeProtocolsSuffix}
+                            {HEALTH_CONDITIONS_15.length} {strings.activeProtocolsSuffix}
                           </span>
                         </div>
                         <button
@@ -727,14 +725,15 @@ export function Header({
                           {strings.browseAllConditions}
                         </button>
                       </div>
-                      <div className="grid grid-cols-4 gap-6 max-h-[360px] overflow-y-auto pr-1">
-                        {DISEASE_GROUP_IDS.map((grpId) => {
-                          const grpItems = DISEASES_DATA.filter((d) => d.category === grpId);
+                      <div className="grid grid-cols-5 gap-5 max-h-[360px] overflow-y-auto pr-1">
+                        {CONDITION_GROUP_CATEGORIES.map((grp) => {
+                          const grpItems = HEALTH_CONDITIONS_15.filter(
+                            (d) => d.category === grp.id
+                          );
                           return (
-                            <div key={grpId}>
+                            <div key={grp.id}>
                               <div className="text-xs font-bold text-[#3B1E14] pb-2 mb-2 border-b border-[#D4AF37]/30">
-                                {pickBi(DISEASE_CATEGORY_TRANSLATIONS[grpId], grpId, language)} (
-                                {grpItems.length})
+                                {grp.label} ({grpItems.length})
                               </div>
                               <ul className="space-y-1.5">
                                 {grpItems.map((d) => (
@@ -744,7 +743,7 @@ export function Header({
                                       onClick={() => go({ tab: 'diseases', diseaseId: d.id })}
                                       className="w-full text-left text-[13px] text-[#14452F] hover:text-[#2E7D32] hover:bg-[#FAF8F2] px-2 py-1 rounded transition-colors cursor-pointer"
                                     >
-                                      {pickBi(DISEASE_TRANSLATIONS[d.id]?.name, d.name, language)}
+                                      {d.name}
                                     </button>
                                   </li>
                                 ))}
@@ -1172,20 +1171,20 @@ export function Header({
               </button>
               {mobileExpanded === 'diseases' && (
                 <div className="pl-4 pb-3 space-y-3 text-xs">
-                  {DISEASE_GROUP_IDS.map((grpId) => (
-                    <div key={grpId}>
+                  {CONDITION_GROUP_CATEGORIES.map((grp) => (
+                    <div key={grp.id}>
                       <div className="font-semibold text-[#D4AF37] mb-1">
-                        {pickBi(DISEASE_CATEGORY_TRANSLATIONS[grpId], grpId, language)}
+                        {grp.label}
                       </div>
                       <div className="space-y-1 pl-2">
-                        {DISEASES_DATA.filter((d) => d.category === grpId).map((d) => (
+                        {HEALTH_CONDITIONS_15.filter((d) => d.category === grp.id).map((d) => (
                           <button
                             key={d.id}
                             type="button"
                             onClick={() => go({ tab: 'diseases', diseaseId: d.id })}
                             className="block w-full text-left py-1 text-[#FAF8F2]/85"
                           >
-                            {pickBi(DISEASE_TRANSLATIONS[d.id]?.name, d.name, language)}
+                            {d.name}
                           </button>
                         ))}
                       </div>

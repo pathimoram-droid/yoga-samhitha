@@ -5,6 +5,8 @@ import {
   ArrowRight,
   Calculator,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Hand,
   HeartPulse,
   Search,
@@ -14,6 +16,11 @@ import {
 } from 'lucide-react';
 import { LanguageCode, UI_STRINGS } from '../data/i18n';
 import {
+  HEALTH_CONDITION_CATEGORIES,
+  HEALTH_CONDITIONS_15,
+  HealthConditionCategoryId,
+} from '../data/healthConditions15';
+import {
   THERAPY_TABS,
   THERAPY_TOPICS,
   TherapyTabId,
@@ -21,6 +28,7 @@ import {
   resolveTherapyContent,
 } from '../data/therapyTopics';
 import { pickList, pickText } from '../data/lifeStageData';
+import { reapplyGoogleTranslate } from '../utils/googleTranslate';
 import { TherapyDiagram } from './TherapyDiagrams';
 
 interface DiseasesViewProps {
@@ -215,20 +223,38 @@ export function DiseasesView({
 }: DiseasesViewProps) {
   const strings = UI_STRINGS[language];
 
-  const matchedInitial = initialDiseaseId
-    ? THERAPY_TOPICS.find((t) => t.id === initialDiseaseId)
+  const matchedInitialCondition = initialDiseaseId
+    ? HEALTH_CONDITIONS_15.find((c) => c.id === initialDiseaseId)
     : undefined;
+  const matchedInitialTopic =
+    initialDiseaseId && !matchedInitialCondition
+      ? THERAPY_TOPICS.find((t) => t.id === initialDiseaseId)
+      : undefined;
 
   const [activeTabId, setActiveTabId] = useState<TherapyTabId>(
-    matchedInitial?.tab || 'conditions'
+    matchedInitialTopic?.tab || 'conditions'
   );
   const [selectedTopicId, setSelectedTopicId] = useState<string | undefined>(
-    matchedInitial?.id
+    matchedInitialTopic?.id
+  );
+  const [selectedConditionCat, setSelectedConditionCat] = useState<
+    'all' | HealthConditionCategoryId
+  >('all');
+  const [expandedConditionId, setExpandedConditionId] = useState<string>(
+    matchedInitialCondition?.id || HEALTH_CONDITIONS_15[0].id
   );
   const [query, setQuery] = useState('');
 
   useEffect(() => {
     if (initialDiseaseId) {
+      const cond = HEALTH_CONDITIONS_15.find((c) => c.id === initialDiseaseId);
+      if (cond) {
+        setActiveTabId('conditions');
+        setSelectedTopicId(undefined);
+        setSelectedConditionCat('all');
+        setExpandedConditionId(cond.id);
+        return;
+      }
       const found = THERAPY_TOPICS.find((t) => t.id === initialDiseaseId);
       if (found) {
         setActiveTabId(found.tab);
@@ -239,6 +265,10 @@ export function DiseasesView({
     setSelectedTopicId(undefined);
   }, [initialDiseaseId]);
 
+  useEffect(() => {
+    reapplyGoogleTranslate();
+  }, [activeTabId, selectedTopicId, selectedConditionCat, expandedConditionId, query]);
+
   const activeTopic = selectedTopicId
     ? THERAPY_TOPICS.find((t) => t.id === selectedTopicId)
     : undefined;
@@ -247,12 +277,29 @@ export function DiseasesView({
 
   const tabCounts = useMemo(
     () => ({
-      conditions: THERAPY_TOPICS.filter((t) => t.tab === 'conditions').length,
+      conditions: HEALTH_CONDITIONS_15.length,
       goals: THERAPY_TOPICS.filter((t) => t.tab === 'goals').length,
       allied: THERAPY_TOPICS.filter((t) => t.tab === 'allied').length,
     }),
     []
   );
+
+  const filteredConditions = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return HEALTH_CONDITIONS_15.filter((cond) => {
+      if (selectedConditionCat !== 'all' && cond.category !== selectedConditionCat) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        cond.name.toLowerCase().includes(q) ||
+        cond.categoryLabel.toLowerCase().includes(q) ||
+        cond.therapeuticGoal.toLowerCase().includes(q) ||
+        cond.usefulAsanas.toLowerCase().includes(q) ||
+        cond.recommendedPranayama.toLowerCase().includes(q)
+      );
+    });
+  }, [selectedConditionCat, query]);
 
   const filteredTopics = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -716,56 +763,205 @@ export function DiseasesView({
         </div>
       </div>
 
-      {filteredTopics.length === 0 ? (
-        <div className="glass-card rounded-md p-10 text-center text-sm text-[#3B1E14]/70">
-          {strings.noDiseasesFound}
+      {activeTabId === 'conditions' ? (
+        <div className="space-y-6">
+          {/* Quick Category Filter Bar */}
+          <div className="flex flex-wrap items-center gap-2">
+            {HEALTH_CONDITION_CATEGORIES.map((cat) => {
+              const isSelected = selectedConditionCat === cat.id;
+              const count =
+                cat.id === 'all'
+                  ? HEALTH_CONDITIONS_15.length
+                  : HEALTH_CONDITIONS_15.filter((c) => c.category === cat.id).length;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedConditionCat(cat.id);
+                    const firstMatch = HEALTH_CONDITIONS_15.find(
+                      (c) => cat.id === 'all' || c.category === cat.id
+                    );
+                    if (firstMatch) setExpandedConditionId(firstMatch.id);
+                  }}
+                  className={`px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#2E7D32] text-[#FAF8F2] border-[#2E7D32]'
+                      : 'bg-white text-[#14452F] border-[#2E7D32]/30 hover:bg-[#14452F]/5'
+                  }`}
+                >
+                  {cat.label} ({count})
+                </button>
+              );
+            })}
+          </div>
+
+          {filteredConditions.length === 0 ? (
+            <div className="glass-card rounded-md p-10 text-center text-sm text-[#3B1E14]/70">
+              {strings.noDiseasesFound}
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {filteredConditions.map((cond) => {
+                const isOpen = expandedConditionId === cond.id;
+                const linkedTopic = THERAPY_TOPICS.find((t) => t.id === cond.id);
+                return (
+                  <article
+                    key={cond.id}
+                    className="glass-card rounded-md overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedConditionId(isOpen ? '' : cond.id)
+                      }
+                      className="w-full text-left px-6 py-5 hover:bg-[#FAF8F2] transition-colors flex items-center justify-between gap-4 cursor-pointer"
+                    >
+                      <div>
+                        <div className="text-xs text-[#3B1E14]/65 mb-0.5">
+                          <span className="font-mono tabular-nums mr-2">
+                            {String(cond.index).padStart(2, '0')}
+                          </span>
+                          <span>{cond.categoryLabel}</span>
+                        </div>
+                        <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#14452F] leading-tight">
+                          {cond.name}
+                        </h3>
+                        <p className="text-sm text-[#2A2018]/75 mt-0.5">
+                          {cond.therapeuticGoal}
+                        </p>
+                      </div>
+                      {isOpen ? (
+                        <ChevronUp className="w-5 h-5 text-[#14452F] shrink-0" />
+                      ) : (
+                        <ChevronDown className="w-5 h-5 text-[#14452F] shrink-0" />
+                      )}
+                    </button>
+
+                    {isOpen && (
+                      <div className="px-6 pb-6 pt-3 border-t border-[#D4AF37]/25 bg-[#FAF8F2]/50 space-y-4">
+                        <dl className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
+                          <div className="bg-white border border-[#2E7D32]/25 rounded-md p-3.5">
+                            <dt className="text-xs font-semibold text-[#2E7D32] mb-1">
+                              Therapeutic Goal
+                            </dt>
+                            <dd className="text-sm text-[#2A2018]/85 leading-relaxed">
+                              {cond.therapeuticGoal}
+                            </dd>
+                          </div>
+                          <div className="bg-white border border-[#D4AF37]/25 rounded-md p-3.5">
+                            <dt className="text-xs font-semibold text-[#14452F] mb-1">
+                              Useful Asanas
+                            </dt>
+                            <dd className="text-sm text-[#2A2018]/85 leading-relaxed">
+                              {cond.usefulAsanas}
+                            </dd>
+                          </div>
+                          <div className="bg-white border border-[#D4AF37]/25 rounded-md p-3.5">
+                            <dt className="text-xs font-semibold text-[#14452F] mb-1">
+                              Recommended Pranayama
+                            </dt>
+                            <dd className="text-sm text-[#2A2018]/85 leading-relaxed">
+                              {cond.recommendedPranayama}
+                            </dd>
+                          </div>
+                          <div className="bg-white border border-[#2E7D32]/25 rounded-md p-3.5 md:col-span-1 lg:col-span-1">
+                            <dt className="text-xs font-semibold text-[#2E7D32] mb-1">
+                              Key Benefits
+                            </dt>
+                            <dd className="text-sm text-[#2A2018]/85 leading-relaxed">
+                              {cond.keyBenefits}
+                            </dd>
+                          </div>
+                          <div className="bg-white border border-[#3B1E14]/25 rounded-md p-3.5 md:col-span-1 lg:col-span-2">
+                            <dt className="text-xs font-semibold text-[#3B1E14] mb-1 flex items-center gap-1.5">
+                              <AlertTriangle className="w-3.5 h-3.5 text-[#3B1E14] shrink-0" />
+                              <span>Safety Precautions / Contraindications</span>
+                            </dt>
+                            <dd className="text-sm text-[#2A2018]/85 leading-relaxed">
+                              {cond.safetyPrecautions}
+                            </dd>
+                          </div>
+                        </dl>
+
+                        {linkedTopic && (
+                          <div className="flex justify-end pt-1">
+                            <button
+                              type="button"
+                              onClick={() => openTopic(linkedTopic)}
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#14452F] hover:text-[#2E7D32] transition-colors cursor-pointer"
+                            >
+                              <span>{pickText(LABELS.openGuide, language)}</span>
+                              <ArrowRight className="w-4 h-4 text-[#D4AF37]" />
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="text-xs text-[#3B1E14]/65 text-right tabular-nums">
+            {filteredConditions.length} / {HEALTH_CONDITIONS_15.length} conditions
+          </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredTopics.map((topic) => (
-            <button
-              key={topic.id}
-              type="button"
-              onClick={() => openTopic(topic)}
-              className="text-left glass-card hover:border-[#14452F]/50 rounded-md p-5 flex flex-col gap-2.5 transition-colors group cursor-pointer"
-            >
-              <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="font-mono text-[#3B1E14]/55 tabular-nums">
-                  {String(topic.index).padStart(2, '0')}
-                </span>
-                {topic.isComplete ? (
-                  <span className="inline-flex items-center gap-1 text-[#2E7D32] font-semibold">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    {pickText(LABELS.completeBadge, language)}
-                  </span>
-                ) : topic.hasBmiCalculator ? (
-                  <span className="inline-flex items-center gap-1 text-[#14452F] font-medium">
-                    <Calculator className="w-3.5 h-3.5 text-[#D4AF37]" />
-                    BMI
-                  </span>
-                ) : null}
-              </div>
+        <>
+          {filteredTopics.length === 0 ? (
+            <div className="glass-card rounded-md p-10 text-center text-sm text-[#3B1E14]/70">
+              {strings.noDiseasesFound}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredTopics.map((topic) => (
+                <button
+                  key={topic.id}
+                  type="button"
+                  onClick={() => openTopic(topic)}
+                  className="text-left glass-card hover:border-[#14452F]/50 rounded-md p-5 flex flex-col gap-2.5 transition-colors group cursor-pointer"
+                >
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-mono text-[#3B1E14]/55 tabular-nums">
+                      {String(topic.index).padStart(2, '0')}
+                    </span>
+                    {topic.isComplete ? (
+                      <span className="inline-flex items-center gap-1 text-[#2E7D32] font-semibold">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        {pickText(LABELS.completeBadge, language)}
+                      </span>
+                    ) : topic.hasBmiCalculator ? (
+                      <span className="inline-flex items-center gap-1 text-[#14452F] font-medium">
+                        <Calculator className="w-3.5 h-3.5 text-[#D4AF37]" />
+                        BMI
+                      </span>
+                    ) : null}
+                  </div>
 
-              <h3 className="font-display text-2xl font-semibold text-[#14452F] leading-snug group-hover:text-[#2E7D32] transition-colors">
-                {pickText(topic.title, language)}
-              </h3>
+                  <h3 className="font-display text-2xl font-semibold text-[#14452F] leading-snug group-hover:text-[#2E7D32] transition-colors">
+                    {pickText(topic.title, language)}
+                  </h3>
 
-              <p className="text-xs sm:text-sm text-[#2A2018]/80 leading-relaxed flex-1">
-                {pickText(topic.shortDesc, language)}
-              </p>
+                  <p className="text-xs sm:text-sm text-[#2A2018]/80 leading-relaxed flex-1">
+                    {pickText(topic.shortDesc, language)}
+                  </p>
 
-              <div className="pt-2 flex items-center justify-between text-xs font-semibold text-[#14452F] border-t border-[#D4AF37]/25 mt-1">
-                <span>{pickText(LABELS.openGuide, language)}</span>
-                <ArrowRight className="w-4 h-4 text-[#D4AF37] group-hover:translate-x-0.5 transition-transform" />
-              </div>
-            </button>
-          ))}
-        </div>
+                  <div className="pt-2 flex items-center justify-between text-xs font-semibold text-[#14452F] border-t border-[#D4AF37]/25 mt-1">
+                    <span>{pickText(LABELS.openGuide, language)}</span>
+                    <ArrowRight className="w-4 h-4 text-[#D4AF37] group-hover:translate-x-0.5 transition-transform" />
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div className="text-xs text-[#3B1E14]/65 text-right tabular-nums">
+            {filteredTopics.length} / {tabCounts[activeTabId]} {pickText(LABELS.topicsWord, language)}
+          </div>
+        </>
       )}
-
-      <div className="text-xs text-[#3B1E14]/65 text-right tabular-nums">
-        {filteredTopics.length} / {tabCounts[activeTabId]} {pickText(LABELS.topicsWord, language)}
-      </div>
     </div>
   );
 }
