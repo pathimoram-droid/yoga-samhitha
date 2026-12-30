@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import {
+  PHYSICAL_YOGA_24_ASANAS,
+  SPIRITUAL_YOGA_PILLARS,
   YOGA_TYPE_TABS,
   YOGA_TYPES_DATA,
   YogaTypeCategory,
@@ -28,6 +30,9 @@ export function YogaTypesView({
     initialCategory || 'paths'
   );
   const [expandedId, setExpandedId] = useState<string>('');
+  const [asanasOpen, setAsanasOpen] = useState<boolean>(false);
+  const [activeAsanaGroup, setActiveAsanaGroup] = useState<'standing' | 'sitting' | 'lying'>('standing');
+  const [pillarsOpen, setPillarsOpen] = useState<boolean>(false);
 
   useEffect(() => {
     if (initialCategory) {
@@ -214,6 +219,138 @@ export function YogaTypesView({
                         </div>
                       </div>
                     </>
+                  )}
+
+                  {entry.id === 'physical-yoga' && (
+                    <div className="border border-[#2E7D32]/30 rounded-md bg-white overflow-hidden">
+                      <button
+                        type="button"
+                        onClick={() => setAsanasOpen((prev) => !prev)}
+                        className="w-full px-5 py-3.5 text-left flex items-center justify-between gap-3 bg-[#14452F]/5 hover:bg-[#14452F]/10 transition-colors cursor-pointer"
+                      >
+                        <span className="font-display text-lg sm:text-xl font-semibold text-[#14452F]">
+                          24 Core Asanas Encyclopedia (Standing, Sitting &amp; Lying)
+                        </span>
+                        {asanasOpen ? (
+                          <ChevronUp className="w-4 h-4 text-[#2E7D32] shrink-0" />
+                        ) : (
+                          <ChevronDown className="w-4 h-4 text-[#2E7D32] shrink-0" />
+                        )}
+                      </button>
+
+                      {asanasOpen && (
+                        <div className="p-4 sm:p-5 space-y-4 border-t border-[#2E7D32]/20 bg-[#FAF8F2]/50">
+                          <div className="flex flex-wrap items-center gap-2">
+                            {PHYSICAL_YOGA_24_ASANAS.map((group) => {
+                              const isSelected = group.id === activeAsanaGroup;
+                              return (
+                                <button
+                                  key={group.id}
+                                  type="button"
+                                  onClick={() => setActiveAsanaGroup(group.id)}
+                                  className={`px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                                    isSelected
+                                      ? 'bg-[#2E7D32] text-[#FAF8F2] border-[#2E7D32]'
+                                      : 'bg-white text-[#14452F] border-[#2E7D32]/30 hover:bg-[#14452F]/5'
+                                  }`}
+                                >
+                                  {group.title}
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {PHYSICAL_YOGA_24_ASANAS.filter((g) => g.id === activeAsanaGroup).map(
+                            (group) => (
+                              <div
+                                key={group.id}
+                                className="grid grid-cols-1 md:grid-cols-2 gap-4"
+                              >
+                                {group.items.map((asana, i) => (
+                                  <div
+                                    key={asana.name}
+                                    className="bg-white border border-[#2E7D32]/20 rounded-md p-4 space-y-2"
+                                  >
+                                    <h4 className="font-display text-lg font-semibold text-[#14452F]">
+                                      <span className="font-mono text-xs text-[#2E7D32] tabular-nums mr-2">
+                                        {String(i + 1).padStart(2, '0')}
+                                      </span>
+                                      {asana.name}
+                                    </h4>
+                                    <p className="text-xs sm:text-sm text-[#2A2018]/85 leading-relaxed">
+                                      {asana.summary}
+                                    </p>
+                                    <dl className="space-y-1.5 pt-2 border-t border-[#D4AF37]/20 text-xs sm:text-sm leading-relaxed">
+                                      <div>
+                                        <dt className="inline font-semibold text-[#2E7D32]">
+                                          Benefits:{' '}
+                                        </dt>
+                                        <dd className="inline text-[#2A2018]/85">
+                                          {asana.benefits}
+                                        </dd>
+                                      </div>
+                                      <div>
+                                        <dt className="inline font-semibold text-[#14452F]">
+                                          Steps:{' '}
+                                        </dt>
+                                        <dd className="inline text-[#2A2018]/85">
+                                          {asana.steps}
+                                        </dd>
+                                      </div>
+                                      <div>
+                                        <dt className="inline font-semibold text-[#3B1E14]">
+                                          Precautions:{' '}
+                                        </dt>
+                                        <dd className="inline text-[#2A2018]/85">
+                                          {asana.precautions}
+                                        </dd>
+                                      </div>
+                                    </dl>
+                                  </div>
+                                ))}
+                              </div>
+                            )
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {entry.id === 'spiritual-yoga' && (
+                    <div className="border border-[#2E7D32]/30 rounded-md bg-white overflow-hidden">
+                      <button
+                        type="button"
+                        onClick={() => setPillarsOpen((prev) => !prev)}
+                        className="w-full px-5 py-3.5 text-left flex items-center justify-between gap-3 bg-[#14452F]/5 hover:bg-[#14452F]/10 transition-colors cursor-pointer"
+                      >
+                        <span className="font-display text-lg sm:text-xl font-semibold text-[#14452F]">
+                          Philosophical &amp; Practical Pillars of Spiritual Yoga
+                        </span>
+                        {pillarsOpen ? (
+                          <ChevronUp className="w-4 h-4 text-[#2E7D32] shrink-0" />
+                        ) : (
+                          <ChevronDown className="w-4 h-4 text-[#2E7D32] shrink-0" />
+                        )}
+                      </button>
+
+                      {pillarsOpen && (
+                        <dl className="p-4 sm:p-5 border-t border-[#2E7D32]/20 bg-[#FAF8F2]/50 grid grid-cols-1 md:grid-cols-2 gap-4">
+                          {SPIRITUAL_YOGA_PILLARS.map((pillar) => (
+                            <div
+                              key={pillar.label}
+                              className="bg-white border border-[#2E7D32]/20 rounded-md p-3.5"
+                            >
+                              <dt className="text-xs font-semibold text-[#2E7D32] mb-1">
+                                {pillar.label}
+                              </dt>
+                              <dd className="text-sm text-[#2A2018]/85 leading-relaxed">
+                                {pillar.detail}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      )}
+                    </div>
                   )}
                 </div>
               )}
