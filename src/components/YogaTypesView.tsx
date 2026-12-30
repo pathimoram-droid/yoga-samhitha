@@ -7,6 +7,15 @@ import {
   YOGA_TYPES_DATA,
   YogaTypeCategory,
 } from '../data/excelYogaTypesData';
+import {
+  MEDITATION_GUIDE,
+  MENTAL_HEALTH_OVERVIEW,
+  MENTAL_YOGA_6_RELAXATIONS,
+  MENTAL_YOGA_10_MANTRAS,
+  MENTAL_YOGA_16_PRANAYAMAS,
+  MENTAL_YOGA_21_MUDRAS,
+  THERAPEUTIC_YOGA_15_CONDITIONS,
+} from '../data/goalBasedSubsectionsData';
 import { LanguageCode, UI_STRINGS } from '../data/i18n';
 import {
   YOGA_TYPE_NAME_TRANSLATIONS,
@@ -33,6 +42,8 @@ export function YogaTypesView({
   const [asanasOpen, setAsanasOpen] = useState<boolean>(false);
   const [activeAsanaGroup, setActiveAsanaGroup] = useState<'standing' | 'sitting' | 'lying'>('standing');
   const [pillarsOpen, setPillarsOpen] = useState<boolean>(false);
+  const [mentalOpenSection, setMentalOpenSection] = useState<string>('');
+  const [conditionsOpen, setConditionsOpen] = useState<boolean>(false);
 
   useEffect(() => {
     if (initialCategory) {
@@ -349,6 +360,310 @@ export function YogaTypesView({
                             </div>
                           ))}
                         </dl>
+                      )}
+                    </div>
+                  )}
+
+                  {entry.id === 'mental-yoga' && (
+                    <div className="space-y-3">
+                      {[
+                        {
+                          id: 'qa',
+                          title: '1. Mental Health & Problem-to-Pranayama Quick Guide',
+                        },
+                        {
+                          id: 'pranayamas',
+                          title: '2. 16 Pranayama Techniques (Complete Guide)',
+                        },
+                        {
+                          id: 'meditation',
+                          title: '3. Meditation (Dhyana) Step-by-Step Guide',
+                        },
+                        {
+                          id: 'relaxations',
+                          title: '4. 6 Relaxation Techniques',
+                        },
+                        {
+                          id: 'mudras',
+                          title: '5. 21 Healing Mudras (Hand Gestures)',
+                        },
+                        {
+                          id: 'mantras',
+                          title: '6. 10 Sacred Mantras (Chanting Guide)',
+                        },
+                      ].map((sec) => {
+                        const isSecOpen = mentalOpenSection === sec.id;
+                        return (
+                          <div
+                            key={sec.id}
+                            className="border border-[#2E7D32]/30 rounded-md bg-white overflow-hidden"
+                          >
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setMentalOpenSection(isSecOpen ? '' : sec.id)
+                              }
+                              className="w-full px-5 py-3.5 text-left flex items-center justify-between gap-3 bg-[#14452F]/5 hover:bg-[#14452F]/10 transition-colors cursor-pointer"
+                            >
+                              <span className="font-display text-lg sm:text-xl font-semibold text-[#14452F]">
+                                {sec.title}
+                              </span>
+                              {isSecOpen ? (
+                                <ChevronUp className="w-4 h-4 text-[#2E7D32] shrink-0" />
+                              ) : (
+                                <ChevronDown className="w-4 h-4 text-[#2E7D32] shrink-0" />
+                              )}
+                            </button>
+
+                            {isSecOpen && sec.id === 'qa' && (
+                              <div className="p-4 sm:p-5 border-t border-[#2E7D32]/20 bg-[#FAF8F2]/50 space-y-4">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                  <div className="bg-white border border-[#2E7D32]/20 rounded-md p-4">
+                                    <h4 className="text-xs font-semibold text-[#2E7D32] mb-1">
+                                      What is Mental Health
+                                    </h4>
+                                    <p className="text-sm text-[#2A2018]/85 leading-relaxed">
+                                      {MENTAL_HEALTH_OVERVIEW.whatIsMentalHealth}
+                                    </p>
+                                  </div>
+                                  <div className="bg-white border border-[#2E7D32]/20 rounded-md p-4">
+                                    <h4 className="text-xs font-semibold text-[#2E7D32] mb-1">
+                                      How Yoga Helps
+                                    </h4>
+                                    <p className="text-sm text-[#2A2018]/85 leading-relaxed">
+                                      {MENTAL_HEALTH_OVERVIEW.howYogaHelps}
+                                    </p>
+                                  </div>
+                                </div>
+                                <div className="bg-white border border-[#2E7D32]/20 rounded-md p-4 space-y-2.5">
+                                  <h4 className="text-xs font-semibold text-[#14452F]">
+                                    Problem-to-Pranayama Quick Guide
+                                  </h4>
+                                  <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+                                    {MENTAL_HEALTH_OVERVIEW.quickGuide.map((item) => (
+                                      <div
+                                        key={item.problem}
+                                        className="bg-[#FAF8F2] border border-[#D4AF37]/25 rounded-md p-3"
+                                      >
+                                        <dt className="text-xs font-semibold text-[#3B1E14]">
+                                          {item.problem}
+                                        </dt>
+                                        <dd className="text-sm text-[#2A2018]/85 mt-0.5">
+                                          {item.practice}
+                                        </dd>
+                                      </div>
+                                    ))}
+                                  </dl>
+                                </div>
+                              </div>
+                            )}
+
+                            {isSecOpen && sec.id === 'pranayamas' && (
+                              <div className="p-4 sm:p-5 border-t border-[#2E7D32]/20 bg-[#FAF8F2]/50 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                {MENTAL_YOGA_16_PRANAYAMAS.map((item, i) => (
+                                  <div
+                                    key={item.name}
+                                    className="bg-white border border-[#2E7D32]/20 rounded-md p-4 space-y-2"
+                                  >
+                                    <h4 className="font-display text-lg font-semibold text-[#14452F]">
+                                      <span className="font-mono text-xs text-[#2E7D32] tabular-nums mr-2">
+                                        {String(i + 1).padStart(2, '0')}
+                                      </span>
+                                      {item.name}
+                                    </h4>
+                                    <dl className="space-y-1 pt-1.5 border-t border-[#D4AF37]/20 text-xs sm:text-sm leading-relaxed">
+                                      <div>
+                                        <dt className="inline font-semibold text-[#14452F]">Meaning: </dt>
+                                        <dd className="inline text-[#2A2018]/85">{item.meaning}</dd>
+                                      </div>
+                                      <div>
+                                        <dt className="inline font-semibold text-[#14452F]">Purpose: </dt>
+                                        <dd className="inline text-[#2A2018]/85">{item.purpose}</dd>
+                                      </div>
+                                      <div>
+                                        <dt className="inline font-semibold text-[#2E7D32]">Benefits: </dt>
+                                        <dd className="inline text-[#2A2018]/85">{item.benefits}</dd>
+                                      </div>
+                                      <div>
+                                        <dt className="inline font-semibold text-[#14452F]">Technique: </dt>
+                                        <dd className="inline text-[#2A2018]/85">{item.technique}</dd>
+                                      </div>
+                                      <div>
+                                        <dt className="inline font-semibold text-[#14452F]">Target: </dt>
+                                        <dd className="inline text-[#2A2018]/85">{item.target}</dd>
+                                      </div>
+                                      <div>
+                                        <dt className="inline font-semibold text-[#2E7D32]">Suitable: </dt>
+                                        <dd className="inline text-[#2A2018]/85">{item.suitable}</dd>
+                                      </div>
+                                      <div>
+                                        <dt className="inline font-semibold text-[#3B1E14]">Not Suitable: </dt>
+                                        <dd className="inline text-[#2A2018]/85">{item.notSuitable}</dd>
+                                      </div>
+                                      <div>
+                                        <dt className="inline font-semibold text-[#14452F]">When: </dt>
+                                        <dd className="inline text-[#2A2018]/85">{item.when}</dd>
+                                      </div>
+                                    </dl>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+
+                            {isSecOpen && sec.id === 'meditation' && (
+                              <div className="p-4 sm:p-5 border-t border-[#2E7D32]/20 bg-[#FAF8F2]/50 space-y-4">
+                                <div className="bg-white border border-[#2E7D32]/20 rounded-md p-4">
+                                  <h4 className="text-xs font-semibold text-[#2E7D32] mb-1">
+                                    Definition
+                                  </h4>
+                                  <p className="text-sm text-[#2A2018]/85 leading-relaxed">
+                                    {MEDITATION_GUIDE.definition}
+                                  </p>
+                                </div>
+                                <div className="bg-white border border-[#2E7D32]/20 rounded-md p-4">
+                                  <h4 className="text-xs font-semibold text-[#14452F] mb-2">
+                                    7 Steps
+                                  </h4>
+                                  <ol className="list-decimal pl-5 space-y-1 text-sm text-[#2A2018]/85 leading-relaxed">
+                                    {MEDITATION_GUIDE.steps.map((step) => (
+                                      <li key={step}>{step}</li>
+                                    ))}
+                                  </ol>
+                                </div>
+                                <div className="bg-white border border-[#3B1E14]/20 rounded-md p-4">
+                                  <h4 className="text-xs font-semibold text-[#3B1E14] mb-1">
+                                    Precautions
+                                  </h4>
+                                  <p className="text-sm text-[#2A2018]/85 leading-relaxed">
+                                    {MEDITATION_GUIDE.precautions}
+                                  </p>
+                                </div>
+                              </div>
+                            )}
+
+                            {isSecOpen && sec.id === 'relaxations' && (
+                              <div className="p-4 sm:p-5 border-t border-[#2E7D32]/20 bg-[#FAF8F2]/50 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                {MENTAL_YOGA_6_RELAXATIONS.map((item, i) => (
+                                  <div
+                                    key={item.name}
+                                    className="bg-white border border-[#2E7D32]/20 rounded-md p-4 space-y-1"
+                                  >
+                                    <h4 className="font-display text-lg font-semibold text-[#14452F]">
+                                      <span className="font-mono text-xs text-[#2E7D32] tabular-nums mr-2">
+                                        {String(i + 1).padStart(2, '0')}
+                                      </span>
+                                      {item.name}
+                                    </h4>
+                                    <p className="text-sm text-[#2A2018]/85 leading-relaxed">
+                                      {item.detail}
+                                    </p>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+
+                            {isSecOpen && sec.id === 'mudras' && (
+                              <div className="p-4 sm:p-5 border-t border-[#2E7D32]/20 bg-[#FAF8F2]/50 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                {MENTAL_YOGA_21_MUDRAS.map((item, i) => (
+                                  <div
+                                    key={item.name}
+                                    className="bg-white border border-[#2E7D32]/20 rounded-md p-3.5 space-y-1"
+                                  >
+                                    <h4 className="font-display text-base font-semibold text-[#14452F]">
+                                      <span className="font-mono text-xs text-[#2E7D32] tabular-nums mr-1.5">
+                                        {String(i + 1).padStart(2, '0')}
+                                      </span>
+                                      {item.name}
+                                    </h4>
+                                    <p className="text-xs sm:text-sm text-[#2A2018]/85 leading-relaxed">
+                                      {item.detail}
+                                    </p>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+
+                            {isSecOpen && sec.id === 'mantras' && (
+                              <div className="p-4 sm:p-5 border-t border-[#2E7D32]/20 bg-[#FAF8F2]/50 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                {MENTAL_YOGA_10_MANTRAS.map((item, i) => (
+                                  <div
+                                    key={item.name}
+                                    className="bg-white border border-[#2E7D32]/20 rounded-md p-4 space-y-1"
+                                  >
+                                    <h4 className="font-display text-lg font-semibold text-[#14452F]">
+                                      <span className="font-mono text-xs text-[#2E7D32] tabular-nums mr-2">
+                                        {String(i + 1).padStart(2, '0')}
+                                      </span>
+                                      {item.name}
+                                    </h4>
+                                    <p className="text-sm text-[#2A2018]/85 leading-relaxed">
+                                      {item.detail}
+                                    </p>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {entry.id === 'therapeutic-yoga' && (
+                    <div className="border border-[#2E7D32]/30 rounded-md bg-white overflow-hidden">
+                      <button
+                        type="button"
+                        onClick={() => setConditionsOpen((prev) => !prev)}
+                        className="w-full px-5 py-3.5 text-left flex items-center justify-between gap-3 bg-[#14452F]/5 hover:bg-[#14452F]/10 transition-colors cursor-pointer"
+                      >
+                        <span className="font-display text-lg sm:text-xl font-semibold text-[#14452F]">
+                          15 Health Conditions — Yogic Management &amp; Safety Guide
+                        </span>
+                        {conditionsOpen ? (
+                          <ChevronUp className="w-4 h-4 text-[#2E7D32] shrink-0" />
+                        ) : (
+                          <ChevronDown className="w-4 h-4 text-[#2E7D32] shrink-0" />
+                        )}
+                      </button>
+
+                      {conditionsOpen && (
+                        <div className="p-4 sm:p-5 border-t border-[#2E7D32]/20 bg-[#FAF8F2]/50 grid grid-cols-1 md:grid-cols-2 gap-4">
+                          {THERAPEUTIC_YOGA_15_CONDITIONS.map((cond, i) => (
+                            <div
+                              key={cond.name}
+                              className="bg-white border border-[#2E7D32]/20 rounded-md p-4 space-y-2"
+                            >
+                              <h4 className="font-display text-lg font-semibold text-[#14452F]">
+                                <span className="font-mono text-xs text-[#2E7D32] tabular-nums mr-2">
+                                  {String(i + 1).padStart(2, '0')}
+                                </span>
+                                {cond.name}
+                              </h4>
+                              <dl className="space-y-1.5 pt-2 border-t border-[#D4AF37]/20 text-xs sm:text-sm leading-relaxed">
+                                <div>
+                                  <dt className="inline font-semibold text-[#14452F]">Goal: </dt>
+                                  <dd className="inline text-[#2A2018]/85">{cond.goal}</dd>
+                                </div>
+                                <div>
+                                  <dt className="inline font-semibold text-[#14452F]">Useful Asanas: </dt>
+                                  <dd className="inline text-[#2A2018]/85">{cond.asanas}</dd>
+                                </div>
+                                <div>
+                                  <dt className="inline font-semibold text-[#14452F]">Pranayama: </dt>
+                                  <dd className="inline text-[#2A2018]/85">{cond.pranayama}</dd>
+                                </div>
+                                <div>
+                                  <dt className="inline font-semibold text-[#2E7D32]">Benefits: </dt>
+                                  <dd className="inline text-[#2A2018]/85">{cond.benefits}</dd>
+                                </div>
+                                <div>
+                                  <dt className="inline font-semibold text-[#3B1E14]">Precautions: </dt>
+                                  <dd className="inline text-[#2A2018]/85">{cond.precautions}</dd>
+                                </div>
+                              </dl>
+                            </div>
+                          ))}
+                        </div>
                       )}
                     </div>
                   )}
