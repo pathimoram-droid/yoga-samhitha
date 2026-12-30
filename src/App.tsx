@@ -5,6 +5,14 @@
 
 import { useEffect, useState } from 'react';
 import { LanguageCode } from './data/i18n';
+import {
+  TranslateLangCode,
+  applyGoogleTranslateLang,
+  getSavedTranslateLang,
+  getTranslateOption,
+  installReactGoogleTranslateGuard,
+  reapplyGoogleTranslate,
+} from './utils/googleTranslate';
 import { Header, MainTab, NavigationTarget } from './components/Header';
 import { Footer } from './components/Footer';
 import { HomeView } from './components/HomeView';
@@ -195,7 +203,12 @@ function buildRoutePath(target: ParsedRoute): string {
 export default function App() {
   const initial = parseInitialPath();
 
-  const [language, setLanguage] = useState<LanguageCode>('en');
+  const [translateLang, setTranslateLang] = useState<TranslateLangCode>(() =>
+    getSavedTranslateLang()
+  );
+  const [language, setLanguage] = useState<LanguageCode>(
+    () => getTranslateOption(getSavedTranslateLang()).appLang
+  );
   const [activeTab, setActiveTab] = useState<MainTab>(initial.tab);
 
   const [courseId, setCourseId] = useState<string | undefined>(initial.courseId);
@@ -231,6 +244,11 @@ export default function App() {
   );
 
   useEffect(() => {
+    installReactGoogleTranslateGuard();
+    const saved = getSavedTranslateLang();
+    if (saved !== 'en') {
+      applyGoogleTranslateLang(saved, { reloadOnEnglish: false });
+    }
     const canonicalInitial = buildRoutePath(initial);
     if (
       window.location.pathname.startsWith('/practices') &&
@@ -240,6 +258,38 @@ export default function App() {
       window.history.replaceState({}, '', canonicalInitial);
     }
   }, []);
+
+  const handleTranslateLangChange = (next: TranslateLangCode) => {
+    setTranslateLang(next);
+    setLanguage(getTranslateOption(next).appLang);
+    applyGoogleTranslateLang(next, { reloadOnEnglish: true });
+  };
+
+  useEffect(() => {
+    if (translateLang !== 'en') {
+      reapplyGoogleTranslate();
+    }
+  }, [
+    translateLang,
+    activeTab,
+    courseId,
+    unitId,
+    chapterSlug,
+    topicId,
+    diseaseId,
+    typeCategory,
+    typeId,
+    practiceSubTab,
+    practiceItemId,
+    mudraId,
+    mantraId,
+    lifeStageGender,
+    lifeStageId,
+    poseCategory,
+    posePostureType,
+    poseItemId,
+    newsArticleId,
+  ]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -452,7 +502,9 @@ export default function App() {
       <Header
         activeTab={activeTab}
         language={language}
+        translateLang={translateLang}
         onLanguageChange={setLanguage}
+        onTranslateLangChange={handleTranslateLangChange}
         onNavigate={handleNavigate}
       />
 

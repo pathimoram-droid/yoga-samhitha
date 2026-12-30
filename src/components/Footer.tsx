@@ -28,7 +28,7 @@ export function Footer({ language, onNavigate }: FooterProps) {
                 />
               </div>
               <div>
-                <h2 className="font-display text-2xl font-bold tracking-[0.06em] text-[#D4AF37]">
+                <h2 className="notranslate font-display text-2xl font-bold tracking-[0.06em] text-[#D4AF37]">
                   {strings.brandTitle}
                 </h2>
                 <p className="text-xs text-[#FAF8F2]/75">

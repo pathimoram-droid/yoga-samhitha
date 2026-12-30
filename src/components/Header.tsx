@@ -8,7 +8,12 @@ import {
   Search,
   X,
 } from 'lucide-react';
-import { LANGUAGE_OPTIONS, LanguageCode, UI_STRINGS } from '../data/i18n';
+import { LanguageCode, UI_STRINGS } from '../data/i18n';
+import {
+  TRANSLATE_LANG_OPTIONS,
+  TranslateLangCode,
+  getTranslateOption,
+} from '../utils/googleTranslate';
 import { FUTURE_COURSES, SYLLABUS_COURSES } from '../data/syllabusData';
 import { DISEASES_DATA, DiseaseCategory } from '../data/diseasesData';
 import { THERAPY_TABS, THERAPY_TOPICS } from '../data/therapyTopics';
@@ -99,7 +104,9 @@ interface SearchHit {
 interface HeaderProps {
   activeTab: MainTab;
   language: LanguageCode;
+  translateLang: TranslateLangCode;
   onLanguageChange: (lang: LanguageCode) => void;
+  onTranslateLangChange: (lang: TranslateLangCode) => void;
   onNavigate: (target: NavigationTarget) => void;
 }
 
@@ -110,7 +117,14 @@ const DISEASE_GROUP_IDS: DiseaseCategory[] = [
   'digestiveMental',
 ];
 
-export function Header({ activeTab, language, onLanguageChange, onNavigate }: HeaderProps) {
+export function Header({
+  activeTab,
+  language,
+  translateLang,
+  onLanguageChange,
+  onTranslateLangChange,
+  onNavigate,
+}: HeaderProps) {
   const strings = UI_STRINGS[language];
   const [query, setQuery] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -132,9 +146,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
   const langBoxRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const activeLangOption =
-    LANGUAGE_OPTIONS.find((opt) => opt.code === language) || LANGUAGE_OPTIONS[0];
-  const otherLangOptions = LANGUAGE_OPTIONS.filter((opt) => opt.code !== language);
+  const activeLangOption = getTranslateOption(translateLang);
 
   const maleStages = getLifeStagesByGender('male');
   const femaleStages = getLifeStagesByGender('female');
@@ -340,7 +352,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
               />
             </div>
             <div className="min-w-0">
-              <h1 className="font-display text-2xl sm:text-[30px] font-bold tracking-[0.06em] text-[#14452F] leading-none group-hover:text-[#2E7D32] transition-colors whitespace-nowrap">
+              <h1 className="notranslate font-display text-2xl sm:text-[30px] font-bold tracking-[0.06em] text-[#14452F] leading-none group-hover:text-[#2E7D32] transition-colors whitespace-nowrap">
                 {strings.brandTitle}
               </h1>
               <p className="text-[11px] sm:text-xs text-[#3B1E14]/90 mt-1 tracking-wide truncate">
@@ -415,8 +427,8 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
               )}
             </div>
 
-            {/* Compact Single-Button Language Dropdown (Shows active language + other 2 on click) */}
-            <div ref={langBoxRef} className="relative shrink-0">
+            {/* Compact Single-Button Language Dropdown (Google Website Translate: EN, TE, HI, TA, KN, ML) */}
+            <div ref={langBoxRef} className="relative shrink-0 notranslate">
               <button
                 type="button"
                 onClick={() => setIsLangOpen((prev) => !prev)}
@@ -426,7 +438,7 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                 className="inline-flex items-center gap-1.5 bg-white border border-[#D4AF37]/60 hover:border-[#14452F] rounded-md px-3 py-2 text-xs sm:text-sm font-medium text-[#14452F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Globe className="w-3.5 h-3.5 text-[#14452F]" strokeWidth={1.75} />
-                <span>{activeLangOption.nativeLabel}</span>
+                <span>{activeLangOption.nativeShort}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 text-[#3B1E14]/70 transition-transform ${
                     isLangOpen ? 'rotate-180' : ''
@@ -438,23 +450,31 @@ export function Header({ activeTab, language, onLanguageChange, onNavigate }: He
                 <div
                   role="listbox"
                   aria-label={strings.selectLanguageLabel}
-                  className="absolute right-0 top-[calc(100%+6px)] min-w-[132px] bg-white border border-[#D4AF37]/70 rounded-md shadow-xl py-1 z-50"
+                  className="absolute right-0 top-[calc(100%+6px)] min-w-[188px] bg-white border border-[#D4AF37]/70 rounded-md shadow-xl py-1 z-50"
                 >
-                  {otherLangOptions.map((opt) => (
-                    <button
-                      key={opt.code}
-                      type="button"
-                      role="option"
-                      aria-selected={false}
-                      onClick={() => {
-                        onLanguageChange(opt.code);
-                        setIsLangOpen(false);
-                      }}
-                      className="w-full text-left px-3.5 py-2 text-xs sm:text-sm font-medium text-[#14452F] hover:bg-[#FAF8F2] hover:text-[#2E7D32] transition-colors cursor-pointer"
-                    >
-                      {opt.nativeLabel}
-                    </button>
-                  ))}
+                  {TRANSLATE_LANG_OPTIONS.map((opt) => {
+                    const isSelected = opt.code === translateLang;
+                    return (
+                      <button
+                        key={opt.code}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        onClick={() => {
+                          onLanguageChange(opt.appLang);
+                          onTranslateLangChange(opt.code);
+                          setIsLangOpen(false);
+                        }}
+                        className={`w-full text-left px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#14452F] text-[#FAF8F2]'
+                            : 'text-[#14452F] hover:bg-[#FAF8F2] hover:text-[#2E7D32]'
+                        }`}
+                      >
+                        {opt.dropdownLabel}
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </div>

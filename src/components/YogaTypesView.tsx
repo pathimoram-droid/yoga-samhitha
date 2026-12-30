@@ -22,6 +22,7 @@ import {
   YOGA_TYPE_TAB_TRANSLATIONS,
   pickBi,
 } from '../data/translations/contentTranslations';
+import { reapplyGoogleTranslate } from '../utils/googleTranslate';
 
 interface YogaTypesViewProps {
   language: LanguageCode;
@@ -60,6 +61,18 @@ export function YogaTypesView({
       setExpandedId(items[0].id);
     }
   }, [activeCategory, initialTypeId]);
+
+  useEffect(() => {
+    reapplyGoogleTranslate();
+  }, [
+    activeCategory,
+    expandedId,
+    asanasOpen,
+    activeAsanaGroup,
+    pillarsOpen,
+    mentalOpenSection,
+    conditionsOpen,
+  ]);
 
   const activeTabInfo =
     YOGA_TYPE_TABS.find((t) => t.id === activeCategory) || YOGA_TYPE_TABS[0];
