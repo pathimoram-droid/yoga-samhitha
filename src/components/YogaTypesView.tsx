@@ -125,60 +125,96 @@ export function YogaTypesView({
 
               {isOpen && (
                 <div className="px-6 pb-7 pt-2 border-t border-[#D4AF37]/25 bg-[#FAF8F2]/50 space-y-6">
-                  {/* 15-point structured definition list */}
-                  <dl className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
-                    {[
-                      { label: '01. Meaning', value: entry.meaning },
-                      { label: '02. What It Is', value: entry.what },
-                      { label: '03. Why Practice', value: entry.why },
-                      { label: '04. How It Works', value: entry.how },
-                      { label: '05. Who Should Do', value: entry.whoShouldDo },
-                      { label: '06. Target Body Area', value: entry.targetBodyArea },
-                      { label: '07. When to Practice', value: entry.when },
-                      { label: '08. Where to Practice', value: entry.where },
-                      { label: '09. Goal / Purpose', value: entry.goalPurpose },
-                      { label: '10. Suitable For', value: entry.suitableFor },
-                      { label: '11. Not Suitable For', value: entry.notSuitableFor },
-                      { label: '12. Traditional Source', value: entry.traditionalSource },
-                    ].map((field) => (
-                      <div
-                        key={field.label}
-                        className="bg-white border border-[#D4AF37]/25 rounded-md p-3.5"
-                      >
-                        <dt className="text-xs font-semibold text-[#3B1E14] mb-1">
-                          {field.label}
-                        </dt>
-                        <dd className="text-sm text-[#2A2018]/85 leading-relaxed">
-                          {field.value}
-                        </dd>
+                  {entry.keyImportance && entry.coreTechniques ? (
+                    <dl className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
+                      {[
+                        { label: '01. Meaning', value: entry.meaning },
+                        { label: '02. What It Is', value: entry.what },
+                        { label: '03. Why Practice', value: entry.why },
+                        { label: '04. How It Works', value: entry.how },
+                        { label: '05. Who Is It For', value: entry.whoShouldDo },
+                        { label: '06. When to Practice', value: entry.when },
+                        { label: '07. Where to Practice', value: entry.where },
+                        { label: '08. Goal / Purpose', value: entry.goalPurpose },
+                        { label: '09. Key Importance', value: entry.keyImportance },
+                        { label: '10. Main Benefits', value: entry.mainBenefitsText || entry.benefits.join(' ') },
+                        { label: '11. Core Techniques', value: entry.coreTechniques },
+                        { label: '12. Step-by-Step Method', value: entry.stepByStepMethodText || entry.stepByStepTechnique.join(' → ') },
+                        { label: '13. Target Focus', value: entry.targetBodyArea },
+                        { label: '14. Suitable For', value: entry.suitableFor },
+                        { label: '15. Not Suitable For / Precautions', value: entry.notSuitableFor },
+                      ].map((field) => (
+                        <div
+                          key={field.label}
+                          className="bg-white border border-[#D4AF37]/25 rounded-md p-3.5"
+                        >
+                          <dt className="text-xs font-semibold text-[#3B1E14] mb-1">
+                            {field.label}
+                          </dt>
+                          <dd className="text-sm text-[#2A2018]/85 leading-relaxed">
+                            {field.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : (
+                    <>
+                      {/* 15-point structured definition list */}
+                      <dl className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
+                        {[
+                          { label: '01. Meaning', value: entry.meaning },
+                          { label: '02. What It Is', value: entry.what },
+                          { label: '03. Why Practice', value: entry.why },
+                          { label: '04. How It Works', value: entry.how },
+                          { label: '05. Who Should Do', value: entry.whoShouldDo },
+                          { label: '06. Target Body Area', value: entry.targetBodyArea },
+                          { label: '07. When to Practice', value: entry.when },
+                          { label: '08. Where to Practice', value: entry.where },
+                          { label: '09. Goal / Purpose', value: entry.goalPurpose },
+                          { label: '10. Suitable For', value: entry.suitableFor },
+                          { label: '11. Not Suitable For', value: entry.notSuitableFor },
+                          { label: '12. Traditional Source', value: entry.traditionalSource },
+                        ].map((field) => (
+                          <div
+                            key={field.label}
+                            className="bg-white border border-[#D4AF37]/25 rounded-md p-3.5"
+                          >
+                            <dt className="text-xs font-semibold text-[#3B1E14] mb-1">
+                              {field.label}
+                            </dt>
+                            <dd className="text-sm text-[#2A2018]/85 leading-relaxed">
+                              {field.value}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+
+                      {/* Points 13–15: Key Benefits & Step-by-Step Technique */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[#D4AF37]/25">
+                        <div className="bg-white border border-[#2E7D32]/25 rounded-md p-5">
+                          <h4 className="font-display text-xl font-semibold text-[#14452F] mb-2.5">
+                            13. Key Benefits
+                          </h4>
+                          <ul className="space-y-1.5 text-sm text-[#2A2018]/85 list-disc pl-4 leading-relaxed">
+                            {entry.benefits.map((b) => (
+                              <li key={b}>{b}</li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="bg-white border border-[#D4AF37]/35 rounded-md p-5">
+                          <h4 className="font-display text-xl font-semibold text-[#14452F] mb-2.5">
+                            14. Step-by-Step Technique
+                          </h4>
+                          <ol className="space-y-1.5 text-sm text-[#2A2018]/85 list-decimal pl-4 leading-relaxed">
+                            {entry.stepByStepTechnique.map((s) => (
+                              <li key={s}>{s}</li>
+                            ))}
+                          </ol>
+                        </div>
                       </div>
-                    ))}
-                  </dl>
-
-                  {/* Points 13–15: Key Benefits & Step-by-Step Technique */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[#D4AF37]/25">
-                    <div className="bg-white border border-[#2E7D32]/25 rounded-md p-5">
-                      <h4 className="font-display text-xl font-semibold text-[#14452F] mb-2.5">
-                        13. Key Benefits
-                      </h4>
-                      <ul className="space-y-1.5 text-sm text-[#2A2018]/85 list-disc pl-4 leading-relaxed">
-                        {entry.benefits.map((b) => (
-                          <li key={b}>{b}</li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="bg-white border border-[#D4AF37]/35 rounded-md p-5">
-                      <h4 className="font-display text-xl font-semibold text-[#14452F] mb-2.5">
-                        14. Step-by-Step Technique
-                      </h4>
-                      <ol className="space-y-1.5 text-sm text-[#2A2018]/85 list-decimal pl-4 leading-relaxed">
-                        {entry.stepByStepTechnique.map((s) => (
-                          <li key={s}>{s}</li>
-                        ))}
-                      </ol>
-                    </div>
-                  </div>
+                    </>
+                  )}
                 </div>
               )}
             </article>
