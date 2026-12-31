@@ -160,6 +160,7 @@ export function SyllabusView({
   const isUnit6Article = activeUnit.id === 'unit-6-different-paths-of-yoga';
   const isUnit7Article = activeUnit.id === 'unit-7-practice-based-yoga';
   const isUnit8Article = activeUnit.id === 'unit-8-goal-based-yoga';
+  const isUnit9Article = activeUnit.id === 'unit-9-traditional-yoga';
 
   const dispUnitCode = pickBi(unitT?.unitCode, activeUnit.unitCode, language);
   const dispUnitTitle = pickBi(unitT?.title, activeUnit.title, language);
@@ -450,14 +451,18 @@ export function SyllabusView({
                     ? 'Core Meaning & Classical Background'
                     : isUnit8Article
                       ? 'Core Understanding & Mechanism'
-                      : strings.sectionMeaning}
+                      : isUnit9Article
+                        ? 'Core Meaning & Historical Background'
+                        : strings.sectionMeaning}
               </span>
             </h4>
             <div className="space-y-3.5 text-[15px] text-[#2A2018]/90 leading-[1.78] max-w-[72ch]">
               {dispTopicTheory.split(/\n\n+/).map((para, idx) => {
                 const labelMatch = isUnit8Article
                   ? para.match(/^(Physiological & Psychological Mechanism:)\n([\s\S]+)$/)
-                  : null;
+                  : isUnit9Article
+                    ? para.match(/^(Historical & Scriptural Background:)\n([\s\S]+)$/)
+                    : null;
                 if (labelMatch) {
                   return (
                     <div key={idx} className="pt-1">
@@ -514,7 +519,9 @@ export function SyllabusView({
                       ? 'Practice Methodology & Key Principles'
                       : isUnit8Article
                         ? 'Practical Yoga Application (Asanas, Pranayama, Mudras, Relaxation)'
-                        : strings.sectionSteps}
+                        : isUnit9Article
+                          ? 'Key Philosophical Principles'
+                          : strings.sectionSteps}
                 </h4>
                 <ol className="space-y-3">
                   {activeTopic.stepByStepPractice.map((step, i) => (
@@ -540,7 +547,9 @@ export function SyllabusView({
                         ? 'Modern Relevance'
                         : isUnit8Article
                           ? 'Daily Lifestyle Integration'
-                          : strings.sectionBenefits}
+                          : isUnit9Article
+                            ? 'Traditional Practice & Discipline'
+                            : strings.sectionBenefits}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -560,7 +569,9 @@ export function SyllabusView({
                           ? 'Precautions & Applications'
                           : isUnit8Article
                             ? 'Safety Notes & Contraindications'
-                            : strings.sectionPrecautions}
+                            : isUnit9Article
+                              ? 'Spiritual Objective & Lineage Notes'
+                              : strings.sectionPrecautions}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -581,7 +592,9 @@ export function SyllabusView({
                   ? 'Classical / Study Reference'
                   : isUnit8Article
                     ? 'Classical & Scientific Reference'
-                    : strings.referenceLabel}
+                    : isUnit9Article
+                      ? 'Primary Scriptural & Historical Reference'
+                      : strings.referenceLabel}
               :{' '}
             </span>
             {activeTopic.references}

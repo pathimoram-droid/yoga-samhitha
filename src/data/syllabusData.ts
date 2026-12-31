@@ -5,6 +5,7 @@ import { LEVEL_1_UNIT_5 } from './level1Unit5';
 import { LEVEL_1_UNIT_6 } from './level1Unit6';
 import { LEVEL_1_UNIT_7 } from './level1Unit7';
 import { LEVEL_1_UNIT_8 } from './level1Unit8';
+import { LEVEL_1_UNIT_9 } from './level1Unit9';
 
 export interface SyllabusTopic {
   id: string;
@@ -96,6 +97,7 @@ export const SYLLABUS_COURSES: SyllabusCourse[] = [
           LEVEL_1_UNIT_6,
           LEVEL_1_UNIT_7,
           LEVEL_1_UNIT_8,
+          LEVEL_1_UNIT_9,
         ],
       },
       {
