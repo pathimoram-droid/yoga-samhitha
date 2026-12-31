@@ -4,11 +4,16 @@ import { UNIT_8_CHAPTER_2 } from './unit8/chapter2StressManagement';
 import { UNIT_8_CHAPTER_3 } from './unit8/chapter3AnxietyCalmness';
 import { UNIT_8_CHAPTER_4 } from './unit8/chapter4FocusMemory';
 import { UNIT_8_CHAPTER_5 } from './unit8/chapter5BetterSleep';
+import { UNIT_8_CHAPTER_6 } from './unit8/chapter6WeightFitness';
+import { UNIT_8_CHAPTER_7 } from './unit8/chapter7HeartHealth';
+import { UNIT_8_CHAPTER_8 } from './unit8/chapter8RespiratoryHealth';
+import { UNIT_8_CHAPTER_9 } from './unit8/chapter9SpinePosture';
+import { UNIT_8_CHAPTER_10 } from './unit8/chapter10WomensWellness';
 
 /**
  * Level 1 — Section 1 — Unit 8: Goal-Based Yoga
- * English-only structured educational content (Chapters 1–5 populated;
- * Chapters 6–15 ready to append directly into `chapters`).
+ * English-only structured educational content (Chapters 1–10 populated;
+ * Chapters 11–15 ready to append directly into `chapters`).
  */
 export const LEVEL_1_UNIT_8: SyllabusUnit = {
   id: 'unit-8-goal-based-yoga',
@@ -22,6 +27,11 @@ export const LEVEL_1_UNIT_8: SyllabusUnit = {
     UNIT_8_CHAPTER_3,
     UNIT_8_CHAPTER_4,
     UNIT_8_CHAPTER_5,
-    // Chapters 6–15 append cleanly here next
+    UNIT_8_CHAPTER_6,
+    UNIT_8_CHAPTER_7,
+    UNIT_8_CHAPTER_8,
+    UNIT_8_CHAPTER_9,
+    UNIT_8_CHAPTER_10,
+    // Chapters 11–15 append cleanly here next
   ],
 };
