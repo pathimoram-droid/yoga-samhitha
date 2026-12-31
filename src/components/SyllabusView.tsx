@@ -158,6 +158,7 @@ export function SyllabusView({
   const secT = SECTION_TRANSLATIONS[activeSectionId];
   const unitT = UNIT_TRANSLATIONS[activeUnit.id];
   const isUnit6Article = activeUnit.id === 'unit-6-different-paths-of-yoga';
+  const isUnit7Article = activeUnit.id === 'unit-7-practice-based-yoga';
 
   const dispUnitCode = pickBi(unitT?.unitCode, activeUnit.unitCode, language);
   const dispUnitTitle = pickBi(unitT?.title, activeUnit.title, language);
@@ -444,7 +445,9 @@ export function SyllabusView({
               <span>
                 {isUnit6Article
                   ? 'Core Meaning & Scriptural Context'
-                  : strings.sectionMeaning}
+                  : isUnit7Article
+                    ? 'Core Meaning & Classical Background'
+                    : strings.sectionMeaning}
               </span>
             </h4>
             <div className="space-y-3.5 text-[15px] text-[#2A2018]/90 leading-[1.78] max-w-[72ch]">
@@ -489,7 +492,11 @@ export function SyllabusView({
             <>
               <section className="pt-6 border-t border-[#D4AF37]/25">
                 <h4 className="font-display text-2xl font-semibold text-[#14452F] mb-3.5">
-                  {isUnit6Article ? 'Key Principles & Practice' : strings.sectionSteps}
+                  {isUnit6Article
+                    ? 'Key Principles & Practice'
+                    : isUnit7Article
+                      ? 'Practice Methodology & Key Principles'
+                      : strings.sectionSteps}
                 </h4>
                 <ol className="space-y-3">
                   {activeTopic.stepByStepPractice.map((step, i) => (
@@ -525,7 +532,9 @@ export function SyllabusView({
                     <span>
                       {isUnit6Article
                         ? 'Cautions & Clarity Notes'
-                        : strings.sectionPrecautions}
+                        : isUnit7Article
+                          ? 'Precautions & Applications'
+                          : strings.sectionPrecautions}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -542,7 +551,9 @@ export function SyllabusView({
             <span className="font-semibold text-[#3B1E14]">
               {isUnit6Article
                 ? 'Classical / Scriptural Reference'
-                : strings.referenceLabel}
+                : isUnit7Article
+                  ? 'Classical / Study Reference'
+                  : strings.referenceLabel}
               :{' '}
             </span>
             {activeTopic.references}
