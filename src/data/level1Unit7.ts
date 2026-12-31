@@ -12,11 +12,14 @@ import { UNIT_7_CHAPTER_10 } from './unit7/chapter10Bhakti';
 import { UNIT_7_CHAPTER_11 } from './unit7/chapter11Karma';
 import { UNIT_7_CHAPTER_12 } from './unit7/chapter12Jnana';
 import { UNIT_7_CHAPTER_13 } from './unit7/chapter13Restorative';
+import { UNIT_7_CHAPTER_14 } from './unit7/chapter14Yin';
+import { UNIT_7_CHAPTER_15 } from './unit7/chapter15Power';
+import { UNIT_7_CHAPTER_16 } from './unit7/chapter16Specialized';
+import { UNIT_7_CHAPTER_17 } from './unit7/chapter17Comparative';
 
 /**
  * Level 1 — Section 1 — Unit 7: Practice-Based Yoga
- * English-only structured educational content (Chapters 1–13 populated;
- * Chapters 14–17 ready to append directly into `chapters`).
+ * English-only structured educational content (All 17 chapters complete).
  */
 export const LEVEL_1_UNIT_7: SyllabusUnit = {
   id: 'unit-7-practice-based-yoga',
@@ -38,6 +41,9 @@ export const LEVEL_1_UNIT_7: SyllabusUnit = {
     UNIT_7_CHAPTER_11,
     UNIT_7_CHAPTER_12,
     UNIT_7_CHAPTER_13,
-    // Chapters 14–17 append cleanly here next
+    UNIT_7_CHAPTER_14,
+    UNIT_7_CHAPTER_15,
+    UNIT_7_CHAPTER_16,
+    UNIT_7_CHAPTER_17,
   ],
 };
