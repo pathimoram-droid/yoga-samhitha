@@ -25,6 +25,9 @@ import {
   isConfiguredFeedUrl,
 } from '../data/newsFeed';
 import { pickText } from '../data/lifeStageData';
+import { reapplyGoogleTranslate } from '../utils/googleTranslate';
+import { STRENGTH_GUIDE_ARTICLE } from '../data/strengthGuideArticle';
+import { RichArticleView } from './RichArticleView';
 
 interface NewsViewProps {
   language: LanguageCode;
@@ -108,6 +111,21 @@ export function NewsView({ language, initialArticleId, onSelectArticle }: NewsVi
 
     return () => controller.abort();
   }, []);
+
+  useEffect(() => {
+    if (!initialArticleId) return;
+    setCategory('all');
+    setExpandedId(initialArticleId);
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(`news-article-${initialArticleId}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [initialArticleId]);
+
+  useEffect(() => {
+    reapplyGoogleTranslate();
+  }, [expandedId, category, language]);
 
   // Strictly filter videos by header language:
   // TE -> ONLY "TE" or "ALL"; EN / HI -> ONLY "EN_HI" or "ALL"
@@ -388,7 +406,8 @@ export function NewsView({ language, initialArticleId, onSelectArticle }: NewsVi
           return (
             <article
               key={article.id}
-              className={`rounded-md border overflow-hidden transition-colors glass-card ${
+              id={`news-article-${article.id}`}
+              className={`rounded-md border overflow-hidden transition-colors glass-card scroll-mt-24 ${
                 article.featured ? 'ring-1 ring-[#D4AF37]/70' : ''
               }`}
             >
@@ -420,13 +439,16 @@ export function NewsView({ language, initialArticleId, onSelectArticle }: NewsVi
                   {pickText(article.summary, language)}
                 </p>
 
-                {isOpen && (
-                  <div className="pt-4 mt-4 border-t border-[#D4AF37]/30 space-y-3 text-sm sm:text-[15px] text-[#2A2018]/90 leading-[1.75] max-w-3xl">
-                    {article.body[language].map((para, idx) => (
-                      <p key={idx}>{para}</p>
-                    ))}
-                  </div>
-                )}
+                {isOpen &&
+                  (article.id === STRENGTH_GUIDE_ARTICLE.id ? (
+                    <RichArticleView />
+                  ) : (
+                    <div className="pt-4 mt-4 border-t border-[#D4AF37]/30 space-y-3 text-sm sm:text-[15px] text-[#2A2018]/90 leading-[1.75] max-w-3xl">
+                      {article.body[language].map((para, idx) => (
+                        <p key={idx}>{para}</p>
+                      ))}
+                    </div>
+                  ))}
 
                 <button
                   type="button"

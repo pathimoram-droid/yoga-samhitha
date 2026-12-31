@@ -44,6 +44,8 @@ import {
 import {
   SHATKARMAS_6,
 } from '../data/mudrasMantrasData';
+import { NEWS_ARTICLES } from '../data/newsData';
+import { STRENGTH_GUIDE_ARTICLE } from '../data/strengthGuideArticle';
 import {
   LifeStageGender,
   getLifeStagesByGender,
@@ -406,6 +408,22 @@ export function Header({
           mantraId: mn.id,
           mantraViewMode: 'detail',
         },
+      });
+    });
+
+    // 7b. Latest News & Articles
+    NEWS_ARTICLES.forEach((article) => {
+      const extraKeywords =
+        article.id === STRENGTH_GUIDE_ARTICLE.id
+          ? 'physical strength isometric endurance sthira sukham asanam phalakasana plank virabhadrasana warrior ii utkatasana chair adho mukha svanasana downward dog setu bandhasana bridge hatha yoga pradipika progressive overload neuromuscular WHO'
+          : article.body.en.join(' ');
+      items.push({
+        id: `news-${article.id}`,
+        title: pickText(article.title, language),
+        domain: `Article · ${strings.navNews}`,
+        excerpt: pickText(article.summary, language),
+        keywords: extraKeywords,
+        target: { tab: 'news', newsArticleId: article.id },
       });
     });
 

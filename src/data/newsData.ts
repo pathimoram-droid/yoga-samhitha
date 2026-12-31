@@ -26,6 +26,39 @@ export const NEWS_CATEGORY_LABELS: Record<'all' | NewsCategory, LocalizedText> =
 
 export const NEWS_ARTICLES: NewsArticle[] = [
   {
+    id: 'yoga-for-developing-physical-strength',
+    date: '2026-12-30',
+    category: 'wellness',
+    featured: true,
+    title: {
+      en: 'Yoga for Developing Physical Strength: A Complete Science & Tradition Guide',
+      te: 'శారీరక బలాన్ని పెంపొందించే యోగ: విజ్ఞాన శాస్త్రం & సంప్రదాయ సమగ్ర మార్గదర్శిని',
+      hi: 'शारीरिक शक्ति विकसित करने के लिए योग: विज्ञान एवं परंपरा की संपूर्ण मार्गदर्शिका',
+    },
+    summary: {
+      en: 'Explore how yoga unites modern exercise science (isometric holds, neuromuscular adaptation, progressive overload, WHO guidelines) with classical principles like Sthira Sukham Asanam and five essential strength postures.',
+      te: 'స్థిర సుఖం ఆసనం వంటి శాస్త్రీయ సూత్రాలను ఆధునిక వ్యాయామ విజ్ఞానంతో కలిపి ఐదు ముఖ్యమైన బల ఆసనాల ద్వారా శారీరక దృఢత్వాన్ని ఎలా పెంచుకోవాలో తెలుసుకోండి.',
+      hi: 'जानें कि योग किस प्रकार आधुनिक व्यायाम विज्ञान और स्थिर सुखम आसनम जैसे शास्त्रीय सिद्धांतों को पाँच प्रमुख शक्ति आसनों के साथ जोड़ता है।',
+    },
+    body: {
+      en: [
+        'Strength is one of the most essential qualities in human life. From getting out of bed in the morning to walking, climbing stairs, lifting objects, and working efficiently throughout the day, every physical activity requires bodily strength.',
+        'Yoga builds muscular endurance, isometric stability, joint resilience, and functional strength through steady bodyweight postures including Phalakasana, Virabhadrasana II, Utkatasana, Adho Mukha Svanasana, and Setu Bandhasana.',
+        'Paired with progressive overload, consistency, recovery, nutritious whole food, restorative sleep, and aerobic movement aligned with WHO recommendations, yoga supports lifelong physical capability.',
+      ],
+      te: [
+        'మానవ జీవితంలో శారీరక బలం అత్యంత ముఖ్యమైన గుణం. ఉదయం నిద్రలేచినప్పటి నుండి నడవడం, మెట్లు ఎక్కడం, పనులు చేయడం వరకు ప్రతి శారీరక కార్యకలాపానికి బలం అవసరం.',
+        'ఫలకాసనం, వీరభద్రాసనం II, ఉత్కటాసనం, అధో ముఖ శ్వానాసనం మరియు సేతు బంధాసనం వంటి ఆసనాలు కండరాల దృఢత్వాన్ని మరియు సమతుల్యతను పెంచుతాయి.',
+        'నిరంతర సాధన, సరైన విశ్రాంతి, పౌష్టిక ఆహారం మరియు WHO సూచించిన ఏరోబిక్ వ్యాయామంతో కలిపి యోగ జీవితకాల ఆరోగ్యానికి తోడ్పడుతుంది.',
+      ],
+      hi: [
+        'शारीरिक शक्ति मानव जीवन के सबसे आवश्यक गुणों में से एक है। सुबह उठने से लेकर चलने, सीढ़ियाँ चढ़ने और दैनिक कार्य करने तक हर गतिविधि के लिए शरीर की शक्ति आवश्यक है।',
+        'फलकासन, वीरभद्रासन II, उत्कटासन, अधो मुख श्वानासन और सेतु बंधासन जैसे आसन संतुलन, स्थिरता और कार्यात्मक शक्ति विकसित करते हैं।',
+        'नियमित अभ्यास, क्रमिक प्रगति, विश्राम, संतुलित आहार और WHO के अनुसार साप्ताहिक एरोबिक गतिविधि के साथ योग दीर्घकालिक शारीरिक क्षमता बनाता है।',
+      ],
+    },
+  },
+  {
     id: 'trilingual-portal-launch',
     date: '2026-12-26',
     category: 'announcement',
