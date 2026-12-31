@@ -159,6 +159,7 @@ export function SyllabusView({
   const unitT = UNIT_TRANSLATIONS[activeUnit.id];
   const isUnit6Article = activeUnit.id === 'unit-6-different-paths-of-yoga';
   const isUnit7Article = activeUnit.id === 'unit-7-practice-based-yoga';
+  const isUnit8Article = activeUnit.id === 'unit-8-goal-based-yoga';
 
   const dispUnitCode = pickBi(unitT?.unitCode, activeUnit.unitCode, language);
   const dispUnitTitle = pickBi(unitT?.title, activeUnit.title, language);
@@ -447,13 +448,28 @@ export function SyllabusView({
                   ? 'Core Meaning & Scriptural Context'
                   : isUnit7Article
                     ? 'Core Meaning & Classical Background'
-                    : strings.sectionMeaning}
+                    : isUnit8Article
+                      ? 'Core Understanding & Mechanism'
+                      : strings.sectionMeaning}
               </span>
             </h4>
             <div className="space-y-3.5 text-[15px] text-[#2A2018]/90 leading-[1.78] max-w-[72ch]">
-              {dispTopicTheory.split(/\n\n+/).map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
+              {dispTopicTheory.split(/\n\n+/).map((para, idx) => {
+                const labelMatch = isUnit8Article
+                  ? para.match(/^(Physiological & Psychological Mechanism:)\n([\s\S]+)$/)
+                  : null;
+                if (labelMatch) {
+                  return (
+                    <div key={idx} className="pt-1">
+                      <h5 className="font-display text-lg font-semibold text-[#14452F] mb-1">
+                        {labelMatch[1]}
+                      </h5>
+                      <p>{labelMatch[2]}</p>
+                    </div>
+                  );
+                }
+                return <p key={idx}>{para}</p>;
+              })}
             </div>
             {activeTopic.isPlaceholder && (
               <div className="mt-4 bg-[#F3EFE4] border border-dashed border-[#D4AF37] rounded-md px-4 py-3 text-xs text-[#3B1E14]">
@@ -496,7 +512,9 @@ export function SyllabusView({
                     ? 'Key Principles & Practice'
                     : isUnit7Article
                       ? 'Practice Methodology & Key Principles'
-                      : strings.sectionSteps}
+                      : isUnit8Article
+                        ? 'Practical Yoga Application (Asanas, Pranayama, Mudras, Relaxation)'
+                        : strings.sectionSteps}
                 </h4>
                 <ol className="space-y-3">
                   {activeTopic.stepByStepPractice.map((step, i) => (
@@ -517,7 +535,13 @@ export function SyllabusView({
                 <section className="bg-[#FAF8F2] border border-[#2E7D32]/25 rounded-md p-5">
                   <h4 className="font-display text-xl font-semibold text-[#14452F] mb-3 flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#2E7D32]" />
-                    <span>{isUnit6Article ? 'Modern Relevance' : strings.sectionBenefits}</span>
+                    <span>
+                      {isUnit6Article
+                        ? 'Modern Relevance'
+                        : isUnit8Article
+                          ? 'Daily Lifestyle Integration'
+                          : strings.sectionBenefits}
+                    </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
                     {activeTopic.benefits.map((b) => (
@@ -534,7 +558,9 @@ export function SyllabusView({
                         ? 'Cautions & Clarity Notes'
                         : isUnit7Article
                           ? 'Precautions & Applications'
-                          : strings.sectionPrecautions}
+                          : isUnit8Article
+                            ? 'Safety Notes & Contraindications'
+                            : strings.sectionPrecautions}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -553,7 +579,9 @@ export function SyllabusView({
                 ? 'Classical / Scriptural Reference'
                 : isUnit7Article
                   ? 'Classical / Study Reference'
-                  : strings.referenceLabel}
+                  : isUnit8Article
+                    ? 'Classical & Scientific Reference'
+                    : strings.referenceLabel}
               :{' '}
             </span>
             {activeTopic.references}
