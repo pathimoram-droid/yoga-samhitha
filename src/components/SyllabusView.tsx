@@ -30,6 +30,7 @@ import {
   localizePlaceholderTheory,
   localizeTopicTitle,
 } from '../data/translations/syllabusTopicLocalizer';
+import { reapplyGoogleTranslate } from '../utils/googleTranslate';
 
 interface SyllabusViewProps {
   language: LanguageCode;
@@ -127,7 +128,12 @@ export function SyllabusView({
     setSelectedTopicId(resolvedTopic.id);
   }, [selectedCourseId, initialUnitId, initialChapterSlug, initialTopicId]);
 
+  useEffect(() => {
+    reapplyGoogleTranslate();
+  }, [selectedCourseId, selectedTopicId, language]);
+
   let activeSectionId = activeCourse.sections[0].id;
+  let activeSectionCode = activeCourse.sections[0].sectionCode;
   let activeUnit: SyllabusUnit = activeCourse.sections[0].units[0];
   let activeChapter: SyllabusChapter = activeUnit.chapters[0];
   let activeTopic: SyllabusTopic = findFirstTopic(activeCourse);
@@ -138,6 +144,7 @@ export function SyllabusView({
         for (const topic of chap.topics) {
           if (topic.id === selectedTopicId) {
             activeSectionId = sec.id;
+            activeSectionCode = sec.sectionCode;
             activeUnit = unit;
             activeChapter = chap;
             activeTopic = topic;
@@ -150,6 +157,7 @@ export function SyllabusView({
   const courseT = COURSE_TRANSLATIONS[activeCourse.id];
   const secT = SECTION_TRANSLATIONS[activeSectionId];
   const unitT = UNIT_TRANSLATIONS[activeUnit.id];
+  const isUnit6Article = activeUnit.id === 'unit-6-different-paths-of-yoga';
 
   const dispUnitCode = pickBi(unitT?.unitCode, activeUnit.unitCode, language);
   const dispUnitTitle = pickBi(unitT?.title, activeUnit.title, language);
@@ -163,7 +171,7 @@ export function SyllabusView({
     ? localizePlaceholderTheory(dispTopicTitle, dispChapTitle, dispUnitTitle, language)
     : activeTopic.meaningTheory;
 
-  const activeBreadcrumb = `${pickBi(secT?.sectionCode, activeCourse.sections[0].sectionCode, language)} · ${dispUnitCode}: ${dispUnitTitle} · ${dispChapCode}: ${dispChapTitle}`;
+  const activeBreadcrumb = `${pickBi(secT?.sectionCode, activeSectionCode, language)} · ${dispUnitCode}: ${dispUnitTitle} · ${dispChapCode}: ${dispChapTitle}`;
 
   const toggleSection = (secId: string) => {
     setExpandedSections((prev) => ({ ...prev, [secId]: !prev[secId] }));
@@ -433,11 +441,17 @@ export function SyllabusView({
           <section>
             <h4 className="font-display text-2xl font-semibold text-[#14452F] mb-2.5 flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-[#D4AF37]" strokeWidth={1.6} />
-              <span>{strings.sectionMeaning}</span>
+              <span>
+                {isUnit6Article
+                  ? 'Core Meaning & Scriptural Context'
+                  : strings.sectionMeaning}
+              </span>
             </h4>
-            <p className="text-[15px] text-[#2A2018]/90 leading-[1.75] max-w-[70ch]">
-              {dispTopicTheory}
-            </p>
+            <div className="space-y-3.5 text-[15px] text-[#2A2018]/90 leading-[1.78] max-w-[72ch]">
+              {dispTopicTheory.split(/\n\n+/).map((para, idx) => (
+                <p key={idx}>{para}</p>
+              ))}
+            </div>
             {activeTopic.isPlaceholder && (
               <div className="mt-4 bg-[#F3EFE4] border border-dashed border-[#D4AF37] rounded-md px-4 py-3 text-xs text-[#3B1E14]">
                 {strings.stage2PlaceholderNotice}
@@ -475,7 +489,7 @@ export function SyllabusView({
             <>
               <section className="pt-6 border-t border-[#D4AF37]/25">
                 <h4 className="font-display text-2xl font-semibold text-[#14452F] mb-3.5">
-                  {strings.sectionSteps}
+                  {isUnit6Article ? 'Key Principles & Practice' : strings.sectionSteps}
                 </h4>
                 <ol className="space-y-3">
                   {activeTopic.stepByStepPractice.map((step, i) => (
@@ -496,7 +510,7 @@ export function SyllabusView({
                 <section className="bg-[#FAF8F2] border border-[#2E7D32]/25 rounded-md p-5">
                   <h4 className="font-display text-xl font-semibold text-[#14452F] mb-3 flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#2E7D32]" />
-                    <span>{strings.sectionBenefits}</span>
+                    <span>{isUnit6Article ? 'Modern Relevance' : strings.sectionBenefits}</span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
                     {activeTopic.benefits.map((b) => (
@@ -508,7 +522,11 @@ export function SyllabusView({
                 <section className="bg-[#FAF8F2] border border-[#3B1E14]/20 rounded-md p-5">
                   <h4 className="font-display text-xl font-semibold text-[#3B1E14] mb-3 flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-[#3B1E14]" />
-                    <span>{strings.sectionPrecautions}</span>
+                    <span>
+                      {isUnit6Article
+                        ? 'Cautions & Clarity Notes'
+                        : strings.sectionPrecautions}
+                    </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
                     {activeTopic.precautions.map((p) => (
@@ -521,7 +539,12 @@ export function SyllabusView({
           )}
 
           <div className="pt-4 border-t border-[#D4AF37]/25 text-xs text-[#3B1E14]/70">
-            <span className="font-semibold text-[#3B1E14]">{strings.referenceLabel}: </span>
+            <span className="font-semibold text-[#3B1E14]">
+              {isUnit6Article
+                ? 'Classical / Scriptural Reference'
+                : strings.referenceLabel}
+              :{' '}
+            </span>
             {activeTopic.references}
           </div>
         </article>

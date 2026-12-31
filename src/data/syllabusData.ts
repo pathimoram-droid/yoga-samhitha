@@ -2,6 +2,7 @@ import { LEVEL_1_UNIT_1, LEVEL_1_UNIT_2 } from './level1Units1And2';
 import { LEVEL_1_UNIT_3 } from './level1Unit3';
 import { LEVEL_1_UNIT_4 } from './level1Unit4';
 import { LEVEL_1_UNIT_5 } from './level1Unit5';
+import { LEVEL_1_UNIT_6 } from './level1Unit6';
 
 export interface SyllabusTopic {
   id: string;
@@ -84,7 +85,14 @@ export const SYLLABUS_COURSES: SyllabusCourse[] = [
         sectionCode: 'Section 1',
         title: 'Yoga Philosophy & Classical Texts',
         subtitle: 'Foundations, history, philosophy, Patanjali Yoga Darshana, and Ashtanga Yoga',
-        units: [LEVEL_1_UNIT_1, LEVEL_1_UNIT_2, LEVEL_1_UNIT_3, LEVEL_1_UNIT_4, LEVEL_1_UNIT_5],
+        units: [
+          LEVEL_1_UNIT_1,
+          LEVEL_1_UNIT_2,
+          LEVEL_1_UNIT_3,
+          LEVEL_1_UNIT_4,
+          LEVEL_1_UNIT_5,
+          LEVEL_1_UNIT_6,
+        ],
       },
       {
         id: 'l1-sec-2',
