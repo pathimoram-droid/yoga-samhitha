@@ -9,11 +9,16 @@ import { UNIT_9_CHAPTER_7 } from './unit9/chapter7HathaTradition';
 import { UNIT_9_CHAPTER_8 } from './unit9/chapter8NathTradition';
 import { UNIT_9_CHAPTER_9 } from './unit9/chapter9TantricTradition';
 import { UNIT_9_CHAPTER_10 } from './unit9/chapter10MantraTradition';
+import { UNIT_9_CHAPTER_11 } from './unit9/chapter11LayaTradition';
+import { UNIT_9_CHAPTER_12 } from './unit9/chapter12BhaktiTradition';
+import { UNIT_9_CHAPTER_13 } from './unit9/chapter13JnanaTradition';
+import { UNIT_9_CHAPTER_14 } from './unit9/chapter14KarmaTradition';
+import { UNIT_9_CHAPTER_15 } from './unit9/chapter15KundaliniTradition';
 
 /**
  * Level 1 — Section 1 — Unit 9: Traditional Yoga
- * English-only structured educational content (Chapters 1–10 populated;
- * Chapters 11–20 ready to append directly into `chapters`).
+ * English-only structured educational content (Chapters 1–15 populated;
+ * Chapters 16–20 ready to append directly into `chapters`).
  */
 export const LEVEL_1_UNIT_9: SyllabusUnit = {
   id: 'unit-9-traditional-yoga',
@@ -32,6 +37,11 @@ export const LEVEL_1_UNIT_9: SyllabusUnit = {
     UNIT_9_CHAPTER_8,
     UNIT_9_CHAPTER_9,
     UNIT_9_CHAPTER_10,
-    // Chapters 11–20 append cleanly here next
+    UNIT_9_CHAPTER_11,
+    UNIT_9_CHAPTER_12,
+    UNIT_9_CHAPTER_13,
+    UNIT_9_CHAPTER_14,
+    UNIT_9_CHAPTER_15,
+    // Chapters 16–20 append cleanly here next
   ],
 };
