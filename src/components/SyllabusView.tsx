@@ -165,6 +165,7 @@ export function SyllabusView({
   const isUnit11Article = activeUnit.id === 'unit-11-yoga-complete-overview';
   const isUnit12Article = activeUnit.id === 'unit-12-bandhas-mudras-shatkarma';
   const isUnit13Article = activeUnit.id === 'unit-13-science-of-meditation';
+  const isUnit14Article = activeUnit.id === 'unit-14-subtle-body-spiritual-yoga';
 
   const dispUnitCode = pickBi(unitT?.unitCode, activeUnit.unitCode, language);
   const dispUnitTitle = pickBi(unitT?.title, activeUnit.title, language);
@@ -463,7 +464,9 @@ export function SyllabusView({
                             ? 'Core Meaning & Sanskrit Etymology'
                             : isUnit13Article
                               ? 'Core Meaning & Sanskrit Etymology'
-                              : strings.sectionMeaning}
+                              : isUnit14Article
+                                ? 'Core Concept & Sanskrit Etymology'
+                                : strings.sectionMeaning}
               </span>
             </h4>
             <div className="space-y-3.5 text-[15px] text-[#2A2018]/90 leading-[1.78] max-w-[72ch]">
@@ -478,7 +481,9 @@ export function SyllabusView({
                         ? para.match(/^(Classical & Scriptural Background:)\n([\s\S]+)$/)
                         : isUnit13Article
                           ? para.match(/^(Classical, Scriptural & Historical Context:)\n([\s\S]+)$/)
-                          : null;
+                          : isUnit14Article
+                            ? para.match(/^(Classical Scriptural Foundation:)\n([\s\S]+)$/)
+                            : null;
                 if (labelMatch) {
                   return (
                     <div key={idx} className="pt-1">
@@ -545,7 +550,9 @@ export function SyllabusView({
                                 ? 'Methodology & Core Principles'
                                 : isUnit13Article
                                   ? 'Practical Step-by-Step Guidance'
-                                  : strings.sectionSteps}
+                                  : isUnit14Article
+                                    ? 'Traditional Yogic & Philosophical Explanation'
+                                    : strings.sectionSteps}
                 </h4>
                 <ol className="space-y-3">
                   {activeTopic.stepByStepPractice.map((step, i) => (
@@ -581,7 +588,9 @@ export function SyllabusView({
                                   ? 'Traditional & Scientific Benefits'
                                   : isUnit13Article
                                     ? 'Psychological & Physiological Understanding'
-                                    : strings.sectionBenefits}
+                                    : isUnit14Article
+                                      ? 'Contemplative & Practical Relevance'
+                                      : strings.sectionBenefits}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -611,7 +620,9 @@ export function SyllabusView({
                                     ? 'Strict Safety Precautions & Contraindications'
                                     : isUnit13Article
                                       ? 'Safety, Precautions & Clarity Notes'
-                                      : strings.sectionPrecautions}
+                                      : isUnit14Article
+                                        ? 'Distinction from Physical / Modern Views & Clarity Notes'
+                                        : strings.sectionPrecautions}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -642,7 +653,9 @@ export function SyllabusView({
                             ? 'Primary Classical & Scientific Reference'
                             : isUnit13Article
                               ? 'Primary Scriptural & Scientific Reference'
-                              : strings.referenceLabel}
+                              : isUnit14Article
+                                ? 'Primary Scriptural & Philosophical Reference'
+                                : strings.referenceLabel}
               :{' '}
             </span>
             {activeTopic.references}

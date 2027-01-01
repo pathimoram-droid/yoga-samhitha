@@ -1,0 +1,24 @@
+import type { SyllabusUnit } from './syllabusData';
+import { UNIT_14_CHAPTER_1 } from './unit14/chapter1YogicExistence';
+import { UNIT_14_CHAPTER_2 } from './unit14/chapter2PanchaKosha';
+import { UNIT_14_CHAPTER_3 } from './unit14/chapter3PhilosophyOfPrana';
+import { UNIT_14_CHAPTER_4 } from './unit14/chapter4ConceptOfNadis';
+
+/**
+ * Level 1 — Section 1 — Unit 14: Subtle Body & Spiritual Yoga
+ * Clean English-only structured educational content (Chapters 1–4 populated — 46 topics;
+ * ready to append Chapters 5 to 16 next).
+ */
+export const LEVEL_1_UNIT_14: SyllabusUnit = {
+  id: 'unit-14-subtle-body-spiritual-yoga',
+  unitCode: 'Unit 14',
+  title: 'Subtle Body & Spiritual Yoga',
+  overview:
+    'In this unit, we explore traditional spiritual concepts and modern scientific understandings distinctly without conflating the two. Grounded in Indian yogic and Vedantic traditions, this unit studies the view that human existence extends beyond the physical body—covering the Gross, Subtle, and Causal bodies, Pancha Koshas, Prana, Nadis, Chakras, Kundalini, Consciousness, and Self-Knowledge based on authoritative classical texts.',
+  chapters: [
+    UNIT_14_CHAPTER_1,
+    UNIT_14_CHAPTER_2,
+    UNIT_14_CHAPTER_3,
+    UNIT_14_CHAPTER_4,
+  ],
+};
