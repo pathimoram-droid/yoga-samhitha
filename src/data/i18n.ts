@@ -9,7 +9,7 @@ export interface LanguageOption {
 export const LANGUAGE_OPTIONS: LanguageOption[] = [
   { code: 'en', label: 'English', nativeLabel: 'English' },
   { code: 'te', label: 'Telugu', nativeLabel: 'తెలుగు' },
-  { code: 'hi', label: 'Hindi', nativeLabel: 'हिंदी' },
+  { code: 'hi', label: 'Hindi', nativeLabel: 'हिन्दी' },
 ];
 
 export interface UIStrings {
@@ -533,7 +533,7 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     navHome: 'హోమ్',
     navSyllabus: 'యోగ సిలబస్',
     navDiseases: 'వ్యాధులు & యోగ చికిత్స',
-    navTypes: 'యోగ రకాలు',
+    navTypes: 'యోగ రకాలు & మార్గాలు',
     navPractices: 'సాధనలు & ముద్రలు',
     navMantras: 'మంత్రాలు & నాదం',
     navLifeStage: 'వయస్సు ఆధారిత యోగ',
@@ -808,10 +808,10 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     navHome: 'होम',
     navSyllabus: 'योग पाठ्यक्रम',
     navDiseases: 'रोग एवं योग चिकित्सा',
-    navTypes: 'योग के प्रकार',
+    navTypes: 'योग के प्रकार एवं मार्ग',
     navPractices: 'अभ्यास एवं मुद्राएँ',
-    navMantras: 'मंत्र एवं ध्वनि',
-    navLifeStage: 'जीवन-चरण योग',
+    navMantras: 'मंत्र एवं नाद',
+    navLifeStage: 'आयु अनुसार योग',
     navPoseGuide: 'आसन एवं अभ्यास मार्गदर्शिका',
     navNews: 'ताज़ा समाचार',
     coursesAndLevels: 'पाठ्यक्रम एवं स्तर',
@@ -921,11 +921,11 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     practicesEyebrow: 'व्यावहारिक साधना संदर्भ',
     practicesIntro:
       '21 हस्त मुद्राओं, प्रमुख शास्त्रीय आसनों, बीजाक्षरों सहित 12-चरणीय सूर्य नमस्कार, 6 हठ षट्कर्मों और 16 प्राणायामों की संपूर्ण मार्गदर्शिका।',
-    subTabAsanas: 'खड़े, बैठे एवं लेटकर किए जाने वाले आसन',
+    subTabAsanas: 'खड़े होकर, बैठकर और लेटकर किए जाने वाले आसन',
     subTabSurya: '12-चरणीय सूर्य नमस्कार',
     subTabShatkarmas: '6 षट्कर्म',
     subTabPranayamas: '16 प्राणायाम',
-    subTabMudras: '21 मुद्राएँ',
+    subTabMudras: '21 मुद्राएं',
     searchMudraPlaceholder: 'मुद्रा नाम, तत्व या लाभ खोजें...',
     cardsLabel: 'कार्ड',
     tableLabel: 'तालिका',
@@ -962,7 +962,7 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     videoLessonsSubtitle: 'सीधे प्रसारित शैक्षिक पाठ:',
     playlistLabel: 'प्लेलिस्ट',
     lifeStageEyebrow: 'आयु एवं लिंग आधारित विशेष साधना संरचना',
-    lifeStageTitle: 'जीवन-चरण योग',
+    lifeStageTitle: 'आयु अनुसार योग',
     lifeStageIntro:
       'पुरुष (5 चरण) और महिला (गर्भावस्था एवं प्रसवोत्तर योग तथा रजोनिवृत्ति सहित 6 चरण) श्रेणियों में व्यवस्थित योग मार्गदर्शिकाएँ। ध्यान केंद्र, सुरक्षा सुझाव और आगामी अभ्यास क्रम देखने हेतु किसी भी चरण का चयन करें।',
     focusAreasHeading: 'प्रमुख स्वास्थ्य ध्यान क्षेत्र',

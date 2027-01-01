@@ -224,7 +224,7 @@ export const SYLLABUS_COURSES: SyllabusCourse[] = [
                       'Of the six classical Hatha cleansing practices (Shatkarmas), YPI emphasizes three gentle foundational techniques: Kapalabhati (frontal brain cleansing through active exhalation and passive inhalation), Jala Neti (lukewarm isotonic saline nasal irrigation), and Trataka (steady candle-flame gazing for ocular steadiness and concentration).',
                     stepByStepPractice: [
                       'Kapalabhati: Sit tall, perform gentle forceful abdominal exhalations through the nose letting inhalation rebound passively (30–60 strokes per round, 3 rounds).',
-                      'Jala Neti: Use lukewarm saline water (half teaspoon non-iodized salt per 500ml sterile boiled/cooled water). Tilt head gently so water flows in one nostril and out the other while breathing gently through the mouth. Dry thoroughly with gentle sniffs.',
+                      'Jala Neti: Use lukewarm saline water (half teaspoon non-iodized salt per 500ml sterile boiled/cooled water). Tilt head gently so water flows in one nostril and out the other while breathing gently through the mouth. Dry thoroughly with gentle short nasal exhalations.',
                       'Trataka: Place a steady ghee candle flame at eye level 2–3 feet away in a dim draft-free room. Gaze steadily without blinking until gentle tearing begins, then close eyes and observe the after-image.',
                     ],
                     benefits: [

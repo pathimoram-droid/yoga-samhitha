@@ -642,7 +642,7 @@ export function Header({
               )}
             </div>
 
-            {/* Compact Single-Button Language Dropdown (Google Website Translate: EN, TE, HI, TA, KN, ML) */}
+            {/* Compact Single-Button Language Dropdown (EN, TE, HI) */}
             <div ref={langBoxRef} className="relative shrink-0 notranslate">
               <button
                 type="button"
@@ -717,7 +717,7 @@ export function Header({
                 onClick={() => go({ tab: 'home' })}
                 className={navTriggerClass('home')}
               >
-                {strings.navHome}
+                <span className="notranslate" translate="no">{strings.navHome}</span>
                 {activeTab === 'home' && (
                   <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
                 )}
@@ -735,7 +735,7 @@ export function Header({
                   className={navTriggerClass('syllabus')}
                   aria-expanded={openMenu === 'syllabus'}
                 >
-                  <span>{strings.navSyllabus}</span>
+                  <span className="notranslate" translate="no">{strings.navSyllabus}</span>
                   <ChevronDown className="w-3 h-3 opacity-80" />
                   {activeTab === 'syllabus' && (
                     <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
@@ -912,7 +912,7 @@ export function Header({
                   className={navTriggerClass('diseases')}
                   aria-expanded={openMenu === 'diseases'}
                 >
-                  <span>{strings.navDiseases}</span>
+                  <span className="notranslate" translate="no">{strings.navDiseases}</span>
                   <ChevronDown className="w-3 h-3 opacity-80" />
                   {activeTab === 'diseases' && (
                     <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
@@ -986,7 +986,7 @@ export function Header({
                   className={navTriggerClass('types')}
                   aria-expanded={openMenu === 'types'}
                 >
-                  <span>{strings.navTypes}</span>
+                  <span className="notranslate" translate="no">{strings.navTypes}</span>
                   <ChevronDown className="w-3 h-3 opacity-80" />
                   {activeTab === 'types' && (
                     <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
@@ -1066,7 +1066,7 @@ export function Header({
                   className={navTriggerClass('mantras')}
                   aria-expanded={openMenu === 'mantras'}
                 >
-                  <span>{strings.navMantras}</span>
+                  <span className="notranslate" translate="no">{strings.navMantras}</span>
                   <ChevronDown className="w-3 h-3 opacity-80" />
                   {activeTab === 'mantras' && (
                     <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
@@ -1178,7 +1178,7 @@ export function Header({
                   className={navTriggerClass('life-stage')}
                   aria-expanded={openMenu === 'life-stage'}
                 >
-                  <span>{strings.navLifeStage}</span>
+                  <span className="notranslate" translate="no">{strings.navLifeStage}</span>
                   <ChevronDown className="w-3 h-3 opacity-80" />
                   {activeTab === 'life-stage' && (
                     <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#D4AF37]" />
@@ -1268,7 +1268,7 @@ export function Header({
                   className={navTriggerClass('pose-guide')}
                   aria-expanded={openMenu === 'pose-guide'}
                 >
-                  <span>{strings.navPoseGuide}</span>
+                  <span className="notranslate" translate="no">{strings.navPoseGuide}</span>
                   <ChevronDown className="w-3 h-3 opacity-80" />
                   {activeTab === 'pose-guide' && (
                     <span className="absolute left-1.5 right-1.5 bottom-0 h-[2px] bg-[#D4AF37]" />
@@ -1477,7 +1477,7 @@ export function Header({
                             onClick={() => go({ tab: 'practices', practiceSubTab: 'surya' })}
                             className="w-full text-left text-[12px] text-[#3B1E14]/85 hover:text-[#14452F] hover:bg-[#FAF8F2] px-2 py-1.5 rounded transition-colors flex items-center justify-between cursor-pointer"
                           >
-                            <span>{strings.subTabSurya}</span>
+                            <span className="notranslate" translate="no">{strings.subTabSurya}</span>
                             <ChevronRight className="w-3 h-3 text-[#D4AF37]" />
                           </button>
                           <button
@@ -1485,7 +1485,7 @@ export function Header({
                             onClick={() => go({ tab: 'practices', practiceSubTab: 'shatkarmas' })}
                             className="w-full text-left text-[12px] text-[#3B1E14]/85 hover:text-[#14452F] hover:bg-[#FAF8F2] px-2 py-1.5 rounded transition-colors flex items-center justify-between cursor-pointer"
                           >
-                            <span>{strings.subTabShatkarmas}</span>
+                            <span className="notranslate" translate="no">{strings.subTabShatkarmas}</span>
                             <ChevronRight className="w-3 h-3 text-[#D4AF37]" />
                           </button>
                         </div>
@@ -1506,7 +1506,7 @@ export function Header({
               onClick={() => go({ tab: 'news' })}
               className={navTriggerClass('news')}
             >
-              {strings.navNews}
+              <span className="notranslate" translate="no">{strings.navNews}</span>
               {activeTab === 'news' && (
                 <span className="absolute left-1.5 right-1.5 bottom-0 h-[2px] bg-[#D4AF37]" />
               )}
@@ -1538,7 +1538,7 @@ export function Header({
               onClick={() => go({ tab: 'home' })}
               className="w-full text-left py-2.5 px-2 text-[#FAF8F2] font-medium border-b border-[#FAF8F2]/10"
             >
-              {strings.navHome}
+              <span className="notranslate" translate="no">{strings.navHome}</span>
             </button>
 
             {/* Mobile Syllabus */}
@@ -1548,7 +1548,7 @@ export function Header({
                 onClick={() => setMobileExpanded(mobileExpanded === 'syllabus' ? null : 'syllabus')}
                 className="w-full flex items-center justify-between py-2.5 px-2 text-[#FAF8F2] font-medium"
               >
-                <span>{strings.navSyllabus}</span>
+                <span className="notranslate" translate="no">{strings.navSyllabus}</span>
                 <ChevronDown
                   className={`w-4 h-4 text-[#D4AF37] transition-transform ${
                     mobileExpanded === 'syllabus' ? 'rotate-180' : ''
@@ -1580,7 +1580,7 @@ export function Header({
                 onClick={() => setMobileExpanded(mobileExpanded === 'diseases' ? null : 'diseases')}
                 className="w-full flex items-center justify-between py-2.5 px-2 text-[#FAF8F2] font-medium"
               >
-                <span>{strings.navDiseases}</span>
+                <span className="notranslate" translate="no">{strings.navDiseases}</span>
                 <ChevronDown
                   className={`w-4 h-4 text-[#D4AF37] transition-transform ${
                     mobileExpanded === 'diseases' ? 'rotate-180' : ''
@@ -1619,7 +1619,7 @@ export function Header({
                 onClick={() => setMobileExpanded(mobileExpanded === 'types' ? null : 'types')}
                 className="w-full flex items-center justify-between py-2.5 px-2 text-[#FAF8F2] font-medium"
               >
-                <span>{strings.navTypes}</span>
+                <span className="notranslate" translate="no">{strings.navTypes}</span>
                 <ChevronDown
                   className={`w-4 h-4 text-[#D4AF37] transition-transform ${
                     mobileExpanded === 'types' ? 'rotate-180' : ''
@@ -1651,7 +1651,7 @@ export function Header({
                 }
                 className="w-full flex items-center justify-between py-2.5 px-2 text-[#FAF8F2] font-medium"
               >
-                <span>{strings.navMantras}</span>
+                <span className="notranslate" translate="no">{strings.navMantras}</span>
                 <ChevronDown
                   className={`w-4 h-4 text-[#D4AF37] transition-transform ${
                     mobileExpanded === 'mantras' ? 'rotate-180' : ''
@@ -1703,7 +1703,7 @@ export function Header({
                 }
                 className="w-full flex items-center justify-between py-2.5 px-2 text-[#FAF8F2] font-medium"
               >
-                <span>{strings.navLifeStage}</span>
+                <span className="notranslate" translate="no">{strings.navLifeStage}</span>
                 <ChevronDown
                   className={`w-4 h-4 text-[#D4AF37] transition-transform ${
                     mobileExpanded === 'life-stage' ? 'rotate-180' : ''
@@ -1759,7 +1759,7 @@ export function Header({
                 }
                 className="w-full flex items-center justify-between py-2.5 px-2 text-[#FAF8F2] font-medium"
               >
-                <span>{strings.navPoseGuide}</span>
+                <span className="notranslate" translate="no">{strings.navPoseGuide}</span>
                 <ChevronDown
                   className={`w-4 h-4 text-[#D4AF37] transition-transform ${
                     mobileExpanded === 'pose-guide' ? 'rotate-180' : ''
@@ -1818,14 +1818,14 @@ export function Header({
                       onClick={() => go({ tab: 'practices', practiceSubTab: 'surya' })}
                       className="block w-full text-left py-1 text-[#FAF8F2]/80"
                     >
-                      {strings.subTabSurya}
+                      <span className="notranslate" translate="no">{strings.subTabSurya}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => go({ tab: 'practices', practiceSubTab: 'shatkarmas' })}
                       className="block w-full text-left py-1 text-[#FAF8F2]/80"
                     >
-                      {strings.subTabShatkarmas}
+                      <span className="notranslate" translate="no">{strings.subTabShatkarmas}</span>
                     </button>
                   </div>
                 </div>
@@ -1838,7 +1838,7 @@ export function Header({
               onClick={() => go({ tab: 'news' })}
               className="w-full text-left py-2.5 px-2 text-[#FAF8F2] font-medium"
             >
-              {strings.navNews}
+              <span className="notranslate" translate="no">{strings.navNews}</span>
             </button>
           </div>
         )}

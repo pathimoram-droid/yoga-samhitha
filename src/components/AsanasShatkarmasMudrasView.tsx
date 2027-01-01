@@ -81,13 +81,13 @@ export function AsanasShatkarmasMudrasView({
   return (
     <div className="space-y-8">
       <div className="border-b border-[#D4AF37]/45 pb-6">
-        <p className="text-xs text-[#3B1E14]/65 mb-1">
+        <p className="text-xs text-[#3B1E14]/65 mb-1 notranslate" translate="no">
           {strings.practicesEyebrow}
         </p>
-        <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
+        <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F] notranslate" translate="no">
           {strings.navPractices}
         </h2>
-        <p className="text-sm text-[#2A2018]/80 mt-2 max-w-2xl">
+        <p className="text-sm text-[#2A2018]/80 mt-2 max-w-2xl notranslate" translate="no">
           {strings.practicesIntro}
         </p>
 
@@ -109,11 +109,12 @@ export function AsanasShatkarmasMudrasView({
                   setSubTab(t.id);
                   onSelectSubTab?.(t.id);
                 }}
-                className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer notranslate ${
                   active
                     ? 'bg-[#14452F] text-[#FAF8F2] border-[#14452F]'
                     : 'glass-card text-[#14452F] hover:bg-white/[0.94]'
                 }`}
+                translate="no"
               >
                 {t.label}
               </button>
@@ -132,7 +133,7 @@ export function AsanasShatkarmasMudrasView({
                 type="text"
                 value={mudraQuery}
                 onChange={(e) => setMudraQuery(e.target.value)}
-                placeholder="Filter mudras by name, benefit, element..."
+                placeholder={strings.searchMudraPlaceholder}
                 className="w-full glass-card rounded-md pl-9 pr-3 py-2 text-sm text-[#2A2018] focus:outline-none focus:ring-1 focus:ring-[#14452F]/50"
               />
             </div>
@@ -141,23 +142,25 @@ export function AsanasShatkarmasMudrasView({
               <button
                 type="button"
                 onClick={() => setMudraLayout('cards')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded transition-colors cursor-pointer notranslate ${
                   mudraLayout === 'cards'
                     ? 'bg-[#14452F] text-[#FAF8F2]'
                     : 'text-[#14452F] hover:bg-white'
                 }`}
+                translate="no"
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
-                Cards
+                {strings.cardsLabel}
               </button>
               <button
                 type="button"
                 onClick={() => setMudraLayout('table')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded transition-colors cursor-pointer notranslate ${
                   mudraLayout === 'table'
                     ? 'bg-[#14452F] text-[#FAF8F2]'
                     : 'text-[#14452F] hover:bg-white'
                 }`}
+                translate="no"
               >
                 <List className="w-3.5 h-3.5" />
                 {strings.tableLabel}
@@ -234,33 +237,33 @@ export function AsanasShatkarmasMudrasView({
 
                   <dl className="space-y-2 text-xs text-[#2A2018]/85 leading-relaxed flex-1">
                     <div>
-                      <dt className="font-semibold text-[#3B1E14] inline">{strings.techniqueLabel}: </dt>
+                      <dt className="font-semibold text-[#3B1E14] inline notranslate" translate="no">{strings.techniqueLabel}: </dt>
                       <dd className="inline">{m.technique}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-[#14452F] inline">{strings.purposeLabel}: </dt>
+                      <dt className="font-semibold text-[#14452F] inline notranslate" translate="no">{strings.purposeLabel}: </dt>
                       <dd className="inline">{m.purpose}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-[#14452F] inline">{strings.benefitsLabel}: </dt>
+                      <dt className="font-semibold text-[#14452F] inline notranslate" translate="no">{strings.benefitsLabel}: </dt>
                       <dd className="inline">{m.benefits}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-[#3B1E14] inline">{strings.targetAreaLabel}: </dt>
+                      <dt className="font-semibold text-[#3B1E14] inline notranslate" translate="no">{strings.targetAreaLabel}: </dt>
                       <dd className="inline">{m.targetArea}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-[#2E7D32] inline">{strings.suitableForLabel}: </dt>
+                      <dt className="font-semibold text-[#2E7D32] inline notranslate" translate="no">{strings.suitableForLabel}: </dt>
                       <dd className="inline">{m.suitableFor}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-[#3B1E14] inline">{strings.cautionLabel}: </dt>
+                      <dt className="font-semibold text-[#3B1E14] inline notranslate" translate="no">{strings.cautionLabel}: </dt>
                       <dd className="inline">{m.notSuitableFor}</dd>
                     </div>
                   </dl>
 
                   <div className="pt-2.5 border-t border-[#D4AF37]/20 text-[11px] text-[#14452F]">
-                    <span className="font-semibold">{strings.pairWithLabel}: </span>
+                    <span className="font-semibold notranslate" translate="no">{strings.pairWithLabel}: </span>
                     {m.pranayama} · {m.meditation}
                   </div>
                 </article>
@@ -320,8 +323,8 @@ export function AsanasShatkarmasMudrasView({
                   ))}
                 </ol>
                 <div className="pt-2 text-xs space-y-1 border-t border-[#D4AF37]/20">
-                  <p className="text-[#14452F]"><strong>Benefit:</strong> {a.benefit}</p>
-                  <p className="text-[#3B1E14]"><strong>Caution:</strong> {a.caution}</p>
+                  <p className="text-[#14452F]"><strong className="notranslate" translate="no">{strings.benefitsLabel}:</strong> {a.benefit}</p>
+                  <p className="text-[#3B1E14]"><strong className="notranslate" translate="no">{strings.cautionLabel}:</strong> {a.caution}</p>
                 </div>
               </article>
             ))}
@@ -332,7 +335,7 @@ export function AsanasShatkarmasMudrasView({
       {/* Sub-Tab 3: 12-Step Surya Namaskara */}
       {subTab === 'surya' && (
         <div className="space-y-4">
-          <div className="glass-soft rounded-md px-5 py-3.5 text-sm text-[#2A2018]/85">
+          <div className="glass-soft rounded-md px-5 py-3.5 text-sm text-[#2A2018]/85 notranslate" translate="no">
             {strings.suryaIntro}
           </div>
           <div className="overflow-x-auto glass-card rounded-md">
@@ -392,7 +395,7 @@ export function AsanasShatkarmasMudrasView({
               </div>
               <p className="text-sm text-[#2A2018]/85 leading-relaxed">{s.procedureSummary}</p>
               <div className="text-xs text-[#3B1E14] bg-[#FAF8F2] border border-[#3B1E14]/20 rounded px-3.5 py-2.5">
-                <strong>Safety Precautions:</strong> {s.precautions}
+                <strong className="notranslate" translate="no">{strings.safetyPrecautionsLabel}:</strong> {s.precautions}
               </div>
             </article>
           ))}
@@ -425,15 +428,15 @@ export function AsanasShatkarmasMudrasView({
                 </span>
               </div>
               <p className="text-sm text-[#2A2018]/85 leading-relaxed">
-                <strong className="text-[#14452F]">Technique: </strong>
+                <strong className="text-[#14452F] notranslate" translate="no">{strings.techniqueLabel}: </strong>
                 {p.technique}
               </p>
               <p className="text-xs text-[#2E7D32] leading-relaxed">
-                <strong>Benefits: </strong>
+                <strong className="notranslate" translate="no">{strings.benefitsLabel}: </strong>
                 {p.benefits}
               </p>
               <div className="text-xs text-[#3B1E14] bg-[#FAF8F2] border border-[#3B1E14]/20 rounded px-3.5 py-2.5">
-                <strong>Cautions:</strong> {p.cautions}
+                <strong className="notranslate" translate="no">{strings.cautionLabel}:</strong> {p.cautions}
               </div>
             </article>
           ))}

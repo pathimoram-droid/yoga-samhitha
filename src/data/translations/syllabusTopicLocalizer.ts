@@ -288,12 +288,10 @@ export function localizeTopicTitle(title: string, lang: LanguageCode): string {
   const exact = lang === 'te' ? EXACT_TE.get(body) : EXACT_HI.get(body);
   if (exact) return `${prefix}${exact}`;
 
-  const rules = lang === 'te' ? GLOSSARY_TE : GLOSSARY_HI;
-  let result = body;
-  for (const [pattern, replacement] of rules) {
-    result = result.replace(pattern, replacement);
-  }
-  return `${prefix}${result}`;
+  // Leave unmapped English topic titles intact so the full-sentence translation
+  // engine and post-translation Yoga glossary repair pass produce natural TE/HI
+  // instead of mixed-script hybrids (e.g. "What is లయ యోగ?").
+  return `${prefix}${body}`;
 }
 
 export function localizePlaceholderTheory(

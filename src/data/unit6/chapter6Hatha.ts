@@ -302,7 +302,7 @@ export const UNIT_6_CHAPTER_6: SyllabusChapter = {
       scripturalContext:
         'Hatha Yoga Pradipika (2.4–2.10) teaches that when Nadis remain obstructed by stress and stagnant habits, breath turns erratic and meditation feels restless; purifying them gently brings slenderness of body, calm face, clear voice, steady appetite, and spontaneous stillness.',
       keyPrinciples: [
-        'Practice calm alternate-nostril breathing (Nadi Shodhana / Anulom Vilom) daily for 5–10 minutes without noisy snorting or strain.',
+        'Practice calm alternate-nostril breathing (Nadi Shodhana / Anulom Vilom) daily for 5–10 minutes without forceful noisy nasal breathing or strain.',
         'Close the nostril gently using Vishnu/Nasagra Mudra with a completely upright relaxed spine.',
         'Complement breathing with clean Sattvic meals, brisk walking, and consistent sleep.',
       ],
