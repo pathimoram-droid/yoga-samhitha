@@ -3,11 +3,15 @@ import { UNIT_14_CHAPTER_1 } from './unit14/chapter1YogicExistence';
 import { UNIT_14_CHAPTER_2 } from './unit14/chapter2PanchaKosha';
 import { UNIT_14_CHAPTER_3 } from './unit14/chapter3PhilosophyOfPrana';
 import { UNIT_14_CHAPTER_4 } from './unit14/chapter4ConceptOfNadis';
+import { UNIT_14_CHAPTER_5 } from './unit14/chapter5ChakraSystem';
+import { UNIT_14_CHAPTER_6 } from './unit14/chapter6KundaliniPhilosophy';
+import { UNIT_14_CHAPTER_7 } from './unit14/chapter7ConsciousnessExperience';
+import { UNIT_14_CHAPTER_8 } from './unit14/chapter8PhilosophyOfAtman';
 
 /**
  * Level 1 — Section 1 — Unit 14: Subtle Body & Spiritual Yoga
- * Clean English-only structured educational content (Chapters 1–4 populated — 46 topics;
- * ready to append Chapters 5 to 16 next).
+ * Clean English-only structured educational content (Chapters 1–8 populated — 98 topics;
+ * ready to append Chapters 9 to 16 next).
  */
 export const LEVEL_1_UNIT_14: SyllabusUnit = {
   id: 'unit-14-subtle-body-spiritual-yoga',
@@ -20,5 +24,9 @@ export const LEVEL_1_UNIT_14: SyllabusUnit = {
     UNIT_14_CHAPTER_2,
     UNIT_14_CHAPTER_3,
     UNIT_14_CHAPTER_4,
+    UNIT_14_CHAPTER_5,
+    UNIT_14_CHAPTER_6,
+    UNIT_14_CHAPTER_7,
+    UNIT_14_CHAPTER_8,
   ],
 };
