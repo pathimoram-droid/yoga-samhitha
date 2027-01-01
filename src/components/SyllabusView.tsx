@@ -163,6 +163,7 @@ export function SyllabusView({
   const isUnit9Article = activeUnit.id === 'unit-9-traditional-yoga';
   const isUnit10Article = activeUnit.id === 'unit-10-prana-pranayama-science';
   const isUnit11Article = activeUnit.id === 'unit-11-yoga-complete-overview';
+  const isUnit12Article = activeUnit.id === 'unit-12-bandhas-mudras-shatkarma';
 
   const dispUnitCode = pickBi(unitT?.unitCode, activeUnit.unitCode, language);
   const dispUnitTitle = pickBi(unitT?.title, activeUnit.title, language);
@@ -457,7 +458,9 @@ export function SyllabusView({
                         ? 'Core Meaning & Historical Background'
                         : isUnit11Article
                           ? 'Core Synthesis & Meaning'
-                          : strings.sectionMeaning}
+                          : isUnit12Article
+                            ? 'Core Meaning & Sanskrit Etymology'
+                            : strings.sectionMeaning}
               </span>
             </h4>
             <div className="space-y-3.5 text-[15px] text-[#2A2018]/90 leading-[1.78] max-w-[72ch]">
@@ -468,7 +471,9 @@ export function SyllabusView({
                     ? para.match(/^(Historical & Scriptural Background:)\n([\s\S]+)$/)
                     : isUnit11Article
                       ? para.match(/^(Scriptural & Philosophical Foundation:)\n([\s\S]+)$/)
-                      : null;
+                      : isUnit12Article
+                        ? para.match(/^(Classical & Scriptural Background:)\n([\s\S]+)$/)
+                        : null;
                 if (labelMatch) {
                   return (
                     <div key={idx} className="pt-1">
@@ -531,7 +536,9 @@ export function SyllabusView({
                             ? 'Step-by-Step Methodology & Observation'
                             : isUnit11Article
                               ? 'Holistic Interconnection of Body, Breath, Mind & Consciousness'
-                              : strings.sectionSteps}
+                              : isUnit12Article
+                                ? 'Methodology & Core Principles'
+                                : strings.sectionSteps}
                 </h4>
                 <ol className="space-y-3">
                   {activeTopic.stepByStepPractice.map((step, i) => (
@@ -563,7 +570,9 @@ export function SyllabusView({
                               ? 'Benefits'
                               : isUnit11Article
                                 ? 'Practical Daily Application'
-                                : strings.sectionBenefits}
+                                : isUnit12Article
+                                  ? 'Traditional & Scientific Benefits'
+                                  : strings.sectionBenefits}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -589,7 +598,9 @@ export function SyllabusView({
                                 ? 'Precautions'
                                 : isUnit11Article
                                   ? 'Integration Cautions & Clarity Notes'
-                                  : strings.sectionPrecautions}
+                                  : isUnit12Article
+                                    ? 'Strict Safety Precautions & Contraindications'
+                                    : strings.sectionPrecautions}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -616,7 +627,9 @@ export function SyllabusView({
                         ? 'Classical & Scientific Reference'
                         : isUnit11Article
                           ? 'Primary Scriptural & Philosophical Reference'
-                          : strings.referenceLabel}
+                          : isUnit12Article
+                            ? 'Primary Classical & Scientific Reference'
+                            : strings.referenceLabel}
               :{' '}
             </span>
             {activeTopic.references}
