@@ -4,10 +4,15 @@ import { UNIT_10_CHAPTER_2 } from './unit10/chapter2RespiratorySystem';
 import { UNIT_10_CHAPTER_3 } from './unit10/chapter3BreathMindConnection';
 import { UNIT_10_CHAPTER_4 } from './unit10/chapter4PanchaPranas';
 import { UNIT_10_CHAPTER_5 } from './unit10/chapter5PanchaUpapranas';
+import { UNIT_10_CHAPTER_6 } from './unit10/chapter6Nadis';
+import { UNIT_10_CHAPTER_7 } from './unit10/chapter7IntroPranayama';
+import { UNIT_10_CHAPTER_8 } from './unit10/chapter8FourComponents';
+import { UNIT_10_CHAPTER_9 } from './unit10/chapter9Preparation';
+import { UNIT_10_CHAPTER_10 } from './unit10/chapter10BasicTechniques';
 
 /**
  * Level 1 — Section 1 — Unit 10: Prana & Pranayama Science
- * Clean English-only structured educational content (Chapters 1–5 populated; ready for Chapters 6–20).
+ * Clean English-only structured educational content (Chapters 1–10 populated; ready for Chapters 11–20).
  */
 export const LEVEL_1_UNIT_10: SyllabusUnit = {
   id: 'unit-10-prana-pranayama-science',
@@ -21,5 +26,10 @@ export const LEVEL_1_UNIT_10: SyllabusUnit = {
     UNIT_10_CHAPTER_3,
     UNIT_10_CHAPTER_4,
     UNIT_10_CHAPTER_5,
+    UNIT_10_CHAPTER_6,
+    UNIT_10_CHAPTER_7,
+    UNIT_10_CHAPTER_8,
+    UNIT_10_CHAPTER_9,
+    UNIT_10_CHAPTER_10,
   ],
 };
