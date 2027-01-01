@@ -14,10 +14,15 @@ import { UNIT_10_CHAPTER_12 } from './unit10/chapter12NadiShuddhi';
 import { UNIT_10_CHAPTER_13 } from './unit10/chapter13NervousSystem';
 import { UNIT_10_CHAPTER_14 } from './unit10/chapter14KumbhakaShastra';
 import { UNIT_10_CHAPTER_15 } from './unit10/chapter15PranayamaChakras';
+import { UNIT_10_CHAPTER_16 } from './unit10/chapter16PranayamaMeditation';
+import { UNIT_10_CHAPTER_17 } from './unit10/chapter17ModernScience';
+import { UNIT_10_CHAPTER_18 } from './unit10/chapter18SpecificNeeds';
+import { UNIT_10_CHAPTER_19 } from './unit10/chapter19SafetyMisconceptions';
+import { UNIT_10_CHAPTER_20 } from './unit10/chapter20HolisticLifestyle';
 
 /**
  * Level 1 — Section 1 — Unit 10: Prana & Pranayama Science
- * Clean English-only structured educational content (Chapters 1–15 populated; ready for final Chapters 16–20).
+ * Clean English-only structured educational content (All 20 chapters populated — 224 topics).
  */
 export const LEVEL_1_UNIT_10: SyllabusUnit = {
   id: 'unit-10-prana-pranayama-science',
@@ -41,5 +46,10 @@ export const LEVEL_1_UNIT_10: SyllabusUnit = {
     UNIT_10_CHAPTER_13,
     UNIT_10_CHAPTER_14,
     UNIT_10_CHAPTER_15,
+    UNIT_10_CHAPTER_16,
+    UNIT_10_CHAPTER_17,
+    UNIT_10_CHAPTER_18,
+    UNIT_10_CHAPTER_19,
+    UNIT_10_CHAPTER_20,
   ],
 };
