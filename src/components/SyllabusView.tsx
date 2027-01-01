@@ -161,6 +161,7 @@ export function SyllabusView({
   const isUnit7Article = activeUnit.id === 'unit-7-practice-based-yoga';
   const isUnit8Article = activeUnit.id === 'unit-8-goal-based-yoga';
   const isUnit9Article = activeUnit.id === 'unit-9-traditional-yoga';
+  const isUnit10Article = activeUnit.id === 'unit-10-prana-pranayama-science';
 
   const dispUnitCode = pickBi(unitT?.unitCode, activeUnit.unitCode, language);
   const dispUnitTitle = pickBi(unitT?.title, activeUnit.title, language);
@@ -521,7 +522,9 @@ export function SyllabusView({
                         ? 'Practical Yoga Application (Asanas, Pranayama, Mudras, Relaxation)'
                         : isUnit9Article
                           ? 'Key Philosophical Principles'
-                          : strings.sectionSteps}
+                          : isUnit10Article
+                            ? 'Step-by-Step Methodology & Observation'
+                            : strings.sectionSteps}
                 </h4>
                 <ol className="space-y-3">
                   {activeTopic.stepByStepPractice.map((step, i) => (
@@ -549,7 +552,9 @@ export function SyllabusView({
                           ? 'Daily Lifestyle Integration'
                           : isUnit9Article
                             ? 'Traditional Practice & Discipline'
-                            : strings.sectionBenefits}
+                            : isUnit10Article
+                              ? 'Benefits'
+                              : strings.sectionBenefits}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -571,7 +576,9 @@ export function SyllabusView({
                             ? 'Safety Notes & Contraindications'
                             : isUnit9Article
                               ? 'Spiritual Objective & Lineage Notes'
-                              : strings.sectionPrecautions}
+                              : isUnit10Article
+                                ? 'Precautions'
+                                : strings.sectionPrecautions}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -594,7 +601,9 @@ export function SyllabusView({
                     ? 'Classical & Scientific Reference'
                     : isUnit9Article
                       ? 'Primary Scriptural & Historical Reference'
-                      : strings.referenceLabel}
+                      : isUnit10Article
+                        ? 'Classical & Scientific Reference'
+                        : strings.referenceLabel}
               :{' '}
             </span>
             {activeTopic.references}
