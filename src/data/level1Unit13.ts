@@ -1,0 +1,26 @@
+import type { SyllabusUnit } from './syllabusData';
+import { UNIT_13_CHAPTER_1 } from './unit13/chapter1IntroMeditation';
+import { UNIT_13_CHAPTER_2 } from './unit13/chapter2HistoryOrigins';
+import { UNIT_13_CHAPTER_3 } from './unit13/chapter3NatureOfMind';
+import { UNIT_13_CHAPTER_4 } from './unit13/chapter4Preparation';
+import { UNIT_13_CHAPTER_5 } from './unit13/chapter5MeditationBreathing';
+
+/**
+ * Level 1 — Section 1 — Unit 13: Science of Meditation
+ * Clean English-only structured educational content (Chapters 1–5 populated — 50 topics;
+ * ready to append Chapters 6 to 20 next).
+ */
+export const LEVEL_1_UNIT_13: SyllabusUnit = {
+  id: 'unit-13-science-of-meditation',
+  unitCode: 'Unit 13',
+  title: 'Science of Meditation',
+  overview:
+    'In this unit, we systematically study meditation from foundational concepts to advanced dimensions—exploring what meditation is, its ancient history, Indian meditative traditions, the nature of the mind, concentration (Dharana), meditation (Dhyana), absorption (Samadhi), diverse meditation methods, and modern neuroscience. Beyond merely learning how to meditate, this unit covers the philosophical, spiritual, psychological, physiological, and scientific foundations of meditation to provide complete understanding.',
+  chapters: [
+    UNIT_13_CHAPTER_1,
+    UNIT_13_CHAPTER_2,
+    UNIT_13_CHAPTER_3,
+    UNIT_13_CHAPTER_4,
+    UNIT_13_CHAPTER_5,
+  ],
+};
