@@ -162,6 +162,7 @@ export function SyllabusView({
   const isUnit8Article = activeUnit.id === 'unit-8-goal-based-yoga';
   const isUnit9Article = activeUnit.id === 'unit-9-traditional-yoga';
   const isUnit10Article = activeUnit.id === 'unit-10-prana-pranayama-science';
+  const isUnit11Article = activeUnit.id === 'unit-11-yoga-complete-overview';
 
   const dispUnitCode = pickBi(unitT?.unitCode, activeUnit.unitCode, language);
   const dispUnitTitle = pickBi(unitT?.title, activeUnit.title, language);
@@ -454,7 +455,9 @@ export function SyllabusView({
                       ? 'Core Understanding & Mechanism'
                       : isUnit9Article
                         ? 'Core Meaning & Historical Background'
-                        : strings.sectionMeaning}
+                        : isUnit11Article
+                          ? 'Core Synthesis & Meaning'
+                          : strings.sectionMeaning}
               </span>
             </h4>
             <div className="space-y-3.5 text-[15px] text-[#2A2018]/90 leading-[1.78] max-w-[72ch]">
@@ -463,7 +466,9 @@ export function SyllabusView({
                   ? para.match(/^(Physiological & Psychological Mechanism:)\n([\s\S]+)$/)
                   : isUnit9Article
                     ? para.match(/^(Historical & Scriptural Background:)\n([\s\S]+)$/)
-                    : null;
+                    : isUnit11Article
+                      ? para.match(/^(Scriptural & Philosophical Foundation:)\n([\s\S]+)$/)
+                      : null;
                 if (labelMatch) {
                   return (
                     <div key={idx} className="pt-1">
@@ -524,7 +529,9 @@ export function SyllabusView({
                           ? 'Key Philosophical Principles'
                           : isUnit10Article
                             ? 'Step-by-Step Methodology & Observation'
-                            : strings.sectionSteps}
+                            : isUnit11Article
+                              ? 'Holistic Interconnection of Body, Breath, Mind & Consciousness'
+                              : strings.sectionSteps}
                 </h4>
                 <ol className="space-y-3">
                   {activeTopic.stepByStepPractice.map((step, i) => (
@@ -554,7 +561,9 @@ export function SyllabusView({
                             ? 'Traditional Practice & Discipline'
                             : isUnit10Article
                               ? 'Benefits'
-                              : strings.sectionBenefits}
+                              : isUnit11Article
+                                ? 'Practical Daily Application'
+                                : strings.sectionBenefits}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -578,7 +587,9 @@ export function SyllabusView({
                               ? 'Spiritual Objective & Lineage Notes'
                               : isUnit10Article
                                 ? 'Precautions'
-                                : strings.sectionPrecautions}
+                                : isUnit11Article
+                                  ? 'Integration Cautions & Clarity Notes'
+                                  : strings.sectionPrecautions}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -603,7 +614,9 @@ export function SyllabusView({
                       ? 'Primary Scriptural & Historical Reference'
                       : isUnit10Article
                         ? 'Classical & Scientific Reference'
-                        : strings.referenceLabel}
+                        : isUnit11Article
+                          ? 'Primary Scriptural & Philosophical Reference'
+                          : strings.referenceLabel}
               :{' '}
             </span>
             {activeTopic.references}
