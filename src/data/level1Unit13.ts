@@ -4,11 +4,16 @@ import { UNIT_13_CHAPTER_2 } from './unit13/chapter2HistoryOrigins';
 import { UNIT_13_CHAPTER_3 } from './unit13/chapter3NatureOfMind';
 import { UNIT_13_CHAPTER_4 } from './unit13/chapter4Preparation';
 import { UNIT_13_CHAPTER_5 } from './unit13/chapter5MeditationBreathing';
+import { UNIT_13_CHAPTER_6 } from './unit13/chapter6ConcentrationDharana';
+import { UNIT_13_CHAPTER_7 } from './unit13/chapter7TypesOfMeditation';
+import { UNIT_13_CHAPTER_8 } from './unit13/chapter8MantraMeditation';
+import { UNIT_13_CHAPTER_9 } from './unit13/chapter9MeditationYogaPhilosophy';
+import { UNIT_13_CHAPTER_10 } from './unit13/chapter10MeditationEmotions';
 
 /**
  * Level 1 — Section 1 — Unit 13: Science of Meditation
- * Clean English-only structured educational content (Chapters 1–5 populated — 50 topics;
- * ready to append Chapters 6 to 20 next).
+ * Clean English-only structured educational content (Chapters 1–10 populated — 105 topics;
+ * ready to append Chapters 11 to 20 next).
  */
 export const LEVEL_1_UNIT_13: SyllabusUnit = {
   id: 'unit-13-science-of-meditation',
@@ -22,5 +27,10 @@ export const LEVEL_1_UNIT_13: SyllabusUnit = {
     UNIT_13_CHAPTER_3,
     UNIT_13_CHAPTER_4,
     UNIT_13_CHAPTER_5,
+    UNIT_13_CHAPTER_6,
+    UNIT_13_CHAPTER_7,
+    UNIT_13_CHAPTER_8,
+    UNIT_13_CHAPTER_9,
+    UNIT_13_CHAPTER_10,
   ],
 };
