@@ -24,11 +24,16 @@ import { UNIT_12_CHAPTER_22 } from './unit12/chapter22BandhaMudras';
 import { UNIT_12_CHAPTER_23 } from './unit12/chapter23ShaktiMudras';
 import { UNIT_12_CHAPTER_24 } from './unit12/chapter24KhechariMudra';
 import { UNIT_12_CHAPTER_25 } from './unit12/chapter25YoniMudra';
+import { UNIT_12_CHAPTER_26 } from './unit12/chapter26MudrasAndPranayama';
+import { UNIT_12_CHAPTER_27 } from './unit12/chapter27MudrasAndChakras';
+import { UNIT_12_CHAPTER_28 } from './unit12/chapter28MudrasMeditationScience';
+import { UNIT_12_CHAPTER_29 } from './unit12/chapter29BandhasMudrasKundalini';
+import { UNIT_12_CHAPTER_30 } from './unit12/chapter30YogicAnatomyBandhas';
 
 /**
  * Level 1 — Section 1 — Unit 12: Bandhas, Mudras & Shatkarma – The Traditional Yogic Techniques
- * Clean English-only structured educational content (Chapters 1–25 populated — 277 topics;
- * ready to append Chapters 26 to 35 next).
+ * Clean English-only structured educational content (Chapters 1–30 populated — 322 topics;
+ * ready to append the final Chapters 31 to 35 next).
  */
 export const LEVEL_1_UNIT_12: SyllabusUnit = {
   id: 'unit-12-bandhas-mudras-shatkarma',
@@ -62,5 +67,10 @@ export const LEVEL_1_UNIT_12: SyllabusUnit = {
     UNIT_12_CHAPTER_23,
     UNIT_12_CHAPTER_24,
     UNIT_12_CHAPTER_25,
+    UNIT_12_CHAPTER_26,
+    UNIT_12_CHAPTER_27,
+    UNIT_12_CHAPTER_28,
+    UNIT_12_CHAPTER_29,
+    UNIT_12_CHAPTER_30,
   ],
 };
