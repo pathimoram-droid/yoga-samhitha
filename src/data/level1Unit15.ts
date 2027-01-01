@@ -6,11 +6,15 @@ import { UNIT_15_CHAPTER_4 } from './unit15/chapter4BhagavadGitaAndYoga';
 import { UNIT_15_CHAPTER_5 } from './unit15/chapter5PatanjaliYogaSutras';
 import { UNIT_15_CHAPTER_6 } from './unit15/chapter6HathaYogaScriptures';
 import { UNIT_15_CHAPTER_7 } from './unit15/chapter7OtherYogaScriptures';
+import { UNIT_15_CHAPTER_8 } from './unit15/chapter8AncientYogaMaharshis';
+import { UNIT_15_CHAPTER_9 } from './unit15/chapter9NathTraditionSiddhas';
+import { UNIT_15_CHAPTER_10 } from './unit15/chapter10MedievalYogaMasters';
+import { UNIT_15_CHAPTER_11 } from './unit15/chapter11ModernYogaMasters';
 
 /**
  * Level 1 — Section 1 — Unit 15: Yoga Scriptures & Great Yoga Masters
- * Clean English-only structured educational content (Chapters 1–7 populated — 97 topics;
- * ready to append Chapters 8 to 15 next).
+ * Clean English-only structured educational content (Chapters 1–11 populated — 142 topics;
+ * ready to append Chapters 12 to 15 next).
  */
 export const LEVEL_1_UNIT_15: SyllabusUnit = {
   id: 'unit-15-yoga-scriptures-masters',
@@ -26,5 +30,9 @@ export const LEVEL_1_UNIT_15: SyllabusUnit = {
     UNIT_15_CHAPTER_5,
     UNIT_15_CHAPTER_6,
     UNIT_15_CHAPTER_7,
+    UNIT_15_CHAPTER_8,
+    UNIT_15_CHAPTER_9,
+    UNIT_15_CHAPTER_10,
+    UNIT_15_CHAPTER_11,
   ],
 };
