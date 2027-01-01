@@ -155,7 +155,7 @@ export const UNIT_13_CHAPTER_10: SyllabusChapter = {
       coreMeaning:
         'Emotional regulation is NOT turning into a wooden robot who never laughs or cries! It is the resilient ability to experience the full rich palette of human feeling—joy, grief, surprise, tender frustration—without spiraling wildly out of balance, staying able to return smoothly to calm grounded clarity. Daily meditation strengthens this internal thermostat organically: helping you spot subtle fatigue, tension, or hurt at intensity 3/10 instead of exploding helplessly at 10/10.',
       classicalContext:
-        'Reflects Patanjali’s Svadhyaya (attentive self-study, YS 2.44) uniting clear observation with humble daily adjustment.',
+        'This balanced self-monitoring reflects Patanjali’s Niyama of Svadhyaya (attentive self-study, Yoga Sutra 2.44) paired with Maitri and Upeksha (YS 1.33)—uniting honest non-judgmental observation of inner moods with calm, humble daily adjustment before small tensions escalate.',
       practicalGuidance: [
         'Perform three 30-second "emotional temperature checks" daily (morning, mid-afternoon, evening): pause shoulders, take 2 calm breaths, silently notice energy + mood + physical tightness—adjust early with water, walk, rest, or kind boundary.',
       ],

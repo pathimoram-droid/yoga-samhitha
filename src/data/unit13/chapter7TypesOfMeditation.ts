@@ -77,7 +77,7 @@ export const UNIT_13_CHAPTER_7: SyllabusChapter = {
       coreMeaning:
         'Breath Meditation anchors clear, non-interfering awareness directly upon the living rhythm of natural breathing—at the nostril rim, gentle abdominal movement, or quiet counting—offering the world’s most portable, universal, non-sectarian path to steady presence and nervous calm.',
       classicalContext:
-        'Woven seamlessly through Patanjali (1.34), Buddhist Anapanasati Sutta, and classical Hatha/Ajapa Japa traditions.',
+        'Breath awareness is woven seamlessly through Patanjali’s Yoga Sutras (1.34, highlighting exhalation and gentle pause for mental steadiness), the Buddhist Anapanasati Sutta (sixteen progressive stages from body calm to insight), and classical Hatha/Ajapa Japa lineages treating natural So-Ham respiration as continuous inward meditation.',
       practicalGuidance: [
         'Settle posture -> release steering -> ride smoothly along natural inhale and exhale for 5 to 20 minutes, returning kindly every time attention wanders (detailed guide in Chapter 5).',
       ],
