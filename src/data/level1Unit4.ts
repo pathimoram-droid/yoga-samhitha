@@ -6,10 +6,13 @@ import { UNIT_4_CHAPTER_4 } from './unit4/chapter4SamadhiPada';
 import { UNIT_4_CHAPTER_5 } from './unit4/chapter5SadhanaPada';
 import { UNIT_4_CHAPTER_6 } from './unit4/chapter6VibhutiPada';
 import { UNIT_4_CHAPTER_7 } from './unit4/chapter7KaivalyaPada';
+import { UNIT_4_CHAPTER_8 } from './unit4/chapter8YogashChittaVrittiNirodhah';
+import { UNIT_4_CHAPTER_9 } from './unit4/chapter9TheFiveChittaVrittis';
+import { UNIT_4_CHAPTER_10 } from './unit4/chapter10TheFiveKleshas';
 
 /**
  * Level 1 — Section 1 — Unit 4: Patanjali Yoga Darshana
- * Clean English-only structured educational content (Chapters 1–7 complete, 40 topics; ready for Chapters 8–14).
+ * Clean English-only structured educational content (Chapters 1–10 complete, 61 topics; ready for Chapters 11–14).
  */
 export const LEVEL_1_UNIT_4: SyllabusUnit = {
   id: 'unit-4-patanjali-yoga-darshana',
@@ -25,5 +28,8 @@ export const LEVEL_1_UNIT_4: SyllabusUnit = {
     UNIT_4_CHAPTER_5,
     UNIT_4_CHAPTER_6,
     UNIT_4_CHAPTER_7,
+    UNIT_4_CHAPTER_8,
+    UNIT_4_CHAPTER_9,
+    UNIT_4_CHAPTER_10,
   ],
 };
