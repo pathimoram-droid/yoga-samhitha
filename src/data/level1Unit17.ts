@@ -13,11 +13,12 @@ import { UNIT_17_CHAPTER_11 } from './unit17/chapter11EvaluationOfYogaStudents';
 import { UNIT_17_CHAPTER_12 } from './unit17/chapter12YogaTeacherEthics';
 import { UNIT_17_CHAPTER_13 } from './unit17/chapter13ModernTechnologyInYoga';
 import { UNIT_17_CHAPTER_14 } from './unit17/chapter14ResearchAndScientificPerspective';
+import { UNIT_17_CHAPTER_15 } from './unit17/chapter15GrowingAsProfessionalInstructor';
+import { UNIT_17_CHAPTER_16 } from './unit17/chapter16PracticalTeachingProject';
 
 /**
  * Level 1 — Section 1 — Unit 17: Yoga Teaching Science & Yoga Instructor Training
- * Clean English-only structured educational content (Chapters 1–14 populated — 142 topics;
- * ready to append final Chapters 15 and 16 in the upcoming step).
+ * COMPLETE — clean English-only structured educational content (all 16 chapters, 162 topics).
  */
 export const LEVEL_1_UNIT_17: SyllabusUnit = {
   id: 'unit-17-yoga-teaching-science',
@@ -40,5 +41,7 @@ export const LEVEL_1_UNIT_17: SyllabusUnit = {
     UNIT_17_CHAPTER_12,
     UNIT_17_CHAPTER_13,
     UNIT_17_CHAPTER_14,
+    UNIT_17_CHAPTER_15,
+    UNIT_17_CHAPTER_16,
   ],
 };
