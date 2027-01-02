@@ -5,10 +5,38 @@ import { UNIT_3_CHAPTER_3 } from './unit3/chapter3PurushaAndPrakriti';
 import { UNIT_3_CHAPTER_4 } from './unit3/chapter4TheoryOfThreeGunas';
 import { UNIT_3_CHAPTER_5 } from './unit3/chapter5StructureOfTheMind';
 import { UNIT_3_CHAPTER_6 } from './unit3/chapter6KarmaAndMentalImpressions';
+import { UNIT_3_CHAPTER_7 } from './unit3/chapter7FromIgnoranceToKnowledge';
+import { UNIT_3_CHAPTER_8 } from './unit3/chapter8BondageAndLiberation';
+
+export interface UnitLearningOutcome {
+  label: string;
+  description: string;
+}
+
+export const UNIT_3_LEARNING_OUTCOMES: UnitLearningOutcome[] = [
+  {
+    label: 'Indian Philosophy:',
+    description: 'Classical Indian Darshanas and their foundational frameworks of thought.',
+  },
+  {
+    label: 'Purusha and Prakriti:',
+    description: 'Consciousness, primordial nature, and cosmic evolution.',
+  },
+  {
+    label: 'Three Gunas and the Mind:',
+    description:
+      'How thoughts, behavior, and mental states operate through Sattva, Rajas, Tamas, and the fourfold Antahkarana.',
+  },
+  {
+    label: 'Knowledge and Liberation:',
+    description:
+      'The yogic journey from ignorance (Avidya) toward self-knowledge (Viveka) and spiritual freedom (Moksha / Kaivalya).',
+  },
+];
 
 /**
  * Level 1 — Section 1 — Unit 3: Yoga Philosophy
- * Clean English-only structured educational content (Chapters 1–6 complete, 36 topics; ready for final Chapters 7–8).
+ * COMPLETE — clean English-only structured educational content (all 8 chapters, 49 topics + learning outcomes).
  */
 export const LEVEL_1_UNIT_3: SyllabusUnit = {
   id: 'unit-3-yoga-philosophy',
@@ -23,5 +51,7 @@ export const LEVEL_1_UNIT_3: SyllabusUnit = {
     UNIT_3_CHAPTER_4,
     UNIT_3_CHAPTER_5,
     UNIT_3_CHAPTER_6,
+    UNIT_3_CHAPTER_7,
+    UNIT_3_CHAPTER_8,
   ],
 };
