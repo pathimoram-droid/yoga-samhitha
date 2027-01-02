@@ -8,11 +8,12 @@ import { UNIT_1_CHAPTER_6 } from './unit1/chapter6MajorPathsOfYoga';
 import { UNIT_1_CHAPTER_7 } from './unit1/chapter7CommonMythsAboutYoga';
 import { UNIT_1_CHAPTER_8 } from './unit1/chapter8FoundationsOfYogaPractice';
 import { UNIT_1_CHAPTER_9 } from './unit1/chapter9YogaAndLifestyle';
+import { UNIT_1_CHAPTER_10 } from './unit1/chapter10PreparingForYogaPractice';
+import { UNIT_1_CHAPTER_11 } from './unit1/chapter11YogaAsCompleteSystem';
 
 /**
  * Level 1 — Section 1 — Unit 1: Foundations of Yoga
- * Clean English-only structured educational content (Chapters 1–9 populated — 77 topics;
- * ready to append final Chapters 10 and 11 in the upcoming step).
+ * COMPLETE — clean English-only structured educational content (all 11 chapters, 97 topics).
  */
 export const LEVEL_1_UNIT_1: SyllabusUnit = {
   id: 'unit-1-foundations-of-yoga',
@@ -30,5 +31,7 @@ export const LEVEL_1_UNIT_1: SyllabusUnit = {
     UNIT_1_CHAPTER_7,
     UNIT_1_CHAPTER_8,
     UNIT_1_CHAPTER_9,
+    UNIT_1_CHAPTER_10,
+    UNIT_1_CHAPTER_11,
   ],
 };
