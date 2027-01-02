@@ -15,6 +15,7 @@ import {
   SyllabusTopic,
   SyllabusUnit,
 } from '../data/syllabusData';
+import { UNIT_2_LEARNING_OUTCOMES } from '../data/level1Unit2';
 import { LanguageCode, UI_STRINGS } from '../data/i18n';
 import {
   COURSE_TRANSLATIONS,
@@ -435,6 +436,21 @@ export function SyllabusView({
               <p className="text-xs sm:text-sm text-[#2A2018]/85 leading-relaxed">
                 {dispUnitOverview}
               </p>
+              {isUnit2Article && (
+                <div className="mt-3 pt-3 border-t border-[#D4AF37]/30">
+                  <div className="text-[11px] font-semibold text-[#14452F] mb-2">
+                    Unit 2 Learning Outcomes — Upon completing Unit 2, learners will understand:
+                  </div>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-[#2A2018]/85">
+                    {UNIT_2_LEARNING_OUTCOMES.map((outcome) => (
+                      <li key={outcome} className="flex items-start gap-1.5 leading-snug">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#2E7D32] shrink-0 mt-0.5" />
+                        <span>{outcome}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           )}
 

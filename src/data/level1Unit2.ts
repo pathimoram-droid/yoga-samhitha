@@ -11,10 +11,23 @@ import { UNIT_2_CHAPTER_9 } from './unit2/chapter9YogaInTheMahabharata';
 import { UNIT_2_CHAPTER_10 } from './unit2/chapter10YogaInTheBhagavadGita';
 import { UNIT_2_CHAPTER_11 } from './unit2/chapter11BuddhistMeditation';
 import { UNIT_2_CHAPTER_12 } from './unit2/chapter12JainYoga';
+import { UNIT_2_CHAPTER_13 } from './unit2/chapter13EvolutionOfAncientYogaTraditions';
+import { UNIT_2_CHAPTER_14 } from './unit2/chapter14MedievalYoga';
+import { UNIT_2_CHAPTER_15 } from './unit2/chapter15ModernYoga';
+import { UNIT_2_CHAPTER_16 } from './unit2/chapter16YogaFromIndiaToTheWorld';
+
+export const UNIT_2_LEARNING_OUTCOMES: string[] = [
+  'The historical origins of yoga.',
+  'The evolution of Indian spiritual traditions.',
+  'Yogic concepts in the Vedas, Upanishads, Ramayana, Mahabharata, and Bhagavad Gita.',
+  'Meditative practices in Buddhist and Jain traditions.',
+  'The evolution from ancient yoga to Hatha Yoga.',
+  'The modern global development of yoga.',
+];
 
 /**
  * Level 1 — Section 1 — Unit 2: Yoga Origins & Indian Yoga History
- * Clean English-only structured educational content (Chapters 1–12 complete, 60 topics; ready for final Chapters 13–16).
+ * COMPLETE — clean English-only structured educational content (all 16 chapters, 80 topics + learning outcomes).
  */
 export const LEVEL_1_UNIT_2: SyllabusUnit = {
   id: 'unit-2-yoga-origins-and-indian-yoga-history',
@@ -35,5 +48,9 @@ export const LEVEL_1_UNIT_2: SyllabusUnit = {
     UNIT_2_CHAPTER_10,
     UNIT_2_CHAPTER_11,
     UNIT_2_CHAPTER_12,
+    UNIT_2_CHAPTER_13,
+    UNIT_2_CHAPTER_14,
+    UNIT_2_CHAPTER_15,
+    UNIT_2_CHAPTER_16,
   ],
 };
