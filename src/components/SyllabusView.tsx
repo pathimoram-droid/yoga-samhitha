@@ -18,6 +18,7 @@ import {
 import { UNIT_2_LEARNING_OUTCOMES } from '../data/level1Unit2';
 import { UNIT_3_LEARNING_OUTCOMES } from '../data/level1Unit3';
 import { UNIT_4_LEARNING_OUTCOMES } from '../data/level1Unit4';
+import { UNIT_5_LEARNING_OUTCOMES, UNIT_5_PRIMARY_PURPOSE } from '../data/level1Unit5';
 import { LanguageCode, UI_STRINGS } from '../data/i18n';
 import {
   COURSE_TRANSLATIONS,
@@ -481,6 +482,25 @@ export function SyllabusView({
                   </div>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-[#2A2018]/85">
                     {UNIT_4_LEARNING_OUTCOMES.map((outcome) => (
+                      <li key={outcome} className="flex items-start gap-1.5 leading-snug">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#2E7D32] shrink-0 mt-0.5" />
+                        <span>{outcome}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {isUnit5Article && (
+                <div className="mt-3 pt-3 border-t border-[#D4AF37]/30">
+                  <div className="text-xs text-[#2A2018]/90 mb-2.5 leading-relaxed">
+                    <span className="font-semibold text-[#14452F]">Primary Purpose of Unit 5: </span>
+                    {UNIT_5_PRIMARY_PURPOSE}
+                  </div>
+                  <div className="text-[11px] font-semibold text-[#14452F] mb-2">
+                    Unit 5 Learning Outcomes — Upon completing Unit 5, learners will:
+                  </div>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-[#2A2018]/85">
+                    {UNIT_5_LEARNING_OUTCOMES.map((outcome) => (
                       <li key={outcome} className="flex items-start gap-1.5 leading-snug">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#2E7D32] shrink-0 mt-0.5" />
                         <span>{outcome}</span>

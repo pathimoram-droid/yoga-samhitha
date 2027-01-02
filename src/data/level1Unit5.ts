@@ -17,10 +17,24 @@ import { UNIT_5_CHAPTER_15 } from './unit5/chapter15Pranayama';
 import { UNIT_5_CHAPTER_16 } from './unit5/chapter16Pratyahara';
 import { UNIT_5_CHAPTER_17 } from './unit5/chapter17Dharana';
 import { UNIT_5_CHAPTER_18 } from './unit5/chapter18Dhyana';
+import { UNIT_5_CHAPTER_19 } from './unit5/chapter19Samadhi';
+import { UNIT_5_CHAPTER_20 } from './unit5/chapter20CompleteJourney';
+
+export const UNIT_5_PRIMARY_PURPOSE =
+  'To introduce a structured yogic path that progressively develops not only the physical body, but also thoughts, behavior, the mind, and inner consciousness.';
+
+export const UNIT_5_LEARNING_OUTCOMES: string[] = [
+  'Understand all eight limbs of Ashtanga Yoga.',
+  'Learn ethical living values through Yama and Niyama.',
+  'Master the foundational principles of Asana and Pranayama.',
+  'Gain clear understanding of sense withdrawal (Pratyahara), concentration (Dharana), and meditation (Dhyana).',
+  "Understand the foundational philosophical concepts of Patanjali's Yoga Sutras.",
+  'View yoga not merely as physical exercise, but as a complete way of life.',
+];
 
 /**
  * Level 1 — Section 1 — Unit 5: Ashtanga Yoga
- * Clean English-only structured educational content (Chapters 1–18 complete, 180 topics; ready for Chapters 19–20).
+ * Clean English-only structured educational content (All 20 chapters / 200 topics complete + Learning Outcomes).
  */
 export const LEVEL_1_UNIT_5: SyllabusUnit = {
   id: 'unit-5-ashtanga-yoga',
@@ -47,5 +61,7 @@ export const LEVEL_1_UNIT_5: SyllabusUnit = {
     UNIT_5_CHAPTER_16,
     UNIT_5_CHAPTER_17,
     UNIT_5_CHAPTER_18,
+    UNIT_5_CHAPTER_19,
+    UNIT_5_CHAPTER_20,
   ],
 };
