@@ -2,10 +2,13 @@ import type { SyllabusUnit } from './syllabusData';
 import { UNIT_3_CHAPTER_1 } from './unit3/chapter1IntroductionToIndianPhilosophy';
 import { UNIT_3_CHAPTER_2 } from './unit3/chapter2SamkhyaPhilosophy';
 import { UNIT_3_CHAPTER_3 } from './unit3/chapter3PurushaAndPrakriti';
+import { UNIT_3_CHAPTER_4 } from './unit3/chapter4TheoryOfThreeGunas';
+import { UNIT_3_CHAPTER_5 } from './unit3/chapter5StructureOfTheMind';
+import { UNIT_3_CHAPTER_6 } from './unit3/chapter6KarmaAndMentalImpressions';
 
 /**
  * Level 1 — Section 1 — Unit 3: Yoga Philosophy
- * Clean English-only structured educational content (Chapters 1–3 complete, 15 topics; ready for Chapters 4–8).
+ * Clean English-only structured educational content (Chapters 1–6 complete, 36 topics; ready for final Chapters 7–8).
  */
 export const LEVEL_1_UNIT_3: SyllabusUnit = {
   id: 'unit-3-yoga-philosophy',
@@ -17,5 +20,8 @@ export const LEVEL_1_UNIT_3: SyllabusUnit = {
     UNIT_3_CHAPTER_1,
     UNIT_3_CHAPTER_2,
     UNIT_3_CHAPTER_3,
+    UNIT_3_CHAPTER_4,
+    UNIT_3_CHAPTER_5,
+    UNIT_3_CHAPTER_6,
   ],
 };
