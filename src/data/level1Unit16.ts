@@ -7,11 +7,13 @@ import { UNIT_16_CHAPTER_5 } from './unit16/chapter5MedievalIndia';
 import { UNIT_16_CHAPTER_6 } from './unit16/chapter6IndianMastersModernYoga';
 import { UNIT_16_CHAPTER_7 } from './unit16/chapter7YogaRenaissance20thCentury';
 import { UNIT_16_CHAPTER_8 } from './unit16/chapter8KrishnamacharyaContribution';
+import { UNIT_16_CHAPTER_9 } from './unit16/chapter9GlobalYogaMasters';
+import { UNIT_16_CHAPTER_10 } from './unit16/chapter10YogaJourneyToAmerica';
 
 /**
  * Level 1 — Section 1 — Unit 16: Yoga from India to the World
- * Clean English-only structured educational content (Chapters 1–8 populated — 70 topics;
- * ready to append Chapters 9 to 20 in upcoming steps).
+ * Clean English-only structured educational content (Chapters 1–10 populated — 90 topics;
+ * ready to append Chapters 11 to 20 in upcoming steps).
  */
 export const LEVEL_1_UNIT_16: SyllabusUnit = {
   id: 'unit-16-yoga-india-to-world',
@@ -28,5 +30,7 @@ export const LEVEL_1_UNIT_16: SyllabusUnit = {
     UNIT_16_CHAPTER_6,
     UNIT_16_CHAPTER_7,
     UNIT_16_CHAPTER_8,
+    UNIT_16_CHAPTER_9,
+    UNIT_16_CHAPTER_10,
   ],
 };
