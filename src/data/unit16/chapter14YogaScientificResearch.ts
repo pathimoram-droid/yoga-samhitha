@@ -3,7 +3,7 @@ import { makeUnit16Topics } from './helpers';
 
 export const UNIT_16_CHAPTER_14: SyllabusChapter = {
   id: 'u16-c14',
-  slug: 'yoga-and-modern-scientific-research',
+  slug: 'yoga-and-modern-scientific-research-global',
   chapterCode: 'Chapter 14',
   title: 'Yoga and Modern Scientific Research',
   topics: makeUnit16Topics(14, [
