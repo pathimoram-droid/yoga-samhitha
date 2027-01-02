@@ -17,11 +17,12 @@ import { UNIT_16_CHAPTER_15 } from './unit16/chapter15YogaInEducation';
 import { UNIT_16_CHAPTER_16 } from './unit16/chapter16GovtOfIndiaPromotion';
 import { UNIT_16_CHAPTER_17 } from './unit16/chapter17InternationalDayOfYoga';
 import { UNIT_16_CHAPTER_18 } from './unit16/chapter18YogaAndGlobalSociety';
+import { UNIT_16_CHAPTER_19 } from './unit16/chapter19ModernYogaOpportunitiesAndChallenges';
+import { UNIT_16_CHAPTER_20 } from './unit16/chapter20CompleteJourney';
 
 /**
  * Level 1 — Section 1 — Unit 16: Yoga from India to the World
- * Clean English-only structured educational content (Chapters 1–18 populated — 165 topics;
- * ready to append Chapters 19 to 20 in upcoming steps).
+ * Clean English-only structured educational content (Complete: all 20 chapters populated — 183 topics).
  */
 export const LEVEL_1_UNIT_16: SyllabusUnit = {
   id: 'unit-16-yoga-india-to-world',
@@ -48,5 +49,7 @@ export const LEVEL_1_UNIT_16: SyllabusUnit = {
     UNIT_16_CHAPTER_16,
     UNIT_16_CHAPTER_17,
     UNIT_16_CHAPTER_18,
+    UNIT_16_CHAPTER_19,
+    UNIT_16_CHAPTER_20,
   ],
 };
