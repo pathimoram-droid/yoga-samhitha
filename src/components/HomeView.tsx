@@ -76,17 +76,17 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
   return (
     <div className="space-y-16">
       {/* Lead Editorial Hero */}
-      <section className="relative rounded-md overflow-hidden border border-[#D4AF37]/40 bg-[#14452F]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[420px]">
-          <div className="lg:col-span-7 relative min-h-[280px] lg:min-h-full">
+      <section className="relative rounded-md overflow-hidden border border-[#D4AF37]/60 bg-[#14452F] shadow-[0_8px_28px_rgba(14,49,33,0.16)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[420px] lg:min-h-[460px]">
+          <div className="lg:col-span-7 relative min-h-[280px] sm:min-h-[360px] lg:min-h-full overflow-hidden border-b lg:border-b-0 lg:border-r border-[#D4AF37]/45">
             <SafeImage
-              src="/src/assets/images/hero_sunrise_sadhana_1798257672092.jpg"
-              alt={strings.heroHeadline}
-              className="w-full h-full object-cover"
+              src="/assets/aistudio/Gemini_Generated_Image_d14efcb55e1c9f8b_1_15116fa1.png"
+              alt="Serene Indian woman meditating in a peaceful Yoga Ashram courtyard beside a carved stone Buddha statue"
+              className="w-full h-full object-cover object-center"
               fallbackTitle={strings.brandTitle}
             />
             <div
-              className="absolute inset-0 bg-gradient-to-r from-[#0E3121]/75 via-[#0E3121]/30 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#14452F]"
+              className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#0E3121]/30 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#14452F]/55"
               aria-hidden="true"
             />
           </div>

@@ -339,7 +339,7 @@ export function MantrasMediaView({
         /* MASTER DIRECTORY + SINGLE DETAIL VIEW */
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Sticky Sidebar: Complete Mantras & Sounds Directory */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-24 glass-card rounded-lg overflow-hidden">
+          <aside className="lg:col-span-4 lg:sticky lg:top-[168px] glass-card rounded-lg overflow-hidden">
             <div className="bg-[#14452F] text-[#FAF8F2] px-4 py-3.5 border-b border-[#D4AF37]/40">
               <h3 className="text-sm font-semibold">
                 Complete Mantras &amp; Sounds Directory

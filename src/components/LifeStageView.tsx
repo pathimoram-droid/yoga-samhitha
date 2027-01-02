@@ -146,7 +146,7 @@ function StepSection({
   labels: (typeof STEP_LABELS)['en'];
 }) {
   return (
-    <section id={id} className="glass-card rounded-md p-6 sm:p-7 space-y-5 scroll-mt-24">
+    <section id={id} className="glass-card rounded-md p-6 sm:p-7 space-y-5 scroll-mt-44">
       <div className="border-b border-[#D4AF37]/30 pb-3">
         <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#14452F] flex items-center gap-2.5">
           {icon}
@@ -354,7 +354,7 @@ export function LifeStageView({
 
           {/* Right Quick Switcher */}
           <aside className="lg:col-span-4 space-y-5">
-            <div className="glass-card rounded-md overflow-hidden lg:sticky lg:top-24">
+            <div className="glass-card rounded-md overflow-hidden lg:sticky lg:top-[168px]">
               <div className="bg-[#14452F] text-[#FAF8F2] px-4 py-3 text-sm font-semibold">
                 {activeStage.gender === 'male' ? strings.maleLabel : strings.femaleLabel}
               </div>

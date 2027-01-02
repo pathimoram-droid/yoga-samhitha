@@ -407,7 +407,7 @@ export function NewsView({ language, initialArticleId, onSelectArticle }: NewsVi
             <article
               key={article.id}
               id={`news-article-${article.id}`}
-              className={`rounded-md border overflow-hidden transition-colors glass-card scroll-mt-24 ${
+              className={`rounded-md border overflow-hidden transition-colors glass-card scroll-mt-44 ${
                 article.featured ? 'ring-1 ring-[#D4AF37]/70' : ''
               }`}
             >

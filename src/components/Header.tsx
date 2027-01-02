@@ -548,16 +548,16 @@ export function Header({
     }`;
 
   return (
-    <header className="w-full relative z-40">
-      {/* Row 1: Top Brand Bar */}
-      <div className="glass-header border-b border-white/60 shadow-[0_2px_16px_rgba(20,69,47,0.06)]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+    <header className="w-full sticky top-0 z-[1000] shadow-[0_6px_24px_rgba(14,49,33,0.22)]">
+      {/* Row 1: Top Brand Bar with Rich, Vivid Panoramic Ashram Background */}
+      <div className="ashram-header-bg relative z-30 border-b border-[#D4AF37]/50">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <button
             type="button"
             onClick={() => go({ tab: 'home' })}
-            className="flex items-center gap-3.5 text-left group shrink-0 cursor-pointer"
+            className="flex items-center gap-3.5 text-left group shrink-0 cursor-pointer bg-[#0E3121]/58 hover:bg-[#0E3121]/68 backdrop-blur-[4px] border border-[#D4AF37]/50 rounded-xl px-3 py-1.5 shadow-[0_4px_16px_rgba(14,49,33,0.35)] transition-colors w-fit max-w-full"
           >
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-[#D4AF37] bg-white shadow-sm shrink-0">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-[#D4AF37] bg-white shadow-md shrink-0">
               <SafeImage
                 src={LOGO_SRC}
                 fallbackSrc={LOGO_FALLBACK_SRC}
@@ -567,10 +567,13 @@ export function Header({
               />
             </div>
             <div className="min-w-0">
-              <h1 className="notranslate font-display text-2xl sm:text-[30px] font-bold tracking-[0.06em] text-[#14452F] leading-none group-hover:text-[#2E7D32] transition-colors whitespace-nowrap">
+              <h1 className="notranslate font-display text-2xl sm:text-[30px] font-bold tracking-[0.06em] text-[#FAF8F2] leading-none group-hover:text-[#F6E3A1] transition-colors whitespace-nowrap [text-shadow:0_2px_6px_rgba(14,49,33,0.75)]">
                 {strings.brandTitle}
               </h1>
-              <p className="notranslate text-[11px] sm:text-xs text-[#3B1E14]/90 mt-1 tracking-wide truncate" translate="no">
+              <p
+                className="notranslate text-[11px] sm:text-xs text-[#F6E3A1] mt-1 tracking-wide truncate [text-shadow:0_1px_4px_rgba(14,49,33,0.8)]"
+                translate="no"
+              >
                 {strings.brandSubtitle}
               </p>
             </div>
@@ -580,7 +583,7 @@ export function Header({
           <div className="flex items-center gap-2.5 w-full lg:w-auto lg:min-w-[440px]">
             <div ref={searchBoxRef} className="relative flex-1 min-w-0">
               <Search
-                className="w-4 h-4 text-[#14452F]/65 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-[#14452F]/70 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 strokeWidth={1.75}
               />
               <input
@@ -593,21 +596,21 @@ export function Header({
                 }}
                 placeholder={strings.searchPlaceholder}
                 aria-label={strings.searchPlaceholder}
-                className="w-full bg-white/[0.86] backdrop-blur-[10px] border border-white/60 ring-1 ring-[#D4AF37]/35 rounded-md pl-9 pr-8 py-2 text-sm text-[#2A2018] placeholder:text-[#3B1E14]/50 focus:outline-none focus:ring-[#14452F]/50 transition-colors"
+                className="w-full bg-white/[0.92] backdrop-blur-[8px] border border-[#D4AF37]/70 rounded-md pl-9 pr-8 py-2 text-sm text-[#2A2018] placeholder:text-[#3B1E14]/55 shadow-[0_3px_12px_rgba(14,49,33,0.2)] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/70 focus:border-[#14452F] transition-colors"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label={strings.clearSearchLabel}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#3B1E14]/50 hover:text-[#14452F] cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#3B1E14]/55 hover:text-[#14452F] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               )}
 
               {isSearchOpen && query.trim().length > 0 && (
-                <div className="absolute left-0 right-0 top-[calc(100%+6px)] glass-card rounded-md shadow-xl max-h-[380px] overflow-y-auto z-50">
+                <div className="absolute left-0 right-0 top-[calc(100%+6px)] bg-white border border-[#D4AF37]/70 rounded-md shadow-2xl max-h-[380px] overflow-y-auto z-[1100]">
                   {searchResults.length === 0 ? (
                     <div className="px-4 py-6 text-sm text-[#3B1E14]/65 text-center">
                       {strings.noSearchResults}
@@ -650,7 +653,7 @@ export function Header({
                 aria-label={strings.selectLanguageLabel}
                 aria-expanded={isLangOpen}
                 aria-haspopup="listbox"
-                className="inline-flex items-center gap-1.5 bg-white border border-[#D4AF37]/60 hover:border-[#14452F] rounded-md px-3 py-2 text-xs sm:text-sm font-medium text-[#14452F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-white/[0.94] backdrop-blur-[8px] border border-[#D4AF37]/75 hover:border-[#14452F] rounded-md px-3 py-2 text-xs sm:text-sm font-semibold text-[#14452F] shadow-[0_3px_12px_rgba(14,49,33,0.2)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Globe className="w-3.5 h-3.5 text-[#14452F]" strokeWidth={1.75} />
                 <span>{activeLangOption.nativeShort}</span>
@@ -665,7 +668,7 @@ export function Header({
                 <div
                   role="listbox"
                   aria-label={strings.selectLanguageLabel}
-                  className="absolute right-0 top-[calc(100%+6px)] min-w-[188px] bg-white border border-[#D4AF37]/70 rounded-md shadow-xl py-1 z-50"
+                  className="absolute right-0 top-[calc(100%+6px)] min-w-[188px] bg-white border border-[#D4AF37]/70 rounded-md shadow-2xl py-1 z-[1100]"
                 >
                   {TRANSLATE_LANG_OPTIONS.map((opt) => {
                     const isSelected = opt.code === translateLang;
@@ -701,7 +704,7 @@ export function Header({
       <nav
         aria-label="Primary Navigation"
         onMouseLeave={scheduleClose}
-        className="bg-[#14452F] text-[#FAF8F2] sticky top-0 z-30 border-b-2 border-[#D4AF37]/60"
+        className="bg-[#14452F] text-[#FAF8F2] relative z-20 border-b-2 border-[#D4AF37]/70 shadow-sm"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Desktop Navigation (9 Items cleanly aligned) */}
@@ -1539,7 +1542,7 @@ export function Header({
 
         {/* Mobile Tap-Accordion Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden bg-[#0E3121] border-t border-[#D4AF37]/40 max-h-[75vh] overflow-y-auto px-4 py-3 space-y-1 text-sm">
+          <div className="lg:hidden bg-[#0E3121] border-t border-[#D4AF37]/40 max-h-[calc(100vh-185px)] overflow-y-auto px-4 py-3 space-y-1 text-sm">
             <button
               type="button"
               onClick={() => go({ tab: 'home' })}
