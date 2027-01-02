@@ -1,4 +1,5 @@
-import { LEVEL_1_UNIT_1, LEVEL_1_UNIT_2 } from './level1Units1And2';
+import { LEVEL_1_UNIT_1 } from './level1Unit1';
+import { LEVEL_1_UNIT_2 } from './level1Units1And2';
 import { LEVEL_1_UNIT_3 } from './level1Unit3';
 import { LEVEL_1_UNIT_4 } from './level1Unit4';
 import { LEVEL_1_UNIT_5 } from './level1Unit5';
