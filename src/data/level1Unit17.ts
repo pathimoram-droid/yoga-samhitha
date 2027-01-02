@@ -1,0 +1,20 @@
+import type { SyllabusUnit } from './syllabusData';
+import { UNIT_17_CHAPTER_1 } from './unit17/chapter1IntroToYogaTeaching';
+import { UNIT_17_CHAPTER_2 } from './unit17/chapter2YogaTeachingMethodologies';
+
+/**
+ * Level 1 — Section 1 — Unit 17: Yoga Teaching Science & Yoga Instructor Training
+ * Clean English-only structured educational content (Chapters 1–2 populated — 20 topics;
+ * ready to append Chapters 3 to 16 in upcoming steps).
+ */
+export const LEVEL_1_UNIT_17: SyllabusUnit = {
+  id: 'unit-17-yoga-teaching-science',
+  unitCode: 'Unit 17',
+  title: 'Yoga Teaching Science & Yoga Instructor Training',
+  overview:
+    'The goal of this unit is to guide learners beyond personal practice to a level where they can teach yoga to others systematically, responsibly, and with scientific and pedagogical awareness. Serving as an essential capstone addition to Units 1 through 16, this unit deeply explores Teaching Methodology, Class Management, Lesson Planning, Student Assessment, Functional Anatomy, Safety, Communication, Ethics, Technology, and Practical Teaching.',
+  chapters: [
+    UNIT_17_CHAPTER_1,
+    UNIT_17_CHAPTER_2,
+  ],
+};

@@ -168,6 +168,7 @@ export function SyllabusView({
   const isUnit14Article = activeUnit.id === 'unit-14-subtle-body-spiritual-yoga';
   const isUnit15Article = activeUnit.id === 'unit-15-yoga-scriptures-masters';
   const isUnit16Article = activeUnit.id === 'unit-16-yoga-india-to-world';
+  const isUnit17Article = activeUnit.id === 'unit-17-yoga-teaching-science';
 
   const dispUnitCode = pickBi(unitT?.unitCode, activeUnit.unitCode, language);
   const dispUnitTitle = pickBi(unitT?.title, activeUnit.title, language);
@@ -472,7 +473,9 @@ export function SyllabusView({
                                   ? 'Core Meaning & Historical/Scriptural Context'
                                   : isUnit16Article
                                     ? 'Core Historical & Scriptural Context'
-                                    : strings.sectionMeaning}
+                                    : isUnit17Article
+                                      ? 'Core Pedagogical Concept'
+                                      : strings.sectionMeaning}
               </span>
             </h4>
             <div className="space-y-3.5 text-[15px] text-[#2A2018]/90 leading-[1.78] max-w-[72ch]">
@@ -493,7 +496,9 @@ export function SyllabusView({
                               ? para.match(/^(Key Teachings & Primary Concepts:)\n([\s\S]+)$/)
                               : isUnit16Article
                                 ? para.match(/^(Key Teachings & Textual References:)\n([\s\S]+)$/)
-                                : null;
+                                : isUnit17Article
+                                  ? para.match(/^(Key Principles & Frameworks:)\n([\s\S]+)$/)
+                                  : null;
                 if (labelMatch) {
                   return (
                     <div key={idx} className="pt-1">
@@ -566,7 +571,9 @@ export function SyllabusView({
                                       ? 'Evolution & Transmission Significance'
                                       : isUnit16Article
                                         ? 'Significance in the Evolution of Yoga'
-                                        : strings.sectionSteps}
+                                        : isUnit17Article
+                                          ? 'Practical Classroom Application & Examples'
+                                          : strings.sectionSteps}
                 </h4>
                 <ol className="space-y-3">
                   {activeTopic.stepByStepPractice.map((step, i) => (
@@ -608,7 +615,9 @@ export function SyllabusView({
                                         ? 'Practical Relevance for Modern Yoga Students'
                                         : isUnit16Article
                                           ? 'Relevance to Global Yogic Heritage'
-                                          : strings.sectionBenefits}
+                                          : isUnit17Article
+                                            ? 'Takeaways for Aspiring Yoga Instructors'
+                                            : strings.sectionBenefits}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -644,7 +653,9 @@ export function SyllabusView({
                                           ? 'Traditional Lineage vs. Historical Scholarship Notes'
                                           : isUnit16Article
                                             ? 'Traditional Accounts vs. Historical Scholarship Notes'
-                                            : strings.sectionPrecautions}
+                                            : isUnit17Article
+                                              ? 'Common Teaching Pitfalls to Avoid'
+                                              : strings.sectionPrecautions}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -681,7 +692,9 @@ export function SyllabusView({
                                   ? 'Primary Scriptural & Historical Reference'
                                   : isUnit16Article
                                     ? 'Primary Scriptural & Historical Reference'
-                                    : strings.referenceLabel}
+                                    : isUnit17Article
+                                      ? 'Classical & Pedagogical Reference'
+                                      : strings.referenceLabel}
               :{' '}
             </span>
             {activeTopic.references}
