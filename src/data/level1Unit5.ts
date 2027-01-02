@@ -15,10 +15,12 @@ import { UNIT_5_CHAPTER_13 } from './unit5/chapter13IshvaraPranidhana';
 import { UNIT_5_CHAPTER_14 } from './unit5/chapter14AsanaYogicPostures';
 import { UNIT_5_CHAPTER_15 } from './unit5/chapter15Pranayama';
 import { UNIT_5_CHAPTER_16 } from './unit5/chapter16Pratyahara';
+import { UNIT_5_CHAPTER_17 } from './unit5/chapter17Dharana';
+import { UNIT_5_CHAPTER_18 } from './unit5/chapter18Dhyana';
 
 /**
  * Level 1 — Section 1 — Unit 5: Ashtanga Yoga
- * Clean English-only structured educational content (Chapters 1–16 complete, 160 topics; ready for Chapters 17–20).
+ * Clean English-only structured educational content (Chapters 1–18 complete, 180 topics; ready for Chapters 19–20).
  */
 export const LEVEL_1_UNIT_5: SyllabusUnit = {
   id: 'unit-5-ashtanga-yoga',
@@ -43,5 +45,7 @@ export const LEVEL_1_UNIT_5: SyllabusUnit = {
     UNIT_5_CHAPTER_14,
     UNIT_5_CHAPTER_15,
     UNIT_5_CHAPTER_16,
+    UNIT_5_CHAPTER_17,
+    UNIT_5_CHAPTER_18,
   ],
 };
