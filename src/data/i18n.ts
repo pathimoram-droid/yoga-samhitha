@@ -39,6 +39,7 @@ export interface UIStrings {
   futureCoursesLabel: string;
   level1DropdownTitle: string;
   level2DropdownTitle: string;
+  sectionLabel: string;
   sectionsLabel: string;
   coreUnitsLabel: string;
   diseasesMegaHeading: string;
@@ -270,6 +271,7 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     futureCoursesLabel: '+ Future Courses',
     level1DropdownTitle: 'Level 1: Yoga Protocol (YPI)',
     level2DropdownTitle: 'Level 2: Yoga Wellness & Therapy (IAYT)',
+    sectionLabel: 'Section',
     sectionsLabel: 'Sections',
     coreUnitsLabel: 'Core Units',
     diseasesMegaHeading: 'Categorized Health Conditions & IAYT Yoga Solutions',
@@ -545,6 +547,7 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     futureCoursesLabel: '+ రాబోయే కోర్సులు',
     level1DropdownTitle: 'లెవెల్ 1: యోగ ప్రోటోకాల్ (YPI)',
     level2DropdownTitle: 'లెవెల్ 2: యోగ వెల్‌నెస్ & థెరపీ (IAYT)',
+    sectionLabel: 'విభాగం',
     sectionsLabel: 'విభాగాలు',
     coreUnitsLabel: 'ప్రధాన యూనిట్లు',
     diseasesMegaHeading: 'వర్గీకరించబడిన ఆరోగ్య సమస్యలు & IAYT యోగ పరిష్కారాలు',
@@ -820,6 +823,7 @@ export const UI_STRINGS: Record<LanguageCode, UIStrings> = {
     futureCoursesLabel: '+ आगामी पाठ्यक्रम',
     level1DropdownTitle: 'स्तर 1: योग प्रोटोकॉल (YPI)',
     level2DropdownTitle: 'स्तर 2: योग कल्याण एवं चिकित्सा (IAYT)',
+    sectionLabel: 'अनुभाग',
     sectionsLabel: 'अनुभाग',
     coreUnitsLabel: 'प्रमुख इकाइयाँ',
     diseasesMegaHeading: 'वर्गीकृत स्वास्थ्य समस्याएँ एवं IAYT योग समाधान',

@@ -781,8 +781,11 @@ export function Header({
                                 }`}
                                 translate="no"
                               >
-                                {course.sections.length} {strings.sectionsLabel} · {unitCount}{' '}
-                                {strings.coreUnitsLabel}
+                                {course.sections.length}{' '}
+                                {course.sections.length === 1
+                                  ? strings.sectionLabel
+                                  : strings.sectionsLabel}{' '}
+                                · {unitCount} {strings.coreUnitsLabel}
                               </div>
                             </div>
                             <ChevronRight className="w-4 h-4 shrink-0 opacity-75" />

@@ -274,8 +274,16 @@ export function SyllabusView({
             {pickBi(courseT?.summary, activeCourse.summary, language)}
           </p>
         </div>
-        <div className="text-xs font-mono text-[#14452F] tabular-nums whitespace-nowrap shrink-0">
-          {pickBi(courseT?.totalHours, activeCourse.totalHours, language)}
+        <div className="flex flex-col sm:items-end gap-0.5 text-xs font-mono text-[#14452F] tabular-nums whitespace-nowrap shrink-0">
+          <span>
+            {activeCourse.sections.length}{' '}
+            {activeCourse.sections.length === 1 ? strings.sectionLabel : strings.sectionsLabel} ·{' '}
+            {activeCourse.sections.reduce((acc, s) => acc + s.units.length, 0)}{' '}
+            {strings.coreUnitsLabel}
+          </span>
+          <span className="text-[#3B1E14]/75">
+            {pickBi(courseT?.totalHours, activeCourse.totalHours, language)}
+          </span>
         </div>
       </div>
 
