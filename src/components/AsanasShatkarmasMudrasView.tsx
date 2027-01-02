@@ -80,16 +80,18 @@ export function AsanasShatkarmasMudrasView({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#D4AF37]/45 pb-6">
-        <p className="text-xs text-[#3B1E14]/65 mb-1 notranslate" translate="no">
-          {strings.practicesEyebrow}
-        </p>
-        <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F] notranslate" translate="no">
-          {strings.navPractices}
-        </h2>
-        <p className="text-sm text-[#2A2018]/80 mt-2 max-w-2xl notranslate" translate="no">
-          {strings.practicesIntro}
-        </p>
+      <div className="border-b border-[#D4AF37]/60 pb-6">
+        <div className="section-ribbon rounded-lg px-5 py-3.5 max-w-3xl">
+          <p className="text-xs text-[#F6E3A1] mb-1 notranslate" translate="no">
+            {strings.practicesEyebrow}
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#FAF8F2] leading-tight notranslate [text-shadow:0_2px_6px_rgba(0,0,0,0.45)]" translate="no">
+            {strings.navPractices}
+          </h2>
+          <p className="text-sm text-[#FAF8F2]/90 mt-1.5 max-w-2xl leading-relaxed notranslate" translate="no">
+            {strings.practicesIntro}
+          </p>
+        </div>
 
         {/* Sub-Tabs */}
         <div className="flex flex-wrap items-center gap-2 mt-6">

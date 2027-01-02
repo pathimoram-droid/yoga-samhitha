@@ -203,15 +203,15 @@ export function MantrasMediaView({
   return (
     <div className="space-y-8">
       {/* Header Banner */}
-      <div className="border-b border-[#D4AF37]/45 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <p className="text-xs text-[#3B1E14]/65 mb-1">
+      <div className="border-b border-[#D4AF37]/60 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="section-ribbon rounded-lg px-5 py-3.5 max-w-3xl">
+          <p className="text-xs text-[#F6E3A1] mb-1">
             {strings.mantrasEyebrowPrefix} {channel.name} ({channel.handle})
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#FAF8F2] leading-tight [text-shadow:0_2px_6px_rgba(0,0,0,0.45)]">
             Mantras &amp; Soundscapes
           </h2>
-          <p className="text-sm sm:text-[15px] text-[#2A2018]/80 mt-2 max-w-3xl leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-[#FAF8F2]/90 mt-1.5 max-w-3xl leading-relaxed">
             Browse the complete directory of classical Sacred Mantras and calming Soundscapes.
             Select any entry from the directory to open its structured practice guide, 108 Japa
             counter, and audio player slot.
@@ -222,7 +222,7 @@ export function MantrasMediaView({
           href={`${channel.url}?sub_confirmation=1`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#14452F] text-[#FAF8F2] text-xs sm:text-sm font-semibold rounded-md hover:bg-[#2E7D32] transition-colors whitespace-nowrap shrink-0 self-start"
+          className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#14452F] border border-[#D4AF37]/70 text-[#FAF8F2] text-xs sm:text-sm font-semibold rounded-md hover:bg-[#2E7D32] transition-colors whitespace-nowrap shrink-0 self-start shadow-md"
         >
           <Youtube className="w-4 h-4 text-[#D4AF37]" />
           <span>{strings.subscribeYouTube}</span>

@@ -154,19 +154,19 @@ export function HomeView({ language, onNavigate }: HomeViewProps) {
 
       {/* 3 Core Encyclopedia Pillars */}
       <section>
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[#D4AF37]/40 mb-8">
-          <div>
-            <p className="text-xs text-[#3B1E14]/65 tracking-wide mb-1">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-[#D4AF37]/60 mb-8">
+          <div className="section-ribbon rounded-lg px-4 py-2.5 w-fit">
+            <p className="text-xs text-[#F6E3A1] tracking-wide mb-0.5 [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]">
               {strings.homeArchiveEyebrow}
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#FAF8F2] leading-tight [text-shadow:0_2px_6px_rgba(0,0,0,0.5)]">
               {strings.homeCorePillarsTitle}
             </h2>
           </div>
           <button
             type="button"
             onClick={() => onNavigate({ tab: 'types' })}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#14452F] hover:text-[#2E7D32] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="section-ribbon inline-flex items-center gap-1.5 text-sm font-medium text-[#FAF8F2] hover:text-[#F6E3A1] px-4 py-2 rounded-md transition-colors whitespace-nowrap shrink-0 w-fit cursor-pointer"
           >
             <Compass className="w-4 h-4 text-[#D4AF37]" />
             <span>{strings.homeComparePathsCta}</span>

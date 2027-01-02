@@ -79,16 +79,18 @@ export function YogaTypesView({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#D4AF37]/45 pb-6">
-        <p className="text-xs text-[#3B1E14]/65 mb-1">
-          {strings.typesEyebrow}
-        </p>
-        <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
-          {strings.navTypes}
-        </h2>
-        <p className="text-sm text-[#2A2018]/80 mt-2 max-w-2xl">
-          {strings.typesIntro}
-        </p>
+      <div className="border-b border-[#D4AF37]/60 pb-6">
+        <div className="section-ribbon rounded-lg px-5 py-3.5 max-w-3xl">
+          <p className="text-xs text-[#F6E3A1] mb-1">
+            {strings.typesEyebrow}
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#FAF8F2] leading-tight [text-shadow:0_2px_6px_rgba(0,0,0,0.45)]">
+            {strings.navTypes}
+          </h2>
+          <p className="text-sm text-[#FAF8F2]/90 mt-1.5 max-w-2xl leading-relaxed">
+            {strings.typesIntro}
+          </p>
+        </div>
 
         {/* 4 Category Tabs */}
         <div className="flex flex-wrap items-center gap-2 mt-6">

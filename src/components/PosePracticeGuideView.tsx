@@ -471,24 +471,25 @@ export function PosePracticeGuideView({
   return (
     <div className="space-y-8">
       {/* Page Header */}
-      <div className="border-b border-[#D4AF37]/45 pb-6 space-y-2">
-        <p className="text-xs text-[#3B1E14]/65">Pose &amp; Practice Guide</p>
-        <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
-          {activeTab === 'asanas'
-            ? 'Asanas Library (24 Core Postures)'
-            : activeTab === 'pranayama'
-              ? 'Pranayama Techniques (16 Breath Practices)'
-              : activeTab === 'mudras'
-                ? 'Mudras Encyclopedia (21 Hand Gestures)'
-                : activeTab === 'meditation'
-                  ? 'Meditation & Relaxation Guide'
-                  : activeTab === 'surya'
-                    ? 'Surya Namaskar (12-Step Sequence)'
-                    : activeTab === 'shatkarmas'
-                      ? 'Shatkarmas (6 Yogic Cleansing Kriyas)'
-                      : 'Yogic Diet & Dinacharya (Satvic Lifestyle)'}
-        </h2>
-        <p className="text-sm sm:text-[15px] text-[#2A2018]/80 max-w-3xl leading-relaxed">
+      <div className="border-b border-[#D4AF37]/60 pb-6">
+        <div className="section-ribbon rounded-lg px-5 py-3.5 max-w-3xl space-y-1.5">
+          <p className="text-xs text-[#F6E3A1]">Pose &amp; Practice Guide</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#FAF8F2] leading-tight [text-shadow:0_2px_6px_rgba(0,0,0,0.45)]">
+            {activeTab === 'asanas'
+              ? 'Asanas Library (24 Core Postures)'
+              : activeTab === 'pranayama'
+                ? 'Pranayama Techniques (16 Breath Practices)'
+                : activeTab === 'mudras'
+                  ? 'Mudras Encyclopedia (21 Hand Gestures)'
+                  : activeTab === 'meditation'
+                    ? 'Meditation & Relaxation Guide'
+                    : activeTab === 'surya'
+                      ? 'Surya Namaskar (12-Step Sequence)'
+                      : activeTab === 'shatkarmas'
+                        ? 'Shatkarmas (6 Yogic Cleansing Kriyas)'
+                        : 'Yogic Diet & Dinacharya (Satvic Lifestyle)'}
+          </h2>
+          <p className="text-sm sm:text-[15px] text-[#FAF8F2]/90 max-w-3xl leading-relaxed">
           {activeTab === 'asanas'
             ? 'Complete classical posture directory grouped into Standing (8), Sitting (8), and Lying / Sleeping (8) with explanation, benefits, step-by-step instructions, and safety precautions.'
             : activeTab === 'pranayama'
@@ -502,7 +503,8 @@ export function PosePracticeGuideView({
                     : activeTab === 'shatkarmas'
                       ? 'Six classical yogic cleansing kriyas—Neti, Dhauti, Nauli, Basti, Kapalabhati, and Trataka—covering purpose, method, benefits, and strict safety warnings.'
                       : 'Classical Satvic, Rajasic, and Tamasic dietary principles alongside the ideal daily yogic routine (Dinacharya) from Brahma Muhurta to restful sleep.'}
-        </p>
+          </p>
+        </div>
       </div>
 
       {/* Primary 4-Tab Bar + Search */}

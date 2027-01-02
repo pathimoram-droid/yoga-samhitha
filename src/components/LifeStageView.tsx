@@ -241,38 +241,40 @@ export function LifeStageView({
 
     return (
       <div className="space-y-8">
-        <div className="border-b border-[#D4AF37]/45 pb-6 space-y-3">
-          <button
-            type="button"
-            onClick={() => onSelectStage(undefined, undefined)}
-            className="text-xs font-medium text-[#14452F] hover:text-[#2E7D32] transition-colors cursor-pointer"
-          >
-            {strings.backToOverview}
-          </button>
+        <div className="border-b border-[#D4AF37]/60 pb-6">
+          <div className="section-ribbon rounded-lg px-5 py-4 space-y-2.5 max-w-3xl">
+            <button
+              type="button"
+              onClick={() => onSelectStage(undefined, undefined)}
+              className="text-xs font-medium text-[#F6E3A1] hover:text-white transition-colors cursor-pointer"
+            >
+              {strings.backToOverview}
+            </button>
 
-          <p className="text-xs text-[#3B1E14]/70 flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span>{activeStage.gender === 'male' ? strings.maleLabel : strings.femaleLabel}</span>
-            <span aria-hidden="true">·</span>
-            <span>{activeCms.ageGroup}</span>
-            <span aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1 font-mono tabular-nums text-[#14452F]">
-              <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
-              {labels.dailyTarget}: {activeCms.dailyDurationMin} min
-            </span>
-          </p>
+            <p className="text-xs text-[#F6E3A1]/90 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span>{activeStage.gender === 'male' ? strings.maleLabel : strings.femaleLabel}</span>
+              <span aria-hidden="true">·</span>
+              <span>{activeCms.ageGroup}</span>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1 font-mono tabular-nums text-[#FAF8F2]">
+                <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
+                {labels.dailyTarget}: {activeCms.dailyDurationMin} min
+              </span>
+            </p>
 
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
-            {language === 'te' ? activeCms.titleTe : activeCms.titleEn}
-          </h2>
-          <p className="text-sm font-medium text-[#3B1E14]/80">
-            {language === 'te' ? activeCms.titleEn : activeCms.titleTe}
-          </p>
-          <p className="text-sm sm:text-[15px] text-[#2A2018]/85 max-w-3xl leading-relaxed">
-            {language === 'te' ? activeCms.heroHookTe : activeCms.heroHookEn}
-          </p>
-          <p className="text-xs sm:text-sm text-[#3B1E14]/75 max-w-3xl leading-relaxed">
-            {language === 'te' ? activeCms.heroHookEn : activeCms.heroHookTe}
-          </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#FAF8F2] leading-tight [text-shadow:0_2px_6px_rgba(0,0,0,0.45)]">
+              {language === 'te' ? activeCms.titleTe : activeCms.titleEn}
+            </h2>
+            <p className="text-sm font-medium text-[#F6E3A1]">
+              {language === 'te' ? activeCms.titleEn : activeCms.titleTe}
+            </p>
+            <p className="text-sm sm:text-[15px] text-[#FAF8F2]/92 max-w-3xl leading-relaxed">
+              {language === 'te' ? activeCms.heroHookTe : activeCms.heroHookEn}
+            </p>
+            <p className="text-xs sm:text-sm text-[#FAF8F2]/80 max-w-3xl leading-relaxed">
+              {language === 'te' ? activeCms.heroHookEn : activeCms.heroHookTe}
+            </p>
+          </div>
 
           {/* 5-Step Quick Jump Nav */}
           <nav
@@ -388,24 +390,26 @@ export function LifeStageView({
   // Overview Directory: Male & Female columns
   return (
     <div className="space-y-10">
-      <div className="border-b border-[#D4AF37]/45 pb-6">
-        <p className="text-xs text-[#3B1E14]/65 mb-1">{strings.lifeStageEyebrow}</p>
-        <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14452F]">
-          {strings.lifeStageTitle}
-        </h2>
-        <p className="text-sm text-[#2A2018]/80 mt-2 max-w-3xl leading-relaxed">
-          {strings.lifeStageIntro}
-        </p>
+      <div className="border-b border-[#D4AF37]/60 pb-6">
+        <div className="section-ribbon rounded-lg px-5 py-3.5 max-w-3xl">
+          <p className="text-xs text-[#F6E3A1] mb-1">{strings.lifeStageEyebrow}</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#FAF8F2] leading-tight [text-shadow:0_2px_6px_rgba(0,0,0,0.45)]">
+            {strings.lifeStageTitle}
+          </h2>
+          <p className="text-sm text-[#FAF8F2]/90 mt-1.5 max-w-3xl leading-relaxed">
+            {strings.lifeStageIntro}
+          </p>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Male Section */}
         <section className="space-y-4">
-          <div className="border-b-2 border-[#14452F] pb-2 flex items-baseline justify-between">
-            <h3 className="font-display text-3xl font-semibold text-[#14452F]">
+          <div className="section-ribbon rounded-md px-4 py-2 flex items-baseline justify-between">
+            <h3 className="font-display text-3xl font-semibold text-[#FAF8F2]">
               {strings.maleLabel}
             </h3>
-            <span className="text-xs text-[#3B1E14]/65 font-mono tabular-nums">
+            <span className="text-xs text-[#F6E3A1] font-mono tabular-nums">
               {maleStages.length}
             </span>
           </div>
@@ -442,11 +446,11 @@ export function LifeStageView({
 
         {/* Female Section */}
         <section className="space-y-4">
-          <div className="border-b-2 border-[#D4AF37] pb-2 flex items-baseline justify-between">
-            <h3 className="font-display text-3xl font-semibold text-[#14452F]">
+          <div className="section-ribbon rounded-md px-4 py-2 flex items-baseline justify-between">
+            <h3 className="font-display text-3xl font-semibold text-[#FAF8F2]">
               {strings.femaleLabel}
             </h3>
-            <span className="text-xs text-[#3B1E14]/65 font-mono tabular-nums">
+            <span className="text-xs text-[#F6E3A1] font-mono tabular-nums">
               {femaleStages.length}
             </span>
           </div>

@@ -43,21 +43,21 @@ export function GlobalYouTubeSection({ language }: GlobalYouTubeSectionProps) {
   return (
     <aside
       aria-label={strings.soundscapesHeading}
-      className="w-full border-t border-white/60 bg-white/[0.28] backdrop-blur-[4px]"
+      className="w-full border-t border-[#D4AF37]/40"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-12">
         {/* 1. Healing Soundscapes (Embedded YouTube Player + Channel Grid) */}
         <section className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#D4AF37]/40 pb-3">
-            <div>
-              <p className="text-xs text-[#3B1E14]/65">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#D4AF37]/60 pb-3">
+            <div className="section-ribbon rounded-lg px-4 py-2.5 w-fit">
+              <p className="text-xs text-[#F6E3A1]">
                 {strings.soundscapesSubtitle} {channel.handle}
               </p>
-              <h3 className="font-display text-3xl font-semibold text-[#14452F]">
+              <h3 className="font-display text-3xl font-semibold text-[#FAF8F2] leading-tight [text-shadow:0_2px_6px_rgba(0,0,0,0.45)]">
                 {strings.soundscapesHeading}
               </h3>
             </div>
-            <span className="text-xs text-[#3B1E14]/70 tabular-nums">
+            <span className="section-ribbon rounded-md px-3 py-1 text-xs text-[#F6E3A1] tabular-nums w-fit">
               {soundscapes.length} {strings.playlistLabel}
             </span>
           </div>
@@ -186,12 +186,12 @@ export function GlobalYouTubeSection({ language }: GlobalYouTubeSectionProps) {
 
         {/* 2. Guided Video Lessons */}
         <section className="space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#D4AF37]/40 pb-3">
-            <div>
-              <p className="text-xs text-[#3B1E14]/65">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#D4AF37]/60 pb-3">
+            <div className="section-ribbon rounded-lg px-4 py-2.5 w-fit">
+              <p className="text-xs text-[#F6E3A1]">
                 {strings.videoLessonsSubtitle} {channel.name}
               </p>
-              <h3 className="font-display text-3xl font-semibold text-[#14452F] flex items-center gap-2">
+              <h3 className="font-display text-3xl font-semibold text-[#FAF8F2] flex items-center gap-2 leading-tight [text-shadow:0_2px_6px_rgba(0,0,0,0.45)]">
                 <Youtube className="w-6 h-6 text-[#D4AF37]" />
                 <span>{strings.videoLessonsHeading}</span>
               </h3>
@@ -201,7 +201,7 @@ export function GlobalYouTubeSection({ language }: GlobalYouTubeSectionProps) {
               href={`${channel.url}?sub_confirmation=1`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#FAF8F2] border border-[#D4AF37]/60 text-[#14452F] text-xs font-semibold rounded-md hover:bg-[#14452F] hover:text-[#FAF8F2] transition-colors whitespace-nowrap shrink-0 self-start"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#14452F]/90 border border-[#D4AF37]/70 text-[#FAF8F2] text-xs font-semibold rounded-md hover:bg-[#2E7D32] transition-colors whitespace-nowrap shrink-0 self-start shadow-md"
             >
               <Youtube className="w-4 h-4 text-[#D4AF37]" />
               <span>
