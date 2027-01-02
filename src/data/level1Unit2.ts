@@ -7,10 +7,14 @@ import { UNIT_2_CHAPTER_5 } from './unit2/chapter5SageAgastya';
 import { UNIT_2_CHAPTER_6 } from './unit2/chapter6VedicYoga';
 import { UNIT_2_CHAPTER_7 } from './unit2/chapter7UpanishadicYoga';
 import { UNIT_2_CHAPTER_8 } from './unit2/chapter8YogaInTheRamayana';
+import { UNIT_2_CHAPTER_9 } from './unit2/chapter9YogaInTheMahabharata';
+import { UNIT_2_CHAPTER_10 } from './unit2/chapter10YogaInTheBhagavadGita';
+import { UNIT_2_CHAPTER_11 } from './unit2/chapter11BuddhistMeditation';
+import { UNIT_2_CHAPTER_12 } from './unit2/chapter12JainYoga';
 
 /**
  * Level 1 — Section 1 — Unit 2: Yoga Origins & Indian Yoga History
- * Clean English-only structured educational content (Chapters 1–8 complete, 40 topics; ready for Chapters 9–16).
+ * Clean English-only structured educational content (Chapters 1–12 complete, 60 topics; ready for final Chapters 13–16).
  */
 export const LEVEL_1_UNIT_2: SyllabusUnit = {
   id: 'unit-2-yoga-origins-and-indian-yoga-history',
@@ -27,5 +31,9 @@ export const LEVEL_1_UNIT_2: SyllabusUnit = {
     UNIT_2_CHAPTER_6,
     UNIT_2_CHAPTER_7,
     UNIT_2_CHAPTER_8,
+    UNIT_2_CHAPTER_9,
+    UNIT_2_CHAPTER_10,
+    UNIT_2_CHAPTER_11,
+    UNIT_2_CHAPTER_12,
   ],
 };
