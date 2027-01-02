@@ -158,6 +158,7 @@ export function SyllabusView({
   const secT = SECTION_TRANSLATIONS[activeSectionId];
   const unitT = UNIT_TRANSLATIONS[activeUnit.id];
   const isUnit1Article = activeUnit.id === 'unit-1-foundations-of-yoga';
+  const isUnit2Article = activeUnit.id === 'unit-2-yoga-origins-and-indian-yoga-history';
   const isUnit6Article = activeUnit.id === 'unit-6-different-paths-of-yoga';
   const isUnit7Article = activeUnit.id === 'unit-7-practice-based-yoga';
   const isUnit8Article = activeUnit.id === 'unit-8-goal-based-yoga';
@@ -486,7 +487,9 @@ export function SyllabusView({
                                       ? 'Core Pedagogical Concept'
                                       : isUnit1Article
                                         ? 'Core Meaning & Classical Roots'
-                                        : strings.sectionMeaning}
+                                        : isUnit2Article
+                                          ? 'Historical & Traditional Context'
+                                          : strings.sectionMeaning}
               </span>
             </h4>
             <div className="space-y-3.5 text-[15px] text-[#2A2018]/90 leading-[1.78] max-w-[72ch]">
@@ -511,7 +514,9 @@ export function SyllabusView({
                                   ? para.match(/^(Key Principles & Frameworks:)\n([\s\S]+)$/)
                                   : isUnit1Article
                                     ? para.match(/^(Deeper Explanation & Key Principles:)\n([\s\S]+)$/)
-                                    : null;
+                                    : isUnit2Article
+                                      ? para.match(/^(Key Insights & Primary Evidence:)\n([\s\S]+)$/)
+                                      : null;
                 if (labelMatch) {
                   return (
                     <div key={idx} className="pt-1">
@@ -588,7 +593,9 @@ export function SyllabusView({
                                           ? 'Practical Classroom Application & Examples'
                                           : isUnit1Article
                                             ? 'Practical Relevance in Daily Life & Sadhana'
-                                            : strings.sectionSteps}
+                                            : isUnit2Article
+                                              ? 'Relevance to Understanding Yoga Today'
+                                              : strings.sectionSteps}
                 </h4>
                 <ol className="space-y-3">
                   {activeTopic.stepByStepPractice.map((step, i) => (
@@ -634,7 +641,9 @@ export function SyllabusView({
                                             ? 'Takeaways for Aspiring Yoga Instructors'
                                             : isUnit1Article
                                               ? 'Key Takeaways'
-                                              : strings.sectionBenefits}
+                                              : isUnit2Article
+                                                ? 'Key Takeaways'
+                                                : strings.sectionBenefits}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -674,7 +683,9 @@ export function SyllabusView({
                                               ? 'Common Teaching Pitfalls to Avoid'
                                               : isUnit1Article
                                                 ? 'Common Misunderstandings Clarified'
-                                                : strings.sectionPrecautions}
+                                                : isUnit2Article
+                                                  ? 'Scholarly & Spiritual Perspectives (Evidence Clarity)'
+                                                  : strings.sectionPrecautions}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -715,7 +726,9 @@ export function SyllabusView({
                                       ? 'Classical & Pedagogical Reference'
                                       : isUnit1Article
                                         ? 'Classical & Scriptural Reference'
-                                        : strings.referenceLabel}
+                                        : isUnit2Article
+                                          ? 'Primary Historical & Scriptural Reference'
+                                          : strings.referenceLabel}
               :{' '}
             </span>
             {activeTopic.references}
