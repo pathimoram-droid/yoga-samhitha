@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Clock,
 } from 'lucide-react';
+import { PracticeAutoLink } from './PracticeAutoLink';
 import {
   FUTURE_COURSES,
   SYLLABUS_COURSES,
@@ -442,7 +443,7 @@ export function SyllabusView({
                 {dispUnitCode}: {dispUnitTitle} — {strings.unitOverviewLabel}
               </div>
               <p className="text-xs sm:text-sm text-[#2A2018]/85 leading-relaxed">
-                {dispUnitOverview}
+                <PracticeAutoLink text={dispUnitOverview} />
               </p>
               {isUnit2Article && (
                 <div className="mt-3 pt-3 border-t border-[#D4AF37]/30">
@@ -611,11 +612,17 @@ export function SyllabusView({
                       <h5 className="font-display text-lg font-semibold text-[#14452F] mb-1">
                         {labelMatch[1]}
                       </h5>
-                      <p>{labelMatch[2]}</p>
+                      <p>
+                        <PracticeAutoLink text={labelMatch[2]} />
+                      </p>
                     </div>
                   );
                 }
-                return <p key={idx}>{para}</p>;
+                return (
+                  <p key={idx}>
+                    <PracticeAutoLink text={para} />
+                  </p>
+                );
               })}
             </div>
             {activeTopic.isPlaceholder && (
@@ -700,7 +707,9 @@ export function SyllabusView({
                       <span className="font-mono text-xs font-medium text-[#14452F] bg-[#F3EFE4] border border-[#D4AF37]/40 rounded px-2 py-0.5 tabular-nums shrink-0 mt-1">
                         {String(i + 1).padStart(2, '0')}
                       </span>
-                      <span>{step}</span>
+                      <span>
+                        <PracticeAutoLink text={step} />
+                      </span>
                     </li>
                   ))}
                 </ol>
@@ -748,7 +757,9 @@ export function SyllabusView({
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
                     {activeTopic.benefits.map((b) => (
-                      <li key={b}>{b}</li>
+                      <li key={b}>
+                        <PracticeAutoLink text={b} />
+                      </li>
                     ))}
                   </ul>
                 </section>
@@ -796,7 +807,9 @@ export function SyllabusView({
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
                     {activeTopic.precautions.map((p) => (
-                      <li key={p}>{p}</li>
+                      <li key={p}>
+                        <PracticeAutoLink text={p} />
+                      </li>
                     ))}
                   </ul>
                 </section>

@@ -30,6 +30,7 @@ import {
 import { pickList, pickText } from '../data/lifeStageData';
 import { reapplyGoogleTranslate } from '../utils/googleTranslate';
 import { TherapyDiagram } from './TherapyDiagrams';
+import { PracticeAutoLink } from './PracticeAutoLink';
 
 interface DiseasesViewProps {
   language: LanguageCode;
@@ -391,7 +392,7 @@ export function DiseasesView({
                 </h3>
               </div>
               <p className="text-[15px] text-[#2A2018]/90 leading-[1.75]">
-                {pickText(content.step1Overview, language)}
+                <PracticeAutoLink text={pickText(content.step1Overview, language)} />
               </p>
             </section>
 
@@ -415,7 +416,7 @@ export function DiseasesView({
                     </div>
                     <div className="md:col-span-8 space-y-2.5 text-sm">
                       <h4 className="font-display text-2xl font-semibold text-[#14452F]">
-                        {pickText(item.name, language)}
+                        <PracticeAutoLink text={pickText(item.name, language)} />
                       </h4>
                       <dl className="space-y-2">
                         <div>
@@ -423,7 +424,7 @@ export function DiseasesView({
                             {pickText(LABELS.what, language)}
                           </dt>
                           <dd className="text-[#2A2018]/85 leading-relaxed">
-                            {pickText(item.what, language)}
+                            <PracticeAutoLink text={pickText(item.what, language)} />
                           </dd>
                         </div>
                         <div>
@@ -431,7 +432,7 @@ export function DiseasesView({
                             {pickText(LABELS.why, language)}
                           </dt>
                           <dd className="text-[#2A2018]/85 leading-relaxed">
-                            {pickText(item.why, language)}
+                            <PracticeAutoLink text={pickText(item.why, language)} />
                           </dd>
                         </div>
                         <div>
@@ -439,7 +440,7 @@ export function DiseasesView({
                             {pickText(LABELS.how, language)}
                           </dt>
                           <dd className="text-[#2A2018]/85 leading-relaxed">
-                            {pickText(item.how, language)}
+                            <PracticeAutoLink text={pickText(item.how, language)} />
                           </dd>
                         </div>
                         <div>
@@ -447,7 +448,7 @@ export function DiseasesView({
                             {pickText(LABELS.when, language)}
                           </dt>
                           <dd className="text-[#2A2018]/85 leading-relaxed">
-                            {pickText(item.when, language)}
+                            <PracticeAutoLink text={pickText(item.when, language)} />
                           </dd>
                         </div>
                         <div className="pt-1 border-t border-[#D4AF37]/20">
@@ -455,7 +456,7 @@ export function DiseasesView({
                             {pickText(LABELS.whoPrecautions, language)}
                           </dt>
                           <dd className="text-[#2A2018]/85 leading-relaxed">
-                            {pickText(item.whoAndPrecautions, language)}
+                            <PracticeAutoLink text={pickText(item.whoAndPrecautions, language)} />
                           </dd>
                         </div>
                       </dl>
@@ -468,7 +469,7 @@ export function DiseasesView({
                 <div className="bg-[#3B1E14]/[0.07] border border-[#3B1E14]/35 rounded-md p-4 flex items-start gap-2.5">
                   <AlertTriangle className="w-5 h-5 text-[#3B1E14] shrink-0 mt-0.5" />
                   <p className="text-xs sm:text-sm font-medium text-[#3B1E14] leading-relaxed">
-                    {pickText(content.step2ContraindicationNote, language)}
+                    <PracticeAutoLink text={pickText(content.step2ContraindicationNote, language)} />
                   </p>
                 </div>
               )}
@@ -494,7 +495,7 @@ export function DiseasesView({
                     </div>
                     <div className="md:col-span-8 space-y-2.5 text-sm">
                       <h4 className="font-display text-2xl font-semibold text-[#14452F]">
-                        {pickText(mudra.name, language)}
+                        <PracticeAutoLink text={pickText(mudra.name, language)} />
                       </h4>
                       <dl className="space-y-2">
                         <div>
@@ -502,7 +503,7 @@ export function DiseasesView({
                             {pickText(LABELS.what, language)}
                           </dt>
                           <dd className="text-[#2A2018]/85 leading-relaxed">
-                            {pickText(mudra.what, language)}
+                            <PracticeAutoLink text={pickText(mudra.what, language)} />
                           </dd>
                         </div>
                         <div>
@@ -510,7 +511,7 @@ export function DiseasesView({
                             {pickText(LABELS.why, language)}
                           </dt>
                           <dd className="text-[#2A2018]/85 leading-relaxed">
-                            {pickText(mudra.why, language)}
+                            <PracticeAutoLink text={pickText(mudra.why, language)} />
                           </dd>
                         </div>
                         <div>
@@ -518,7 +519,7 @@ export function DiseasesView({
                             {pickText(LABELS.how, language)}
                           </dt>
                           <dd className="text-[#2A2018]/85 leading-relaxed">
-                            {pickText(mudra.how, language)}
+                            <PracticeAutoLink text={pickText(mudra.how, language)} />
                           </dd>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-[#D4AF37]/20">
@@ -535,7 +536,7 @@ export function DiseasesView({
                               {pickText(LABELS.precautions, language)}
                             </dt>
                             <dd className="text-xs text-[#2A2018]/85 leading-relaxed">
-                              {pickText(mudra.precautions, language)}
+                              <PracticeAutoLink text={pickText(mudra.precautions, language)} />
                             </dd>
                           </div>
                         </div>
@@ -566,7 +567,7 @@ export function DiseasesView({
                     </div>
                     <div className="md:col-span-8 space-y-2.5 text-sm">
                       <h4 className="font-display text-2xl font-semibold text-[#14452F]">
-                        {pickText(asana.name, language)}
+                        <PracticeAutoLink text={pickText(asana.name, language)} />
                       </h4>
                       <dl className="space-y-2">
                         <div>
@@ -574,7 +575,7 @@ export function DiseasesView({
                             {pickText(LABELS.what, language)}
                           </dt>
                           <dd className="text-[#2A2018]/85 leading-relaxed">
-                            {pickText(asana.what, language)}
+                            <PracticeAutoLink text={pickText(asana.what, language)} />
                           </dd>
                         </div>
                         <div>
@@ -582,7 +583,7 @@ export function DiseasesView({
                             {pickText(LABELS.why, language)}
                           </dt>
                           <dd className="text-[#2A2018]/85 leading-relaxed">
-                            {pickText(asana.why, language)}
+                            <PracticeAutoLink text={pickText(asana.why, language)} />
                           </dd>
                         </div>
                         <div>
@@ -590,7 +591,7 @@ export function DiseasesView({
                             {pickText(LABELS.how, language)}
                           </dt>
                           <dd className="text-[#2A2018]/85 leading-relaxed">
-                            {pickText(asana.how, language)}
+                            <PracticeAutoLink text={pickText(asana.how, language)} />
                           </dd>
                         </div>
                         {asana.when && (
@@ -599,7 +600,7 @@ export function DiseasesView({
                               {pickText(LABELS.when, language)}
                             </dt>
                             <dd className="text-[#2A2018]/85 leading-relaxed">
-                              {pickText(asana.when, language)}
+                              <PracticeAutoLink text={pickText(asana.when, language)} />
                             </dd>
                           </div>
                         )}
@@ -608,7 +609,7 @@ export function DiseasesView({
                             {pickText(LABELS.precautions, language)}
                           </dt>
                           <dd className="text-[#2A2018]/85 leading-relaxed">
-                            {pickText(asana.precautions, language)}
+                            <PracticeAutoLink text={pickText(asana.precautions, language)} />
                           </dd>
                         </div>
                       </dl>
@@ -621,7 +622,7 @@ export function DiseasesView({
                 <div className="bg-[#3B1E14]/[0.07] border border-[#3B1E14]/35 rounded-md p-4 flex items-start gap-2.5">
                   <AlertTriangle className="w-5 h-5 text-[#3B1E14] shrink-0 mt-0.5" />
                   <p className="text-xs sm:text-sm font-medium text-[#3B1E14] leading-relaxed">
-                    {pickText(content.step4SafetyNote, language)}
+                    <PracticeAutoLink text={pickText(content.step4SafetyNote, language)} />
                   </p>
                 </div>
               )}
@@ -648,7 +649,7 @@ export function DiseasesView({
                     {pickText(LABELS.relaxationHead, language)}
                   </h4>
                   <p className="text-sm sm:text-[15px] text-[#2A2018]/90 leading-relaxed">
-                    {pickText(content.step5Relaxation, language)}
+                    <PracticeAutoLink text={pickText(content.step5Relaxation, language)} />
                   </p>
                 </div>
               </div>
@@ -660,7 +661,9 @@ export function DiseasesView({
                 </h4>
                 <ul className="space-y-2 text-sm text-[#2A2018]/90 list-disc pl-5 leading-relaxed">
                   {pickList(content.step5LifestyleTips, language).map((tip) => (
-                    <li key={tip}>{tip}</li>
+                    <li key={tip}>
+                      <PracticeAutoLink text={tip} />
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -854,7 +857,7 @@ export function DiseasesView({
                               Useful Asanas
                             </dt>
                             <dd className="text-sm text-[#2A2018]/85 leading-relaxed">
-                              {cond.usefulAsanas}
+                              <PracticeAutoLink text={cond.usefulAsanas} />
                             </dd>
                           </div>
                           <div className="bg-white border border-[#D4AF37]/25 rounded-md p-3.5">
@@ -862,7 +865,7 @@ export function DiseasesView({
                               Recommended Pranayama
                             </dt>
                             <dd className="text-sm text-[#2A2018]/85 leading-relaxed">
-                              {cond.recommendedPranayama}
+                              <PracticeAutoLink text={cond.recommendedPranayama} />
                             </dd>
                           </div>
                           <div className="bg-white border border-[#2E7D32]/25 rounded-md p-3.5 md:col-span-1 lg:col-span-1">
@@ -870,7 +873,7 @@ export function DiseasesView({
                               Key Benefits
                             </dt>
                             <dd className="text-sm text-[#2A2018]/85 leading-relaxed">
-                              {cond.keyBenefits}
+                              <PracticeAutoLink text={cond.keyBenefits} />
                             </dd>
                           </div>
                           <div className="bg-white border border-[#3B1E14]/25 rounded-md p-3.5 md:col-span-1 lg:col-span-2">
@@ -879,7 +882,7 @@ export function DiseasesView({
                               <span>Safety Precautions / Contraindications</span>
                             </dt>
                             <dd className="text-sm text-[#2A2018]/85 leading-relaxed">
-                              {cond.safetyPrecautions}
+                              <PracticeAutoLink text={cond.safetyPrecautions} />
                             </dd>
                           </div>
                         </dl>

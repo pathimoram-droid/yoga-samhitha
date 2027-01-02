@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { LanguageCode } from './data/i18n';
 import {
   TranslateLangCode,
@@ -37,6 +37,9 @@ import { LifeStageGender } from './data/lifeStageData';
 import { AsanaPostureType, PoseGuideCategory } from './data/posePracticeGuide';
 import { YogaTypeCategory } from './data/excelYogaTypesData';
 import { applyRouteSeo, resolveRouteSeo } from './utils/seo';
+import { PracticeLinkProvider } from './context/PracticeLinkContext';
+import { PracticeDetailPage } from './components/PracticeDetailPage';
+import { getPracticeBySlug, getPracticeCategoryLabel } from './data/practiceRegistry';
 
 const VALID_PRACTICE_TABS: PracticeSubTab[] = [
   'asanas',
@@ -227,8 +230,18 @@ function buildRoutePath(target: ParsedRoute): string {
   }
 }
 
+function getPracticeSlugFromSearch(): string | undefined {
+  const param = new URLSearchParams(window.location.search).get('practice');
+  return param ? param.trim().toLowerCase() : undefined;
+}
+
 export default function App() {
   const initial = parseInitialPath();
+  const [activePracticeSlug, setActivePracticeSlug] = useState<string | undefined>(() =>
+    getPracticeSlugFromSearch()
+  );
+  const previousScrollRef = useRef<number>(0);
+  const activePracticeEntry = getPracticeBySlug(activePracticeSlug);
 
   const [translateLang, setTranslateLang] = useState<TranslateLangCode>(() =>
     getSavedTranslateLang()
@@ -322,6 +335,7 @@ export default function App() {
     posePostureType,
     poseItemId,
     newsArticleId,
+    activePracticeSlug,
   ]);
 
   useEffect(() => {
@@ -343,12 +357,18 @@ export default function App() {
       setPosePostureType(next.posePostureType);
       setPoseItemId(next.poseItemId);
       setNewsArticleId(next.newsArticleId);
+      setActivePracticeSlug(getPracticeSlugFromSearch());
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   useEffect(() => {
+    if (activePracticeEntry) {
+      const cat = getPracticeCategoryLabel(activePracticeEntry.category);
+      document.title = `${activePracticeEntry.canonicalName} — ${cat} Guide | Yoga Samhitha`;
+      return;
+    }
     const meta = resolveRouteSeo(
       {
         tab: activeTab,
@@ -387,6 +407,7 @@ export default function App() {
     posePostureType,
     poseItemId,
     newsArticleId,
+    activePracticeEntry,
     language,
   ]);
 
@@ -430,14 +451,40 @@ export default function App() {
       setNewsArticleId(target.newsArticleId);
     }
 
+    setActivePracticeSlug(undefined);
     const nextPath = buildRoutePath({
       ...target,
       practiceItemId: target.mudraId,
     });
-    if (window.location.pathname !== nextPath) {
+    if (window.location.pathname !== nextPath || window.location.search) {
       window.history.pushState({}, '', nextPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenPractice = (slug: string) => {
+    const entry = getPracticeBySlug(slug);
+    if (!entry) return;
+    if (!activePracticeSlug) {
+      previousScrollRef.current = window.scrollY;
+    }
+    setActivePracticeSlug(entry.slug);
+    const url = new URL(window.location.href);
+    url.searchParams.set('practice', entry.slug);
+    window.history.pushState({}, '', `${url.pathname}${url.search}${url.hash}`);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const handleClosePractice = () => {
+    const savedScroll = previousScrollRef.current;
+    setActivePracticeSlug(undefined);
+    const url = new URL(window.location.href);
+    url.searchParams.delete('practice');
+    const cleanUrl = `${url.pathname}${url.search}${url.hash}`;
+    window.history.replaceState({}, '', cleanUrl);
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: savedScroll, behavior: 'auto' });
+    });
   };
 
   const handleSelectSyllabusRoute = (
@@ -535,21 +582,33 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col text-[#2A2018]">
-      <ContentProtectionShield />
-      <Header
-        activeTab={activeTab}
-        language={language}
-        translateLang={translateLang}
-        onLanguageChange={setLanguage}
-        onTranslateLangChange={handleTranslateLangChange}
-        onNavigate={handleNavigate}
-      />
+    <PracticeLinkProvider
+      openPractice={handleOpenPractice}
+      activePracticeSlug={activePracticeEntry?.slug}
+    >
+      <div className="min-h-screen flex flex-col text-[#2A2018]">
+        <ContentProtectionShield />
+        <Header
+          activeTab={activeTab}
+          language={language}
+          translateLang={translateLang}
+          onLanguageChange={setLanguage}
+          onTranslateLangChange={handleTranslateLangChange}
+          onNavigate={handleNavigate}
+        />
 
-      <main className="flex-1 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-        {activeTab === 'home' && (
-          <HomeView language={language} onNavigate={handleNavigate} />
-        )}
+        <main className="flex-1 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+          {activePracticeEntry ? (
+            <PracticeDetailPage
+              entry={activePracticeEntry}
+              onBack={handleClosePractice}
+              onOpenPractice={handleOpenPractice}
+            />
+          ) : (
+            <>
+              {activeTab === 'home' && (
+                <HomeView language={language} onNavigate={handleNavigate} />
+              )}
 
         {activeTab === 'syllabus' && (
           <SyllabusView
@@ -617,18 +676,21 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'news' && (
-          <NewsView
-            language={language}
-            initialArticleId={newsArticleId}
-            onSelectArticle={handleSelectNewsArticle}
-          />
-        )}
-      </main>
+              {activeTab === 'news' && (
+                <NewsView
+                  language={language}
+                  initialArticleId={newsArticleId}
+                  onSelectArticle={handleSelectNewsArticle}
+                />
+              )}
+            </>
+          )}
+        </main>
 
-      <GlobalYouTubeSection language={language} />
+        <GlobalYouTubeSection language={language} />
 
-      <Footer language={language} onNavigate={handleNavigate} />
-    </div>
+        <Footer language={language} onNavigate={handleNavigate} />
+      </div>
+    </PracticeLinkProvider>
   );
 }

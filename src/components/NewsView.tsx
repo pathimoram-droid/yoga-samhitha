@@ -28,6 +28,7 @@ import { pickText } from '../data/lifeStageData';
 import { reapplyGoogleTranslate } from '../utils/googleTranslate';
 import { STRENGTH_GUIDE_ARTICLE } from '../data/strengthGuideArticle';
 import { RichArticleView } from './RichArticleView';
+import { PracticeAutoLink } from './PracticeAutoLink';
 
 interface NewsViewProps {
   language: LanguageCode;
@@ -366,7 +367,9 @@ export function NewsView({ language, initialArticleId, onSelectArticle }: NewsVi
                 {isOpen && article.body && (
                   <div className="pt-4 mt-4 border-t border-[#D4AF37]/30 space-y-3 text-sm sm:text-[15px] text-[#2A2018]/90 leading-[1.75] max-w-3xl">
                     {article.body.split(/\n+/).map((para, idx) => (
-                      <p key={idx}>{para}</p>
+                      <p key={idx}>
+                        <PracticeAutoLink text={para} />
+                      </p>
                     ))}
                   </div>
                 )}
@@ -447,7 +450,9 @@ export function NewsView({ language, initialArticleId, onSelectArticle }: NewsVi
                   ) : (
                     <div className="pt-4 mt-4 border-t border-[#D4AF37]/30 space-y-3 text-sm sm:text-[15px] text-[#2A2018]/90 leading-[1.75] max-w-3xl">
                       {article.body[language].map((para, idx) => (
-                        <p key={idx}>{para}</p>
+                        <p key={idx}>
+                          <PracticeAutoLink text={para} />
+                        </p>
                       ))}
                     </div>
                   ))}

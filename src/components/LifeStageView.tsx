@@ -22,6 +22,7 @@ import {
   LifeStageStep,
   findLifeStageCms,
 } from '../data/lifeStageGuide';
+import { PracticeAutoLink } from './PracticeAutoLink';
 
 interface LifeStageViewProps {
   language: LanguageCode;
@@ -104,7 +105,7 @@ function PracticeCard({
             {String(index + 1).padStart(2, '0')}
           </span>
           <h4 className="inline font-display text-xl font-semibold text-[#14452F] leading-snug">
-            {practice.name}
+            <PracticeAutoLink text={practice.name} />
           </h4>
           {practice.sanskritOrTelugu && (
             <p className="text-xs text-[#3B1E14]/70 mt-0.5">{practice.sanskritOrTelugu}</p>
@@ -119,15 +120,21 @@ function PracticeCard({
       <dl className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3 border-t border-[#D4AF37]/20 text-xs sm:text-[13px] leading-relaxed">
         <div>
           <dt className="font-semibold text-[#14452F] mb-0.5">{labels.benefitLabel}</dt>
-          <dd className="text-[#2A2018]/85">{practice.benefit}</dd>
+          <dd className="text-[#2A2018]/85">
+            <PracticeAutoLink text={practice.benefit} />
+          </dd>
         </div>
         <div>
           <dt className="font-semibold text-[#2E7D32] mb-0.5">{labels.modificationLabel}</dt>
-          <dd className="text-[#2A2018]/85">{practice.modification}</dd>
+          <dd className="text-[#2A2018]/85">
+            <PracticeAutoLink text={practice.modification} />
+          </dd>
         </div>
         <div>
           <dt className="font-semibold text-[#3B1E14] mb-0.5">{labels.cautionLabel}</dt>
-          <dd className="text-[#2A2018]/85">{practice.caution}</dd>
+          <dd className="text-[#2A2018]/85">
+            <PracticeAutoLink text={practice.caution} />
+          </dd>
         </div>
       </dl>
     </div>
@@ -157,11 +164,15 @@ function StepSection({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm leading-relaxed">
         <div className="bg-white/70 border border-[#D4AF37]/25 rounded-md p-4">
           <p className="text-xs font-semibold text-[#14452F] mb-1">{labels.whyHeading}</p>
-          <p className="text-[#2A2018]/85">{step.whyForThisStage}</p>
+          <p className="text-[#2A2018]/85">
+            <PracticeAutoLink text={step.whyForThisStage} />
+          </p>
         </div>
         <div className="bg-[#F3EFE4]/80 border border-[#D4AF37]/30 rounded-md p-4">
           <p className="text-xs font-semibold text-[#3B1E14] mb-1">{labels.startHeading}</p>
-          <p className="text-[#2A2018]/85">{step.howToStart}</p>
+          <p className="text-[#2A2018]/85">
+            <PracticeAutoLink text={step.howToStart} />
+          </p>
         </div>
       </div>
 
@@ -174,7 +185,9 @@ function StepSection({
               </h4>
               <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#2A2018]/85 leading-relaxed list-disc pl-4">
                 {step.safeModifications.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item}>
+                    <PracticeAutoLink text={item} />
+                  </li>
                 ))}
               </ul>
             </div>
@@ -188,7 +201,9 @@ function StepSection({
               </h4>
               <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#2A2018]/90 leading-relaxed list-disc pl-4">
                 {step.cautions.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item}>
+                    <PracticeAutoLink text={item} />
+                  </li>
                 ))}
               </ul>
             </div>

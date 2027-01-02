@@ -7,6 +7,7 @@ import {
   Youtube,
 } from 'lucide-react';
 import { STRENGTH_GUIDE_ARTICLE } from '../data/strengthGuideArticle';
+import { PracticeAutoLink } from './PracticeAutoLink';
 
 export function RichArticleView() {
   const article = STRENGTH_GUIDE_ARTICLE;
@@ -109,7 +110,7 @@ export function RichArticleView() {
               className="bg-[#FAF8F2] border border-[#14452F]/20 rounded-md p-5 space-y-3"
             >
               <h5 className="font-display text-xl font-semibold text-[#14452F]">
-                {asana.number}. {asana.name}
+                {asana.number}. <PracticeAutoLink text={asana.name} />
               </h5>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-[#3B1E14]/70 mb-1.5">
@@ -117,7 +118,9 @@ export function RichArticleView() {
                 </p>
                 <ol className="list-decimal list-inside space-y-1 text-sm text-[#2A2018]/90">
                   {asana.howToPractice.map((step, i) => (
-                    <li key={i}>{step}</li>
+                    <li key={i}>
+                      <PracticeAutoLink text={step} />
+                    </li>
                   ))}
                 </ol>
               </div>
@@ -127,7 +130,8 @@ export function RichArticleView() {
                   {asana.musclesWorked}
                 </p>
                 <p>
-                  <strong className="text-[#14452F]">Tip:</strong> {asana.tip}
+                  <strong className="text-[#14452F]">Tip:</strong>{' '}
+                  <PracticeAutoLink text={asana.tip} />
                 </p>
               </div>
             </div>
