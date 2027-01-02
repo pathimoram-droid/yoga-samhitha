@@ -160,6 +160,7 @@ export function SyllabusView({
   const unitT = UNIT_TRANSLATIONS[activeUnit.id];
   const isUnit1Article = activeUnit.id === 'unit-1-foundations-of-yoga';
   const isUnit2Article = activeUnit.id === 'unit-2-yoga-origins-and-indian-yoga-history';
+  const isUnit3Article = activeUnit.id === 'unit-3-yoga-philosophy';
   const isUnit6Article = activeUnit.id === 'unit-6-different-paths-of-yoga';
   const isUnit7Article = activeUnit.id === 'unit-7-practice-based-yoga';
   const isUnit8Article = activeUnit.id === 'unit-8-goal-based-yoga';
@@ -505,7 +506,9 @@ export function SyllabusView({
                                         ? 'Core Meaning & Classical Roots'
                                         : isUnit2Article
                                           ? 'Historical & Traditional Context'
-                                          : strings.sectionMeaning}
+                                          : isUnit3Article
+                                            ? 'Core Philosophical Meaning & Sanskrit Etymology'
+                                            : strings.sectionMeaning}
               </span>
             </h4>
             <div className="space-y-3.5 text-[15px] text-[#2A2018]/90 leading-[1.78] max-w-[72ch]">
@@ -532,7 +535,9 @@ export function SyllabusView({
                                     ? para.match(/^(Deeper Explanation & Key Principles:)\n([\s\S]+)$/)
                                     : isUnit2Article
                                       ? para.match(/^(Key Insights & Primary Evidence:)\n([\s\S]+)$/)
-                                      : null;
+                                      : isUnit3Article
+                                        ? para.match(/^(Classical Framework & Key Principles:)\n([\s\S]+)$/)
+                                        : null;
                 if (labelMatch) {
                   return (
                     <div key={idx} className="pt-1">
@@ -611,7 +616,9 @@ export function SyllabusView({
                                             ? 'Practical Relevance in Daily Life & Sadhana'
                                             : isUnit2Article
                                               ? 'Relevance to Understanding Yoga Today'
-                                              : strings.sectionSteps}
+                                              : isUnit3Article
+                                                ? 'Connection to Yoga Practice & Inner Awareness'
+                                                : strings.sectionSteps}
                 </h4>
                 <ol className="space-y-3">
                   {activeTopic.stepByStepPractice.map((step, i) => (
@@ -659,7 +666,9 @@ export function SyllabusView({
                                               ? 'Key Takeaways'
                                               : isUnit2Article
                                                 ? 'Key Takeaways'
-                                                : strings.sectionBenefits}
+                                                : isUnit3Article
+                                                  ? 'Key Takeaways'
+                                                  : strings.sectionBenefits}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -701,7 +710,9 @@ export function SyllabusView({
                                                 ? 'Common Misunderstandings Clarified'
                                                 : isUnit2Article
                                                   ? 'Scholarly & Spiritual Perspectives (Evidence Clarity)'
-                                                  : strings.sectionPrecautions}
+                                                  : isUnit3Article
+                                                    ? 'Common Misunderstandings Clarified'
+                                                    : strings.sectionPrecautions}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -744,7 +755,9 @@ export function SyllabusView({
                                         ? 'Classical & Scriptural Reference'
                                         : isUnit2Article
                                           ? 'Primary Historical & Scriptural Reference'
-                                          : strings.referenceLabel}
+                                          : isUnit3Article
+                                            ? 'Classical Philosophical Reference'
+                                            : strings.referenceLabel}
               :{' '}
             </span>
             {activeTopic.references}
