@@ -5,10 +5,12 @@ import { UNIT_5_CHAPTER_3 } from './unit5/chapter3AhimsaNonViolence';
 import { UNIT_5_CHAPTER_4 } from './unit5/chapter4SatyaTruthfulness';
 import { UNIT_5_CHAPTER_5 } from './unit5/chapter5AsteyaNonStealing';
 import { UNIT_5_CHAPTER_6 } from './unit5/chapter6BrahmacharyaWiseUseOfEnergy';
+import { UNIT_5_CHAPTER_7 } from './unit5/chapter7AparigrahaNonPossessiveness';
+import { UNIT_5_CHAPTER_8 } from './unit5/chapter8NiyamaPersonalObservances';
 
 /**
  * Level 1 — Section 1 — Unit 5: Ashtanga Yoga
- * Clean English-only structured educational content (Chapters 1–6 complete, 60 topics; ready for Chapters 7–20).
+ * Clean English-only structured educational content (Chapters 1–8 complete, 80 topics; ready for Chapters 9–20).
  */
 export const LEVEL_1_UNIT_5: SyllabusUnit = {
   id: 'unit-5-ashtanga-yoga',
@@ -23,5 +25,7 @@ export const LEVEL_1_UNIT_5: SyllabusUnit = {
     UNIT_5_CHAPTER_4,
     UNIT_5_CHAPTER_5,
     UNIT_5_CHAPTER_6,
+    UNIT_5_CHAPTER_7,
+    UNIT_5_CHAPTER_8,
   ],
 };
