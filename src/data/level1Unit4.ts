@@ -11,10 +11,21 @@ import { UNIT_4_CHAPTER_9 } from './unit4/chapter9TheFiveChittaVrittis';
 import { UNIT_4_CHAPTER_10 } from './unit4/chapter10TheFiveKleshas';
 import { UNIT_4_CHAPTER_11 } from './unit4/chapter11AbhyasaAndVairagya';
 import { UNIT_4_CHAPTER_12 } from './unit4/chapter12IshvaraPranidhana';
+import { UNIT_4_CHAPTER_13 } from './unit4/chapter13Samadhi';
+import { UNIT_4_CHAPTER_14 } from './unit4/chapter14Kaivalya';
+
+export const UNIT_4_LEARNING_OUTCOMES: string[] = [
+  'About Sage Patanjali and his contribution to classical yoga.',
+  'The structure and philosophical significance of the Yoga Sutras.',
+  'The philosophical foundation of Ashtanga Yoga.',
+  'The nature of Chitta Vrittis and the five Kleshas.',
+  'The twin pillars of Abhyasa (consistent practice) and Vairagya (non-attachment).',
+  'Higher yogic concepts including Samadhi and Kaivalya.',
+];
 
 /**
  * Level 1 — Section 1 — Unit 4: Patanjali Yoga Darshana
- * Clean English-only structured educational content (Chapters 1–12 complete, 73 topics; ready for Chapters 13–14).
+ * COMPLETE — clean English-only structured educational content (all 14 chapters, 87 topics + learning outcomes).
  */
 export const LEVEL_1_UNIT_4: SyllabusUnit = {
   id: 'unit-4-patanjali-yoga-darshana',
@@ -35,5 +46,7 @@ export const LEVEL_1_UNIT_4: SyllabusUnit = {
     UNIT_4_CHAPTER_10,
     UNIT_4_CHAPTER_11,
     UNIT_4_CHAPTER_12,
+    UNIT_4_CHAPTER_13,
+    UNIT_4_CHAPTER_14,
   ],
 };

@@ -17,6 +17,7 @@ import {
 } from '../data/syllabusData';
 import { UNIT_2_LEARNING_OUTCOMES } from '../data/level1Unit2';
 import { UNIT_3_LEARNING_OUTCOMES } from '../data/level1Unit3';
+import { UNIT_4_LEARNING_OUTCOMES } from '../data/level1Unit4';
 import { LanguageCode, UI_STRINGS } from '../data/i18n';
 import {
   COURSE_TRANSLATIONS,
@@ -163,6 +164,7 @@ export function SyllabusView({
   const isUnit2Article = activeUnit.id === 'unit-2-yoga-origins-and-indian-yoga-history';
   const isUnit3Article = activeUnit.id === 'unit-3-yoga-philosophy';
   const isUnit4Article = activeUnit.id === 'unit-4-patanjali-yoga-darshana';
+  const isUnit5Article = activeUnit.id === 'unit-5-ashtanga-yoga';
   const isUnit6Article = activeUnit.id === 'unit-6-different-paths-of-yoga';
   const isUnit7Article = activeUnit.id === 'unit-7-practice-based-yoga';
   const isUnit8Article = activeUnit.id === 'unit-8-goal-based-yoga';
@@ -472,6 +474,21 @@ export function SyllabusView({
                   </ul>
                 </div>
               )}
+              {isUnit4Article && (
+                <div className="mt-3 pt-3 border-t border-[#D4AF37]/30">
+                  <div className="text-[11px] font-semibold text-[#14452F] mb-2">
+                    Unit 4 Learning Outcomes — Upon completing Unit 4, learners will understand:
+                  </div>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-[#2A2018]/85">
+                    {UNIT_4_LEARNING_OUTCOMES.map((outcome) => (
+                      <li key={outcome} className="flex items-start gap-1.5 leading-snug">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#2E7D32] shrink-0 mt-0.5" />
+                        <span>{outcome}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           )}
 
@@ -530,7 +547,9 @@ export function SyllabusView({
                                             ? 'Core Philosophical Meaning & Sanskrit Etymology'
                                             : isUnit4Article
                                               ? 'Core Concept & Sanskrit/Textual Context'
-                                              : strings.sectionMeaning}
+                                              : isUnit5Article
+                                                ? 'Core Concept & Sanskrit/Sutra Context'
+                                                : strings.sectionMeaning}
               </span>
             </h4>
             <div className="space-y-3.5 text-[15px] text-[#2A2018]/90 leading-[1.78] max-w-[72ch]">
@@ -561,7 +580,9 @@ export function SyllabusView({
                                         ? para.match(/^(Classical Framework & Key Principles:)\n([\s\S]+)$/)
                                         : isUnit4Article
                                           ? para.match(/^(Detailed Philosophical Explanation:)\n([\s\S]+)$/)
-                                          : null;
+                                          : isUnit5Article
+                                            ? para.match(/^(Detailed Explanation & Key Principles:)\n([\s\S]+)$/)
+                                            : null;
                 if (labelMatch) {
                   return (
                     <div key={idx} className="pt-1">
@@ -644,7 +665,9 @@ export function SyllabusView({
                                                 ? 'Connection to Yoga Practice & Inner Awareness'
                                                 : isUnit4Article
                                                   ? 'Practical Relevance for Modern Yoga Students'
-                                                  : strings.sectionSteps}
+                                                  : isUnit5Article
+                                                    ? 'Practical Application in Everyday Life'
+                                                    : strings.sectionSteps}
                 </h4>
                 <ol className="space-y-3">
                   {activeTopic.stepByStepPractice.map((step, i) => (
@@ -696,7 +719,9 @@ export function SyllabusView({
                                                   ? 'Key Takeaways'
                                                   : isUnit4Article
                                                     ? 'Key Takeaways'
-                                                    : strings.sectionBenefits}
+                                                    : isUnit5Article
+                                                      ? 'Key Takeaways'
+                                                      : strings.sectionBenefits}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -742,7 +767,9 @@ export function SyllabusView({
                                                     ? 'Common Misunderstandings Clarified'
                                                     : isUnit4Article
                                                       ? 'Significance in Classical Yoga & Scholarly Clarity'
-                                                      : strings.sectionPrecautions}
+                                                      : isUnit5Article
+                                                        ? 'Reflection, Practice Points & Classical Clarity'
+                                                        : strings.sectionPrecautions}
                     </span>
                   </h4>
                   <ul className="space-y-2 text-sm text-[#2A2018]/85 leading-relaxed list-disc pl-4">
@@ -789,7 +816,9 @@ export function SyllabusView({
                                             ? 'Classical Philosophical Reference'
                                             : isUnit4Article
                                               ? 'Classical Textual & Sutra Reference'
-                                              : strings.referenceLabel}
+                                              : isUnit5Article
+                                                ? 'Classical Sutra & Textual Reference'
+                                                : strings.referenceLabel}
               :{' '}
             </span>
             {activeTopic.references}
