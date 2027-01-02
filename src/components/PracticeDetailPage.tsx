@@ -1,4 +1,3 @@
-import { MouseEvent } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -28,7 +27,6 @@ import { PracticeAutoLink } from './PracticeAutoLink';
 interface PracticeDetailPageProps {
   entry: PracticeRegistryEntry;
   onBack: () => void;
-  onOpenPractice: (slug: string) => void;
 }
 
 function CategoryIcon({ category }: { category: PracticeRegistryEntry['category'] }) {
@@ -37,22 +35,10 @@ function CategoryIcon({ category }: { category: PracticeRegistryEntry['category'
   return <PersonStanding className="w-4 h-4 text-[#D4AF37]" />;
 }
 
-export function PracticeDetailPage({
-  entry,
-  onBack,
-  onOpenPractice,
-}: PracticeDetailPageProps) {
+export function PracticeDetailPage({ entry, onBack }: PracticeDetailPageProps) {
   const categoryLabel = getPracticeCategoryLabel(entry.category);
   const diagramEntry = getPoseGuideDiagramEntry(entry);
   const related = getRelatedPractices(entry);
-
-  const handleRelatedClick = (e: MouseEvent<HTMLAnchorElement>, slug: string) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-      return;
-    }
-    e.preventDefault();
-    onOpenPractice(slug);
-  };
 
   const quickFacts: { label: string; value: string; icon: React.ReactNode }[] = [];
   if (entry.difficulty) {
@@ -308,7 +294,8 @@ export function PracticeDetailPage({
               <a
                 key={item.slug}
                 href={buildPracticeHref(item.slug)}
-                onClick={(e) => handleRelatedClick(e, item.slug)}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="glass-card hover:border-[#14452F]/60 rounded-md p-4 flex flex-col gap-2 transition-colors group cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">

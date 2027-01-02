@@ -230,15 +230,26 @@ function buildRoutePath(target: ParsedRoute): string {
   }
 }
 
-function getPracticeSlugFromSearch(): string | undefined {
+function getPracticeSlugFromUrl(): string | undefined {
   const param = new URLSearchParams(window.location.search).get('practice');
-  return param ? param.trim().toLowerCase() : undefined;
+  if (param && param.trim()) {
+    return param.trim().toLowerCase();
+  }
+  const hashMatch = window.location.hash.match(/^#\/?practice\/([^/?#]+)/i);
+  if (hashMatch && hashMatch[1]) {
+    try {
+      return decodeURIComponent(hashMatch[1]).trim().toLowerCase();
+    } catch {
+      return hashMatch[1].trim().toLowerCase();
+    }
+  }
+  return undefined;
 }
 
 export default function App() {
   const initial = parseInitialPath();
   const [activePracticeSlug, setActivePracticeSlug] = useState<string | undefined>(() =>
-    getPracticeSlugFromSearch()
+    getPracticeSlugFromUrl()
   );
   const previousScrollRef = useRef<number>(0);
   const activePracticeEntry = getPracticeBySlug(activePracticeSlug);
@@ -357,10 +368,17 @@ export default function App() {
       setPosePostureType(next.posePostureType);
       setPoseItemId(next.poseItemId);
       setNewsArticleId(next.newsArticleId);
-      setActivePracticeSlug(getPracticeSlugFromSearch());
+      setActivePracticeSlug(getPracticeSlugFromUrl());
+    };
+    const onHashChange = () => {
+      setActivePracticeSlug(getPracticeSlugFromUrl());
     };
     window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    window.addEventListener('hashchange', onHashChange);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      window.removeEventListener('hashchange', onHashChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -480,7 +498,8 @@ export default function App() {
     setActivePracticeSlug(undefined);
     const url = new URL(window.location.href);
     url.searchParams.delete('practice');
-    const cleanUrl = `${url.pathname}${url.search}${url.hash}`;
+    const cleanHash = /^#\/?practice\//i.test(url.hash) ? '' : url.hash;
+    const cleanUrl = `${url.pathname}${url.search}${cleanHash}`;
     window.history.replaceState({}, '', cleanUrl);
     window.requestAnimationFrame(() => {
       window.scrollTo({ top: savedScroll, behavior: 'auto' });
@@ -602,7 +621,6 @@ export default function App() {
             <PracticeDetailPage
               entry={activePracticeEntry}
               onBack={handleClosePractice}
-              onOpenPractice={handleOpenPractice}
             />
           ) : (
             <>

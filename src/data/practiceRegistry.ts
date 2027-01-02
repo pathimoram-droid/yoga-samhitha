@@ -686,7 +686,11 @@ export function getRelatedPractices(entry: PracticeRegistryEntry): PracticeRegis
 }
 
 export function buildPracticeHref(slug: string): string {
-  return `?practice=${encodeURIComponent(slug)}`;
+  const encoded = encodeURIComponent(slug);
+  if (typeof window !== 'undefined' && window.location?.origin) {
+    return `${window.location.origin}/?practice=${encoded}`;
+  }
+  return `/?practice=${encoded}`;
 }
 
 export function getPracticeCategoryLabel(category: PracticeCategory): string {

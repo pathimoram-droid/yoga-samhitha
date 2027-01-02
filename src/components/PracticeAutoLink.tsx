@@ -1,4 +1,4 @@
-import { MouseEvent, useMemo } from 'react';
+import { useMemo } from 'react';
 import {
   buildPracticeHref,
   getPracticeCategoryLabel,
@@ -14,12 +14,11 @@ interface PracticeAutoLinkProps {
 
 /**
  * Renders plain English copy with recognized Asana, Pranayama, and Mudra terms
- * automatically highlighted and linked to their dedicated ?practice=<slug> page.
- * Normal left-click opens in the same tab via SPA routing; Ctrl/Cmd/middle-click
- * preserves native browser new-tab behavior.
+ * automatically highlighted and linked to their dedicated ?practice=<slug> page
+ * in a new browser tab, keeping the current page completely untouched.
  */
 export function PracticeAutoLink({ text, excludeSlug }: PracticeAutoLinkProps) {
-  const { openPractice, activePracticeSlug } = usePracticeLink();
+  const { activePracticeSlug } = usePracticeLink();
   const effectiveExclude = excludeSlug ?? activePracticeSlug;
 
   const segments = useMemo(
@@ -30,14 +29,6 @@ export function PracticeAutoLink({ text, excludeSlug }: PracticeAutoLinkProps) {
   if (segments.length === 1 && segments[0].type === 'text') {
     return <>{text}</>;
   }
-
-  const handleClick = (e: MouseEvent<HTMLAnchorElement>, slug: string) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-      return;
-    }
-    e.preventDefault();
-    openPractice(slug);
-  };
 
   return (
     <>
@@ -51,9 +42,10 @@ export function PracticeAutoLink({ text, excludeSlug }: PracticeAutoLinkProps) {
           <a
             key={`${entry.slug}-${idx}`}
             href={buildPracticeHref(entry.slug)}
-            onClick={(e) => handleClick(e, entry.slug)}
-            title={`${catLabel} • View full guide`}
-            aria-label={`${seg.text} (${catLabel} — View full guide)`}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`${catLabel} • Open full guide in new tab`}
+            aria-label={`${seg.text} (${catLabel} — Open full guide in new tab)`}
             className="text-[#14452F] font-medium underline decoration-[#D4AF37]/85 decoration-dotted underline-offset-[3px] hover:decoration-solid hover:bg-[#D4AF37]/15 rounded-sm px-0.5 -mx-0.5 transition-colors cursor-pointer"
           >
             {seg.text}
